@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第5回 リーマン積分の定義(区分求積・上限和と下限和・一様連続) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}','\\Q':'\\mathbb{Q}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">微積</a><a href="../basics.html">春学期のまとめ</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第5回:リーマン積分の定義</h1>
+    <div class="meta">微分積分学②(東京大学 教養学部 秋学期)／2026年11月3日(火)／ノート p.1〜p.4(ページ番号がないため、PDF の順に数えています)</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a></li>
+        <li><a href="#s1">準備:この回で使う基礎</a>
+          <div class="sub">原始関数と不定積分／上限・下限と実数の連続性／点列と部分列／有界閉区間の連続関数</div></li>
+        <li><a href="#s2">有界な関数と、区間の分割(p.1)</a></li>
+        <li><a href="#s3">上限和 $S(f,\Delta)$ と下限和 $s(f,\Delta)$(p.1)</a></li>
+        <li><a href="#s4">細分と共通の細分(p.1)</a></li>
+        <li><a href="#s5">リーマン積分の定義(p.2)</a></li>
+        <li><a href="#s6">例:リーマン積分できない関数(p.2)</a></li>
+        <li><a href="#s7">いつでも $S(f)\ge s(f)$(p.2)</a></li>
+        <li><a href="#s8">一様連続(p.2–3)</a></li>
+        <li><a href="#s9">有界閉区間の連続関数は一様連続(p.3)</a></li>
+        <li><a href="#s10">連続関数は積分可能(p.3–4)</a></li>
+        <li><a href="#s11">具体例で練習</a></li>
+        <li><a href="#s12">まとめ</a></li>
+        <li><a href="#s13">この回のノートについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0">0. この回の全体像 <span class="page-tag">ノート p.1</span></h2>
+    <p>前回までは「偏微分とその応用」でした。この回から、テーマは<b>積分</b>に変わります。</p>
+    <p>高校では、定積分を<b>原始関数</b>(微分すると $f$ になる関数 $F$)を使って
+    $$\int_a^b f(x)\,dx=F(b)-F(a)$$
+    と<b>定義</b>しました。けれども、この定義には穴があります。「<b>どんな $f$ に、原始関数 $F$ があるのか?</b>」が分からないのです。原始関数が見つからない関数(たとえば $e^{-x^2}$)の定積分は、この定義では意味をもちません。</p>
+    <p>そこで大学では、順番を逆にします。</p>
+    <ol class="step-list">
+      <li>定積分を、<b>面積の近似(区分求積)の極限</b>として、原始関数を使わずに定義する(<b>リーマン積分</b>)。この回の内容。</li>
+      <li>その定義から、<b>微分積分学の基本定理</b> $\dfrac{d}{dx}\displaystyle\int_a^x f(t)\,dt=f(x)$ を証明する。次回(第6回)の内容。</li>
+      <li>すると、「$f$ が連続なら、$\int_a^x f(t)\,dt$ が原始関数になる」ことが分かり、高校の計算方法($F(b)-F(a)$)が正しいことも保証される。</li>
+    </ol>
+
+    <div class="box thm">
+      <div class="label">この回のゴール</div>
+      <p>① 区間を分割し、各小区間で $f$ の<b>上限</b>・<b>下限</b>を高さにした長方形の面積の和(<b>上限和</b> $S(f,\Delta)$・<b>下限和</b> $s(f,\Delta)$)をつくる。</p>
+      <p>② 分割をどんなに細かくしても上から近づける値 $S(f)$ と、下から近づける値 $s(f)$ が一致するとき、$f$ は<b>リーマン積分可能</b>で、その値が $\int_a^b f(x)\,dx$。</p>
+      <p>③ 一致しない例(有理数で 1、無理数で 0 の関数)がある。</p>
+      <p>④ <b>有界閉区間で連続な関数は、リーマン積分可能</b>。証明の鍵は<b>一様連続</b>。</p>
+    </div>
+
+    <div class="box intuit">
+      <div class="label">直感で理解する:面積を、上と下からはさむ</div>
+      <p>曲線の下の面積を、長方形を並べて測ることを考えます。各長方形の高さを「その区間で一番高いところ」にすると、面積を<b>多めに</b>見積もることになり(上限和)、「一番低いところ」にすると<b>少なめに</b>見積もることになります(下限和)。本当の面積は、この2つの間にあるはずです。区間を細かくしていくと、多めの見積もりは減り、少なめの見積もりは増えて、2つがはさみうちで同じ値に近づく——その値を「面積=定積分」と<b>定義する</b>、というのがリーマン積分の考え方です。</p>
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1">1. 準備:この回で使う基礎</h2>
+    <p>この回で使う道具を、先に並べておきます。くわしい説明は「→ 詳しい解説」から、春学期のまとめのページに飛べます(戻るときは、画面左下の「元の位置にもどる」を押してください)。</p>
+
+    <h3 id="w-antideriv">1.1 原始関数と不定積分</h3>
+    <div class="box basic">
+      <div class="label">基礎:原始関数・不定積分 <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+      <p>区間で定義された関数 $f(x)$ に対して、$F'(x)=f(x)$ をみたす関数 $F(x)$ を、$f$ の<b>原始関数</b>という。$F$ が原始関数なら、$F+C$($C$ は定数)もすべて原始関数で、逆に、原始関数はすべてこの形に書ける(2つの原始関数の差を微分すると $0$ なので、平均値の定理から差は定数)。これをまとめて
+      $$\int f(x)\,dx=F(x)+C$$
+      と書き、<b>不定積分</b>という($C$ は積分定数)。例:$\int x^2\,dx=\tfrac{x^3}3+C$、$\int\cos x\,dx=\sin x+C$、$\int\tfrac1x\,dx=\log|x|+C$。</p>
+      <p>高校では、定積分を $\int_a^b f(x)\,dx=F(b)-F(a)$ で定義しました。この回は、これを<b>使わずに</b>定積分を定義し直します。</p>
+      <p><b>直感:</b> 原始関数は「速さ $f$ から位置 $F$ を復元する」ことです。速さが分かっても、出発点(定数 $C$)は分からないので、答えは定数の分だけ決まりません。</p>
+    </div>
+
+    <h3 id="w-sup5">1.2 上限・下限と実数の連続性</h3>
+    <div class="box basic">
+      <div class="label">基礎:上限・下限 <a class="xref-link" href="../basics.html#sup" data-xref>→ 詳しい解説</a></div>
+      <p>実数の集合 $A$ について、すべての $x\in A$ で $x\le M$ となる $M$ を<b>上界</b>といい、上界のうち最小のものを<b>上限</b> $\sup A$ という。同様に、下界のうち最大のものが<b>下限</b> $\inf A$。</p>
+      <p><b>実数の連続性:</b>空でなく上に有界な実数の集合には、必ず上限がある(下に有界なら下限がある)。</p>
+      <p><b>上限の2つの性質:</b>(1) すべての $x\in A$ で $x\le\sup A$。(2) どんな $\varepsilon\gt0$ に対しても、$\sup A-\varepsilon\lt x$ となる $x\in A$ がある(上限より少しでも下の数は、もう上界ではない)。</p>
+      <p>最大値(集合に入っている一番大きい数)は、あるとは限りません。たとえば $[0,1)$ には最大値がありませんが、上限は $1$ です。</p>
+      <p><b>直感:</b> 上限は「いちばん低い天井」です。天井そのものに届かなくても(最大値がなくても)、天井のすぐ下までは必ず届きます。</p>
+    </div>
+
+    <h3 id="w-seq5">1.3 点列の収束と部分列(ボルツァーノ・ワイエルシュトラス)</h3>
+    <div class="box basic">
+      <div class="label">基礎:有界な数列は、収束する部分列をもつ <a class="xref-link" href="../basics.html#seq" data-xref>→ 詳しい解説</a><a class="xref-link" href="week-03.html#s6" data-xref>→ 第3回 6</a></div>
+      <p>数列 $x_1,x_2,\dots$ から、番号の増える順に一部を取り出した $x_{\sigma(1)},x_{\sigma(2)},\dots$($\sigma(1)\lt\sigma(2)\lt\cdots$)を<b>部分列</b>という。</p>
+      <p><b>定理(ボルツァーノ・ワイエルシュトラス):</b>有界な閉集合(たとえば閉区間 $[a,b]$)の中の数列は、その集合の点に収束する部分列をもつ。第3回で、区間を半分ずつに分けていく方法で証明しました。</p>
+      <p>また、$x_n\to\alpha$ で $f$ が $\alpha$ で連続なら、$f(x_n)\to f(\alpha)$。</p>
+      <p><b>直感:</b> 有限の長さの区間に無限個の点を打てば、どこかに点が「たまる」場所ができます。そこへ向かって進む点だけを拾えば、収束する部分列になります。</p>
+    </div>
+
+    <h3 id="w-maxmin5">1.4 有界閉区間の連続関数は、最大値・最小値をもつ</h3>
+    <div class="box basic">
+      <div class="label">基礎:最大・最小の存在定理 <a class="xref-link" href="../basics.html#closed" data-xref>→ 詳しい解説</a><a class="xref-link" href="week-03.html#s3" data-xref>→ 第3回 3</a></div>
+      <p>$f$ が閉区間 $[a,b]$ で連続ならば、$f$ は $[a,b]$ で最大値と最小値をもつ。連続でない関数や、閉じていない区間では、最大値・最小値がないことがある(下の第3節の図)。</p>
+      <p><b>直感:</b> 縁を含み、どこまでも続かない道を、途切れずに歩くなら、必ず一番高い地点にたどり着けます。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2">2. 有界な関数と、区間の分割 <span class="page-tag">ノート p.1</span></h2>
+    <h3 id="w-bounded">2.1 有界な関数</h3>
+    <p>ノートでは、$f$ を「<b>有界閉区間 $[a,b]$ で定義された、有界な関数</b>」とします(「有界」に赤の下線)。<b>$f$ の連続性は仮定しません。</b>連続でない関数の積分も扱える定義にしたいからです。</p>
+    <div class="box def">
+      <div class="label">定義(有界な関数)</div>
+      <p>$X=\{f(x)\mid a\le x\le b\}$($f$ の値の集合)とおく。$f$ が<b>有界</b>とは、$X\subset\R$ が有界であること。すなわち、ある $M,m$ があって、すべての $x\in[a,b]$ で $m\le f(x)\le M$。</p>
+    </div>
+    <p>(ノートでは「$x\lt M$、$x\gt m$」と不等号に等号がありませんが、上界を少し大きくとれば同じことなので、どちらでもかまいません。)有界でない関数、たとえば $(0,1]$ で $1/x$ のように無限に大きくなる関数は、この回の定義の対象外です。</p>
+
+    <h3 id="w-partition">2.2 区間の分割</h3>
+    <div class="box def">
+      <div class="label">定義(区間の分割)</div>
+      <p>区間 $[a,b]$ の<b>分割</b> $\Delta$ とは、
+      $$a=a_0\lt a_1\lt\cdots\lt a_{i-1}\lt a_i\lt\cdots\lt a_n=b$$
+      と点を選んで、$[a,b]$ を $n$ 個の小区間 $[a_{i-1},a_i]$($i=1,\dots,n$)に分けること。$\{a_0,a_1,\dots,a_n\}$ を<b>分割点</b>という。</p>
+    </div>
+    <p>ノートの注意:「<b>必ずしも $n$ 等分ではない</b>」。小区間の幅 $a_i-a_{i-1}$ はばらばらでかまいません。高校の区分求積では $n$ 等分でしたが、ここではもっと自由に分けます。</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3">3. 上限和 $S(f,\Delta)$ と下限和 $s(f,\Delta)$ <span class="page-tag">ノート p.1</span></h2>
+    <p>各小区間 $[a_{i-1},a_i]$ で、長方形の高さを決めます。自然なのは「その区間での $f$ の最大値・最小値」ですが、$f$ は連続とは限らないので、<b>最大値・最小値をもつとは限りません</b>(ノートの例の図:山の頂上だけ値が下にずれていて、頂上の高さには届かない)。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 200" width="480" role="img" aria-label="上限はあるが最大値はない例"><line x1="60" y1="170" x2="320" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="86,154.6 87.3,153.8 88.6,153 89.9,152.1 91.1,151.2 92.4,150.3 93.7,149.4 95,148.4 96.3,147.4 97.6,146.4 98.8,145.4 100.1,144.3 101.4,143.1 102.7,142 104,140.8 105.3,139.6 106.5,138.3 107.8,137.1 109.1,135.7 110.4,134.4 111.7,133 113,131.6 114.2,130.2 115.5,128.7 116.8,127.3 118.1,125.7 119.4,124.2 120.7,122.7 121.9,121.1 123.2,119.5 124.5,117.8 125.8,116.2 127.1,114.5 128.4,112.9 129.6,111.2 130.9,109.5 132.2,107.7 133.5,106 134.8,104.3 136.1,102.5 137.4,100.8 138.6,99.1 139.9,97.3 141.2,95.6 142.5,93.8 143.8,92.1 145.1,90.4 146.3,88.7 147.6,87 148.9,85.3 150.2,83.7 151.5,82 152.8,80.4 154,78.8 155.3,77.3 156.6,75.8 157.9,74.3 159.2,72.8 160.5,71.4 161.7,70 163,68.7 164.3,67.4 165.6,66.2 166.9,65 168.2,63.9 169.4,62.8 170.7,61.8 172,60.8 173.3,59.9 174.6,59 175.9,58.2 177.1,57.5 178.4,56.9 179.7,56.3 181,55.7 182.3,55.3 183.6,54.9 184.8,54.6 186.1,54.3 187.4,54.1 188.7,54" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><polyline points="191.3,54 192.6,54.1 193.9,54.3 195.2,54.6 196.4,54.9 197.7,55.3 199,55.7 200.3,56.3 201.6,56.9 202.9,57.5 204.1,58.2 205.4,59 206.7,59.9 208,60.8 209.3,61.8 210.6,62.8 211.8,63.9 213.1,65 214.4,66.2 215.7,67.4 217,68.7 218.3,70 219.5,71.4 220.8,72.8 222.1,74.3 223.4,75.8 224.7,77.3 226,78.8 227.2,80.4 228.5,82 229.8,83.7 231.1,85.3 232.4,87 233.7,88.7 234.9,90.4 236.2,92.1 237.5,93.8 238.8,95.6 240.1,97.3 241.4,99.1 242.7,100.8 243.9,102.5 245.2,104.3 246.5,106 247.8,107.7 249.1,109.5 250.4,111.2 251.6,112.9 252.9,114.5 254.2,116.2 255.5,117.8 256.8,119.5 258.1,121.1 259.3,122.7 260.6,124.2 261.9,125.7 263.2,127.3 264.5,128.7 265.8,130.2 267,131.6 268.3,133 269.6,134.4 270.9,135.7 272.2,137.1 273.5,138.3 274.7,139.6 276,140.8 277.3,142 278.6,143.1 279.9,144.3 281.2,145.4 282.4,146.4 283.7,147.4 285,148.4 286.3,149.4 287.6,150.3 288.9,151.2 290.1,152.1 291.4,153 292.7,153.8 294,154.6" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><circle cx="190" cy="54" r="4.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><circle cx="190" cy="106.2" r="4.5" style="fill:var(--accent)"/><line x1="86" y1="54" x2="294" y2="54" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tm" x="298.3" y="58">sup = 1(とられない)</text><line x1="86" y1="170" x2="86" y2="154.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="294" y1="170" x2="294" y2="154.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="86" y="188" style="text-anchor:middle">aᵢ₋₁</text><text class="t" x="294" y="188" style="text-anchor:middle">aᵢ</text><text class="tm" x="198" y="110.2">f の値はここ</text></svg>
+      <figcaption>山の頂上の点だけ、値が下にずれている関数。値は $1$ にいくらでも近づくが、$1$ にはならないので、最大値はない。けれども上限は $1$ です。</figcaption>
+    </figure>
+    <p>それでも、$f$ は有界なので、<b>上限・下限は必ず存在します</b>(実数の連続性)。そこで、最大値・最小値の代わりに上限・下限を使います。</p>
+    <div class="box def">
+      <div class="label">定義(上限和・下限和)</div>
+      <p>$$M_i=\sup_{a_{i-1}\le x\le a_i}f(x),\qquad m_i=\inf_{a_{i-1}\le x\le a_i}f(x)$$
+      とおき、分割 $\Delta$ に対して
+      $$S(f,\Delta)=\sum_{i=1}^nM_i\,(a_i-a_{i-1}),\qquad s(f,\Delta)=\sum_{i=1}^nm_i\,(a_i-a_{i-1})$$
+      と定める。$S(f,\Delta)$ を<b>上限和</b>(過剰和)、$s(f,\Delta)$ を<b>下限和</b>(不足和)という。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 264" width="660" role="img" aria-label="上限和と下限和"><line x1="50" y1="230" x2="420" y2="230" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="230" x2="50" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="416" y="248">x</text><rect x="75.2" y="72.2" width="50.5" height="44.6" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="75.2" y="116.8" width="50.5" height="113.2" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="125.7" y="60.4" width="42" height="11.8" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="125.7" y="72.2" width="42" height="157.8" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="167.7" y="60.4" width="75.7" height="35.8" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="167.7" y="96.2" width="75.7" height="133.8" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="243.4" y="96.2" width="42" height="30.9" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="243.4" y="127.1" width="42" height="102.9" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="285.5" y="127.1" width="67.3" height="19.9" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="285.5" y="147" width="67.3" height="83" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="352.7" y="125.6" width="42" height="20.4" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="352.7" y="146" width="42" height="84" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><polyline points="62.6,131.2 64.3,129.2 66.1,127.2 67.8,125.2 69.5,123.2 71.2,121.3 73,119.3 74.7,117.4 76.4,115.5 78.1,113.6 79.9,111.7 81.6,109.9 83.3,108.1 85,106.2 86.7,104.5 88.5,102.7 90.2,101 91.9,99.2 93.6,97.6 95.4,95.9 97.1,94.3 98.8,92.7 100.5,91.1 102.3,89.6 104,88.1 105.7,86.6 107.4,85.2 109.2,83.8 110.9,82.4 112.6,81.1 114.3,79.8 116.1,78.5 117.8,77.3 119.5,76.1 121.2,75 122.9,73.9 124.7,72.8 126.4,71.8 128.1,70.9 129.8,69.9 131.6,69 133.3,68.2 135,67.4 136.7,66.6 138.5,65.9 140.2,65.2 141.9,64.6 143.6,64 145.4,63.4 147.1,63 148.8,62.5 150.5,62.1 152.3,61.7 154,61.4 155.7,61.1 157.4,60.9 159.1,60.7 160.9,60.6 162.6,60.5 164.3,60.4 166,60.4 167.8,60.4 169.5,60.5 171.2,60.6 172.9,60.8 174.7,61 176.4,61.3 178.1,61.6 179.8,61.9 181.6,62.3 183.3,62.7 185,63.1 186.7,63.6 188.5,64.1 190.2,64.7 191.9,65.3 193.6,65.9 195.4,66.6 197.1,67.3 198.8,68.1 200.5,68.8 202.2,69.7 204,70.5 205.7,71.4 207.4,72.3 209.1,73.2 210.9,74.2 212.6,75.1 214.3,76.2 216,77.2 217.8,78.3 219.5,79.3 221.2,80.5 222.9,81.6 224.7,82.7 226.4,83.9 228.1,85.1 229.8,86.3 231.6,87.5 233.3,88.7 235,90 236.7,91.3 238.4,92.5 240.2,93.8 241.9,95.1 243.6,96.4 245.3,97.7 247.1,99 248.8,100.3 250.5,101.6 252.2,103 254,104.3 255.7,105.6 257.4,106.9 259.1,108.2 260.9,109.5 262.6,110.9 264.3,112.2 266,113.4 267.8,114.7 269.5,116 271.2,117.3 272.9,118.5 274.6,119.7 276.4,121 278.1,122.2 279.8,123.4 281.5,124.5 283.3,125.7 285,126.8 286.7,127.9 288.4,129 290.2,130.1 291.9,131.1 293.6,132.1 295.3,133.1 297.1,134.1 298.8,135 300.5,135.9 302.2,136.8 304,137.7 305.7,138.5 307.4,139.2 309.1,140 310.8,140.7 312.6,141.4 314.3,142 316,142.6 317.7,143.2 319.5,143.7 321.2,144.2 322.9,144.7 324.6,145.1 326.4,145.5 328.1,145.8 329.8,146.1 331.5,146.4 333.3,146.6 335,146.8 336.7,146.9 338.4,147 340.2,147 341.9,147 343.6,147 345.3,146.9 347.1,146.7 348.8,146.5 350.5,146.3 352.2,146.1 353.9,145.7 355.7,145.4 357.4,145 359.1,144.5 360.8,144 362.6,143.5 364.3,142.9 366,142.3 367.7,141.6 369.5,140.9 371.2,140.2 372.9,139.4 374.6,138.5 376.4,137.6 378.1,136.7 379.8,135.7 381.5,134.7 383.3,133.7 385,132.6 386.7,131.4 388.4,130.3 390.1,129 391.9,127.8 393.6,126.5 395.3,125.2 397,123.8 398.8,122.4 400.5,121 402.2,119.5 403.9,118 405.7,116.5 407.4,114.9" style="fill:none;stroke:var(--text);stroke-width:2.4"/><line x1="75.2" y1="230" x2="75.2" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="75.2" y="250" style="text-anchor:middle">a=a₀</text><line x1="125.7" y1="230" x2="125.7" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="125.7" y="250" style="text-anchor:middle">a₁</text><line x1="167.7" y1="230" x2="167.7" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="167.7" y="250" style="text-anchor:middle">a₂</text><line x1="243.4" y1="230" x2="243.4" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="243.4" y="250" style="text-anchor:middle">a₃</text><line x1="285.5" y1="230" x2="285.5" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="285.5" y="250" style="text-anchor:middle">a₄</text><line x1="352.7" y1="230" x2="352.7" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="352.7" y="250" style="text-anchor:middle">a₅</text><line x1="394.8" y1="230" x2="394.8" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="394.8" y="250" style="text-anchor:middle">aₙ=b</text><text class="ta" x="450" y="50">青の長方形の合計 = s(f, Δ)</text><text class="tm" x="450" y="72">(各区間の下限 mᵢ が高さ)</text><text class="tt" x="450" y="104" style="fill:var(--thm)">青+橙の長方形の合計</text><text class="tt" x="450" y="124" style="fill:var(--thm)">= S(f, Δ)</text><text class="tm" x="450" y="146">(各区間の上限 Mᵢ が高さ)</text><text class="tj" x="450" y="184">本当の面積は、この2つの間</text></svg>
+      <figcaption>分割点 $a_0,\dots,a_6$(幅はばらばら)。各小区間で、高さ $m_i$(下限)の長方形(青)と、高さ $M_i$(上限)の長方形(青+橙)。$m_i\le M_i$ なので、いつも $s(f,\Delta)\le S(f,\Delta)$。</figcaption>
+    </figure>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4">4. 細分と共通の細分 <span class="page-tag">ノート p.1</span></h2>
+    <div class="box def">
+      <div class="label">定義(細分)</div>
+      <p>分割 $\Delta'$:$a=b_0\lt b_1\lt\cdots\lt b_m=b$ が分割 $\Delta$ の<b>細分</b>であるとは、$\Delta$ の分割点がすべて $\Delta'$ の分割点にもなっていること:
+      $$\{a_0,\dots,a_n\}\subset\{b_0,\dots,b_m\}.$$
+      つまり、$\Delta$ に分割点を<b>付け加えた</b>ものが細分です。</p>
+    </div>
+    <div class="box thm">
+      <div class="label">命題(細分すると、はさみうちが狭くなる)</div>
+      <p>$\Delta'$ が $\Delta$ の細分ならば
+      $$S(f,\Delta')\le S(f,\Delta),\qquad s(f,\Delta')\ge s(f,\Delta).$$</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 580 262" width="580" role="img" aria-label="細分で上限和が下がる"><line x1="20" y1="200" x2="250" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><rect x="35.3" y="61.5" width="199.3" height="138.5" rx="0" style="fill:var(--thm);opacity:.25;stroke:var(--thm);stroke-width:1.4"/><polyline points="35.3,133.5 37,130.8 38.7,128.1 40.3,125.3 42,122.6 43.6,119.8 45.3,117.1 47,114.4 48.6,111.7 50.3,109 51.9,106.3 53.6,103.7 55.3,101.2 56.9,98.6 58.6,96.2 60.2,93.7 61.9,91.4 63.6,89.1 65.2,86.9 66.9,84.7 68.6,82.6 70.2,80.6 71.9,78.7 73.5,76.9 75.2,75.1 76.9,73.5 78.5,71.9 80.2,70.5 81.8,69.1 83.5,67.9 85.2,66.8 86.8,65.7 88.5,64.8 90.1,64 91.8,63.3 93.5,62.7 95.1,62.2 96.8,61.9 98.5,61.6 100.1,61.5 101.8,61.5 103.4,61.5 105.1,61.7 106.8,62 108.4,62.5 110.1,63 111.7,63.6 113.4,64.3 115.1,65.1 116.7,66 118.4,67 120.1,68.1 121.7,69.3 123.4,70.6 125,71.9 126.7,73.3 128.4,74.8 130,76.4 131.7,78 133.3,79.7 135,81.4 136.7,83.2 138.3,85 140,86.9 141.6,88.8 143.3,90.7 145,92.6 146.6,94.6 148.3,96.5 150,98.5 151.6,100.5 153.3,102.5 154.9,104.4 156.6,106.4 158.3,108.3 159.9,110.2 161.6,112.1 163.2,114 164.9,115.8 166.6,117.5 168.2,119.2 169.9,120.9 171.5,122.4 173.2,124 174.9,125.4 176.5,126.8 178.2,128.1 179.8,129.3 181.5,130.5 183.2,131.5 184.8,132.5 186.5,133.4 188.2,134.1 189.8,134.8 191.5,135.4 193.1,135.9 194.8,136.2 196.5,136.5 198.1,136.6 199.8,136.6 201.4,136.6 203.1,136.4 204.8,136.1 206.4,135.7 208.1,135.1 209.7,134.5 211.4,133.7 213.1,132.9 214.7,131.9 216.4,130.8 218.1,129.6 219.7,128.3 221.4,126.9 223,125.4 224.7,123.9 226.4,122.2 228,120.4 229.7,118.5 231.3,116.6 233,114.5 234.7,112.4" style="fill:none;stroke:var(--text);stroke-width:2.2"/><line x1="35.3" y1="200" x2="35.3" y2="205" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="234.7" y1="200" x2="234.7" y2="205" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tj" x="135" y="228" style="text-anchor:middle">分割 Δ:点は両端だけ</text><line x1="310" y1="200" x2="540" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><rect x="325.3" y="61.5" width="103.5" height="138.5" rx="0" style="fill:var(--thm);opacity:.25;stroke:var(--thm);stroke-width:1.4"/><rect x="428.8" y="85.6" width="95.8" height="114.4" rx="0" style="fill:var(--thm);opacity:.25;stroke:var(--thm);stroke-width:1.4"/><polyline points="325.3,133.5 327,130.8 328.7,128.1 330.3,125.3 332,122.6 333.6,119.8 335.3,117.1 337,114.4 338.6,111.7 340.3,109 341.9,106.3 343.6,103.7 345.3,101.2 346.9,98.6 348.6,96.2 350.3,93.7 351.9,91.4 353.6,89.1 355.2,86.9 356.9,84.7 358.6,82.6 360.2,80.6 361.9,78.7 363.5,76.9 365.2,75.1 366.9,73.5 368.5,71.9 370.2,70.5 371.8,69.1 373.5,67.9 375.2,66.8 376.8,65.7 378.5,64.8 380.2,64 381.8,63.3 383.5,62.7 385.1,62.2 386.8,61.9 388.5,61.6 390.1,61.5 391.8,61.5 393.4,61.5 395.1,61.7 396.8,62 398.4,62.5 400.1,63 401.7,63.6 403.4,64.3 405.1,65.1 406.7,66 408.4,67 410.1,68.1 411.7,69.3 413.4,70.6 415,71.9 416.7,73.3 418.4,74.8 420,76.4 421.7,78 423.3,79.7 425,81.4 426.7,83.2 428.3,85 430,86.9 431.6,88.8 433.3,90.7 435,92.6 436.6,94.6 438.3,96.5 440,98.5 441.6,100.5 443.3,102.5 444.9,104.4 446.6,106.4 448.3,108.3 449.9,110.2 451.6,112.1 453.2,114 454.9,115.8 456.6,117.5 458.2,119.2 459.9,120.9 461.5,122.4 463.2,124 464.9,125.4 466.5,126.8 468.2,128.1 469.9,129.3 471.5,130.5 473.2,131.5 474.8,132.5 476.5,133.4 478.2,134.1 479.8,134.8 481.5,135.4 483.1,135.9 484.8,136.2 486.5,136.5 488.1,136.6 489.8,136.6 491.4,136.6 493.1,136.4 494.8,136.1 496.4,135.7 498.1,135.1 499.8,134.5 501.4,133.7 503.1,132.9 504.7,131.9 506.4,130.8 508.1,129.6 509.7,128.3 511.4,126.9 513,125.4 514.7,123.9 516.4,122.2 518,120.4 519.7,118.5 521.3,116.6 523,114.5 524.7,112.4" style="fill:none;stroke:var(--text);stroke-width:2.2"/><line x1="325.3" y1="200" x2="325.3" y2="205" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="428.8" y1="200" x2="428.8" y2="205" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="524.7" y1="200" x2="524.7" y2="205" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tj" x="425" y="228" style="text-anchor:middle">細分 Δ′:点を1つ加えた</text><text class="tm" x="290" y="252" style="text-anchor:middle">点を加えると、橙の長方形(上限和)は低くなる(少なくとも高くはならない)</text></svg>
+      <figcaption>区間 $[a_{i-1},a_i]$ に点 $b_j$ を加えると、左右それぞれの上限は、全体の上限以下になる(ノートの図の赤い2本の線)。だから上限和は下がる(下がらないこともあるが、上がることはない)。</figcaption>
+    </figure>
+    <div class="box proof">
+      <div class="label">理由(板書にない補足)</div>
+      <p>点を1つずつ加える場合を考えれば十分です。区間 $I=[a_{i-1},a_i]$ に点 $c$ を加えて $I_1=[a_{i-1},c]$、$I_2=[c,a_i]$ に分けたとします。$I_1\subset I$ なので、$I_1$ での上限は $I$ での上限 $M_i$ 以下です(集合が小さくなれば、上限は大きくならない)。$I_2$ も同様。したがって
+      $$\Bigl(\sup_{I_1}f\Bigr)(c-a_{i-1})+\Bigl(\sup_{I_2}f\Bigr)(a_i-c)\le M_i(c-a_{i-1})+M_i(a_i-c)=M_i(a_i-a_{i-1}).$$
+      ほかの区間の項は変わらないので、$S$ は大きくなりません。下限和は不等号の向きが逆になります。</p>
+    </div>
+    <p>ノートでは、ここで $s(f,\Delta')\ge s(f,\Delta')$ と書かれていますが、右辺は $s(f,\Delta)$ の書き誤りです(メモ参照)。</p>
+    <div class="box def">
+      <div class="label">共通の細分(ノート p.1、青字)</div>
+      <p>2つの分割 $\Delta_1,\Delta_2$ があるとき、両方の分割点を合わせた(和集合をとった)分割 $\Delta'$ は、$\Delta_1$ の細分でもあり、$\Delta_2$ の細分でもある。これを<b>共通の細分</b>という。</p>
+    </div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5">5. リーマン積分の定義 <span class="page-tag">ノート p.2</span></h2>
+    <p>どんな分割 $\Delta$ でも $S(f,\Delta)\ge s(f,\Delta)\ge m(b-a)$ なので、上限和全体の集合は<b>下に有界</b>です。実数の連続性から、下限が存在します。同様に、下限和全体には上限があります。</p>
+    <div class="box def">
+      <div class="label">定義(上積分・下積分)</div>
+      <p>$$S(f)=\inf_\Delta S(f,\Delta),\qquad s(f)=\sup_\Delta s(f,\Delta)$$
+      (すべての分割 $\Delta$ についての下限・上限)とおく。</p>
+    </div>
+    <div class="box def">
+      <div class="label">定義(リーマン積分)</div>
+      <p>$f$ は有界閉区間 $[a,b]$ で有界とする。$f$ が $[a,b]$ で<b>リーマンの意味で定積分可能</b>(リーマン積分可能)であるとは、
+      $$S(f)=s(f)$$
+      となることで、この共通の値を $\displaystyle\int_a^bf(x)\,dx$ で表す。</p>
+    </div>
+    <p>$S(f)$ は「上からの見積もりを、どこまで下げられるか」、$s(f)$ は「下からの見積もりを、どこまで上げられるか」です。この2つが同じ値になるとき、面積が1つに決まる、と考えるのです。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 132" width="640" role="img" aria-label="上限和・下限和の大小関係"><line x1="30" y1="60" x2="610" y2="60" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="80" y1="52" x2="80" y2="68" style="stroke:var(--accent);stroke-width:2"/><text class="tt" x="80" y="90" style="text-anchor:middle;fill:var(--accent)">s(f, Δ)</text><line x1="230" y1="52" x2="230" y2="68" style="stroke:var(--accent);stroke-width:2"/><text class="tt" x="230" y="90" style="text-anchor:middle;fill:var(--accent)">s(f) = sup s</text><line x1="400" y1="52" x2="400" y2="68" style="stroke:var(--thm);stroke-width:2"/><text class="tt" x="400" y="90" style="text-anchor:middle;fill:var(--thm)">S(f) = inf S</text><line x1="550" y1="52" x2="550" y2="68" style="stroke:var(--thm);stroke-width:2"/><text class="tt" x="550" y="90" style="text-anchor:middle;fill:var(--thm)">S(f, Δ)</text><line x1="110" y1="40" x2="201.6" y2="40" style="stroke:var(--accent);stroke-width:1.6;fill:none"/><polygon points="210,40 201,44.4 201,35.6" style="fill:var(--accent)"/><line x1="520" y1="40" x2="428.4" y2="40" style="stroke:var(--thm);stroke-width:1.6;fill:none"/><polygon points="420,40 429,35.6 429,44.4" style="fill:var(--thm)"/><text class="tm" x="160" y="30" style="text-anchor:middle">分割を細かく</text><text class="tm" x="470" y="30" style="text-anchor:middle">分割を細かく</text><text class="tj" x="315" y="118" style="text-anchor:middle">積分可能 ⟺ 真ん中の2つが一致(S(f) = s(f))</text></svg>
+      <figcaption>分割を細かくすると、上限和は下がって $S(f)$ に、下限和は上がって $s(f)$ に近づく。次の第7節で示すように、いつも $s(f)\le S(f)$。</figcaption>
+    </figure>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6">6. 例:リーマン積分できない関数 <span class="page-tag">ノート p.2</span></h2>
+    <div class="box ex">
+      <div class="label">例(ディリクレ関数)</div>
+      <p>$$f(x)=\begin{cases}1&(x\in\Q)\\0&(x\notin\Q)\end{cases}\qquad(0\le x\le1),\qquad \Q:\text{有理数全体}.$$</p>
+      <p>どんなに短い区間 $[a_{i-1},a_i]$ にも、<b>有理数も無理数も含まれる</b>ので、$M_i=1$、$m_i=0$。したがって、どんな分割 $\Delta$ についても
+      $$S(f,\Delta)=\sum_{i=1}^n1\cdot(a_i-a_{i-1})=1,\qquad s(f,\Delta)=0.$$
+      よって $S(f)=\inf S(f,\Delta)=1$、$s(f)=\sup s(f,\Delta)=0$ で、一致しない。$f$ は<b>リーマン積分可能ではない</b>。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 600 196" width="600" role="img" aria-label="ディリクレ関数"><line x1="50" y1="170" x2="400" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="170" x2="50" y2="30" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="406" y="175">x</text><circle cx="221.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="246.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="90.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="135.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="205.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="227.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="77.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="357.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="256.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="193.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="149.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="323.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="280.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="76.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="224.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="132.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="285.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="105.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="246.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="220.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="111.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="67.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="378.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="389.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="92.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="205.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="384.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="116.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="196.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="242.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="285.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="148.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="109.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="395" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="206" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="131.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="241.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="165.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="103.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="320.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="173.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="172.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="77.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="374.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="133.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="359.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="214.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="132.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="261" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="190.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="315.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="278.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="97.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="128.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="207.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="81.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="66.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="194.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="288.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="276.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="384.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="163.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="203.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="223.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="203.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="343.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="207.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="203.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="142.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="132.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="310.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="96.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="144.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="318.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="350.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="388.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="374.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="351.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="311.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="274.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="244.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="58.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="163.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="175.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="125.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="187.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="290.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="308" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="143.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="384.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="52.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="175.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="255" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="204.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="81.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="396.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="209.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="355.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="255.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="214.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="93.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="327.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="363.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="142.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="58.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="104.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="297.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="294.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="281.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="354.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="130.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="340.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="109" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="63.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="78.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="57.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="238" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="340.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="345.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="101" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="222.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="68.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="147.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="220.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="72.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="174.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="130.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="153.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="326.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="97.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="107.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="50.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="268.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="80.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="191.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="88.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="217.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="195.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="53" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="314.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="208" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="308.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="168.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="375.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="300.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="273.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="143.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="175.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="77" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="358.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="79" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="73.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="115.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="156.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="60.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="260.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="203.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="182" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="239" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="367.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="234.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="197.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="92.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="364.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="281.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="224.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="367.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="287.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="210.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="388.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="360.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="195.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="224.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="296" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="325.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="370.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="240.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="396.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="272.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="340.3" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="204.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="76.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="390.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="244.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="278.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="187" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="312.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="323.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="225.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="205.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="358.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="302.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="68.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="179.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="213.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="396.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="280.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="103.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="286.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="109" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="120" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="234.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="160.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="57.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="385.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="230.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="62.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="186.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="114.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="280.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="131.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="309" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="156.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="367.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="259.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="188.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="340.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="112.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="170.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="196" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="362.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="248.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="79.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="107.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="219.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="137.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="190.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="228.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="165.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="59.6" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="71.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="309.5" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="209.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="243.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="365.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="86.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="191.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="128.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="186.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="61.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="94.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="305" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="347.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="60.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="237.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="147.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="170.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="131.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="306.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="222.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="130.5" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="269.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="360.4" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="381.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="183.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="381.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="330.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="194.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="80.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="123.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="96.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="303.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="255.9" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="387.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="146.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="173.4" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="162.3" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="105.8" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="372.1" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="266.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="326.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="297.7" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="146.7" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="254.9" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="96.2" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="298.1" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="386.6" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="263.2" cy="170" r="1.6" style="fill:var(--accent)"/><circle cx="166.8" cy="53.3" r="1.6" style="fill:var(--thm)"/><circle cx="167.5" cy="170" r="1.6" style="fill:var(--accent)"/><text class="t" x="42" y="57.3" style="text-anchor:end">1</text><text class="t" x="42" y="174" style="text-anchor:end">0</text><text class="t" x="400" y="188" style="text-anchor:middle">1</text><text class="tt" x="420" y="66" style="fill:var(--thm)">橙:x が有理数 → 1</text><text class="ta" x="420" y="164">青:x が無理数 → 0</text><text class="tm" x="420" y="100">どんなに短い区間にも、</text><text class="tm" x="420" y="118">両方が入っている</text></svg>
+      <figcaption>有理数の点では高さ 1、無理数の点では高さ 0。点は無限に細かく混ざっていて、どんなに分割を細かくしても、上限は 1、下限は 0 のまま。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する:「面積」が決まらない</div>
+      <p>この関数のグラフは、高さ 1 と高さ 0 の点が、どちらも「すき間なく」混ざっています。長方形を「一番高いところ」で測ると面積 1、「一番低いところ」で測ると面積 0。区間をどれだけ細かくしても、どの区間にも両方の点が入るので、この差は縮まりません。リーマン積分は「細かく分ければ、区間ごとの値のばらつきが小さくなる」ことを頼りにしているので、こういう関数は扱えないのです。(実は、より新しい積分の定義(ルベーグ積分)では、この関数の積分は 0 になります。)</p>
+    </div>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7">7. いつでも $S(f)\ge s(f)$ <span class="page-tag">ノート p.2</span></h2>
+    <div class="box thm">
+      <div class="label">命題</div>
+      <p>有界な関数 $f$ について、いつでも $S(f)\ge s(f)$ が成立する。</p>
+    </div>
+    <p>同じ分割なら $S(f,\Delta)\ge s(f,\Delta)$ は明らかですが、$S(f)$ と $s(f)$ は<b>別々の分割</b>で下げたり上げたりした結果なので、そのままでは比べられません。そこで「共通の細分」を使います。</p>
+    <div class="box proof">
+      <div class="label">証明(背理法)</div>
+      <p>$S(f)\lt s(f)$ と仮定する。$\varepsilon=\tfrac12\bigl(s(f)-S(f)\bigr)\gt0$ とおく。</p>
+      <p>$S(f)$ は上限和の下限なので、$S(f,\Delta_1)\lt S(f)+\varepsilon$ となる分割 $\Delta_1$ がある(上限の性質(2)の、下限版)。同様に、$s(f,\Delta_2)\gt s(f)-\varepsilon$ となる分割 $\Delta_2$ がある。</p>
+      <p>$\Delta_1,\Delta_2$ の共通の細分を $\Delta$ とすると、第4節の命題より
+      $$S(f,\Delta)\le S(f,\Delta_1)\lt S(f)+\varepsilon=s(f)-\varepsilon\lt s(f,\Delta_2)\le s(f,\Delta).$$
+      つまり $S(f,\Delta)\lt s(f,\Delta)$ となる分割 $\Delta$ が存在するが、これは $S(f,\Delta)\ge s(f,\Delta)$ に矛盾する。よって $S(f)\ge s(f)$。$\square$</p>
+    </div>
+    <p>(ノートの数直線の図は、$S(f)$ の右に幅 $\varepsilon$ のところに $S(f,\Delta)$、$s(f)$ の左に幅 $\varepsilon$ のところに $s(f,\Delta)$ をとって、$S(f,\Delta)\lt s(f,\Delta)$ になってしまう様子を描いたものです。)</p>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8">8. 一様連続 <span class="page-tag">ノート p.2–3</span></h2>
+    <p>ノート p.2 の右で、次の定理が予告されます。</p>
+    <div class="box thm">
+      <div class="label">定理(この回の目標)</div>
+      <p>$f(x)$ が $[a,b]$ で<b>連続</b>ならば、リーマンの意味で定積分可能。すなわち $\displaystyle\int_a^bf(x)\,dx$ が存在する。</p>
+    </div>
+    <p>この証明に必要なのが<b>一様連続</b>です(赤の下線)。演習第1回 [1] でも扱った概念です。</p>
+    <div class="box def">
+      <div class="label">定義(連続と一様連続) <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+      <p><b>$x=\alpha$ で連続:</b>任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ が存在して、$|x-\alpha|\lt\delta\Rightarrow|f(x)-f(\alpha)|\lt\varepsilon$。<br>注:この $\delta$ は、$\varepsilon$ と $\alpha$(場所)に<b>よっている</b>。</p>
+      <p><b>一様連続</b>(定義域は $I$):任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ が存在して、すべての $x,y\in I$ について $|x-y|\lt\delta\Rightarrow|f(x)-f(y)|\lt\varepsilon$。<br>注:この場合 $\delta$ は $x,y\in I$ に<b>よらずに</b>定まる。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">例(ノート p.3)</div>
+      <p><b>$f(x)=ax$($a\gt0$)は $\R$ で一様連続。</b>$|ax-ay|=a|x-y|$ なので、任意の $\varepsilon\gt0$ に対して $\delta=\varepsilon/a$ とすると、$|x-y|\lt\delta\Rightarrow|f(x)-f(y)|\lt a\delta=\varepsilon$。$\delta$ は場所によらない。</p>
+      <p><b>$f(x)=x^2$($x\in\R$)は一様連続ではない。</b>幅 $\delta$ を固定しても、
+      $$|f(x+\delta)-f(x)|=|x^2+2\delta x+\delta^2-x^2|=|2\delta x+\delta^2|\ \xrightarrow{x\to\infty}\ \infty$$
+      となり、右へ行くほど値の差が大きくなる。どんなに小さい $\delta$ を選んでも、遠くでは差が $\varepsilon$ を超えてしまう。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 600 262" width="600" role="img" aria-label="一様連続かどうか"><line x1="30" y1="200" x2="260" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="30" y1="200" x2="30" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="30,200 31.9,199 33.7,197.9 35.6,196.9 37.4,195.9 39.3,194.8 41.1,193.8 43,192.8 44.9,191.7 46.7,190.7 48.6,189.7 50.4,188.6 52.3,187.6 54.1,186.6 56,185.5 57.9,184.5 59.7,183.5 61.6,182.4 63.4,181.4 65.3,180.4 67.1,179.3 69,178.3 70.8,177.3 72.7,176.2 74.6,175.2 76.4,174.2 78.3,173.1 80.1,172.1 82,171.1 83.8,170 85.7,169 87.6,168 89.4,166.9 91.3,165.9 93.1,164.9 95,163.8 96.8,162.8 98.7,161.8 100.6,160.7 102.4,159.7 104.3,158.7 106.1,157.6 108,156.6 109.8,155.6 111.7,154.5 113.6,153.5 115.4,152.5 117.3,151.4 119.1,150.4 121,149.4 122.8,148.3 124.7,147.3 126.6,146.3 128.4,145.2 130.3,144.2 132.1,143.2 134,142.1 135.8,141.1 137.7,140.1 139.5,139 141.4,138 143.3,137 145.1,135.9 147,134.9 148.8,133.9 150.7,132.8 152.5,131.8 154.4,130.8 156.3,129.7 158.1,128.7 160,127.7 161.8,126.6 163.7,125.6 165.5,124.6 167.4,123.5 169.3,122.5 171.1,121.5 173,120.4 174.8,119.4 176.7,118.4 178.5,117.3 180.4,116.3 182.3,115.3 184.1,114.2 186,113.2 187.8,112.2 189.7,111.1 191.5,110.1 193.4,109.1 195.3,108 197.1,107 199,106 200.8,104.9 202.7,103.9 204.5,102.9 206.4,101.8 208.2,100.8 210.1,99.8 212,98.7 213.8,97.7 215.7,96.7 217.5,95.6 219.4,94.6 221.2,93.6 223.1,92.5 225,91.5 226.8,90.5 228.7,89.4 230.5,88.4 232.4,87.4 234.2,86.3 236.1,85.3 238,84.3 239.8,83.2 241.7,82.2 243.5,81.2 245.4,80.1 247.2,79.1 249.1,78.1 251,77 252.8,76" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><line x1="58.8" y1="200" x2="94.7" y2="200" style="stroke:var(--ex);stroke-width:5"/><line x1="30" y1="184" x2="30" y2="164" style="stroke:var(--ex);stroke-width:5"/><line x1="58.8" y1="184" x2="30" y2="184" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="94.7" y1="164" x2="30" y2="164" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="202.5" y1="200" x2="238.4" y2="200" style="stroke:var(--thm);stroke-width:5"/><line x1="30" y1="104" x2="30" y2="84" style="stroke:var(--thm);stroke-width:5"/><line x1="202.5" y1="104" x2="30" y2="104" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="238.4" y1="84" x2="30" y2="84" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tj" x="145" y="226" style="text-anchor:middle">f(x) = 2x:どこでも出力の幅は同じ</text><line x1="330" y1="200" x2="560" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="330" y1="200" x2="330" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="330,200 331.9,200 333.7,199.9 335.6,199.9 337.4,199.8 339.3,199.7 341.1,199.5 343,199.3 344.9,199.1 346.7,198.9 348.6,198.7 350.4,198.4 352.3,198.1 354.1,197.7 356,197.4 357.9,197 359.7,196.6 361.6,196.1 363.4,195.7 365.3,195.2 367.1,194.7 369,194.1 370.8,193.5 372.7,192.9 374.6,192.3 376.4,191.7 378.3,191 380.1,190.3 382,189.5 383.8,188.8 385.7,188 387.6,187.2 389.4,186.3 391.3,185.5 393.1,184.6 395,183.6 396.8,182.7 398.7,181.7 400.6,180.7 402.4,179.7 404.3,178.6 406.1,177.6 408,176.5 409.8,175.3 411.7,174.2 413.6,173 415.4,171.8 417.3,170.5 419.1,169.2 421,168 422.8,166.6 424.7,165.3 426.6,163.9 428.4,162.5 430.3,161.1 432.1,159.6 434,158.1 435.8,156.6 437.7,155.1 439.5,153.5 441.4,152 443.3,150.3 445.1,148.7 447,147 448.8,145.3 450.7,143.6 452.5,141.9 454.4,140.1 456.3,138.3 458.1,136.5 460,134.6 461.8,132.7 463.7,130.8 465.5,128.9 467.4,126.9 469.3,124.9 471.1,122.9 473,120.9 474.8,118.8 476.7,116.7 478.5,114.6 480.4,112.4 482.3,110.3 484.1,108.1 486,105.8 487.8,103.6 489.7,101.3 491.5,99 493.4,96.6 495.3,94.3 497.1,91.9 499,89.5 500.8,87 502.7,84.6 504.5,82.1 506.4,79.5 508.3,77 510.1,74.4 512,71.8 513.8,69.2 515.7,66.5 517.5,63.8 519.4,61.1 521.2,58.4 523.1,55.6 525,52.8 526.8,50 528.7,47.2 530.5,44.3 532.4,41.4 534.2,38.5 536.1,35.5 538,32.6 539.8,29.6 541.7,26.5 543.5,23.5 545.4,20.4 547.2,17.3 549.1,14.2 551,11 552.8,7.8" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><line x1="358.8" y1="200" x2="394.7" y2="200" style="stroke:var(--ex);stroke-width:5"/><line x1="330" y1="196.8" x2="330" y2="183.8" style="stroke:var(--ex);stroke-width:5"/><line x1="358.8" y1="196.8" x2="330" y2="196.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="394.7" y1="183.8" x2="330" y2="183.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="502.5" y1="200" x2="538.4" y2="200" style="stroke:var(--thm);stroke-width:5"/><line x1="330" y1="84.8" x2="330" y2="31.8" style="stroke:var(--thm);stroke-width:5"/><line x1="502.5" y1="84.8" x2="330" y2="84.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="538.4" y1="31.8" x2="330" y2="31.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tj" x="445" y="226" style="text-anchor:middle">f(x) = x²:右へ行くほど幅が広がる</text><text class="tm" x="300" y="250" style="text-anchor:middle">入力の幅(横の太線)はどれも 0.5。出力の幅(縦の太線)を比べる</text></svg>
+      <figcaption>入力の幅(横の太線)をどこでも 0.5 にしたとき、出力の幅(縦の太線)。$2x$ ではどこでも 1 で同じ。$x^2$ では右ほど大きくなる(ノート p.3 の図の赤い縦線)。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する:「どこでも同じ精度で」</div>
+      <p>連続は「場所ごとに、その場所用の $\delta$ を用意してよい」、一様連続は「全体で1つの $\delta$ で足りる」です。坂の急さが場所によっていくらでも急になる関数($x^2$ の遠く、$1/x$ の $0$ の近く)は、共通の $\delta$ がつくれません。逆に、坂の急さが全体で抑えられていれば、一様連続になります。</p>
+    </div>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9">9. 有界閉区間の連続関数は一様連続 <span class="page-tag">ノート p.3</span></h2>
+    <div class="box thm">
+      <div class="label">定理</div>
+      <p>有界閉区間 $[a,b]$ 上の連続関数は、一様連続である。</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:逃げ場がない</div>
+      <p>一様連続でないとすると、「どんなに近い2点でも、値が $\varepsilon$ 以上離れているもの」が、いくらでも見つかります。それらの点の組は、有界閉区間の中に閉じ込められているので、どこかに集まってしまいます(ボルツァーノ・ワイエルシュトラス)。集まった先の点で $f$ は連続なので、そのすぐそばの2点の値はほとんど同じはず——ここで矛盾が起こります。$x^2$ が $\R$ で一様連続でないのは、点の組が「無限の遠く」へ逃げられたからでした。有界閉区間では、その逃げ場がありません。</p>
+    </div>
+    <div class="box proof">
+      <div class="label">証明(背理法、ノート p.3)</div>
+      <p>$f$ が一様連続ではないとする。すると、<b>ある</b> $\varepsilon\gt0$ について、<b>どのように</b> $\delta\gt0$ をとっても、
+      $$|x-y|\lt\delta\quad\text{かつ}\quad|f(x)-f(y)|\ge\varepsilon$$
+      となるような $x,y\in[a,b]$ が存在する(一様連続の否定)。</p>
+      <p>とくに $\delta=\tfrac1n$ のときを考える。各 $n=1,2,\dots$ について
+      $$|x_n-y_n|\lt\tfrac1n\quad\text{かつ}\quad|f(x_n)-f(y_n)|\ge\varepsilon$$
+      となる $x_n,y_n\in[a,b]$ をとる。</p>
+      <p>数列 $\{x_n\}$ は有界閉集合 $[a,b]$ の数列なので、<b>部分列</b>をとると $[a,b]$ のある点に収束する(ボルツァーノ・ワイエルシュトラス)。その部分列を $x_{\sigma(1)},x_{\sigma(2)},\dots$($\sigma(1)\lt\sigma(2)\lt\cdots$)とし、$\displaystyle\lim_{n\to\infty}x_{\sigma(n)}=\alpha\in[a,b]$ とする。</p>
+      <p>$|x_{\sigma(n)}-y_{\sigma(n)}|\lt\dfrac1{\sigma(n)}$ で、$\sigma(n)\ge n$ なので $\displaystyle\lim_{n\to\infty}\sigma(n)=\infty$。したがって $\{y_{\sigma(n)}\}$ も収束して $\displaystyle\lim_{n\to\infty}y_{\sigma(n)}=\alpha$。</p>
+      <p>$f$ は $\alpha$ で連続なので
+      $$\lim_{n\to\infty}\bigl|f(x_{\sigma(n)})-f(y_{\sigma(n)})\bigr|=|f(\alpha)-f(\alpha)|=0.$$
+      これは、すべての $n$ について $|f(x_n)-f(y_n)|\ge\varepsilon$(とくに $|f(x_{\sigma(n)})-f(y_{\sigma(n)})|\ge\varepsilon$)であることに反する。$\square$</p>
+    </div>
+    <p>「閉」と「有界」の両方が効いています。有界でないと、点の組が遠くへ逃げられます($x^2$ on $\R$)。閉でないと、集まる先が区間の外(縁)になってしまい、そこで連続性が使えません($1/x$ on $(0,1]$ は、$0$ の近くで一様連続でない)。</p>
+
+    <!-- ===================== 10 ===================== -->
+    <h2 id="s10">10. 連続関数は積分可能 <span class="page-tag">ノート p.3–4</span></h2>
+    <div class="box thm">
+      <div class="label">定理</div>
+      <p>$f(x)$ が $[a,b]$ で連続ならば、$f$ は $[a,b]$ でリーマン積分可能。</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:細い帯の合計</div>
+      <p>上限和と下限和の差 $S(f,\Delta)-s(f,\Delta)$ は、各区間の「高さの差 $M_i-m_i$ × 幅」の合計、つまり曲線のまわりの細い帯の面積の合計です。$f$ が一様連続なら、区間を十分細かくすれば、どの区間でも $M_i-m_i$ は小さくなります。帯の高さが全部 $\varepsilon$ 未満なら、帯の合計は $\varepsilon\times(\text{全体の幅})$ 未満で、いくらでも小さくできる——だから上からと下からの見積もりが一致する、という筋書きです。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 240" width="660" role="img" aria-label="連続関数の上限和と下限和の差"><line x1="50" y1="220" x2="430" y2="220" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="220" x2="50" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><rect x="69" y="85.1" width="21.4" height="21.2" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="90.4" y="68.6" width="21.4" height="16.6" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="111.8" y="58.3" width="21.4" height="10.2" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="133.1" y="55.3" width="21.4" height="3.1" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="154.5" y="55.3" width="21.4" height="4.2" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="175.9" y="59.5" width="21.4" height="10.4" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="197.2" y="69.9" width="21.4" height="14.9" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="218.6" y="84.8" width="21.4" height="17.1" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="240" y="101.9" width="21.4" height="16.7" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="261.4" y="118.6" width="21.4" height="13.7" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="282.8" y="132.3" width="21.4" height="8.5" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="304.1" y="140.8" width="21.4" height="2.1" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="325.5" y="137.3" width="21.4" height="5.4" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="346.9" y="124.9" width="21.4" height="12.4" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="368.2" y="106.6" width="21.4" height="18.3" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><rect x="389.6" y="84.4" width="21.4" height="22.2" rx="0" style="fill:var(--thm);opacity:.45;stroke:none"/><polyline points="69,106.3 70.7,104.5 72.4,102.7 74.1,100.9 75.8,99.2 77.6,97.4 79.3,95.7 81,94 82.7,92.3 84.4,90.7 86.1,89.1 87.8,87.5 89.5,85.9 91.2,84.4 92.9,82.9 94.7,81.4 96.4,80 98.1,78.5 99.8,77.2 101.5,75.8 103.2,74.5 104.9,73.3 106.6,72 108.3,70.8 110,69.7 111.8,68.6 113.5,67.5 115.2,66.5 116.9,65.5 118.6,64.5 120.3,63.7 122,62.8 123.7,62 125.4,61.2 127.1,60.5 128.8,59.8 130.6,59.2 132.3,58.6 134,58.1 135.7,57.6 137.4,57.1 139.1,56.7 140.8,56.4 142.5,56.1 144.2,55.8 146,55.6 147.7,55.5 149.4,55.4 151.1,55.3 152.8,55.3 154.5,55.3 156.2,55.4 157.9,55.5 159.6,55.7 161.3,55.9 163.1,56.1 164.8,56.4 166.5,56.8 168.2,57.2 169.9,57.6 171.6,58.1 173.3,58.6 175,59.2 176.7,59.8 178.4,60.4 180.1,61.1 181.9,61.8 183.6,62.6 185.3,63.4 187,64.2 188.7,65.1 190.4,66 192.1,66.9 193.8,67.9 195.5,68.9 197.3,69.9 199,70.9 200.7,72 202.4,73.1 204.1,74.3 205.8,75.4 207.5,76.6 209.2,77.8 210.9,79.1 212.6,80.3 214.3,81.6 216.1,82.9 217.8,84.2 219.5,85.5 221.2,86.8 222.9,88.1 224.6,89.5 226.3,90.8 228,92.2 229.7,93.6 231.4,95 233.2,96.4 234.9,97.7 236.6,99.1 238.3,100.5 240,101.9 241.7,103.3 243.4,104.7 245.1,106 246.8,107.4 248.6,108.8 250.3,110.1 252,111.5 253.7,112.8 255.4,114.1 257.1,115.4 258.8,116.7 260.5,117.9 262.2,119.2 263.9,120.4 265.7,121.6 267.4,122.8 269.1,124 270.8,125.1 272.5,126.2 274.2,127.3 275.9,128.4 277.6,129.4 279.3,130.4 281,131.3 282.8,132.3 284.5,133.2 286.2,134 287.9,134.9 289.6,135.6 291.3,136.4 293,137.1 294.7,137.8 296.4,138.4 298.1,139 299.9,139.6 301.6,140.1 303.3,140.6 305,141 306.7,141.4 308.4,141.8 310.1,142.1 311.8,142.3 313.5,142.5 315.2,142.7 317,142.8 318.7,142.9 320.4,142.9 322.1,142.9 323.8,142.8 325.5,142.7 327.2,142.5 328.9,142.3 330.6,142.1 332.3,141.8 334.1,141.4 335.8,141 337.5,140.6 339.2,140.1 340.9,139.5 342.6,139 344.3,138.3 346,137.7 347.7,136.9 349.4,136.2 351.2,135.3 352.9,134.5 354.6,133.6 356.3,132.6 358,131.7 359.7,130.6 361.4,129.5 363.1,128.4 364.8,127.3 366.5,126.1 368.2,124.9 370,123.6 371.7,122.3 373.4,120.9 375.1,119.6 376.8,118.2 378.5,116.7 380.2,115.2 381.9,113.7 383.6,112.2 385.3,110.6 387.1,109 388.8,107.4 390.5,105.8 392.2,104.1 393.9,102.4 395.6,100.7 397.3,98.9 399,97.2 400.7,95.4 402.4,93.6 404.2,91.8 405.9,89.9 407.6,88.1 409.3,86.3 411,84.4" style="fill:none;stroke:var(--accent);stroke-width:2.2"/><text class="tt" x="450" y="60" style="fill:var(--thm)">橙の細い帯 = S(f, Δ) − s(f, Δ)</text><text class="tm" x="450" y="84">各帯の高さ Mᵢ − mᵢ &lt; ε</text><text class="tm" x="450" y="104">(一様連続だから)</text><text class="tj" x="450" y="134">帯の合計 &lt; ε(b − a)</text><text class="tj" x="450" y="156">→ いくらでも小さくできる</text></svg>
+      <figcaption>16 個に分けたときの、上限と下限の差の帯(橙)。連続関数では、分割を細かくするほど帯は細くなり、合計の面積はいくらでも小さくなる。</figcaption>
+    </figure>
+    <div class="box proof">
+      <div class="label">証明(ノート p.3–4)</div>
+      <p><b>Step 1(一様連続を使う)。</b>第9節より、$f$ は $[a,b]$ で一様連続。任意の $\varepsilon\gt0$ について、ある $\delta\gt0$ が存在して $|x-y|\lt\delta\Rightarrow|f(x)-f(y)|\lt\varepsilon$。</p>
+      <p><b>Step 2(細かい分割をとる)。</b>分割 $\Delta$:$a=a_0\lt\cdots\lt a_n=b$ を、$\max_i(a_i-a_{i-1})\lt\delta$ となるようにとる。</p>
+      <p><b>Step 3(各区間の高さの差)。</b>$f$ は連続なので、各 $[a_{i-1},a_i]$ で最大値 $M_i$、最小値 $m_i$ が存在する(1.4)。$f(s_i)=M_i$、$f(s_i')=m_i$ となる $s_i,s_i'\in[a_{i-1},a_i]$ をとると、$|s_i-s_i'|\le a_i-a_{i-1}\lt\delta$ なので
+      $$M_i-m_i=|f(s_i)-f(s_i')|\lt\varepsilon.$$</p>
+      <p><b>Step 4(差の合計)。</b>
+      $$S(f,\Delta)-s(f,\Delta)=\sum_{i=1}^n(M_i-m_i)(a_i-a_{i-1})\lt\sum_{i=1}^n\varepsilon\,(a_i-a_{i-1})=\varepsilon(b-a).$$</p>
+      <p><b>Step 5(背理法でしめくくる)。</b>第7節より $S(f)\ge s(f)$。もし $S(f)\gt s(f)$ とすると、$\varepsilon=\dfrac{S(f)-s(f)}{b-a}$ として Step 1〜4 を行えば、
+      $$S(f,\Delta)-s(f,\Delta)\lt S(f)-s(f).$$
+      ところが $S(f)\le S(f,\Delta)$(下限は各値以下)、$s(f)\ge s(f,\Delta)$(上限は各値以上)なので、$S(f)-s(f)\le S(f,\Delta)-s(f,\Delta)$ となり、矛盾。よって $S(f)=s(f)$。$\square$</p>
+    </div>
+    <p>ノート p.4 の数直線の図は、$s(f,\Delta)\le s(f)\le S(f)\le S(f,\Delta)$ の並びを描いたもので、外側の幅($S(f,\Delta)-s(f,\Delta)$)が内側の幅($S(f)-s(f)$)より小さくなることはありえない、という矛盾を表しています。</p>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11">11. 具体例で練習 <span class="page-tag">補足</span></h2>
+    <div class="box supp">
+      <div class="label">板書にない補足:$\int_0^1x^2\,dx$ を、上限和・下限和で計算する</div>
+      <p>$f(x)=x^2$、$[0,1]$ を $n$ 等分する分割 $\Delta_n$($a_i=i/n$)をとる。$f$ は増加関数なので、各区間の上限は右端の値、下限は左端の値です:$M_i=(i/n)^2$、$m_i=((i-1)/n)^2$。</p>
+      <p>$$S(f,\Delta_n)=\sum_{i=1}^n\frac{i^2}{n^2}\cdot\frac1n=\frac{n(n+1)(2n+1)}{6n^3},\qquad s(f,\Delta_n)=\sum_{i=1}^n\frac{(i-1)^2}{n^3}=\frac{(n-1)n(2n-1)}{6n^3}.$$</p>
+      <p>($\sum_{i=1}^ni^2=\tfrac{n(n+1)(2n+1)}6$ を使った。)$n\to\infty$ でどちらも $\tfrac13$ に近づく。$S(f)\le S(f,\Delta_n)$、$s(f)\ge s(f,\Delta_n)$ なので $\tfrac13\le s(f)\le S(f)\le\tfrac13$、すなわち
+      $$\int_0^1x^2\,dx=\frac13.$$
+      高校の方法($\bigl[\tfrac{x^3}3\bigr]_0^1=\tfrac13$)と一致します。その一致が偶然でないことを示すのが、次回の微分積分学の基本定理です。</p>
+      <p>数値:$n=10$ で $S=0.385$、$s=0.285$、差 $0.1$。$n=100$ で $S=0.33835$、$s=0.32835$、差 $0.01$。差はちょうど $\tfrac1n=\tfrac{f(1)-f(0)}{n}$ です(次回の「単調関数は積分可能」の計算と同じ形)。</p>
+    </div>
+    <div class="box supp">
+      <div class="label">板書にない補足:有界でない関数は対象外</div>
+      <p>$f(x)=\tfrac1{\sqrt x}$($0\lt x\le1$)、$f(0)=0$ は、$0$ の近くでいくらでも大きくなるので有界ではなく、$0$ を含む小区間の上限が $\infty$ になって、上限和が定義できません。高校で計算した $\int_0^1\tfrac{dx}{\sqrt x}=2$ のような積分は、「$\int_\varepsilon^1$ を計算して $\varepsilon\to0$」という<b>広義積分</b>(リーマン積分の極限)として、別に定義します。</p>
+    </div>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12">12. まとめ</h2>
+    <ul>
+      <li><b>動機:</b>原始関数を使った定積分の定義では、「どの $f$ に原始関数があるか」が分からない。そこで定積分を区分求積の極限として定義し直す。</li>
+      <li><b>上限和・下限和:</b>分割 $\Delta$ の各小区間で、上限 $M_i$・下限 $m_i$ を高さとする長方形の和 $S(f,\Delta)=\sum M_i(a_i-a_{i-1})$、$s(f,\Delta)=\sum m_i(a_i-a_{i-1})$。$f$ は有界なら連続でなくてよい(上限・下限は実数の連続性で存在)。</li>
+      <li><b>細分:</b>分割点を加えると $S$ は下がり、$s$ は上がる。2つの分割には共通の細分がある。</li>
+      <li><b>リーマン積分:</b>$S(f)=\inf_\Delta S(f,\Delta)$、$s(f)=\sup_\Delta s(f,\Delta)$ が一致するとき積分可能で、その値が $\int_a^bf\,dx$。いつでも $S(f)\ge s(f)$。</li>
+      <li><b>積分できない例:</b>有理数で 1、無理数で 0 の関数($S(f)=1$、$s(f)=0$)。</li>
+      <li><b>一様連続:</b>$\delta$ が場所によらずに決まる連続。$ax$ は $\R$ で一様連続、$x^2$ は $\R$ で一様連続でない。<b>有界閉区間の連続関数は一様連続</b>(部分列を使った背理法)。</li>
+      <li><b>連続関数は積分可能:</b>一様連続から、細かい分割で $M_i-m_i\lt\varepsilon$、$S(f,\Delta)-s(f,\Delta)\lt\varepsilon(b-a)$。</li>
+    </ul>
+
+    <!-- ===================== 13 ===================== -->
+    <h2 id="s13">13. この回のノートについてのメモ</h2>
+    <p>ノートは手書きの iPad ノート(4ページ、2段組み)で、ページ番号がありません。PDF の順に p.1〜p.4 と数えました。ノートの画像は、このサイトには載せていません。黄色の枠、基礎の枠、練習の例は、Claude が書き足したものです。</p>
+    <ul>
+      <li><b>細分の不等式(p.1 右)。</b>「$s(f,\Delta')\ge s(f,\Delta')$」と書かれていますが、右辺は $s(f,\Delta)$ の書き誤りと判断しました(上限和の式 $S(f,\Delta')\le S(f,\Delta)$ と対になる形)。</li>
+      <li><b>有界の定義(p.1 左)。</b>「$x\lt M$、$x\gt m$」(等号なし)と書かれていますが、等号つきでも同じ定義になるので、本文では等号つきで書きました。</li>
+      <li><b>$S(f)\ge s(f)$ の証明(p.2 右)。</b>ノートは数直線の図と「$S(f,\Delta)\lt s(f,\Delta)$ となる分割 $\Delta$ が存在するので矛盾」だけなので、$\varepsilon$ のとり方と共通の細分を使う部分を補いました。</li>
+      <li><b>連続⇒積分可能の証明(p.3 右)。</b>「$a_{i-1}\lt s_i\lt s_i'\lt a_i$」と書かれていますが、最大値・最小値をとる点は区間の端のこともあり、大小も決まらないので、本文では「$s_i,s_i'\in[a_{i-1},a_i]$」と書きました。結論は変わりません。</li>
+      <li><b>p.4。</b>左上の証明の続きだけで、残りは空白でした。次回(11/10)のノートの最初に、同じ内容が書き写されています。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="week-04.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <a href="week-06.html">次の週 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

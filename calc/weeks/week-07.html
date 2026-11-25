@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第7回 有理関数の不定積分と、有理関数に帰着できる積分 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}','\\N':'\\mathbb{N}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">微積</a><a href="../basics.html">春学期のまとめ</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第7回:有理関数の不定積分と、有理関数に帰着できる積分</h1>
+    <div class="meta">微分積分学②(東京大学 教養学部 秋学期)／2026年11月17日(火)／ノート p.1〜p.5(ページ番号がないため、PDF の順に数えています)</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a></li>
+        <li><a href="#s1">準備:この回で使う基礎</a>
+          <div class="sub">置換積分と部分積分／逆三角関数と双曲線関数／複素数と代数学の基本定理／多項式の割り算</div></li>
+        <li><a href="#s2">有理関数の不定積分は、何で書けるか(p.1)</a></li>
+        <li><a href="#s3">部分分数分解(p.1)</a></li>
+        <li><a href="#s4">例:$\frac{4x}{x^4-1}$(p.2)</a></li>
+        <li><a href="#s5">2次式の分母:平方完成と漸化式 $I_n$(p.2)</a></li>
+        <li><a href="#s6">置換で有理関数に帰着できる場合:$\sqrt[n]{ax+b}$(p.3)</a></li>
+        <li><a href="#s7">$\sqrt{x^2+px+q}$ を含む積分(p.3)</a></li>
+        <li><a href="#s8">パラメータ $t$ の意味と、$\int\sqrt{x^2+1}\,dx$(p.4)</a></li>
+        <li><a href="#s9">双曲線の面積と $\cosh t,\sinh t$(p.4)</a></li>
+        <li><a href="#s10">$\sin x,\cos x$ の有理式:$t=\tan\frac x2$(p.5)</a></li>
+        <li><a href="#s11">具体例で練習</a></li>
+        <li><a href="#s12">まとめ</a></li>
+        <li><a href="#s13">この回のノートについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0">0. この回の全体像 <span class="page-tag">ノート p.1</span></h2>
+    <p>前回の微分積分学の基本定理で、「連続関数には原始関数があり、定積分は $\int_a^bf=F(b)-F(a)$ で計算できる」ことが分かりました。では、原始関数 $F$ は<b>具体的な式で</b>書けるのでしょうか。</p>
+    <p>答えは「いつもではない」です($e^{-x^2}$ の原始関数は、知っている関数の組み合わせでは書けません)。けれども、<b>有理関数</b>(多項式 ÷ 多項式)については、必ず書けることが分かっています。この回は、その方法と、置換で有理関数に直せる積分を扱います。</p>
+    <div class="box thm">
+      <div class="label">この回のゴール</div>
+      <p>① 有理関数の不定積分は、<b>有理関数、$\log$、$\arctan$</b> で表せる。道具は<b>部分分数分解</b>。</p>
+      <p>② 分母が2次式のべき $(x^2+a^2)^n$ のときは、漸化式 $I_n=\dfrac1{2(n-1)a^2}\Bigl\{(2n-3)I_{n-1}+\dfrac x{(x^2+a^2)^{n-1}}\Bigr\}$ で $n$ を下げる。</p>
+      <p>③ $\sqrt[n]{ax+b}$、$\sqrt{x^2+px+q}$、$\sin x,\cos x$ を含む積分は、うまい置換で<b>有理関数の積分に帰着</b>できる。置換の変数は、図形(双曲線、円)の上の点の「名前」として理解できる。</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:微分は閉じているが、積分は閉じていない</div>
+      <p>ノートの最初の注意:「有理関数は微分に閉じているが、積分には閉じていない」。有理関数を微分すると、また有理関数です。けれども、積分すると、$\int\frac1x\,dx=\log|x|$ や $\int\frac1{x^2+1}\,dx=\arctan x$ のように、<b>有理関数の外</b>に出てしまいます。この回の結論は、「出ていく先は $\log$ と $\arctan$ の2種類だけで済む」ということです。</p>
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1">1. 準備:この回で使う基礎</h2>
+    <p>この回で使う道具を、先に並べておきます。くわしい説明は「→ 詳しい解説」から、春学期のまとめのページに飛べます。</p>
+
+    <h3 id="w-subst">1.1 置換積分と部分積分</h3>
+    <div class="box basic">
+      <div class="label">基礎:置換積分・部分積分 <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+      <p><b>置換積分:</b>$x=\varphi(t)$ とおくと $dx=\varphi'(t)\,dt$ で
+      $$\int f(x)\,dx=\int f(\varphi(t))\,\varphi'(t)\,dt.$$
+      (合成関数の微分 $\frac{d}{dt}F(\varphi(t))=f(\varphi(t))\varphi'(t)$ を逆に読んだもの。)例:$\int\frac{x}{x^2+1}\,dx$ で $t=x^2+1$ とおくと $dt=2x\,dx$、$=\int\frac{dt}{2t}=\frac12\log(x^2+1)$。</p>
+      <p><b>部分積分:</b>積の微分 $(fg)'=f'g+fg'$ を積分して
+      $$\int f'(x)g(x)\,dx=f(x)g(x)-\int f(x)g'(x)\,dx.$$
+      例:$\int\log x\,dx=\int(x)'\log x\,dx=x\log x-\int x\cdot\frac1x\,dx=x\log x-x$。</p>
+      <p><b>直感:</b> 置換は「物差しを取りかえる」こと。$x$ の目盛りで測った面積を、$t$ の目盛りで測り直すと、目盛りの伸び縮み $\varphi'(t)$ がかかります。部分積分は「積の微分を、片方ずつに分けて引き算する」ことです。</p>
+    </div>
+
+    <h3 id="w-arc">1.2 逆三角関数と双曲線関数</h3>
+    <div class="box basic">
+      <div class="label">基礎:$\arcsin,\arctan,\sinh,\cosh$ <a class="xref-link" href="../basics.html#arcfunc" data-xref>→ 詳しい解説</a></div>
+      <p><b>逆三角関数:</b>$\arcsin x$ は「$\sin\theta=x$ となる $\theta$($-\frac\pi2\le\theta\le\frac\pi2$)」、$\arctan x$ は「$\tan\theta=x$ となる $\theta$($-\frac\pi2\lt\theta\lt\frac\pi2$)」。導関数は
+      $$(\arcsin x)'=\frac1{\sqrt{1-x^2}}\ (-1\lt x\lt1),\qquad(\arctan x)'=\frac1{1+x^2}.$$
+      (逆関数の微分:$y=\arctan x$ なら $x=\tan y$、$\frac{dx}{dy}=\frac1{\cos^2y}=1+\tan^2y=1+x^2$ なので、$\frac{dy}{dx}=\frac1{1+x^2}$。)</p>
+      <p><b>双曲線関数:</b>$\sinh x=\dfrac{e^x-e^{-x}}2$、$\cosh x=\dfrac{e^x+e^{-x}}2$。$\cosh^2x-\sinh^2x=1$、$(\sinh x)'=\cosh x$、$(\cosh x)'=\sinh x$、$\cosh x+\sinh x=e^x$。$\sinh$ の逆関数は $\operatorname{arsinh}x=\log\bigl(x+\sqrt{x^2+1}\bigr)$ で、$(\operatorname{arsinh}x)'=\dfrac1{\sqrt{1+x^2}}$。</p>
+      <p><b>直感:</b> $(\cos\theta,\sin\theta)$ が円 $x^2+y^2=1$ の上の点なのと同じように、$(\cosh t,\sinh t)$ は双曲線 $x^2-y^2=1$ の上の点です(第9節)。</p>
+    </div>
+
+    <h3 id="w-fta">1.3 複素数と代数学の基本定理</h3>
+    <div class="box basic">
+      <div class="label">基礎:複素数・共役・代数学の基本定理 <a class="xref-link" href="../basics.html#poly" data-xref>→ 詳しい解説</a></div>
+      <p>複素数 $\xi=p+qi$($p,q$ 実数、$i^2=-1$)の<b>共役</b>は $\bar\xi=p-qi$。和・積の共役は、共役の和・積:$\overline{\xi+\eta}=\bar\xi+\bar\eta$、$\overline{\xi\eta}=\bar\xi\,\bar\eta$。</p>
+      <p><b>代数学の基本定理:</b>$n$ 次多項式 $f(x)$ について、$f(x)=0$ は複素数の範囲で、重複度をこめてちょうど $n$ 個の解をもつ。つまり $f(x)=c(x-\xi_1)\cdots(x-\xi_n)$ と1次式の積に分解できる。</p>
+      <p><b>実数係数なら、虚数解は対になる:</b>$f$ の係数が実数で $f(\xi)=0$ なら、両辺の共役をとって $f(\bar\xi)=\overline{f(\xi)}=0$。$\xi,\bar\xi$ の対をまとめると $(x-\xi)(x-\bar\xi)=x^2-2px+(p^2+q^2)$ は<b>実数係数の2次式</b>で、判別式は $-4q^2\lt0$。</p>
+      <p><b>直感:</b> 実数係数の方程式は、$i$ を $-i$ に置きかえても同じ方程式なので、解も $i$ と $-i$ について対称に並びます。</p>
+    </div>
+
+    <h3 id="w-div">1.4 多項式の割り算</h3>
+    <div class="box basic">
+      <div class="label">基礎:多項式の割り算 <a class="xref-link" href="../basics.html#poly" data-xref>→ 詳しい解説</a></div>
+      <p>多項式 $g(x)$ を多項式 $f(x)$ で割ると、商 $q(x)$ と余り $r(x)$ が1組に決まって
+      $$g(x)=f(x)\,q(x)+r(x),\qquad\deg r\lt\deg f$$
+      ($\deg$ は次数)。例:$x^3+1=(x^2+1)\cdot x+(-x+1)$。数の割り算 $17=5\cdot3+2$(余り $\lt$ 割る数)と同じ形です。</p>
+      <p><b>直感:</b> 「割る数より小さくなるまで引く」のが数の割り算。多項式では「割る式より次数が低くなるまで引く」です。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2">2. 有理関数の不定積分は、何で書けるか <span class="page-tag">ノート p.1</span></h2>
+    <p><b>有理関数</b>とは、$\dfrac{g(x)}{f(x)}$($f,g$ は $x$ の多項式)の形の関数です。基本の2つの積分は
+    $$\int\frac1x\,dx=\log|x|+C,\qquad\int\frac1{x^2+1}\,dx=\arctan x+C$$
+    (以下「$C$ は積分定数」は略す)。$\arctan x$ は $\tan x$ の逆関数です(1.2)。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 196" width="640" role="img" aria-label="1/(1+x²) の面積"><line x1="40" y1="170" x2="440" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="240" y1="170" x2="240" y2="30" style="stroke:var(--muted);stroke-width:1;fill:none"/><polygon points="240,170 240,48.3 241.8,48.3 243.6,48.6 245.3,49 247.1,49.6 248.9,50.4 250.7,51.3 252.4,52.4 254.2,53.6 256,54.9 257.8,56.3 259.6,57.9 261.3,59.6 263.1,61.3 264.9,63.2 266.7,65.1 268.4,67 270.2,69 272,71.1 273.8,73.1 275.6,75.2 277.3,77.3 279.1,79.4 280.9,81.5 282.7,83.6 284.4,85.7 286.2,87.8 288,89.8 289.8,91.8 291.6,93.8 293.3,95.8 295.1,97.7 296.9,99.6 298.7,101.4 300.4,103.2 302.2,104.9 304,106.6 305.8,108.3 307.6,109.9 309.3,111.5 311.1,113.1 312.9,114.5 314.7,116 316.4,117.4 318.2,118.8 320,120.1 321.8,121.4 323.6,122.6 325.3,123.9 327.1,125 328.9,126.2 330.7,127.3 332.4,128.3 334.2,129.4 336,130.4 337.8,131.4 339.6,132.3 341.3,133.2 343.1,134.1 344.9,135 346.7,135.8 346.7,170" style="fill:var(--accent);opacity:.22;stroke:none"/><polyline points="40,157.8 42,157.6 44,157.4 46,157.1 48,156.9 50,156.7 52,156.4 54,156.1 56,155.9 58,155.6 60,155.3 62,155 64,154.7 66,154.4 68,154.1 70,153.8 72,153.4 74,153.1 76,152.7 78,152.4 80,152 82,151.6 84,151.2 86,150.8 88,150.4 90,149.9 92,149.5 94,149 96,148.5 98,148 100,147.5 102,147 104,146.4 106,145.8 108,145.3 110,144.7 112,144 114,143.4 116,142.7 118,142 120,141.3 122,140.5 124,139.8 126,139 128,138.2 130,137.3 132,136.4 134,135.5 136,134.5 138,133.6 140,132.5 142,131.5 144,130.4 146,129.3 148,128.1 150,126.9 152,125.6 154,124.3 156,123 158,121.6 160,120.1 162,118.6 164,117.1 166,115.5 168,113.8 170,112.1 172,110.3 174,108.5 176,106.6 178,104.7 180,102.7 182,100.7 184,98.6 186,96.5 188,94.3 190,92.1 192,89.8 194,87.5 196,85.2 198,82.9 200,80.5 202,78.1 204,75.7 206,73.4 208,71.1 210,68.8 212,66.5 214,64.3 216,62.2 218,60.2 220,58.3 222,56.5 224,54.9 226,53.4 228,52.1 230,50.9 232,50 234,49.2 236,48.7 238,48.4 240,48.3 242,48.4 244,48.7 246,49.2 248,50 250,50.9 252,52.1 254,53.4 256,54.9 258,56.5 260,58.3 262,60.2 264,62.2 266,64.3 268,66.5 270,68.8 272,71.1 274,73.4 276,75.7 278,78.1 280,80.5 282,82.9 284,85.2 286,87.5 288,89.8 290,92.1 292,94.3 294,96.5 296,98.6 298,100.7 300,102.7 302,104.7 304,106.6 306,108.5 308,110.3 310,112.1 312,113.8 314,115.5 316,117.1 318,118.6 320,120.1 322,121.6 324,123 326,124.3 328,125.6 330,126.9 332,128.1 334,129.3 336,130.4 338,131.5 340,132.5 342,133.6 344,134.5 346,135.5 348,136.4 350,137.3 352,138.2 354,139 356,139.8 358,140.5 360,141.3 362,142 364,142.7 366,143.4 368,144 370,144.7 372,145.3 374,145.8 376,146.4 378,147 380,147.5 382,148 384,148.5 386,149 388,149.5 390,149.9 392,150.4 394,150.8 396,151.2 398,151.6 400,152 402,152.4 404,152.7 406,153.1 408,153.4 410,153.8 412,154.1 414,154.4 416,154.7 418,155 420,155.3 422,155.6 424,155.9 426,156.1 428,156.4 430,156.7 432,156.9 434,157.1 436,157.4 438,157.6 440,157.8" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><text class="t" x="240" y="188" style="text-anchor:middle">0</text><text class="t" x="346.7" y="188" style="text-anchor:middle">x</text><text class="t" x="246" y="44.3">1</text><text class="ta" x="293.3" y="139.6" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">arctan x</text><text class="ta" x="460" y="70">y = 1/(1 + x²)</text><text class="tm" x="460" y="100">0 から x までの面積が</text><text class="tm" x="460" y="118">arctan x(角度)</text><text class="tj" x="460" y="150">全体の面積は π</text><text class="tm" x="460" y="168">(arctan は ±π/2 に近づく)</text></svg>
+      <figcaption>$y=\frac1{1+x^2}$ の下の、$0$ から $x$ までの面積が $\arctan x$。有理関数を積分すると、このように「角度」が出てくる。</figcaption>
+    </figure>
+    <div class="box thm">
+      <div class="label">定理(ノート p.1)</div>
+      <p>有理関数の不定積分は、<b>有理関数に加えて $\log x$、$\arctan x$</b> で表される。</p>
+    </div>
+    <p>根拠は、次の節の部分分数分解です。分解したあとの各部分が、有理関数・$\log$・$\arctan$ のどれかで積分できることを確かめます。</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3">3. 部分分数分解 <span class="page-tag">ノート p.1</span></h2>
+    <div class="box thm">
+      <div class="label">定理(部分分数分解、ノート p.1)</div>
+      <p>有理関数は、部分分数分解によって、次のいずれかの形の和で表される:</p>
+      <p>(1) $x$ の多項式 (2) $\dfrac{A}{(x-\alpha)^m}$ (3) $\dfrac{Bx+C}{(x^2+px+q)^n}$(判別式が負:$p^2-4q\lt0$)</p>
+      <p>($m,n\in\N$、$A,B,C,p,q,\alpha$ は実数の定数。)</p>
+    </div>
+    <p>証明は代数の定理なので深入りしませんが、手順だけ示します(ノート)。</p>
+    <ol class="step-list">
+      <li><b>割り算で、分子の次数を下げる。</b>$g=f\cdot q+r$($\deg r\lt\deg f$)なので
+      $$\frac{g(x)}{f(x)}=q(x)+\frac{r(x)}{f(x)}.$$
+      多項式 $q(x)$ の積分は簡単なので、以下 $\frac rf$(分子の次数 $\lt$ 分母の次数)を考える。</li>
+      <li><b>分母を因数分解する。</b>代数学の基本定理(1.3)より、$f(x)=0$ は複素数の範囲で重複度をこめて $n$ 個の解をもつ。実数係数なので、虚数解 $\xi$ があれば共役 $\bar\xi$ も解で、2つをまとめると実数係数の2次式になる。相異なる実数解を $\alpha_1,\dots,\alpha_k$ とすると
+      $$f(x)=\prod_{i=1}^k(x-\alpha_i)^{n_i}\prod_{j=1}^l(x^2+p_jx+q_j)^{m_j},\qquad p_j^2-4q_j\lt0$$
+      (最高次の係数は 1 にそろえた)。</li>
+      <li><b>各因子に対応する項をおく。</b>$(x-\alpha)^{n}$ からは $\dfrac{A_1}{x-\alpha}+\dfrac{A_2}{(x-\alpha)^2}+\cdots+\dfrac{A_n}{(x-\alpha)^n}$、$(x^2+px+q)^m$ からは $\dfrac{B_1x+C_1}{x^2+px+q}+\cdots+\dfrac{B_mx+C_m}{(x^2+px+q)^m}$ の形の項が出る。</li>
+      <li><b>係数を決める(未定係数法)。</b>右辺を通分して分子を比べる、または $x$ にうまい値を代入する。</li>
+    </ol>
+    <div class="box intuit">
+      <div class="label">直感で理解する:分数の「逆の通分」</div>
+      <p>$\frac12+\frac13=\frac56$ のように、分数は通分すると1つにまとまります。部分分数分解はその逆で、「1つの分数を、分母が簡単な分数の和にばらす」ことです。ばらした1つ1つは、積分の公式がすぐ使える形になっています。</p>
+    </div>
+    <p>各形の積分:(1) は多項式。(2) は $m=1$ なら $A\log|x-\alpha|$、$m\ge2$ なら $\dfrac{-A}{(m-1)(x-\alpha)^{m-1}}$(有理関数)。(3) は第5節で、$\log$ と $\arctan$ と有理関数で書けることを示します。これで第2節の定理が確かめられます。</p>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4">4. 例:$\frac{4x}{x^4-1}$ <span class="page-tag">ノート p.2</span></h2>
+    <div class="box ex">
+      <div class="label">例(部分分数分解)</div>
+      <p>$$\frac{4x}{x^4-1}=\frac{4x}{(x^2+1)(x+1)(x-1)}=\frac A{x-1}+\frac B{x+1}+\frac{Cx+D}{x^2+1}.$$
+      未定係数法により $A=B=1$、$C=-2$、$D=0$。</p>
+    </div>
+    <div class="box supp">
+      <div class="label">板書にない補足:係数の求め方と、積分</div>
+      <p>両辺に分母 $(x^2+1)(x+1)(x-1)$ をかけると
+      $$4x=A(x+1)(x^2+1)+B(x-1)(x^2+1)+(Cx+D)(x^2-1).$$</p>
+      <p>$x=1$ を代入:$4=A\cdot2\cdot2$ より $A=1$。$x=-1$ を代入:$-4=B\cdot(-2)\cdot2$ より $B=1$。</p>
+      <p>$x^3$ の係数を比べる:$0=A+B+C$ より $C=-2$。定数項を比べる:$0=A-B-D$ より $D=0$。</p>
+      <p>したがって
+      $$\int\frac{4x}{x^4-1}\,dx=\log|x-1|+\log|x+1|-\log(x^2+1)=\log\left|\frac{x^2-1}{x^2+1}\right|.$$
+      ($\int\frac{-2x}{x^2+1}\,dx$ は $t=x^2+1$ の置換で $-\log(x^2+1)$。)確かめ:右辺を微分すると $\frac{2x}{x^2-1}-\frac{2x}{x^2+1}=\frac{4x}{x^4-1}$ ✓。</p>
+    </div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5">5. 2次式の分母:平方完成と漸化式 $I_n$ <span class="page-tag">ノート p.2</span></h2>
+    <p>(3) の形 $\dfrac{Bx+C}{(x^2+px+q)^n}$ を積分します。分子を、分母の中身の微分 $2x+p$ と定数に分けます:
+    $$\frac{Bx+C}{(x^2+px+q)^n}=\frac B2\cdot\frac{2x+p}{(x^2+px+q)^n}+\Bigl(C-\frac{Bp}2\Bigr)\frac1{(x^2+px+q)^n}.$$</p>
+    <ul>
+      <li><b>第1項</b>は $x^2+px+q=t$ とおいて置換積分:$\displaystyle\int\frac{2x+p}{(x^2+px+q)^n}\,dx=\int\frac{dt}{t^n}$。$n=1$ なら $\log(x^2+px+q)$、$n\ge2$ なら $\dfrac{-1}{(n-1)(x^2+px+q)^{n-1}}$。</li>
+      <li><b>第2項</b>は平方完成:$x^2+px+q=\Bigl(x+\dfrac p2\Bigr)^2+\dfrac{4q-p^2}4$。$x+\dfrac p2=t$、$\dfrac{\sqrt{4q-p^2}}2=a$($p^2-4q\lt0$ なので $a\gt0$)とおくと、$\displaystyle\int\frac{dt}{(t^2+a^2)^n}$ に帰着する。</li>
+    </ul>
+    <div class="box def">
+      <div class="label">記号</div>
+      <p>$$I_n=\int\frac{dx}{(x^2+a^2)^n}\qquad(n=1,2,\dots).$$</p>
+    </div>
+    <p>$n=1$ は $x=at$ とおくと $dx=a\,dt$、$x^2+a^2=a^2(t^2+1)$ なので
+    $$I_1=\int\frac{a\,dt}{a^2(t^2+1)}=\frac1a\arctan t=\frac1a\arctan\frac xa\qquad(a\gt0).$$</p>
+    <div class="box thm">
+      <div class="label">漸化式(ノート p.2)</div>
+      <p>$$I_n=\frac1{2(n-1)a^2}\left\{(2n-3)\,I_{n-1}+\frac x{(x^2+a^2)^{n-1}}\right\}\qquad(n\ge2).$$</p>
+    </div>
+    <div class="box proof">
+      <div class="label">証明(ノート p.2 右)</div>
+      <p>分子を $x^2+a^2$ と見て分ける:
+      $$\frac1{(x^2+a^2)^{n-1}}=\frac{x^2}{(x^2+a^2)^n}+\frac{a^2}{(x^2+a^2)^n}.$$
+      両辺を積分して
+      $$I_{n-1}=\int\frac{x^2}{(x^2+a^2)^n}\,dx+a^2I_n.\qquad(\dagger)$$</p>
+      <p><b>右辺第1項を部分積分で求める。</b>まず、$t=x^2+a^2$($dt=2x\,dx$)とおくと
+      $$\int\frac{x}{(x^2+a^2)^n}\,dx=\int\frac{dt}{2t^n}=-\frac1{2(n-1)t^{n-1}}=-\frac1{2(n-1)(x^2+a^2)^{n-1}}.$$
+      そこで $\frac{x^2}{(\cdots)^n}=x\cdot\frac{x}{(\cdots)^n}$ と見て、「$x$」と「$\frac{x}{(\cdots)^n}$ の積分(上の式)」で部分積分すると
+      $$\int\frac{x^2}{(x^2+a^2)^n}\,dx=-\frac{x}{2(n-1)(x^2+a^2)^{n-1}}+\frac1{2(n-1)}\int\frac{dx}{(x^2+a^2)^{n-1}}.$$</p>
+      <p><b>$(\dagger)$ に入れる。</b>
+      $$I_{n-1}=-\frac{x}{2(n-1)(x^2+a^2)^{n-1}}+\frac1{2(n-1)}I_{n-1}+a^2I_n.$$
+      $I_n$ について解くと、$a^2I_n=\Bigl(1-\frac1{2(n-1)}\Bigr)I_{n-1}+\frac{x}{2(n-1)(x^2+a^2)^{n-1}}=\frac{(2n-3)I_{n-1}}{2(n-1)}+\frac{x}{2(n-1)(x^2+a^2)^{n-1}}$。両辺を $a^2$ で割れば漸化式。$\square$</p>
+    </div>
+    <p>漸化式をくり返し使うと、$I_n$ は $I_1=\frac1a\arctan\frac xa$ と有理関数で書けます。たとえば $a=1$ のとき $I_2=\frac12\bigl(I_1+\frac x{x^2+1}\bigr)=\frac12\arctan x+\frac{x}{2(x^2+1)}$。(数値でも、$a=1.3$、$0$ から $1.7$ までの定積分で、$n=2,3$ について両辺が一致することを確かめました。)</p>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6">6. 置換で有理関数に帰着できる場合:$\sqrt[n]{ax+b}$ <span class="page-tag">ノート p.3</span></h2>
+    <div class="box ex">
+      <div class="label">例(ノート p.3)</div>
+      <p>$I=\displaystyle\int\frac{16}{x^2\sqrt{x+4}}\,dx$。$t=\sqrt{x+4}$ とおくと $t^2=x+4$、$2t\,dt=dx$、$x=t^2-4$。
+      $$I=\int\frac{16\cdot2t}{(t^2-4)^2\,t}\,dt=\int\frac{32}{(t^2-4)^2}\,dt=\int\Bigl(\frac2{(t-2)^2}+\frac2{(t+2)^2}+\frac{-4}{t^2-4}\Bigr)dt$$
+      $$=-\frac2{t-2}-\frac2{t+2}+\log\left|\frac{t+2}{t-2}\right|=-\frac{4\sqrt{x+4}}x+\log\left|\frac{\sqrt{x+4}+2}{\sqrt{x+4}-2}\right|.$$</p>
+      <p>(最後の行:$-\frac2{t-2}-\frac2{t+2}=-\frac{4t}{t^2-4}=-\frac{4\sqrt{x+4}}x$。$\int\frac{-4}{t^2-4}dt$ は $\frac{-4}{t^2-4}=\frac{1}{t+2}-\frac1{t-2}$ と分けて積分。数値微分で、被積分関数に戻ることを確かめました。)</p>
+    </div>
+    <div class="box thm">
+      <div class="label">一般の形(ノート p.3)</div>
+      <p>$I=\displaystyle\int F\bigl(x,(ax+b)^{\frac1n}\bigr)\,dx$($n\ge2$、$n\in\N$、$F(x,y)$ は有理式)について、$t=(ax+b)^{\frac1n}$ とおくと
+      $$t^n=ax+b,\qquad x=\frac{t^n-b}a,\qquad n\,t^{n-1}\,dt=a\,dx$$
+      で、$I$ は $t$ の有理関数の積分に帰着する。</p>
+    </div>
+    <p>根号の中身が1次式なら、根号ごと新しい変数にしてしまえば、$x$ も $dx$ も $t$ の多項式で書けて、根号が消えます。</p>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7">7. $\sqrt{x^2+px+q}$ を含む積分 <span class="page-tag">ノート p.3</span></h2>
+    <div class="box thm">
+      <div class="label">公式(ノート p.3、赤の下線)</div>
+      <p>$$\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x,\qquad\int\frac{dx}{\sqrt{1+x^2}}=\log\bigl(x+\sqrt{1+x^2}\bigr)=\operatorname{arsinh}x,$$
+      $$\int\frac{dx}{\sqrt{x^2-1}}=\log\bigl|x+\sqrt{x^2-1}\bigr|\qquad(|x|\gt1).$$</p>
+    </div>
+    <p>$\arcsin x$ は $y=\sin x$ の逆関数、$\operatorname{arsinh}x$ は $\sinh x=\frac{e^x-e^{-x}}2$ の逆関数です(1.2)。どれも、右辺を微分すると左辺の被積分関数に戻ることで確かめられます。たとえば
+    $$\frac{d}{dx}\log\bigl(x+\sqrt{1+x^2}\bigr)=\frac{1+\frac{x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\frac{\frac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\frac1{\sqrt{1+x^2}}.$$
+    なお、すべての $x\in\R$ について $x+\sqrt{1+x^2}\gt0$ なので($\sqrt{1+x^2}\gt|x|$)、$\log$ の中に絶対値はいりません。$y=\sqrt{1+x^2}$ は双曲線 $y^2-x^2=1$ の上半分です(ノートの図)。</p>
+
+    <h3 id="w-quadroot">7.1 2次式の無理関数を含む積分(一般の形)</h3>
+    <p>$F(x,y)$ を有理式として、次の2つの形を考えます(ノート p.3 右)。</p>
+    <div class="box thm">
+      <div class="label">(i) $F\bigl(x,\sqrt{x^2+2bx+c}\bigr)$ の場合</div>
+      <p>$\sqrt{x^2+2bx+c}=x+t$ とおく。両辺を2乗すると $x^2+2bx+c=x^2+2xt+t^2$ で、$x^2$ が消えて
+      $$x=\frac{c-t^2}{2(t-b)}.$$
+      $x$ も $\frac{dx}{dt}$ も $\sqrt{x^2+2bx+c}=x+t$ も、$t$ の有理関数になる。</p>
+    </div>
+    <div class="box thm">
+      <div class="label">(ii) $F\bigl(x,\sqrt{(x-\alpha)(\beta-x)}\bigr)$($\alpha\lt\beta$)の場合</div>
+      <p>$\sqrt{\dfrac{\beta-x}{x-\alpha}}=t$ とおく。$\beta-x=t^2(x-\alpha)$ より
+      $$x=\frac{\beta+t^2\alpha}{t^2+1}.$$
+      $\sqrt{(x-\alpha)(\beta-x)}=t(x-\alpha)$ も $t$ の有理関数になる。</p>
+    </div>
+    <p>(ノートでは (ii) の根号の中が $(x-\alpha)(x-\beta)$ と書かれていますが、置換の形から、$(x-\alpha)(\beta-x)$(根号の中が正になる $\alpha\lt x\lt\beta$ の場合)と読みました。メモ参照。)</p>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8">8. パラメータ $t$ の意味と、$\int\sqrt{x^2+1}\,dx$ <span class="page-tag">ノート p.4</span></h2>
+    <p>(i) の置換 $\sqrt{x^2+1}=x+t$ は、天下りに見えますが、図形の意味があります。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 660 270" width="660" role="img" aria-label="直線と双曲線の交点"><line x1="40" y1="211.7" x2="380" y2="211.7" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="210" y1="250" x2="210" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="45.6" x2="249.2" y2="250" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="170.8" y1="250" x2="380" y2="45.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><polyline points="40,33.7 42.1,35.6 44.3,37.6 46.4,39.5 48.5,41.4 50.6,43.3 52.7,45.3 54.9,47.2 57,49.1 59.1,51 61.3,52.9 63.4,54.8 65.5,56.7 67.6,58.6 69.8,60.5 71.9,62.3 74,64.2 76.1,66.1 78.3,67.9 80.4,69.8 82.5,71.7 84.6,73.5 86.8,75.3 88.9,77.2 91,79 93.1,80.8 95.3,82.6 97.4,84.4 99.5,86.2 101.6,88 103.8,89.8 105.9,91.5 108,93.3 110.1,95 112.3,96.8 114.4,98.5 116.5,100.2 118.6,101.9 120.7,103.6 122.9,105.2 125,106.9 127.1,108.5 129.3,110.1 131.4,111.7 133.5,113.3 135.6,114.9 137.8,116.5 139.9,118 142,119.5 144.1,121 146.3,122.4 148.4,123.9 150.5,125.3 152.6,126.7 154.8,128 156.9,129.3 159,130.6 161.1,131.9 163.3,133.1 165.4,134.3 167.5,135.5 169.6,136.6 171.8,137.6 173.9,138.7 176,139.7 178.1,140.6 180.3,141.5 182.4,142.3 184.5,143.1 186.6,143.8 188.7,144.5 190.9,145.1 193,145.7 195.1,146.1 197.3,146.6 199.4,146.9 201.5,147.2 203.6,147.5 205.8,147.6 207.9,147.7 210,147.8 212.1,147.7 214.2,147.6 216.4,147.5 218.5,147.2 220.6,146.9 222.8,146.6 224.9,146.1 227,145.7 229.1,145.1 231.3,144.5 233.4,143.8 235.5,143.1 237.6,142.3 239.8,141.5 241.9,140.6 244,139.7 246.1,138.7 248.3,137.6 250.4,136.6 252.5,135.5 254.6,134.3 256.8,133.1 258.9,131.9 261,130.6 263.1,129.3 265.3,128 267.4,126.7 269.5,125.3 271.6,123.9 273.8,122.4 275.9,121 278,119.5 280.1,118 282.3,116.5 284.4,114.9 286.5,113.3 288.6,111.7 290.8,110.1 292.9,108.5 295,106.9 297.1,105.2 299.3,103.6 301.4,101.9 303.5,100.2 305.6,98.5 307.8,96.8 309.9,95 312,93.3 314.1,91.5 316.2,89.8 318.4,88 320.5,86.2 322.6,84.4 324.8,82.6 326.9,80.8 329,79 331.1,77.2 333.3,75.3 335.4,73.5 337.5,71.7 339.6,69.8 341.8,67.9 343.9,66.1 346,64.2 348.1,62.3 350.3,60.5 352.4,58.6 354.5,56.7 356.6,54.8 358.8,52.9 360.9,51 363,49.1 365.1,47.2 367.3,45.3 369.4,43.3 371.5,41.4 373.6,39.5 375.8,37.6 377.9,35.6 380,33.7" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><polyline points="40,349 366.9,29.6" style="fill:none;stroke:var(--ex);stroke-width:1.8"/><circle cx="267.9" cy="126.3" r="5" style="fill:var(--ex)"/><circle cx="210" cy="182.9" r="3.5" style="fill:var(--ex)"/><polyline points="40,275.6 366.9,-43.9" style="fill:none;stroke:var(--thm);stroke-width:1.8"/><circle cx="178.1" cy="140.6" r="5" style="fill:var(--thm)"/><circle cx="210" cy="109.4" r="3.5" style="fill:var(--thm)"/><text class="t" x="216" y="196.9" style="fill:var(--ex)">t</text><text class="t" x="216" y="105.4" style="fill:var(--thm)">t</text><text class="ta" x="400" y="52">青:y = √(x² + 1)(双曲線の上半分)</text><text class="tm" x="400" y="80">傾き 1 の直線 y = x + t(y 切片 t)</text><text class="tm" x="400" y="98">と、双曲線との交点はただ1つ</text><text class="tj" x="400" y="128">交点の x = (1 − t²)/(2t)</text><text class="tm" x="400" y="156">t を決めると点が決まり、</text><text class="tm" x="400" y="174">点を決めると t が決まる</text><text class="tt" x="400" y="202" style="fill:var(--thm)">→ t を「点の名前」に使う</text></svg>
+      <figcaption>双曲線の上半分 $y=\sqrt{x^2+1}$(青)と、傾き 1 の直線 $y=x+t$。$t$ は直線の $y$ 切片。$t\gt0$ なら、直線は双曲線とただ1点で交わる(双曲線の漸近線 $y=x$ と平行だから)。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する:$t$ は「点の名前」</div>
+      <p>$y=\sqrt{x^2+1}$ と $y=x+t$ の交点の $x$ 座標は、$\sqrt{x^2+1}=x+t$ を解いて $x=\dfrac{1-t^2}{2t}$。$t$ を決めると交点がただ1つに決まり、逆に交点を決めると $t$(その点を通る傾き 1 の直線の切片)が決まります。つまり $t$ は双曲線の上の点に、<b>有理式で計算できる名前</b>をつけたものです。名前 $t$ を使うと、$x$ も $y$ も $t$ の有理式になるので、根号が消えます。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">例:$I=\int\frac{dx}{\sqrt{1+x^2}}$ をこの方法で求める(ノート p.4)</div>
+      <p>$\sqrt{x^2+1}=x+t$ とおくと $x=\dfrac{1-t^2}{2t}$、$\sqrt{x^2+1}=\dfrac{1-t^2}{2t}+t=\dfrac{1+t^2}{2t}$、$\dfrac{dx}{dt}=-\dfrac{1+t^2}{2t^2}$。
+      $$I=\int\frac{2t}{1+t^2}\cdot\Bigl(-\frac{1+t^2}{2t^2}\Bigr)dt=-\int\frac{dt}t=-\log|t|=-\log\bigl|\sqrt{x^2+1}-x\bigr|=\log\frac1{\sqrt{x^2+1}-x}=\log\bigl(x+\sqrt{x^2+1}\bigr).$$
+      (最後は $(\sqrt{x^2+1}-x)(\sqrt{x^2+1}+x)=1$ を使った。)公式と一致します。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">例:$I=\int\sqrt{x^2+1}\,dx$(部分積分、ノート p.4)</div>
+      <p>$\sqrt{x^2+1}=(x)'\sqrt{x^2+1}$ と見て部分積分:
+      $$I=x\sqrt{x^2+1}-\int\frac{x^2}{\sqrt{x^2+1}}\,dx=x\sqrt{x^2+1}-\int\frac{x^2+1}{\sqrt{x^2+1}}\,dx+\int\frac{dx}{\sqrt{x^2+1}}$$
+      $$=x\sqrt{x^2+1}-I+\log\bigl(x+\sqrt{x^2+1}\bigr).$$
+      右辺にも $I$ が出てきたので、移項して $2I=\cdots$:
+      $$\int\sqrt{x^2+1}\,dx=\frac12\Bigl(x\sqrt{x^2+1}+\log\bigl(x+\sqrt{x^2+1}\bigr)\Bigr).$$</p>
+    </div>
+    <p>同じ方法で(ノート p.4 右):
+    $$\int\sqrt{x^2-1}\,dx=\frac12\Bigl(x\sqrt{x^2-1}+\log\bigl|x-\sqrt{x^2-1}\bigr|\Bigr),\qquad\int\sqrt{1-x^2}\,dx=\frac12\bigl(x\sqrt{1-x^2}+\arcsin x\bigr).$$
+    ($\log|x-\sqrt{x^2-1}|=-\log|x+\sqrt{x^2-1}|$ なので、1つ目は $\frac12(x\sqrt{x^2-1}-\log|x+\sqrt{x^2-1}|)$ と書いても同じです。数値微分でどちらも確かめました。)</p>
+    <div class="box intuit">
+      <div class="label">直感で理解する:$\int\sqrt{1-x^2}\,dx$ は円の面積</div>
+      <p>$y=\sqrt{1-x^2}$ は単位円の上半分です。$0$ から $x=\sin\theta$ までの面積は、「三角形 $\frac12x\sqrt{1-x^2}$」と「中心角 $\theta$ の扇形 $\frac12\theta$」に分けられるので、$\frac12(x\sqrt{1-x^2}+\arcsin x)$。$x=1$ とすると $\frac\pi4$(円の4分の1)になります。</p>
+    </div>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9">9. 双曲線の面積と $\cosh t,\sinh t$ <span class="page-tag">ノート p.4</span></h2>
+    <p>ノートでは、ここから「$\cosh t,\sinh t$ のパラメータ $t$ の意味が分かる」と続きます。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 660 270" width="660" role="img" aria-label="双曲線の扇形"><line x1="40" y1="177.4" x2="360" y2="177.4" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="83.2" y1="250" x2="83.2" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="83.2,177.4 169.7,177.4 169.7,176.2 169.8,174.9 169.9,173.7 170,172.5 170.2,171.3 170.4,170.1 170.6,168.9 170.8,167.6 171.1,166.4 171.5,165.2 171.8,163.9 172.2,162.7 172.7,161.5 173.1,160.2 173.7,158.9 174.2,157.7 174.8,156.4 175.4,155.1 176,153.8 176.7,152.5 177.5,151.2 178.2,149.9 179,148.5 179.9,147.2 180.8,145.8 181.7,144.5 182.6,143.1 183.6,141.7 184.7,140.3 185.8,138.8 186.9,137.4 188.1,135.9 189.3,134.5 190.5,133 191.8,131.5 193.1,129.9 194.5,128.4 195.9,126.8 197.4,125.2 198.9,123.6 200.5,122 202.1,120.3 203.7,118.7 205.4,117 207.2,115.2 209,113.5 210.8,111.7 212.7,109.9 214.7,108.1 216.7,106.2 218.8,104.4 220.9,102.4 223,100.5 225.3,98.5 227.5,96.5 229.9,94.5 232.3,92.4 234.7,90.3 237.3,88.2 239.8,86" style="fill:var(--thm);opacity:.3;stroke:none"/><polyline points="216.7,248.5 215,246.9 213.3,245.3 211.6,243.8 210,242.2 208.4,240.7 206.9,239.2 205.4,237.8 203.9,236.3 202.5,234.8 201.1,233.4 199.8,232 198.4,230.6 197.1,229.2 195.9,227.9 194.7,226.5 193.5,225.2 192.3,223.9 191.2,222.6 190.1,221.3 189,220 188,218.7 187,217.5 186,216.2 185.1,215 184.2,213.8 183.3,212.6 182.5,211.4 181.6,210.2 180.8,209 180.1,207.8 179.3,206.7 178.6,205.5 178,204.4 177.3,203.3 176.7,202.1 176.1,201 175.5,199.9 175,198.8 174.5,197.7 174,196.6 173.5,195.5 173.1,194.4 172.7,193.3 172.3,192.3 172,191.2 171.6,190.1 171.3,189.1 171.1,188 170.8,187 170.6,185.9 170.4,184.9 170.2,183.8 170.1,182.8 170,181.7 169.9,180.7 169.8,179.6 169.7,178.6 169.7,177.6 169.7,176.5 169.8,175.5 169.8,174.4 169.9,173.4 170,172.4 170.2,171.3 170.3,170.3 170.5,169.2 170.7,168.2 171,167.1 171.2,166 171.5,165 171.8,163.9 172.2,162.9 172.5,161.8 172.9,160.7 173.4,159.6 173.8,158.5 174.3,157.4 174.8,156.4 175.3,155.2 175.9,154.1 176.5,153 177.1,151.9 177.7,150.8 178.4,149.6 179.1,148.5 179.8,147.3 180.6,146.1 181.3,145 182.1,143.8 183,142.6 183.9,141.4 184.8,140.2 185.7,138.9 186.6,137.7 187.6,136.5 188.7,135.2 189.7,133.9 190.8,132.6 191.9,131.3 193,130 194.2,128.7 195.4,127.4 196.7,126 198,124.6 199.3,123.2 200.6,121.8 202,120.4 203.4,119 204.9,117.5 206.4,116 207.9,114.6 209.4,113 211,111.5 212.7,110 214.4,108.4 216.1,106.8 217.8,105.2 219.6,103.6 221.4,101.9 223.3,100.3 225.2,98.6 227.2,96.8 229.2,95.1 231.2,93.3 233.3,91.5 235.4,89.7 237.6,87.9 239.8,86 242.1,84.1 244.4,82.2 246.8,80.2 249.2,78.2 251.7,76.2 254.2,74.2 256.7,72.1 259.3,70 262,67.9 264.7,65.7 267.5,63.5 270.3,61.3 273.2,59 276.1,56.7 279.1,54.4 282.2,52 285.3,49.6 288.4,47.2 291.7,44.7 294.9,42.1 298.3,39.6 301.7,37 305.2,34.3 308.7,31.6 312.4,28.9 316,26.1 319.8,23.3 323.6,20.4" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><line x1="83.2" y1="177.4" x2="239.8" y2="86" style="stroke:var(--thm);stroke-width:1.6"/><line x1="48.6" y1="201.6" x2="299.5" y2="26.1" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="48.6" y1="153.2" x2="187" y2="250" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><circle cx="239.8" cy="86" r="5" style="fill:var(--thm)"/><text class="tt" x="247.8" y="90" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">(cosh t, sinh t)</text><text class="tt" x="182.7" y="158" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle;fill:var(--thm)">t/2</text><text class="t" x="173.7" y="193.4">1</text><text class="ta" x="390" y="60">青:x² − y² = 1(右の枝)</text><text class="tm" x="390" y="90">橙の扇形の面積が t/2 になる点が</text><text class="tm" x="390" y="108">(cosh t, sinh t)</text><text class="tm" x="390" y="140">単位円で、面積 θ/2 の扇形の</text><text class="tm" x="390" y="158">端が (cos θ, sin θ) なのと同じ</text></svg>
+      <figcaption>双曲線 $x^2-y^2=1$ の右の枝(青)。原点から点 $(x,y)$ までの扇形(橙)の面積が $\frac t2$ になるとき、その点が $(\cosh t,\sinh t)$。</figcaption>
+    </figure>
+    <div class="box ex">
+      <div class="label">計算(ノート p.4 右、符号を直したもの)</div>
+      <p>点 $(x,\sqrt{x^2-1})$($x\ge1$)までの扇形の面積 $S$ は、「原点・$(x,0)$・$(x,\sqrt{x^2-1})$ の三角形」から「$1$ から $x$ までの、双曲線の下の面積」を引いたもの:
+      $$S=\frac12x\sqrt{x^2-1}-\int_1^x\sqrt{t^2-1}\,dt.$$
+      前節の公式を使うと、$\int_1^x\sqrt{t^2-1}\,dt=\frac12\bigl(x\sqrt{x^2-1}-\log(x+\sqrt{x^2-1})\bigr)$ なので
+      $$S=\frac12\log\bigl(x+\sqrt{x^2-1}\bigr).$$
+      点を $(x,y)=(\cosh t,\sinh t)$($t\ge0$)とすると、$\sqrt{x^2-1}=\sinh t$、$x+\sqrt{x^2-1}=\cosh t+\sinh t=e^t$ なので
+      $$S=\frac12\log e^t=\frac t2.$$</p>
+    </div>
+    <p>ノートでは「$S=\frac12x\sqrt{x^2-1}+\int_1^x\sqrt{t^2-1}\,dt$」と<b>足し算</b>になっていますが、図の扇形は三角形から曲線の下の部分を<b>引いた</b>ものなので、引き算に直しました(メモ参照。数値でも $t=1.1$ で $S=0.55$ を確かめました)。</p>
+    <div class="box intuit">
+      <div class="label">直感で理解する:円と双曲線のそっくりな関係</div>
+      <p>単位円では、中心角 $\theta$ の扇形の面積は $\frac\theta2$ で、その端の点が $(\cos\theta,\sin\theta)$ でした。双曲線でも、扇形の面積が $\frac t2$ になる端の点が $(\cosh t,\sinh t)$ です。$\cos,\sin$ が「円の関数」なら、$\cosh,\sinh$ は「双曲線の関数」——名前の「hyperbolic(双曲線の)」は、ここから来ています。</p>
+    </div>
+
+    <!-- ===================== 10 ===================== -->
+    <h2 id="s10">10. $\sin x,\cos x$ の有理式:$t=\tan\frac x2$ <span class="page-tag">ノート p.5</span></h2>
+    <div class="box thm">
+      <div class="label">置換(ノート p.5)</div>
+      <p>$F(\cos x,\sin x)$($F$ は有理式)について、$t=\tan\dfrac x2$ とおくと
+      $$\sin x=\frac{2t}{1+t^2},\qquad\cos x=\frac{1-t^2}{1+t^2},\qquad\tan x=\frac{2t}{1-t^2},\qquad dx=\frac{2\,dt}{1+t^2}$$
+      なので
+      $$\int F(\cos x,\sin x)\,dx=\int F\Bigl(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\Bigr)\frac{2}{1+t^2}\,dt$$
+      で、有理関数の積分に変わる。</p>
+    </div>
+    <div class="box proof">
+      <div class="label">理由(板書にない補足)</div>
+      <p>倍角の公式 $\sin x=2\sin\frac x2\cos\frac x2$、$\cos x=\cos^2\frac x2-\sin^2\frac x2$ を、$\cos^2\frac x2+\sin^2\frac x2=1$ で割ると(分子・分母を $\cos^2\frac x2$ で割る)、
+      $$\sin x=\frac{2\tan\frac x2}{1+\tan^2\frac x2}=\frac{2t}{1+t^2},\qquad\cos x=\frac{1-\tan^2\frac x2}{1+\tan^2\frac x2}=\frac{1-t^2}{1+t^2}.$$
+      また $x=2\arctan t$ なので $dx=\dfrac{2}{1+t^2}\,dt$(1.2)。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 280" width="640" role="img" aria-label="円と直線の交点"><line x1="50" y1="140" x2="330" y2="140" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="190" y1="10" x2="190" y2="265" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><circle cx="190" cy="140" r="105" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><line x1="58.8" y1="156.1" x2="321.3" y2="-4.8" style="stroke:var(--thm);stroke-width:2"/><line x1="190" y1="140" x2="237.6" y2="46.4" style="stroke:var(--ex);stroke-width:1.6"/><circle cx="85" cy="140" r="4.5" style="fill:var(--text)"/><circle cx="237.6" cy="46.4" r="5" style="fill:var(--thm)"/><polyline points="216,140 216,139 215.9,138.1 215.8,137.1 215.7,136.2 215.6,135.3 215.4,134.3 215.1,133.4 214.9,132.5 214.6,131.6 214.3,130.7 213.9,129.8 213.5,128.9 213.1,128.1 212.6,127.2 212.2,126.4 211.7,125.6 211.1,124.8 210.5,124.1 209.9,123.3 209.3,122.6 208.7,121.9 208,121.2 207.3,120.6 206.6,120 205.8,119.4 205.1,118.8 204.3,118.3 203.5,117.8 202.6,117.3 201.8,116.8" style="fill:none;stroke:var(--text);stroke-width:1.2"/><polyline points="125,140 125,139.3 125,138.5 124.9,137.8 124.9,137.1 124.8,136.3 124.8,135.6 124.7,134.9 124.6,134.2 124.5,133.4 124.3,132.7 124.2,132 124,131.3 123.9,130.6 123.7,129.8 123.5,129.1 123.3,128.4 123.1,127.7 122.8,127 122.6,126.3 122.3,125.7 122.1,125 121.8,124.3 121.5,123.6 121.2,123 120.9,122.3 120.5,121.6 120.2,121 119.8,120.4 119.5,119.7 119.1,119.1" style="fill:none;stroke:var(--text);stroke-width:1.2"/><text class="t" x="220" y="128">θ</text><text class="t" x="129" y="134">θ/2</text><text class="tm" x="79" y="130" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">(−1, 0)</text><text class="tt" x="245.6" y="40.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">(cos θ, sin θ)</text><text class="tt" x="360" y="50" style="fill:var(--thm)">橙:(−1, 0) を通る傾き t の直線</text><text class="tm" x="360" y="70">  y = t(x + 1)、t = tan(θ/2)</text><text class="tj" x="360" y="104">円とのもう1つの交点</text><text class="tj" x="360" y="124">((1 − t²)/(1 + t²), 2t/(1 + t²))</text><text class="tm" x="360" y="158">円周角は中心角の半分なので</text><text class="tm" x="360" y="176">(−1, 0) での角は θ/2</text></svg>
+      <figcaption>単位円と、点 $(-1,0)$ を通る傾き $t$ の直線。もう1つの交点が $(\cos\theta,\sin\theta)$。円周角は中心角の半分なので、$(-1,0)$ での角は $\frac\theta2$、傾きは $t=\tan\frac\theta2$。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する:ここでも $t$ は「点の名前」(ノートの ☆)</div>
+      <p>点 $(-1,0)$ を通る傾き $t$ の直線 $y=t(x+1)$ と、円 $x^2+y^2=1$ の交点を計算すると、$(-1,0)$ ともう1点 $\Bigl(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\Bigr)$ が出ます。第8節の双曲線と同じく、$t$ は円の上の点の、有理式で計算できる名前です(ノートの ☆「あるパラメータを使えば有理関数で表される」)。</p>
+      <p>おまけ(ノートの ☆):$t$ に<b>有理数</b>を入れると、$x$ 座標も $y$ 座標も有理数の点が、円周上に無限に取れます。分母を払うと、$a^2+b^2=c^2$ の<b>整数解</b>(ピタゴラス数)が無限に作れます。たとえば $t=\frac12$ で $(\frac35,\frac45)$、つまり $3^2+4^2=5^2$。$t=\frac23$ で $(\frac5{13},\frac{12}{13})$、つまり $5^2+12^2=13^2$。</p>
+    </div>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11">11. 具体例で練習 <span class="page-tag">補足</span></h2>
+    <div class="box supp">
+      <div class="label">問題 A:$\displaystyle\int\frac{dx}{x^2+2x+5}$</div>
+      <p>平方完成:$x^2+2x+5=(x+1)^2+4$。$t=x+1$、$a=2$ とおくと $I_1$ の形で
+      $$\int\frac{dx}{(x+1)^2+2^2}=\frac12\arctan\frac{x+1}2.$$</p>
+    </div>
+    <div class="box supp">
+      <div class="label">問題 B:$\displaystyle\int\frac{dx}{x(x+1)^2}$</div>
+      <p>$\dfrac1{x(x+1)^2}=\dfrac Ax+\dfrac B{x+1}+\dfrac C{(x+1)^2}$。分母を払って $1=A(x+1)^2+Bx(x+1)+Cx$。$x=0$ で $A=1$、$x=-1$ で $C=-1$、$x^2$ の係数で $0=A+B$ より $B=-1$。
+      $$\int\frac{dx}{x(x+1)^2}=\log|x|-\log|x+1|+\frac1{x+1}=\log\left|\frac x{x+1}\right|+\frac1{x+1}.$$</p>
+    </div>
+    <div class="box supp">
+      <div class="label">問題 C:$\displaystyle\int\frac{dx}{2+\cos x}$</div>
+      <p>$t=\tan\frac x2$ とおくと $2+\cos x=\dfrac{2(1+t^2)+(1-t^2)}{1+t^2}=\dfrac{3+t^2}{1+t^2}$ なので
+      $$\int\frac{dx}{2+\cos x}=\int\frac{1+t^2}{3+t^2}\cdot\frac{2\,dt}{1+t^2}=\int\frac{2\,dt}{t^2+(\sqrt3)^2}=\frac2{\sqrt3}\arctan\frac{t}{\sqrt3}=\frac2{\sqrt3}\arctan\Bigl(\frac1{\sqrt3}\tan\frac x2\Bigr).$$
+      ($-\pi\lt x\lt\pi$ の範囲で。数値でも、$0$ から $1$ までの定積分が両方 $0.35280$ で一致しました。)</p>
+    </div>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12">12. まとめ</h2>
+    <ul>
+      <li><b>有理関数の不定積分</b>は、有理関数・$\log$・$\arctan$ で書ける。基本:$\int\frac{dx}x=\log|x|$、$\int\frac{dx}{x^2+1}=\arctan x$。</li>
+      <li><b>部分分数分解:</b>割り算で分子の次数を下げ、分母を(代数学の基本定理で)1次式と判別式が負の2次式のべきに因数分解し、各因子に対応する項の和に分ける。係数は未定係数法。</li>
+      <li><b>2次式の分母:</b>分子を $(2x+p)$ と定数に分け、第1項は置換で $\log$ または有理関数、第2項は平方完成して $I_n=\int\frac{dx}{(x^2+a^2)^n}$。$I_1=\frac1a\arctan\frac xa$、$I_n$ は漸化式で $n$ を下げる。</li>
+      <li><b>根号の置換:</b>$\sqrt[n]{ax+b}=t$。$\sqrt{x^2+2bx+c}=x+t$。$\sqrt{\frac{\beta-x}{x-\alpha}}=t$。どれも $x$、$dx$、根号が $t$ の有理式になる。</li>
+      <li><b>公式:</b>$\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x$、$\int\frac{dx}{\sqrt{1+x^2}}=\log(x+\sqrt{1+x^2})$、$\int\sqrt{x^2+1}\,dx=\frac12(x\sqrt{x^2+1}+\log(x+\sqrt{x^2+1}))$(部分積分で $I$ が両辺に出る)。</li>
+      <li><b>双曲線:</b>扇形の面積が $\frac t2$ になる点が $(\cosh t,\sinh t)$(円の $(\cos\theta,\sin\theta)$ と同じ関係)。</li>
+      <li><b>三角関数の有理式:</b>$t=\tan\frac x2$ で $\sin x=\frac{2t}{1+t^2}$、$\cos x=\frac{1-t^2}{1+t^2}$、$dx=\frac{2dt}{1+t^2}$。$t$ は、$(-1,0)$ を通る直線の傾き(円の上の点の名前)。</li>
+    </ul>
+
+    <!-- ===================== 13 ===================== -->
+    <h2 id="s13">13. この回のノートについてのメモ</h2>
+    <p>ノートは手書きの iPad ノート(5ページ、2段組み)で、ページ番号がありません。PDF の順に p.1〜p.5 と数えました。ノートの画像は、このサイトには載せていません。黄色の枠、基礎の枠、練習問題は、Claude が書き足したものです。この回の式は、すべて数値(数値微分や数値積分)で確かめました。</p>
+    <ul>
+      <li><b>部分分数分解の各項(p.1 右)。</b>「$\frac1{(x^2+px+q)^m}\rightsquigarrow\frac{B}{(x^2+px+q)^{m'}}$」と分子が定数になっていますが、p.1 左の (3) の形に合わせて、分子は $Bx+C$(1次式)と読みました。また左辺の指数が $n$ と $m$ で混ざっているので、本文では因子ごとの指数で書き直しました。</li>
+      <li><b>$\int\frac{16}{x^2\sqrt{x+4}}dx$ の答え(p.3 左)。</b>最後の行の $\log$ の中が $\frac{\sqrt{x^2+4}+2}{\sqrt{x^2-4}-2}$ と書かれていますが、$t=\sqrt{x+4}$ を戻したものなので、$\frac{\sqrt{x+4}+2}{\sqrt{x+4}-2}$ の書き誤りと判断しました。</li>
+      <li><b>(ii) の根号の中(p.3 右)。</b>「$\sqrt{(x-\alpha)(x-\beta)}$」と書かれていますが、続く置換 $\sqrt{\frac{\beta-x}{x-\alpha}}=t$ は $(x-\alpha)(\beta-x)\gt0$ の場合のものなので、$\sqrt{(x-\alpha)(\beta-x)}$ と読みました。</li>
+      <li><b>パラメータ $t$ の図(p.4 左)。</b>直線のラベルが「$y=xt$」となっていますが、本文の式どおり $y=x+t$ と読みました。</li>
+      <li><b>双曲線の扇形の面積(p.4 右)。</b>「$S=\frac12x\sqrt{x^2-1}+\int_1^x\sqrt{t^2-1}\,dt$」は、引き算の書き誤りと判断しました(足し算では、次の行の $\frac12\log(x+\sqrt{x^2-1})$ になりません)。</li>
+      <li><b>$t=\tan\frac x2$ の図(p.5)。</b>直線が「$y=t(x-1)$」となっていますが、点 $(-1,0)$ を通る直線なので $y=t(x+1)$ と読みました。また、最後の「$a^2+b^2=c^2$ の実数解」は、有理点の話の続きなので「整数解(ピタゴラス数)」の意味と読みました。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="week-06.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の週 →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

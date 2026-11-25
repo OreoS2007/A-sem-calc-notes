@@ -87,6 +87,12 @@
             <li><a href="#xlogx">$\log$ の微分と、$x\log x$ の極限</a></li>
             <li><a href="#hessian">2変数の極値の判定(2階偏微分)</a></li>
           </ol></li>
+        <li><b>積分のための道具</b>
+          <ol type="a" start="28">
+            <li><a href="#antideriv">原始関数と不定積分、置換積分と部分積分</a></li>
+            <li><a href="#arcfunc">逆三角関数と双曲線関数</a></li>
+            <li><a href="#poly">複素数と多項式:代数学の基本定理と割り算</a></li>
+          </ol></li>
       </ol>
     </nav>
 
@@ -192,7 +198,7 @@
     </div>
 
     <p>「値が正の点の近くでは、ちょっと動いても正のまま」という、当たり前に見えて重要な性質です。陰関数の定理の証明で何度も使います。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-ivt" data-xref>1.2 中間値の定理</a><a href="weeks/week-01.html#s5" data-xref>5. 存在の証明(Step 1–4)</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-ivt" data-xref>1.2 中間値の定理</a><a href="weeks/week-01.html#s5" data-xref>5. 存在の証明(Step 1–4)</a><a href="weeks/week-06.html#w-ivt6" data-xref>第6回 1.3 中間値の定理</a></p>
 
     <!-- ===================== c: 平均値の定理と単調性 ===================== -->
     <h2 id="mvt">c. 平均値の定理と単調性(1変数)</h2>
@@ -247,7 +253,7 @@
       よって解は<b>ちょうど1つ</b>。</p>
     </div>
     <p>この「<b>中間値の定理で存在</b>、<b>単調性で一意性</b>」という組み合わせが、陰関数の定理の証明の骨組みそのものです。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-mono" data-xref>1.3 微分の符号と単調増加</a><a href="weeks/week-01.html#s5" data-xref>5. 存在と一意性の証明</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-mono" data-xref>1.3 微分の符号と単調増加</a><a href="weeks/week-01.html#s5" data-xref>5. 存在と一意性の証明</a><a href="weeks/week-06.html#w-mvt6" data-xref>第6回 1.2 平均値の定理</a></p>
 
     <!-- ===================== d: 開区間・近傍・開集合 ===================== -->
     <h2 id="eps">d. 開区間・近傍・開集合</h2>
@@ -920,7 +926,7 @@
       <li>最大値・最小値をとる点は、極値の点でもあるので、ラグランジュの条件をみたす点(候補)のどれかである。($\nabla g=\vec0$ となる点があれば、それも候補に加える。)</li>
       <li>候補での $f$ の値を全部比べる。いちばん大きいものが最大値、いちばん小さいものが最小値。</li>
     </ol>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-closed" data-xref>第2回 1.8 閉集合と最大・最小</a><a href="weeks/week-02.html#s9" data-xref>第2回 9. 例題</a><a href="weeks/week-02.html#s10" data-xref>第2回 10. 最大・最小の存在</a><a href="weeks/week-03.html#s3" data-xref>第3回 3. 存在定理と開集合・閉集合</a><a href="weeks/week-03.html#s4" data-xref>第3回 4. 2次形式の最大・最小</a><a href="weeks/week-04.html#w-lagr3" data-xref>第4回 1.1 存在定理の復習</a><a href="weeks/week-04.html#s2" data-xref>第4回 2. 球面上の最大・最小</a><a href="exercises/report-01.html#p3" data-xref>レポート課題1 問3</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-closed" data-xref>第2回 1.8 閉集合と最大・最小</a><a href="weeks/week-02.html#s9" data-xref>第2回 9. 例題</a><a href="weeks/week-02.html#s10" data-xref>第2回 10. 最大・最小の存在</a><a href="weeks/week-03.html#s3" data-xref>第3回 3. 存在定理と開集合・閉集合</a><a href="weeks/week-03.html#s4" data-xref>第3回 4. 2次形式の最大・最小</a><a href="weeks/week-04.html#w-lagr3" data-xref>第4回 1.1 存在定理の復習</a><a href="weeks/week-04.html#s2" data-xref>第4回 2. 球面上の最大・最小</a><a href="exercises/report-01.html#p3" data-xref>レポート課題1 問3</a><a href="weeks/week-05.html#w-maxmin5" data-xref>第5回 1.4 最大・最小の存在</a></p>
 
     <!-- ===================== q: 連立1次方程式・1次従属・行列式 ===================== -->
     <h2 id="det">q. 連立1次方程式・1次従属・行列式</h2>
@@ -1023,7 +1029,7 @@
       <p>$K$ が有界な閉集合で、$f$ が $K$ 上の連続関数ならば、$f$ は $K$ 上で一様連続。</p>
     </div>
     <p>「有界閉集合の上の連続関数は、最大・最小をもつ」(<a href="#closed">閉集合と最大・最小</a>)と並ぶ、有界閉集合の大事な性質で、証明は難しいので結果を使います。応用:$f$ が有界な開集合(たとえば開区間 $(0,1)$)の「縁を含む閉包 $[0,1]$」まで連続に延ばせるなら、$f$ は元の開集合上でも一様連続です。</p>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p1" data-xref>微積演習 第1回 [1]</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p1" data-xref>微積演習 第1回 [1]</a><a href="weeks/week-05.html#s8" data-xref>第5回 8. 一様連続</a></p>
 
     <!-- ===================== s: テイラーの定理 ===================== -->
     <h2 id="taylor">s. テイラーの定理(1変数・多変数)</h2>
@@ -1118,7 +1124,7 @@
       <div class="label">直感で理解する</div>
       <p><b>いちばん低い天井:</b> 集合の上界は、「その集合の上にある、天井」のようなものです。上限は、<b>天井のうち、いちばん低いもの</b>。集合のどの要素も天井にぶつかりますが、天井のすぐ下まで、限りなく近づく要素があります((2) の意味)。天井そのものに届くとは限りません($[1,2)$ では $2$ に届かない)。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>微積演習 第1回 [4]</a><a href="weeks/week-03.html#w-sup" data-xref>第3回 1.4 上限と実数の連続性</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 連続関数は最大値をもつ</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>微積演習 第1回 [4]</a><a href="weeks/week-03.html#w-sup" data-xref>第3回 1.4 上限と実数の連続性</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 連続関数は最大値をもつ</a><a href="weeks/week-05.html#w-sup5" data-xref>第5回 1.2 上限・下限</a></p>
 
     <!-- ===================== u: 距離 ===================== -->
     <h2 id="metric">u. 距離</h2>
@@ -1186,7 +1192,7 @@
     </div>
     <p>証明の方針(第3回で詳しく):$K$ を含む長方形を4等分して、点が無限個ある部分を選ぶ操作を繰り返し、長方形を1点に縮める。「有界」が「逃げ場がない」こと、「閉集合」が「行き着く先が $K$ の中」であることを保証します。</p>
     <p><b>閉集合と点列:</b> $V$ が閉集合で、$V$ の点列 $a_k\to\alpha$ ならば $\alpha\in V$(第3回 5.2)。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-03.html#w-seq" data-xref>第3回 1.3 点列の収束と部分列</a><a href="weeks/week-03.html#s5" data-xref>第3回 5. 存在定理の証明(1)</a><a href="weeks/week-03.html#s6" data-xref>第3回 6. 存在定理の証明(2)</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-03.html#w-seq" data-xref>第3回 1.3 点列の収束と部分列</a><a href="weeks/week-03.html#s5" data-xref>第3回 5. 存在定理の証明(1)</a><a href="weeks/week-03.html#s6" data-xref>第3回 6. 存在定理の証明(2)</a><a href="weeks/week-05.html#w-seq5" data-xref>第5回 1.3 部分列(一様連続の証明)</a></p>
 
     <!-- ===================== w: 固有値 ===================== -->
     <h2 id="eigen">w. 固有値・固有ベクトルと、2次形式</h2>
@@ -1313,6 +1319,144 @@ e(0,0)$)なので、$f(a+h,b+k)gt f(a,b)$:極小。(2) は $-f$ に (1) を使�
       <p>・$f=x^2+y^2$:原点で $A=2,B=0,C=2$、$D=4gt0$、$Agt0$ ⟹ 極小。・$f=x^2-y^2$:$A=2,B=0,C=-2$、$D=-4lt0$ ⟹ 鞍点。・$f=x^2+xy+y^2$:$A=2,B=1,C=2$、$D=3gt0$ ⟹ 極小。・$f=xy$:$A=0,B=1,C=0$、$D=-1$ ⟹ 鞍点。</p>
     </div>
     <p class="used-in">この回で使う場所:<a href="exercises/report-01.html#p2" data-xref>レポート課題1 問2(3)</a></p>
+
+    <!-- ===================== ab: 原始関数・置換・部分積分 ===================== -->
+    <h2 id="antideriv">ab. 原始関数と不定積分、置換積分と部分積分</h2>
+
+    <div class="box def">
+      <div class="label">定義(原始関数・不定積分)</div>
+      <p>区間で定義された関数 $f(x)$ に対して、$F'(x)=f(x)$ をみたす関数 $F(x)$ を $f$ の<b>原始関数</b>という。$F$ が原始関数なら、$F+C$($C$ は定数)も原始関数で、区間の上では原始関数はすべてこの形(差を微分すると $0$ なので、平均値の定理から差は定数)。これをまとめて
+      $$\int f(x)\,dx=F(x)+C$$
+      と書き、<b>不定積分</b>、$C$ を<b>積分定数</b>という。</p>
+    </div>
+    <p><b>注意:</b>定義域が区間でないときは、差が定数とは限りません。たとえば $\int\frac{dx}x=\log|x|+C$ と書くことが多いですが、正確には $x\gt0$ と $x\lt0$ で別々の定数をとってよい($\log x+C$、$\log(-x)+D$)。</p>
+
+    <h3>基本の不定積分</h3>
+    <div class="tscroll" style="position:relative"><table class="cmp">
+      <tr><th>$f(x)$</th><th>$\int f(x)\,dx$</th><th>$f(x)$</th><th>$\int f(x)\,dx$</th></tr>
+      <tr><td>$x^\alpha$($\alpha\ne-1$)</td><td>$\dfrac{x^{\alpha+1}}{\alpha+1}$</td><td>$\dfrac1x$</td><td>$\log|x|$</td></tr>
+      <tr><td>$e^x$</td><td>$e^x$</td><td>$\cos x$</td><td>$\sin x$</td></tr>
+      <tr><td>$\sin x$</td><td>$-\cos x$</td><td>$\dfrac1{\cos^2x}$</td><td>$\tan x$</td></tr>
+      <tr><td>$\dfrac1{1+x^2}$</td><td>$\arctan x$</td><td>$\dfrac1{\sqrt{1-x^2}}$</td><td>$\arcsin x$</td></tr>
+    </table></div>
+    <p>(どれも、右側を微分すると左側に戻ることで確かめられます。$\arctan,\arcsin$ は次のトピック。)</p>
+
+    <h3>置換積分</h3>
+    <div class="box thm">
+      <div class="label">置換積分の公式</div>
+      <p>$F$ が $f$ の原始関数のとき、合成関数の微分(連鎖律)より $\dfrac{d}{dx}F(g(x))=f(g(x))\,g'(x)$。これを不定積分で書くと、$y=g(x)$ とおいて
+      $$\int f(g(x))\,g'(x)\,dx=\int f(y)\,dy.$$
+      逆向きに使うときは、$x=\varphi(t)$ とおいて $dx=\varphi'(t)\,dt$:$\displaystyle\int f(x)\,dx=\int f(\varphi(t))\,\varphi'(t)\,dt$。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">例</div>
+      <p>① $\int\frac{x}{x^2+1}\,dx$:$y=x^2+1$、$dy=2x\,dx$ なので $\int\frac{dy}{2y}=\frac12\log(x^2+1)$。</p>
+      <p>② $\int\tan x\,dx=\int\frac{\sin x}{\cos x}\,dx$:$y=\cos x$、$dy=-\sin x\,dx$ なので $-\int\frac{dy}y=-\log|\cos x|$。</p>
+      <p>③ $\int\frac{dx}{x^2+a^2}$($a\gt0$):$x=at$ とおくと $dx=a\,dt$ で $\int\frac{a\,dt}{a^2(t^2+1)}=\frac1a\arctan\frac xa$。</p>
+    </div>
+
+    <h3>部分積分</h3>
+    <div class="box thm">
+      <div class="label">部分積分の公式</div>
+      <p>積の微分(ライプニッツ則)$(fg)'=f'g+fg'$ を $f'g=(fg)'-fg'$ と変形し、両辺の不定積分をとると
+      $$\int f'(x)g(x)\,dx=f(x)g(x)-\int f(x)g'(x)\,dx.$$</p>
+    </div>
+    <div class="box ex">
+      <div class="label">例</div>
+      <p>① $\int\log x\,dx=\int(x)'\log x\,dx=x\log x-\int x\cdot\frac1x\,dx=x\log x-x$。</p>
+      <p>② $\int xe^x\,dx=\int x(e^x)'\,dx=xe^x-\int e^x\,dx=(x-1)e^x$。</p>
+      <p>③ 両辺に同じ積分が出る型:$I=\int\sqrt{x^2+1}\,dx$ は、部分積分で $I=x\sqrt{x^2+1}-I+\log(x+\sqrt{x^2+1})$ となり、移項して $I$ が求まる(第7回 8)。</p>
+    </div>
+
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p><b>置換積分は「物差しの取りかえ」:</b>$x$ の目盛りの代わりに $t$ の目盛りで測ると、目盛り1つ分が $\varphi'(t)$ 倍に伸び縮みしているので、その分を $dx=\varphi'(t)\,dt$ でかけて補正します。</p>
+      <p><b>部分積分は「積の微分を、片方ずつ引き受ける」:</b>$fg$ の変化は「$f$ の変化 × $g$」と「$f$ × $g$ の変化」の和です。積分したい $f'g$ は前半だけなので、全体 $fg$ から後半 $\int fg'$ を引けばよい、ということです。微分すると簡単になるもの($\log x$、$x$)を $g$ に選ぶのがこつです。</p>
+    </div>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-05.html#w-antideriv" data-xref>第5回 1.1 原始関数と不定積分</a><a href="weeks/week-06.html#w-antideriv6" data-xref>第6回 1.4 原始関数</a><a href="weeks/week-07.html#w-subst" data-xref>第7回 1.1 置換積分と部分積分</a></p>
+
+    <!-- ===================== ac: 逆三角関数・双曲線関数 ===================== -->
+    <h2 id="arcfunc">ac. 逆三角関数と双曲線関数</h2>
+
+    <h3>逆三角関数</h3>
+    <div class="box def">
+      <div class="label">定義</div>
+      <p>$\sin x$ を $-\frac\pi2\le x\le\frac\pi2$ に制限すると、単調増加で $[-1,1]$ の値を1回ずつとる。その逆関数を $\arcsin x$(アークサイン)という:$y=\arcsin x\iff x=\sin y$、$-\frac\pi2\le y\le\frac\pi2$。</p>
+      <p>同様に、$\tan x$ を $-\frac\pi2\lt x\lt\frac\pi2$ に制限した逆関数が $\arctan x$(アークタンジェント)。定義域は $\R$ 全体で、値は $(-\frac\pi2,\frac\pi2)$。</p>
+    </div>
+    <p>例:$\arcsin\frac12=\frac\pi6$、$\arctan1=\frac\pi4$、$\arctan x\to\frac\pi2$($x\to\infty$)。</p>
+    <div class="box thm">
+      <div class="label">導関数</div>
+      <p>$$\frac{d}{dx}\arcsin x=\frac1{\sqrt{1-x^2}}\ (-1\lt x\lt1),\qquad\frac{d}{dx}\arctan x=\frac1{1+x^2}.$$
+      したがって $\displaystyle\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C$、$\displaystyle\int\frac{dx}{1+x^2}=\arctan x+C$。</p>
+    </div>
+    <div class="box proof">
+      <div class="label">理由(逆関数の微分)</div>
+      <p>逆関数の導関数は、もとの関数の導関数の逆数:$y=g(x)$ が $x=f(y)$ の逆関数なら $g'(x)=\dfrac1{f'(y)}$(グラフを直線 $y=x$ で折り返すと、傾きが逆数になる)。</p>
+      <p>$y=\arctan x$ なら $x=\tan y$、$\dfrac{dx}{dy}=\dfrac1{\cos^2y}=1+\tan^2y=1+x^2$。よって $\dfrac{dy}{dx}=\dfrac1{1+x^2}$。</p>
+      <p>$y=\arcsin x$ なら $x=\sin y$、$\dfrac{dx}{dy}=\cos y=\sqrt{1-\sin^2y}=\sqrt{1-x^2}$($-\frac\pi2\lt y\lt\frac\pi2$ で $\cos y\gt0$)。よって $\dfrac{dy}{dx}=\dfrac1{\sqrt{1-x^2}}$。</p>
+    </div>
+
+    <h3>双曲線関数</h3>
+    <div class="box def">
+      <div class="label">定義</div>
+      <p>$$\sinh x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\tanh x=\frac{\sinh x}{\cosh x}.$$
+      (ハイパボリック・サイン、コサイン、タンジェント。)</p>
+    </div>
+    <div class="box thm">
+      <div class="label">性質</div>
+      <p>$\cosh^2x-\sinh^2x=1$、$\cosh x+\sinh x=e^x$、$(\sinh x)'=\cosh x$、$(\cosh x)'=\sinh x$。$\cosh x\ge1$、$\cosh$ は偶関数、$\sinh$ は奇関数で単調増加。</p>
+      <p>$\sinh$ の逆関数 $\operatorname{arsinh}x$(エリア・ハイパボリック・サイン)は
+      $$\operatorname{arsinh}x=\log\bigl(x+\sqrt{x^2+1}\bigr),\qquad\frac{d}{dx}\operatorname{arsinh}x=\frac1{\sqrt{1+x^2}}.$$
+      (理由:$x=\sinh y=\frac{e^y-e^{-y}}2$ を $e^y$ の2次方程式 $e^{2y}-2xe^y-1=0$ と見て解くと、$e^y\gt0$ より $e^y=x+\sqrt{x^2+1}$。)</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:円の関数と、双曲線の関数</div>
+      <p>$(\cos\theta,\sin\theta)$ は円 $x^2+y^2=1$ の上の点で、$\cos^2+\sin^2=1$。$(\cosh t,\sinh t)$ は双曲線 $x^2-y^2=1$ の上の点で、$\cosh^2-\sinh^2=1$。符号が1つ違うだけで、そっくりな関係です。円では中心角 $\theta$ の扇形の面積が $\frac\theta2$、双曲線でも、原点からの「扇形」の面積が $\frac t2$ になります(第7回 9)。$\cosh x$ のグラフは、ひもの両端を持って垂らしたときの形(懸垂線)としても現れます。</p>
+    </div>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-arc" data-xref>第7回 1.2 逆三角関数と双曲線関数</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. √(x²+px+q) を含む積分</a></p>
+
+    <!-- ===================== ad: 複素数と多項式 ===================== -->
+    <h2 id="poly">ad. 複素数と多項式:代数学の基本定理と割り算</h2>
+
+    <h3>複素数と共役</h3>
+    <div class="box def">
+      <div class="label">定義</div>
+      <p><b>複素数</b>は $z=p+qi$($p,q$ は実数、$i^2=-1$)の形の数。$p$ を実部、$q$ を虚部という。$z$ の<b>共役</b>(きょうやく)は $\bar z=p-qi$。</p>
+    </div>
+    <div class="box thm">
+      <div class="label">共役の性質</div>
+      <p>$\overline{z+w}=\bar z+\bar w$、$\overline{zw}=\bar z\,\bar w$、$z$ が実数 ⟺ $\bar z=z$。$z\bar z=p^2+q^2\ge0$。</p>
+      <p>したがって、<b>係数が実数の多項式</b> $f$ について $\overline{f(z)}=f(\bar z)$(各項の共役をとっても、実数の係数は変わらない)。とくに $f(\xi)=0$ なら $f(\bar\xi)=\bar0=0$:<b>虚数解は、共役と対になって現れる</b>。</p>
+    </div>
+
+    <h3>代数学の基本定理</h3>
+    <div class="box thm">
+      <div class="label">定理(代数学の基本定理)</div>
+      <p>複素数係数の $n$ 次多項式 $f(x)$($n\ge1$)について、方程式 $f(x)=0$ は複素数の範囲で、重複度をこめてちょうど $n$ 個の解 $\xi_1,\dots,\xi_n$ をもつ。すなわち
+      $$f(x)=c\,(x-\xi_1)(x-\xi_2)\cdots(x-\xi_n)\qquad(c\ \text{は最高次の係数}).$$</p>
+    </div>
+    <p>証明は難しい(複素関数論などを使う)ので、結果を使います。</p>
+    <div class="box thm">
+      <div class="label">系(実数係数の多項式の分解)</div>
+      <p>実数係数の多項式は、実数の範囲で、<b>1次式</b> $x-\alpha$ と、<b>判別式が負の2次式</b> $x^2+px+q$($p^2-4q\lt0$)のべきの積に分解できる。</p>
+      <p>理由:虚数解 $\xi=p'+q'i$($q'\ne0$)は共役 $\bar\xi$ と対になり、$(x-\xi)(x-\bar\xi)=x^2-2p'x+(p'^2+q'^2)$ は実数係数で、判別式は $4p'^2-4(p'^2+q'^2)=-4q'^2\lt0$。</p>
+    </div>
+    <p>例:$x^4-1=(x-1)(x+1)(x^2+1)$(解は $\pm1,\pm i$)。$x^3-1=(x-1)(x^2+x+1)$(判別式 $1-4\lt0$)。</p>
+
+    <h3>多項式の割り算</h3>
+    <div class="box thm">
+      <div class="label">割り算の定理</div>
+      <p>多項式 $g(x)$ と、$0$ でない多項式 $f(x)$ に対して、
+      $$g(x)=f(x)\,q(x)+r(x),\qquad\deg r\lt\deg f$$
+      をみたす多項式 $q$(商)と $r$(余り)が、ただ1組存在する。</p>
+    </div>
+    <p>例:$x^3+1$ を $x^2+1$ で割ると、$x^3+1=(x^2+1)x+(-x+1)$。だから $\dfrac{x^3+1}{x^2+1}=x+\dfrac{-x+1}{x^2+1}$:「多項式 + (分子の次数が分母より低い分数)」。有理関数の積分は、まずこの形にします(第7回 3)。</p>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>$\frac{17}5=3+\frac25$ のように、仮分数は「整数 + 真分数」に直せます。多項式の割り算は、その多項式版です。「分子の次数 $\lt$ 分母の次数」の分数が、真分数にあたります。</p>
+    </div>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-fta" data-xref>第7回 1.3 複素数と代数学の基本定理</a><a href="weeks/week-07.html#w-div" data-xref>第7回 1.4 多項式の割り算</a><a href="weeks/week-07.html#s3" data-xref>第7回 3. 部分分数分解</a></p>
 
     <p style="margin-top:48px;color:var(--muted);font-size:.9rem">このページは、新しい回で春学期の内容が必要になるたびに、トピックを追加していきます。</p>
     <!--END-->
