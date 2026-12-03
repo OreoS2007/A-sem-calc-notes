@@ -22,6 +22,12 @@
   </style>
   <style>
     .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
     .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
     .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
     .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -127,33 +133,32 @@
     <span class="cap">C. Ⅲ族の系統分析(参考実験 C6、表 11・1)</span>
     <p>テキストの脚注 *2「前もって表 11・1 をもとに実験手順のフローチャートを作成せよ」に当たる図。</p>
     
-    <div class="tree">
-      <div class="node"><b>Ⅲ族用の検液</b>:水 1 mL + 0.1 M Al³⁺・Cr³⁺・Ni²⁺・Fe³⁺ 各 2 滴 + 6 M HCl 2 滴<span class="sub">未知試料なら、Ⅱ族を分けたあとの濾液に 6 M HCl 1 滴(脚注 *3)</span></div>
-      <div class="arrow">↓ 5 % チオアセトアミド(CH₃CSNH₂)3 滴、3 分加熱</div>
-      <div class="node">ニュートラルレッド 1 滴 → 6 M NH₃ を 1 滴ずつ、よく振って<b>液が黄色</b>(弱塩基性)になるまで<span class="sub">黒い沈殿で色が見にくいときは、アンモニア臭がするまで 6 M NH₃ を数滴(脚注 *4)</span></div>
-      <div class="arrow">↓ 5 % チオアセトアミド 2 滴、5 分加熱 → 濾過、沈殿を水 1 mL で洗う(濡れているうちに次へ:空気で酸化されるので)</div>
-      <div class="split wide">
-        <div class="br">
-          <span class="tag p">沈殿</span> Al(OH)₃ <span class="sw" style="background:#f2f2f2"></span>、Cr(OH)₃ <span class="sw" style="background:#6f8a6a"></span>、FeS <span class="sw" style="background:#1d2a3a"></span>、NiS <span class="sw" style="background:#1d2a3a"></span>
-          <div class="arrow">↓ 1 M NaClO 5 滴 + 6 M HCl 5 滴、湯浴 2〜3 分で溶かす</div>
-          <div class="node">加圧バルブで押し出す、水 1 mL で洗った液と合わせる → 蒸発管で 1〜2 滴まで濃縮 → 冷えたら水 1 mL</div>
-          <div class="arrow">↓ チモールフタレイン 1 滴 → 沈殿ができるか<b>青色</b>になるまで 6 M NaOH、さらに 5 滴</div>
-          <div class="arrow">↓ 3 % H₂O₂ 3 滴、2〜3 分加熱 → 濾過(洗液:6 M NaOH 1 滴を含む水 1 mL)</div>
-          <div class="split">
-            <div class="br"><span class="tag p">沈殿</span> Fe(OH)₃ <span class="sw" style="background:#8b3a1a"></span>、Ni(OH)₂ <span class="sw" style="background:#4f8f4a"></span>
-              <div class="arrow">↓ 6 M HCl 数滴で溶かす、水 1 mL × 2 で洗い合わせ、二分</div>
-              <div class="node"><b>Fe³⁺</b>:NH₄SCN → 血赤色 <span class="sw" style="background:#c0262d"></span>/K₄[Fe(CN)₆] → 濃青色沈殿 <span class="sw" style="background:#1f3c9a"></span>(C2)</div>
-              <div class="node" style="margin-top:6px"><b>Ni²⁺</b>:(Fe³⁺ があればロシェル塩 1 滴)→ 1 M (NH₄)₂CO₃ を泡が出なくなるまで → 6 M NH₃ 2 滴 → 1 % ジメチルグリオキシム 2 滴 → <span class="ok">赤色沈殿</span> <span class="sw" style="background:#c0262d"></span></div>
-            </div>
-            <div class="br"><span class="tag f">濾液</span> [Al(OH)₄]⁻(無色)、CrO₄²⁻(黄色 <span class="sw" style="background:#e8c21a"></span>)
-              <div class="arrow">↓ 青色が消えるまで 6 M CH₃COOH、さらに 5 滴(無色なら Cr³⁺ はない)→ 二分</div>
-              <div class="node"><b>Al³⁺</b>:アルミノン → <span class="ok">赤色沈殿</span> <span class="sw" style="background:#c0262d"></span>(C5)</div>
-              <div class="node" style="margin-top:6px"><b>Cr³⁺</b>:Pb(CH₃COO)₂ → <span class="ok">黄色沈殿 PbCrO₄</span> <span class="sw" style="background:#e8c21a"></span>(C4)</div>
-            </div>
-          </div>
-        </div>
-        <div class="br"><span class="tag f">濾液</span> Ⅳ族以下<span class="sub">今回は捨てる(脚注 *5)。未知試料なら、洗液と合わせてⅣ族以下の分析へ</span></div>
-      </div>
+    <figure class="fig qtree"><svg viewBox="0 0 400 345" width="560" role="img" aria-label="Ⅲ族の系統分析の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M200 56V90"/><path class="qe" d="M150 90H350"/><path class="qe" d="M150 90V101"/><path class="qa" d="M146 95L150 101L154 95"/><path class="qe" d="M350 90V101"/><path class="qa" d="M346 95L350 101L354 95"/><text class="ql" x="206" y="69">① 弱塩基性にして</text><text class="ql" x="206" y="83">　チオアセトアミド</text><path class="qe" d="M150 148V182"/><path class="qe" d="M100 182H300"/><path class="qe" d="M100 182V193"/><path class="qa" d="M96 187L100 193L104 187"/><path class="qe" d="M300 182V193"/><path class="qa" d="M296 187L300 193L304 187"/><text class="ql" x="156" y="161">② NaClO + HCl で溶かす</text><text class="ql" x="156" y="175">③ NaOH + H₂O₂</text><path class="qe" d="M100 223V260"/><path class="qe" d="M50 260H150"/><path class="qe" d="M50 260V271"/><path class="qa" d="M46 265L50 271L54 265"/><path class="qe" d="M150 260V271"/><path class="qa" d="M146 265L150 271L154 265"/><text class="ql" x="106" y="253">④ HCl・二分</text><path class="qe" d="M300 240V260"/><path class="qe" d="M250 260H350"/><path class="qe" d="M250 260V271"/><path class="qa" d="M246 265L250 271L254 265"/><path class="qe" d="M350 260V271"/><path class="qa" d="M346 265L350 271L354 265"/><text class="ql" x="306" y="253">⑤ 酢酸・二分</text><g data-w="392"><rect class="qb root" x="4" y="10" width="392" height="46" rx="7"/><text class="qn" x="12" y="30">Ⅲ族用の検液:水 1 mL + Al³⁺・Cr³⁺・Ni²⁺・Fe³⁺ 各 2 滴</text><text class="qn" x="12" y="47">+ 6 M HCl 2 滴</text></g><g data-w="192"><rect class="qb" x="54" y="102" width="192" height="46" rx="7"/><rect x="62" y="111" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="75" y="122">沈殿</text><text class="qn" x="92" y="122">Al(OH)₃ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan>  Cr(OH)₃ <tspan style="fill:#6f8a6a;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="62" y="139">FeS <tspan style="fill:#1d2a3a;stroke:#888;stroke-width:.6">■</tspan>  NiS <tspan style="fill:#1d2a3a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="304" y="102" width="92" height="46" rx="7"/><rect x="312" y="111" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="325" y="122">濾液</text><text class="qn" x="342" y="122">Ⅳ族以下</text><text class="qm" x="312" y="139">今回は捨てる</text></g><g data-w="192"><rect class="qb" x="4" y="194" width="192" height="29" rx="7"/><rect x="12" y="203" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="214">沈殿</text><text class="qn" x="42" y="214">Fe(OH)₃ <tspan style="fill:#8b3a1a;stroke:#888;stroke-width:.6">■</tspan>  Ni(OH)₂ <tspan style="fill:#4f8f4a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="192"><rect class="qb" x="204" y="194" width="192" height="46" rx="7"/><rect x="212" y="203" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="225" y="214">濾液</text><text class="qn" x="242" y="214">[Al(OH)₄]⁻(無色)</text><text class="qn" x="212" y="231">CrO₄²⁻(黄色)<tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="4" y="272" width="92" height="63" rx="7"/><text class="qn" x="12" y="292">Fe³⁺</text><text class="qn" x="12" y="309">⑥ NH₄SCN</text><text class="qr" x="12" y="326">血赤色 <tspan style="fill:#c0262d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="104" y="272" width="92" height="63" rx="7"/><text class="qn" x="112" y="292">Ni²⁺</text><text class="qn" x="112" y="309">⑦ DMG</text><text class="qr" x="112" y="326">赤色沈殿 <tspan style="fill:#c0262d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="204" y="272" width="92" height="63" rx="7"/><text class="qn" x="212" y="292">Al³⁺</text><text class="qn" x="212" y="309">⑧ アルミノン</text><text class="qr" x="212" y="326">赤色沈殿 <tspan style="fill:#c0262d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="304" y="272" width="92" height="63" rx="7"/><text class="qn" x="312" y="292">Cr³⁺</text><text class="qn" x="312" y="309">⑨ Pb²⁺</text><text class="qr" x="312" y="326">黄色沈殿 <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g></svg></figure>
+    <div class="tsteps"><p>未知試料なら、検液はⅡ族を分けたあとの濾液に 6 M HCl 1 滴(脚注 *3)。Ⅳ族以下の濾液は、洗液と合わせてⅣ族の分析へ(脚注 *5)。</p>
+      <ul>
+        <li><b>①</b> 5 % チオアセトアミド 3 滴、3 分加熱 → ニュートラルレッド 1 滴 → 6 M NH₃ を 1 滴ずつ、よく振って<b>液が黄色</b>(弱塩基性)になるまで(黒い沈殿で見にくいときは、アンモニア臭がするまで数滴:脚注 *4)→ 5 % チオアセトアミド 2 滴、5 分加熱 → 濾過、沈殿を水 1 mL で洗う(空気で酸化されるので、濡れているうちに次へ)</li>
+        <li><b>②</b> 1 M NaClO 5 滴 + 6 M HCl 5 滴、湯浴 2〜3 分で溶かす → 加圧バルブで押し出し、水 1 mL で洗った液と合わせる → 蒸発管で 1〜2 滴まで濃縮 → 冷えたら水 1 mL</li>
+        <li><b>③</b> チモールフタレイン 1 滴 → 沈殿ができるか<b>青色</b>になるまで 6 M NaOH、さらに 5 滴 → 3 % H₂O₂ 3 滴、2〜3 分加熱 → 濾過(洗液:6 M NaOH 1 滴を含む水 1 mL)</li>
+        <li><b>④</b> 沈殿を 6 M HCl 数滴で溶かし、水 1 mL × 2 で洗い合わせて二分</li>
+        <li><b>⑤</b> 青色が消えるまで 6 M CH₃COOH、さらに 5 滴(無色なら Cr³⁺ はない)→ 二分</li>
+        <li><b>⑥</b> Fe³⁺:NH₄SCN → 血赤色 / K₄[Fe(CN)₆] → 濃青色沈殿(C2)</li>
+        <li><b>⑦</b> Ni²⁺:(Fe³⁺ があればロシェル塩 1 滴)→ 1 M (NH₄)₂CO₃ を泡が出なくなるまで → 6 M NH₃ 2 滴 → 1 % ジメチルグリオキシム(DMG)2 滴(C3)</li>
+        <li><b>⑧</b> Al³⁺:アルミノン → 赤色沈殿(C5)</li>
+        <li><b>⑨</b> Cr³⁺:Pb(CH₃COO)₂ → 黄色沈殿 PbCrO₄(C4)</li>
+      </ul>
     </div>
 
     <span class="cap">参考実験 C7:Ni²⁺ の検出限界と妨害</span>
@@ -176,27 +181,28 @@
     <span class="cap">D. Ⅳ族の系統分析(必須実験 D3、表 11・2)</span>
     <p>脚注 *8 のフローチャート。Ba²⁺ だけの検液では Ba²⁺ だけが、Ca²⁺ だけの検液では Ca²⁺ だけが検出されることを確かめる。</p>
     
-    <div class="tree">
-      <div class="node"><b>Ⅳ族用の検液</b>:水 1 mL + 0.1 M Ba²⁺(または Ca²⁺)5 滴 + 飽和 NH₄Cl 1 滴(2 本つくる)<span class="sub">未知試料なら、Ⅲ族の濾液を蒸発管でニュートラルレッドが黄→赤に変わり液が澄むまで煮沸し、約 2 mL に(脚注 *9)</span></div>
-      <div class="arrow">↓ 6 M NH₃ 3 滴 + 1 M (NH₄)₂CO₃ 5 滴、湯浴に保つ → 沈殿が沈んだら上澄みに (NH₄)₂CO₃ 1 滴、沈殿ができなくなるまで繰り返す</div>
-      <div class="arrow">↓ 濾過、沈殿を「(NH₄)₂CO₃ 1 滴を加えた水 1 mL」で洗う</div>
-      <div class="split wide">
-        <div class="br"><span class="tag p">沈殿</span> BaCO₃ <span class="sw" style="background:#f2f2f2"></span>、CaCO₃ <span class="sw" style="background:#f2f2f2"></span>
-          <div class="arrow">↓ 6 M CH₃COOH 5 滴で溶かす、水 1 mL で洗い合わせる</div>
-          <div class="arrow">↓ 1 M CH₃COONH₄ 2 滴 + 0.5 M K₂CrO₄ 2 滴、振って沈殿があれば濾別(沈殿は水 0.5 mL で洗い、洗液は濾液へ)</div>
-          <div class="split">
-            <div class="br"><span class="tag p">沈殿</span> BaCrO₄ <span class="sw" style="background:#e8c21a"></span><span class="sub">非常に細かく脱脂綿を通りやすい。濁ったら脱脂綿を増やして濾し直す(脚注 *11)</span>
-              <div class="arrow">↓ 6 M HNO₃ 5 滴で溶かす(橙色)→ 3 % H₂O₂ 3 滴、湯浴で加熱 → 淡青色</div>
-              <div class="node">3 M H₂SO₄ 1 滴 → <span class="ok">白色沈殿 BaSO₄ = Ba²⁺</span></div>
-            </div>
-            <div class="br"><span class="tag f">濾液</span> Ca²⁺
-              <div class="arrow">↓ 蒸発管で約 1 mL に濃縮 → 6 M NH₃ 1 滴 + 0.05 M (NH₄)₂C₂O₄ 5 滴、静置</div>
-              <div class="node"><span class="ok">白色沈殿 CaC₂O₄ = Ca²⁺</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="br"><span class="tag f">濾液</span> Ⅴ族以下<span class="sub">今回は捨てる(脚注 *10)</span></div>
-      </div>
+    <figure class="fig qtree"><svg viewBox="0 0 360 348" width="504" role="img" aria-label="Ⅳ族の系統分析の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M180 56V76"/><path class="qe" d="M120 76H300"/><path class="qe" d="M120 76V87"/><path class="qa" d="M116 81L120 87L124 81"/><path class="qe" d="M300 76V87"/><path class="qa" d="M296 81L300 87L304 81"/><text class="ql" x="186" y="69">① NH₃ + (NH₄)₂CO₃</text><path class="qe" d="M120 117V168"/><path class="qe" d="M60 168H180"/><path class="qe" d="M60 168V179"/><path class="qa" d="M56 173L60 179L64 173"/><path class="qe" d="M180 168V179"/><path class="qa" d="M176 173L180 179L184 173"/><text class="ql" x="126" y="147">② 酢酸で溶かす</text><text class="ql" x="126" y="161">　→ K₂CrO₄</text><path class="qe" d="M60 209V263"/><path class="qe" d="M60 263V274"/><path class="qa" d="M56 268L60 274L64 268"/><text class="ql" x="66" y="256">③ HNO₃ → H₂O₂</text><g data-w="352"><rect class="qb root" x="4" y="10" width="352" height="46" rx="7"/><text class="qn" x="12" y="30">Ⅳ族用の検液:水 1 mL + Ba²⁺(または Ca²⁺)5 滴</text><text class="qn" x="12" y="47">+ 飽和 NH₄Cl 1 滴(2 本つくる)</text></g><g data-w="232"><rect class="qb" x="4" y="88" width="232" height="29" rx="7"/><rect x="12" y="97" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="108">沈殿</text><text class="qn" x="42" y="108">BaCO₃ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan>  CaCO₃ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="112"><rect class="qb" x="244" y="88" width="112" height="46" rx="7"/><rect x="252" y="97" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="265" y="108">濾液</text><text class="qn" x="282" y="108">Ⅴ族以下</text><text class="qm" x="252" y="125">今回は捨てる</text></g><g data-w="112"><rect class="qb" x="4" y="180" width="112" height="29" rx="7"/><rect x="12" y="189" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="200">沈殿</text><text class="qn" x="42" y="200">BaCrO₄ <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="112"><rect class="qb" x="124" y="180" width="112" height="63" rx="7"/><rect x="132" y="189" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="145" y="200">濾液</text><text class="qn" x="162" y="200">Ca²⁺</text><text class="qn" x="132" y="217">⑤ (NH₄)₂C₂O₄</text><text class="qr" x="132" y="234">白色 CaC₂O₄ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="112"><rect class="qb" x="4" y="275" width="112" height="63" rx="7"/><text class="qn" x="12" y="295">Ba²⁺</text><text class="qn" x="12" y="312">④ H₂SO₄</text><text class="qr" x="12" y="329">白色 BaSO₄ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g></svg></figure>
+    <div class="tsteps"><p>未知試料なら、検液はⅢ族の濾液を蒸発管で、ニュートラルレッドが黄 → 赤に変わり液が澄むまで煮沸し、約 2 mL にしたもの(脚注 *9)。</p>
+      <ul>
+        <li><b>①</b> 6 M NH₃ 3 滴 + 1 M (NH₄)₂CO₃ 5 滴、湯浴に保つ → 沈殿が沈んだら上澄みに (NH₄)₂CO₃ 1 滴、沈殿ができなくなるまで繰り返す → 濾過、沈殿を「(NH₄)₂CO₃ 1 滴を加えた水 1 mL」で洗う</li>
+        <li><b>②</b> 6 M CH₃COOH 5 滴で溶かし、水 1 mL で洗い合わせる → 1 M CH₃COONH₄ 2 滴 + 0.5 M K₂CrO₄ 2 滴、沈殿があれば濾別(沈殿は水 0.5 mL で洗い、洗液は濾液へ)。BaCrO₄ は非常に細かく脱脂綿を通りやすい:濁ったら脱脂綿を増やして濾し直す(脚注 *11)</li>
+        <li><b>③</b> 6 M HNO₃ 5 滴で溶かす(橙色)→ 3 % H₂O₂ 3 滴、湯浴で加熱 → 淡青色</li>
+        <li><b>④</b> 3 M H₂SO₄ 1 滴 → 白色沈殿 BaSO₄ = Ba²⁺</li>
+        <li><b>⑤</b> 蒸発管で約 1 mL に濃縮 → 6 M NH₃ 1 滴 + 0.05 M (NH₄)₂C₂O₄ 5 滴、静置 → 白色沈殿 CaC₂O₄ = Ca²⁺</li>
+      </ul>
     </div>
 
     <span class="cap">E. Ⅴ族(参考実験 E1〜E4)</span>

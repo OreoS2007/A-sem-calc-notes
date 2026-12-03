@@ -22,6 +22,12 @@
   </style>
   <style>
     .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
     .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
     .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
     .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -151,35 +157,30 @@
 
     <span class="cap">B5 Ⅱ族の系統分析(表 10・4、脚注 *13 のフローチャート)</span>
     
-    <div class="tree">
-      <div class="node"><b>Ⅱ族用の検液</b>:水 1 mL + 0.1 M Cd²⁺・Cu²⁺・Hg²⁺ 各 5 滴 + 6 M HCl 2 滴<span class="sub">HCl はこれより多く入れない(予習問題 10・4)</span></div>
-      <div class="arrow">↓ 5 % チオアセトアミド 5 滴、穏やかに沸騰している湯浴で 10 分加熱</div>
-      <div class="arrow">↓ 濾別、水 1 mL で洗う → さらに水 1 mL で 3 回洗う(洗液は捨てる)</div>
-      <div class="split wide">
-        <div class="br"><span class="tag p">沈殿</span> CdS <span class="sw" style="background:#e8c21a"></span>、CuS <span class="sw" style="background:#1d1d1d"></span>、HgS <span class="sw" style="background:#1d1d1d"></span>
-          <div class="arrow">↓ 6 M HCl 10 滴を 1 滴ずつ → 1 分放置 → 1 M HCl 5 滴 → 0.1 M HCl 10 滴、加圧バルブで濾過</div>
-          <div class="split">
-            <div class="br"><span class="tag p">残渣</span> CuS、HgS
-              <div class="arrow">↓ 水 1 mL で 4 回洗う → 濾過管を蒸発管に入れ、6 M HNO₃ 10 滴、湯浴 3 分 → さらに 5 滴、3 分(CuS だけ溶ける)</div>
-              <div class="split">
-                <div class="br"><span class="tag p">残渣</span> HgS
-                  <div class="arrow">↓ 1 M NaClO 3 滴 + 6 M HCl 3〜5 滴で溶かし、水 1 mL で流す → ほぼ蒸発乾固 → 水 1 mL</div>
-                  <div class="node"><b>Hg²⁺</b>:ネスラー反応(B3)→ <span class="ok">褐色沈殿</span> <span class="sw" style="background:#7a4a1e"></span></div>
-                </div>
-                <div class="br"><span class="tag f">濾液</span> Cu²⁺
-                  <div class="arrow">↓ ほぼ蒸発乾固 → 水 1 mL</div>
-                  <div class="node"><b>Cu²⁺</b>:K₄[Fe(CN)₆](B1)→ <span class="ok">赤褐色沈殿</span> <span class="sw" style="background:#8b3a1a"></span></div>
-                </div>
-              </div>
-            </div>
-            <div class="br"><span class="tag f">濾液</span> Cd²⁺
-              <div class="arrow">↓ 6 M NH₃ 15〜16 滴で中和 → 5 % チオアセトアミド 3 滴、5 分加熱</div>
-              <div class="node"><b>Cd²⁺</b>:<span class="ok">黄色沈殿 CdS</span> <span class="sw" style="background:#e8c21a"></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="br"><span class="tag f">濾液</span> Ⅲ族以下<span class="sub">今回は捨てる(脚注 *15)</span></div>
-      </div>
+    <figure class="fig qtree"><svg viewBox="0 0 360 446" width="504" role="img" aria-label="Ⅱ族の系統分析の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M180 73V93"/><path class="qe" d="M90 93H270"/><path class="qe" d="M90 93V104"/><path class="qa" d="M86 98L90 104L94 98"/><path class="qe" d="M270 93V104"/><path class="qa" d="M266 98L270 104L274 98"/><text class="ql" x="186" y="86">① チオアセトアミド、10 分加熱</text><path class="qe" d="M90 151V171"/><path class="qe" d="M90 171H270"/><path class="qe" d="M90 171V182"/><path class="qa" d="M86 176L90 182L94 176"/><path class="qe" d="M270 171V182"/><path class="qa" d="M266 176L270 182L274 176"/><text class="ql" x="96" y="164">② 6 M HCl</text><path class="qe" d="M90 212V266"/><path class="qe" d="M90 266H270"/><path class="qe dim" d="M90 266V277"/><path class="qa dim" d="M86 271L90 277L94 271"/><path class="qe" d="M270 266V277"/><path class="qa" d="M266 271L270 277L274 271"/><text class="ql" x="96" y="259">③ 熱い 6 M HNO₃</text><path class="qe dim" d="M90 307V361"/><path class="qe dim" d="M90 361V372"/><path class="qa dim" d="M86 366L90 372L94 366"/><text class="ql dim" x="96" y="354">④ NaClO + HCl</text><g data-w="352"><rect class="qb root" x="4" y="10" width="352" height="63" rx="7"/><text class="qn" x="12" y="30">Ⅱ族用の検液:水 1 mL</text><text class="qn" x="12" y="47">+ Cd²⁺・Cu²⁺・Hg²⁺ 各 5 滴 + 6 M HCl 2 滴</text><text class="qm" x="12" y="64">HCl は 2 滴まで(予習問題 10・4)</text></g><g data-w="172"><rect class="qb" x="4" y="105" width="172" height="46" rx="7"/><rect x="12" y="114" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="125">沈殿</text><text class="qn" x="42" y="125">CdS <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="12" y="142">CuS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan>  HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="172"><rect class="qb" x="184" y="105" width="172" height="46" rx="7"/><rect x="192" y="114" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="205" y="125">濾液</text><text class="qn" x="222" y="125">Ⅲ族以下</text><text class="qm" x="192" y="142">今回は捨てる(脚注 *15)</text></g><g data-w="172"><rect class="qb" x="4" y="183" width="172" height="29" rx="7"/><rect x="12" y="192" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="203">沈殿</text><text class="qn" x="42" y="203">CuS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan>  HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="172"><rect class="qb" x="184" y="183" width="172" height="63" rx="7"/><rect x="192" y="192" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="205" y="203">濾液</text><text class="qn" x="222" y="203">Cd²⁺</text><text class="qn" x="192" y="220">⑤ NH₃ で中和 → 加熱</text><text class="qr" x="192" y="237">黄色沈殿 CdS <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g><g class="dim" data-w="172"><rect class="qb dash" x="4" y="278" width="172" height="29" rx="7"/><rect x="12" y="287" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="298">沈殿</text><text class="qn" x="42" y="298">HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="172"><rect class="qb" x="184" y="278" width="172" height="63" rx="7"/><rect x="192" y="287" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="205" y="298">濾液</text><text class="qn" x="222" y="298">Cu²⁺</text><text class="qn" x="192" y="315">⑥ K₄[Fe(CN)₆]</text><text class="qr" x="192" y="332">赤褐色沈殿 <tspan style="fill:#8b3a1a;stroke:#888;stroke-width:.6">■</tspan></text></g><g class="dim" data-w="172"><rect class="qb dash" x="4" y="373" width="172" height="63" rx="7"/><text class="qn" x="12" y="393">Hg²⁺</text><text class="qn" x="12" y="410">⑦ ネスラー反応</text><text class="qr" x="12" y="427">褐色沈殿 <tspan style="fill:#7a4a1e;stroke:#888;stroke-width:.6">■</tspan></text></g></svg></figure>
+    <div class="tsteps"><p>点線の枝(Hg)は、今回の授業では安全のため水銀を使わないので行わない。</p>
+      <ul>
+        <li><b>①</b> 5 % チオアセトアミド 5 滴、穏やかに沸騰している湯浴で 10 分 → 濾別、水 1 mL で洗い、さらに水 1 mL で 3 回洗う(洗液は捨てる)</li>
+        <li><b>②</b> 6 M HCl 10 滴を 1 滴ずつ → 1 分放置 → 1 M HCl 5 滴 → 0.1 M HCl 10 滴、加圧バルブで濾過(CdS だけが溶ける)</li>
+        <li><b>③</b> 残渣を水 1 mL で 4 回洗う(Cl⁻ を除く)→ 濾過管を蒸発管に入れ、6 M HNO₃ 10 滴、湯浴 3 分 → さらに 5 滴、3 分(CuS だけが溶ける)</li>
+        <li><b>④</b> 1 M NaClO 3 滴 + 6 M HCl 3〜5 滴で溶かし、水 1 mL で流す → ほぼ蒸発乾固 → 水 1 mL</li>
+        <li><b>⑤</b> 6 M NH₃ 15〜16 滴で中和 → 5 % チオアセトアミド 3 滴、5 分加熱</li>
+        <li><b>⑥</b> ほぼ蒸発乾固 → 水 1 mL → K₄[Fe(CN)₆](B1 と同じ)</li>
+        <li><b>⑦</b> ネスラー反応(B3 と同じ)</li>
+      </ul>
     </div>
 
     <span class="cap">参考実験 B6</span>
