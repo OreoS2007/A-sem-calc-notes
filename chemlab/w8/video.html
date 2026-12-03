@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第八週 手順の解説動画 | 基礎化学実験 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .player { max-width: 960px; margin: 0 auto; }
+    #out { width: 100%; height: auto; display: block; border-radius: 10px; background: #dfe6ee; }
+    .ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+    .ctrl button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .ctrl button:hover { border-color: var(--accent); }
+    #bar { flex: 1 1 200px; accent-color: var(--accent); }
+    #time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; min-width: 90px; }
+    .chap { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 16px; }
+    .chap button { font-size: .82rem; padding: 3px 9px; }
+    .chap button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">基礎化学実験</a><a href="index.html">第八週</a><a href="prep.html">予習ノート</a><a href="explanation.html">課題の解説</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第八週(第十一回)手順の解説動画:無機陽イオンの定性分析 II</h1>
+    <div class="meta">基礎化学実験 実験11(テキスト p.133〜138 の手順)を、3D のアニメーションで順に見せます。器具の形・液の色・量は目安です(実際の操作は、テキストと指導教員の指示に従うこと)。</div>
+
+    <div class="player">
+      <canvas id="out" width="1280" height="720"></canvas>
+      <div class="ctrl">
+        <button id="play">▶ 再生</button>
+        <button id="prev">⏮ 前の場面</button>
+        <button id="next">次の場面 ⏭</button>
+        <input id="bar" type="range" min="0" max="1000" value="0">
+        <span id="time">0:00 / 0:00</span>
+        <button id="rec" title="この動画を webm 形式で保存します(再生しながら記録するので、全体の長さだけ時間がかかります)">⏺ 動画ファイルとして保存</button>
+      </div>
+      <div class="chap" id="chap"></div>
+    </div>
+
+    <nav class="pager">
+      <a href="index.html">← 第八週(第十一回)</a>
+      <a href="prep.html">予習ノート</a>
+      <a href="explanation.html">課題の解説 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+const W = 1280, H = 720;
+const out = document.getElementById('out');
+const ctx = out.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe7edf3);
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 100);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c3cf, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(4, 9, 6); scene.add(sun);
+const back = new THREE.DirectionalLight(0xffffff, 0.35); back.position.set(-6, 4, -5); scene.add(back);
+// 実験台
+const bench = new THREE.Mesh(new THREE.BoxGeometry(30, 0.4, 14), new THREE.MeshLambertMaterial({ color: 0x3f4a56 }));
+bench.position.y = -0.2; scene.add(bench);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshLambertMaterial({ color: 0xdfe6ee }));
+wall.position.set(0, 8, -6); scene.add(wall);
+
+// ---------- 補助
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+const seg = (t, a, b) => ease((t - a) / (b - a));
+function kf(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
+      const u = ease((t - t0) / (t1 - t0));
+      return Array.isArray(v0) ? v0.map((x, j) => x + (v1[j] - x) * u) : v0 + (v1 - v0) * u;
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+const C = {
+  alum: new THREE.Color(0xd9b34a), water: new THREE.Color(0xbfe3f5), clear: new THREE.Color(0xf3f0e2),
+  red: new THREE.Color(0xd8361c), purple: new THREE.Color(0x6a2c9c), pale: new THREE.Color(0xf0e08a),
+  onsen: new THREE.Color(0xc9c58a), edta: new THREE.Color(0xd6ecf6)
+};
+const mix = (a, b, u) => new THREE.Color().lerpColors(a, b, Math.max(0, Math.min(1, u)));
+const glassMat = () => new THREE.MeshPhongMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, shininess: 120, specular: 0xffffff, side: THREE.DoubleSide, depthWrite: false });
+const liqMat = (c) => new THREE.MeshPhongMaterial({ color: c, transparent: true, opacity: 0.82, shininess: 60 });
+
+// 文字のスプライト
+function label(text, o = {}) {
+  const fs = o.fs || 56, pad = 18;
+  const cv = document.createElement('canvas'); const g = cv.getContext('2d');
+  g.font = `bold ${fs}px "Yu Gothic","Hiragino Sans","Meiryo",sans-serif`;
+  const w = Math.ceil(g.measureText(text).width) + pad * 2, h = fs + pad * 1.4;
+  cv.width = w; cv.height = h;
+  g.font = `bold ${fs}px "Yu Gothic","Hiragino Sans","Meiryo",sans-serif`;
+  g.fillStyle = o.bg || 'rgba(255,255,255,0.92)';
+  const r = 18; g.beginPath(); g.moveTo(r, 0); g.arcTo(w, 0, w, h, r); g.arcTo(w, h, 0, h, r); g.arcTo(0, h, 0, 0, r); g.arcTo(0, 0, w, 0, r); g.fill();
+  g.fillStyle = o.color || '#1d2a3a'; g.textBaseline = 'middle'; g.fillText(text, pad, h / 2 + 2);
+  const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  const s = o.size || 0.36; sp.scale.set(s * w / h, s, 1); sp.renderOrder = 10;
+  return sp;
+}
+
+const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
+// 回転体の容器(ガラス + 液)
+function vessel(profile, o = {}) {
+  const g = new THREE.Group();
+  const pts = profile.map(([r, y]) => new THREE.Vector2(r, y));
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), glassMat()); glass.renderOrder = 2; g.add(glass);
+  const inner = profile.map(([r, y]) => [r * 0.9, y]);
+  const liq = new THREE.Mesh(new THREE.BufferGeometry(), liqMat(C.water)); liq.renderOrder = 1; g.add(liq);
+  let key = '';
+  g.setLevel = (lv, color, op = 0.82) => {
+    const k = lv.toFixed(3);
+    if (k !== key) {
+      key = k; liq.geometry.dispose();
+      const p = [new THREE.Vector2(0, inner[0][1] + 0.005)];
+      for (let i = 0; i < inner.length; i++) {
+        const [r, y] = inner[i];
+        if (y < lv) p.push(new THREE.Vector2(r, Math.max(y, inner[0][1] + 0.005)));
+        else { const [r0, y0] = inner[i - 1] || inner[0]; const u = (lv - y0) / (y - y0 || 1); p.push(new THREE.Vector2(r0 + (r - r0) * u, lv)); break; }
+      }
+      p.push(new THREE.Vector2(0, lv));
+      liq.geometry = lv > inner[0][1] + 0.01 ? new THREE.LatheGeometry(p, 40) : new THREE.BufferGeometry();
+    }
+    if (color) liq.material.color.copy(color);
+    liq.material.opacity = op;
+  };
+  if (o.mark) {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(o.mark[0] + 0.004, 0.008, 6, 40), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    m.rotation.x = Math.PI / 2; m.position.y = o.mark[1]; g.add(m);
+  }
+  return g;
+}
+const flaskProfile = (s) => [[0.0, 0], [0.62, 0], [0.86, 0.14], [0.96, 0.48], [0.9, 0.84], [0.6, 1.18], [0.22, 1.42], [0.16, 1.58], [0.16, 3.1], [0.19, 3.2]].map(([r, y]) => [r * s, y * s]);
+function volFlask(s = 1) {
+  const g = vessel(flaskProfile(s), { mark: [0.16 * s * 0.9, 2.55 * s] });
+  const stopper = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * s, 0.15 * s, 0.25 * s, 20), new THREE.MeshPhongMaterial({ color: 0xf2f2f2, transparent: true, opacity: 0.8 }));
+  stopper.position.y = 3.3 * s; stopper.visible = false; g.add(stopper); g.stopper = stopper;
+  g.markY = 2.55 * s;
+  return g;
+}
+const beakerProfile = (s) => [[0, 0], [0.7, 0], [0.72, 0.05], [0.72, 1.6], [0.78, 1.66]].map(([r, y]) => [r * s, y * s]);
+const conicalProfile = [[0, 0], [0.95, 0], [1.0, 0.1], [0.4, 1.7], [0.34, 1.9], [0.34, 2.3], [0.4, 2.36]];
+
+// ホールピペット(先端が原点)
+function pipette(len = 3.2) {
+  const g = new THREE.Group();
+  const gm = glassMat(); gm.opacity = 0.35;
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.012, 0.35, 12), gm); tip.position.y = 0.175; g.add(tip);
+  const low = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, len * 0.33, 12), gm); low.position.y = 0.35 + len * 0.165; g.add(low);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), gm); bulb.scale.y = 2.2; bulb.position.y = 0.35 + len * 0.33 + 0.28; g.add(bulb);
+  const up = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len * 0.45, 12), gm); up.position.y = 0.35 + len * 0.33 + 0.56 + len * 0.225; g.add(up);
+  const mark = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.006, 6, 20), new THREE.MeshBasicMaterial({ color: 0x333333 }));
+  mark.rotation.x = Math.PI / 2; mark.position.y = 0.35 + len * 0.33 + 0.56 + len * 0.12; g.add(mark);
+  const pip = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.5, 14), new THREE.MeshPhongMaterial({ color: 0x2e7bd6 }));
+  pip.position.y = 0.35 + len * 0.33 + 0.56 + len * 0.45 + 0.25; g.add(pip);
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 10), liqMat(C.alum)); g.add(liq);
+  const lb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), liqMat(C.alum)); lb.scale.y = 2.1; lb.position.y = bulb.position.y; g.add(lb);
+  const markY = mark.position.y, topBulb = bulb.position.y;
+  g.setFill = (f, color) => { // f: 0..1(1 で標線)
+    const h = Math.max(0.001, 0.05 + f * (markY - 0.05));
+    liq.scale.y = h; liq.position.y = h / 2; liq.visible = f > 0.002;
+    lb.visible = h > topBulb - 0.2; lb.scale.set(1, 2.1 * Math.min(1, (h - (topBulb - 0.3)) / 0.6 + 0.01), 1);
+    if (color) { liq.material.color.copy(color); lb.material.color.copy(color); }
+  };
+  g.setFill(0, C.alum);
+  return g;
+}
+// 駒込ピペット
+function dropper(color) {
+  const g = new THREE.Group(); const gm = glassMat(); gm.opacity = 0.4;
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.02, 1.0, 12), gm); t.position.y = 0.5; g.add(t);
+  const l = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.015, 0.6, 10), liqMat(color)); l.position.y = 0.3; g.add(l);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), new THREE.MeshPhongMaterial({ color: 0xb5502c })); b.scale.y = 1.5; b.position.y = 1.12; g.add(b);
+  return g;
+}
+// ビュレット
+function burette() {
+  const g = new THREE.Group(); const gm = glassMat(); gm.opacity = 0.3;
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 5, 16), gm); tube.position.y = 3.1; g.add(tube);
+  for (let i = 0; i <= 10; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.004, 4, 20), new THREE.MeshBasicMaterial({ color: 0x334455 })); r.rotation.x = Math.PI / 2; r.position.y = 5.4 - i * 0.45; g.add(r); }
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.04, 0.3, 16), gm); neck.position.y = 0.45; g.add(neck);
+  const cock = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.1), new THREE.MeshPhongMaterial({ color: 0x2b5fae })); cock.position.y = 0.3; g.add(cock); g.cock = cock;
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.012, 0.3, 10), gm); tip.position.y = 0.1; g.add(tip);
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 1, 14), liqMat(C.edta)); g.add(liq);
+  g.setLevel = (f) => { const h = 0.3 + f * 5.0; liq.scale.y = h; liq.position.y = 0.6 + h / 2 - 0.3; };
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 6.4, 10), new THREE.MeshPhongMaterial({ color: 0x9aa4ae })); stand.position.set(-0.9, 3.0, -0.3); g.add(stand);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 1.2), new THREE.MeshPhongMaterial({ color: 0x9aa4ae })); base.position.set(-0.6, 0.06 - 0.0, -0.3); base.visible = false; g.add(base);
+  const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.12), new THREE.MeshPhongMaterial({ color: 0x9aa4ae })); clamp.position.set(-0.45, 4.6, -0.15); g.add(clamp);
+  return g;
+}
+// セル
+function cuvette(color) {
+  const g = new THREE.Group();
+  const gl = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.2, 0.34), glassMat()); gl.position.y = 0.6; gl.renderOrder = 2; g.add(gl);
+  const lq = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 0.3), liqMat(color)); lq.position.y = 0.47; g.add(lq); g.liq = lq;
+  return g;
+}
+function drop(color) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), liqMat(color)); m.scale.y = 1.4; return m; }
+// グラフの画面(キャンバスの板)
+function screen(w = 2.4, h = 1.5) {
+  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 400;
+  const tex = new THREE.CanvasTexture(cv);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  m.draw = (fn) => { const g = cv.getContext('2d'); g.fillStyle = '#0f1d2b'; g.fillRect(0, 0, 640, 400); fn(g); tex.needsUpdate = true; };
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.06), new THREE.MeshPhongMaterial({ color: 0x2b3440 }));
+  frame.position.z = -0.04; m.add(frame);
+  return m;
+}
+function axes(g, xl, yl) {
+  g.strokeStyle = '#9fb2c6'; g.lineWidth = 3; g.beginPath(); g.moveTo(70, 30); g.lineTo(70, 340); g.lineTo(610, 340); g.stroke();
+  g.fillStyle = '#cfe0f0'; g.font = 'bold 26px "Yu Gothic",sans-serif'; g.fillText(yl, 12, 26); g.textAlign = 'right'; g.fillText(xl, 610, 322); g.textAlign = 'left';
+}
+// 時計
+function clock() {
+  const g = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.08, 40), new THREE.MeshPhongMaterial({ color: 0xffffff })); face.rotation.x = Math.PI / 2; g.add(face);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.05, 8, 40), new THREE.MeshPhongMaterial({ color: 0x2e7bd6 })); g.add(rim);
+  const hand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.45, 0.02), new THREE.MeshPhongMaterial({ color: 0xd8361c })); hand.geometry.translate(0, 0.2, 0); hand.position.z = 0.06; g.add(hand); g.hand = hand;
+  return g;
+}
+
+// ---------- 実験11 用の部品
+const C11 = {
+  fe: new THREE.Color(0xe6c56a), ni: new THREE.Color(0x9fd49a), cr: new THREE.Color(0x9a8fc8), al: new THREE.Color(0xeef4f7),
+  rb: new THREE.Color(0x8b3a1a), gr: new THREE.Color(0x4f8f4a), gg: new THREE.Color(0x6f8a6a), wh: new THREE.Color(0xf4f4f4),
+  crg: new THREE.Color(0x58a85a), ye: new THREE.Color(0xf0cf2a), red: new THREE.Color(0xc0262d), db: new THREE.Color(0x1f3c9a),
+  or: new THREE.Color(0xe07a1a), pb: new THREE.Color(0xa9c4ef), blue: new THREE.Color(0x3a6ee0), pink: new THREE.Color(0xf08ab4),
+  ba: new THREE.Color(0xeef2f5), bk: new THREE.Color(0x222222)
+};
+const tubeProfile = [[0, 0], [0.1, 0.01], [0.17, 0.06], [0.2, 0.16], [0.2, 2.3], [0.23, 2.36]];
+function tube(color, lv = 0.9) {
+  const g = vessel(tubeProfile);
+  const ppt = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.12, 1, 20), new THREE.MeshPhongMaterial({ color: 0xffffff, depthTest: false }));
+  ppt.renderOrder = 3; ppt.visible = false; g.add(ppt); g.ppt = ppt;
+  g.setPpt = (h, col) => { ppt.visible = h > 0.01; ppt.scale.y = Math.max(0.01, h * 0.7); ppt.position.y = 0.05 + ppt.scale.y / 2; if (col) ppt.material.color.copy(col); };
+  g.lv = lv; g.setLevel(lv, color || C.water);
+  return g;
+}
+function rack(n, gap) {
+  const g = new THREE.Group();
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(n * gap + 0.6, 0.12, 0.7), new THREE.MeshPhongMaterial({ color: 0xc8a676 })); bar.position.y = 1.2; g.add(bar);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(n * gap + 0.6, 0.1, 0.7), new THREE.MeshPhongMaterial({ color: 0xc8a676 })); base.position.y = 0.05; g.add(base);
+  return g;
+}
+function bath(s = 1.5) {
+  const b = vessel(beakerProfile(s)); b.setLevel(1.07 * s, C.water, 0.35);
+  const hp = new THREE.Mesh(new THREE.BoxGeometry(1.75 * s, 0.25, 1.75 * s), new THREE.MeshPhongMaterial({ color: 0x5b6470 })); hp.position.y = -0.13; b.add(hp);
+  return b;
+}
+// 試験管の上から滴下するピペット(駒込ピペットを流用)
+function dripper(color) { const d = dropper(color); d.scale.setScalar(0.9); return d; }
+// フローチャートの画面
+function drawTree(c2, boxes, n) {
+  c2.font = 'bold 19px "Yu Gothic",sans-serif'; c2.textBaseline = 'middle';
+  boxes.slice(0, n).forEach(([x, y, w, txt, col, from]) => {
+    if (from !== undefined) { const [fx, fy, fw] = boxes[from]; c2.strokeStyle = '#7fc8ff'; c2.lineWidth = 2.5; c2.beginPath(); c2.moveTo(fx + fw / 2, fy + 16); c2.lineTo(x + w / 2, y - 16); c2.stroke(); }
+    c2.fillStyle = col || '#20344a'; c2.fillRect(x, y - 16, w, 32);
+    c2.fillStyle = '#ffffff'; c2.fillText(txt, x + 8, y + 1);
+  });
+}
+function bubblesIn(n) {
+  const g = new THREE.Group();
+  for (let i = 0; i < n; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), new THREE.MeshPhongMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })); b.userData = { x: (Math.random() - 0.5) * 0.25, p: Math.random() }; g.add(b); }
+  g.tick = (t, y0, y1) => g.children.forEach((b) => { const u = (t * 0.8 + b.userData.p) % 1; b.position.set(b.userData.x, y0 + (y1 - y0) * u, 0); });
+  return g;
+}
+
+// ---------- 場面
+const S = [];
+function addScene(o) { S.push(o); }
+let G = null;
+
+addScene({
+  name: 'はじめに', dur: 6, title: true,
+  cap: ['実験11 無機陽イオンの定性分析 II', '沈殿のでき方・溶け方の違いで、混ざったイオンを順に分けて確かめる'],
+  build(g) {
+    const r = rack(4, 1.0); r.position.set(0, 0, 0); g.add(r);
+    [[C11.fe, 'Fe³⁺'], [C11.ni, 'Ni²⁺'], [C11.cr, 'Cr³⁺'], [C11.al, 'Al³⁺']].forEach(([c, n], i) => { const t = tube(c); t.position.set(-1.5 + i, 0.1, 0); g.add(t); g.add(at(label(n, { size: 0.3 }), -1.5 + i, 2.8, 0)); });
+  },
+  update(t, g) { g.rotation.y = Math.sin(t * 0.5) * 0.3; camera.position.set(0, 2.0, 6.6); camera.lookAt(0, 1.4, 0); }
+});
+
+addScene({
+  name: 'C1 水酸化物の沈殿', dur: 13,
+  cap: ['C1:0.1 M の Fe³⁺・Ni²⁺・Cr³⁺・Al³⁺ を 5 滴ずつ + 水 1 mL → 6 M NaOH を 1 滴ずつ:赤褐・緑・灰緑・白の沈殿', 'さらに NaOH を加えると、Cr(OH)₃ と Al(OH)₃ だけが溶ける([Cr(OH)₄]⁻ 緑、[Al(OH)₄]⁻ 無色)=両性水酸化物'],
+  build(g) {
+    g.add(rack(4, 1.0));
+    g.cols = [[C11.fe, C11.rb], [C11.ni, C11.gr], [C11.cr, C11.gg], [C11.al, C11.wh]];
+    g.t = g.cols.map(([c], i) => { const t = tube(c); t.position.set(-1.5 + i, 0.1, 0); g.add(t); return t; });
+    ['Fe(OH)₃', 'Ni(OH)₂', 'Cr(OH)₃', 'Al(OH)₃'].forEach((n, i) => g.add(at(label(n, { size: 0.24 }), -1.5 + i, 2.85, 0)));
+    g.d = dripper(C.water); g.add(g.d);
+    g.l1 = label('6 M NaOH', { size: 0.3, bg: 'rgba(224,214,245,0.95)' }); g.l1.position.set(-2.8, 3.3, 0); g.add(g.l1);
+    g.s1 = label('溶ける', { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); g.s1.position.set(1.0, 0.6, 0.6); g.add(g.s1);
+  },
+  update(t, g) {
+    const x1 = kf(t, [[0.5, -1.5], [4.5, 1.5]]), x2 = kf(t, [[6, -1.5], [9.5, 1.5]]);
+    g.d.position.set(t < 5.2 ? x1 : x2, 2.6, 0); g.d.visible = t > 0.3 && t < 10;
+    g.t.forEach((tb, i) => {
+      const [c, p] = g.cols[i]; const ti = 0.8 + i * 1.2;
+      const amt = seg(t, ti, ti + 0.8);
+      const dis = i >= 2 ? seg(t, 6.5 + (i - 2) * 1.2 + 1.2, 7.5 + (i - 2) * 1.2 + 1.6) : 0;
+      tb.setPpt(amt * (1 - dis), p);
+      const liq = i === 2 ? mix(mix(c, C11.al, amt * 0.7), C11.crg, dis) : mix(c, C11.al, amt * 0.7);
+      tb.setLevel(tb.lv, liq);
+    });
+    g.s1.visible = t > 9.5;
+    camera.position.set(0, 2.1, 6.4); camera.lookAt(0, 1.2, 0);
+  }
+});
+
+addScene({
+  name: 'C2 Fe³⁺ の確認', dur: 9,
+  cap: ['C2:Fe(OH)₃ を 6 M HCl で溶かして二分 → 一方に NH₄SCN:血赤色([Fe(SCN)]²⁺)', 'もう一方に K₄[Fe(CN)₆]:濃青色沈殿(ベルリンブルー)'],
+  build(g) {
+    g.a = tube(C11.fe); g.a.position.set(-1, 0, 0); g.add(g.a); g.b = tube(C11.fe); g.b.position.set(1, 0, 0); g.add(g.b);
+    g.add(at(label('NH₄SCN', { size: 0.3, bg: 'rgba(255,225,225,0.95)' }), -1, 3.2, 0)); g.add(at(label('K₄[Fe(CN)₆]', { size: 0.3, bg: 'rgba(214,236,255,0.95)' }), 1, 3.2, 0));
+    g.da = dripper(C.water); g.add(g.da); g.db = dripper(C11.ye); g.add(g.db);
+  },
+  update(t, g) {
+    g.da.position.set(-1, 2.6, 0); g.da.visible = t > 0.8 && t < 3.5;
+    g.db.position.set(1, 2.6, 0); g.db.visible = t > 4 && t < 6.6;
+    g.a.setLevel(0.9, mix(C11.fe, C11.red, seg(t, 2, 3.5)));
+    g.b.setLevel(0.9, mix(C11.fe, C11.db, seg(t, 5.2, 7) * 0.7)); g.b.setPpt(seg(t, 5.2, 7.5), C11.db);
+    camera.position.set(0, 1.9, 4.8); camera.lookAt(0, 1.2, 0);
+  }
+});
+
+addScene({
+  name: 'C3 Ni²⁺ の確認', dur: 11,
+  cap: ['C3:Ni(OH)₂ を 6 M HCl で溶かす → 1 M (NH₄)₂CO₃ を、泡(CO₂)が出なくなるまで 1 滴ずつ(酸を中和)', '6 M NH₃ 2 滴 → 1 % ジメチルグリオキシム 2 滴:赤色沈殿。酸性のままだと沈殿しない'],
+  build(g) {
+    g.a = tube(C11.ni); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
+    g.bb = bubblesIn(14); g.add(g.bb);
+    g.lb = ['(NH₄)₂CO₃', 'NH₃', 'ジメチルグリオキシム'].map((n) => { const l = label(n, { size: 0.3, bg: 'rgba(255,240,180,0.95)' }); l.position.set(0, 3.25, 0); g.add(l); return l; });
+  },
+  update(t, g) {
+    g.d.position.set(0, 2.6, 0); g.d.visible = t > 0.5 && t < 9;
+    g.lb.forEach((l, i) => (l.visible = t > [0.5, 4.5, 6.2][i] && t < [4.4, 6.1, 9.5][i]));
+    g.bb.visible = t > 1 && t < 4.2; g.bb.tick(t, 0.2, 0.85);
+    g.a.setPpt(seg(t, 7, 9), C11.red);
+    g.a.setLevel(0.9, mix(C11.ni, mix(C11.ni, C11.red, 0.5), seg(t, 7, 9)));
+    camera.position.set(0, 1.7, 3.6); camera.lookAt(0, 1.1, 0);
+  }
+});
+
+addScene({
+  name: 'C4 Cr³⁺ の確認', dur: 14,
+  cap: ['C4:[Cr(OH)₄]⁻(緑)に 3 % H₂O₂ → 数分加熱:黄色の CrO₄²⁻ に酸化(Cr +3 → +6)。加熱で余分な H₂O₂ を分解', 'チモールフタレイン(青)→ 6 M CH₃COOH で中和(無色に)→ Pb(CH₃COO)₂:黄色沈殿 PbCrO₄'],
+  build(g) {
+    g.bt = bath(0.8); g.bt.position.set(-1.6, 0, -0.1); g.add(g.bt);
+    g.a = tube(C11.crg); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
+    g.lb = [['3 % H₂O₂', 0.5, 2.5], ['加熱', 2.8, 5.5], ['チモールフタレイン', 6, 7.4], ['6 M CH₃COOH', 7.6, 9.6], ['Pb(CH₃COO)₂', 10, 13]].map(([n, a, b]) => { const l = label(n, { size: 0.3, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; g.add(l); return l; });
+  },
+  update(t, g) {
+    const inB = kf(t, [[2.6, 0], [3.2, 1], [5.4, 1], [6, 0]]);
+    g.a.position.set(-1.6 * inB + 0.6 * (1 - inB), 0.3 * inB, 0);
+    g.d.position.set(g.a.position.x, 2.6 + g.a.position.y, 0); g.d.visible = (t > 0.5 && t < 2.4) || t > 6;
+    g.lb.forEach((l) => { l.visible = t > l.userData.a && t < l.userData.b; l.position.set(g.a.position.x, 3.4 + g.a.position.y, 0); });
+    let col = mix(C11.crg, C11.ye, seg(t, 3, 5.5));
+    col = mix(col, mix(C11.ye, C11.blue, 0.75), seg(t, 6.3, 7) * (1 - seg(t, 8, 9.5)));
+    g.a.setLevel(0.9, col);
+    g.a.setPpt(seg(t, 10.8, 12.5), C11.ye);
+    camera.position.set(-0.4, 2.0, 5.2); camera.lookAt(-0.4, 1.2, 0);
+  }
+});
+
+addScene({
+  name: 'C5 Al³⁺ の確認', dur: 11,
+  cap: ['C5:[Al(OH)₄]⁻(無色)にフェノールフタレイン(赤)→ 6 M CH₃COOH で赤が消えるまで + 5 滴(弱酸性に)', '0.2 % アルミノン → 湯浴 1〜2 分 → 1 M (NH₄)₂CO₃ 2 滴:赤色沈殿(Al(OH)₃ に色素が吸着した「レーキ」)'],
+  build(g) {
+    g.a = tube(C11.al); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
+    g.lb = [['フェノールフタレイン', 0.4, 2], ['6 M CH₃COOH', 2.2, 4.4], ['アルミノン', 4.6, 6.4], ['(NH₄)₂CO₃', 7.4, 10.5]].map(([n, a, b]) => { const l = label(n, { size: 0.3, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(0, 3.25, 0); g.add(l); return l; });
+  },
+  update(t, g) {
+    g.d.position.set(0, 2.6, 0); g.d.visible = t > 0.4 && t < 8.5;
+    g.lb.forEach((l) => (l.visible = t > l.userData.a && t < l.userData.b));
+    let col = mix(C11.al, C11.pink, seg(t, 0.8, 1.8) * (1 - seg(t, 2.8, 4.2)));
+    col = mix(col, mix(C11.al, C11.red, 0.35), seg(t, 5, 6.4));
+    g.a.setLevel(0.9, col); g.a.setPpt(seg(t, 8, 10), C11.red);
+    camera.position.set(0, 1.7, 3.6); camera.lookAt(0, 1.1, 0);
+  }
+});
+
+const TREE3 = [
+  [170, 40, 300, 'Ⅲ族の検液(+6 M HCl)', '#4a3a6a'],
+  [130, 100, 380, 'チオアセトアミド → NH₃ で黄色(弱塩基性)', '#20344a', 0],
+  [20, 170, 300, '沈殿:Al(OH)₃ Cr(OH)₃ FeS NiS', '#6a4a2a', 1],
+  [360, 170, 260, '濾液:Ⅳ族以下', '#2a4a6a', 1],
+  [20, 235, 300, 'NaClO + HCl で溶かす → NaOH + H₂O₂', '#20344a', 2],
+  [10, 305, 270, '沈殿:Fe(OH)₃ Ni(OH)₂', '#6a4a2a', 4],
+  [300, 305, 330, '濾液:[Al(OH)₄]⁻ CrO₄²⁻', '#2a4a6a', 4],
+  [10, 365, 270, 'SCN⁻ 血赤/DMG 赤色沈殿', '#7a2020', 5],
+  [300, 365, 330, 'アルミノン 赤/Pb²⁺ 黄色沈殿', '#7a2020', 6]
+];
+addScene({
+  name: 'C6 Ⅲ族の系統分析', dur: 13,
+  cap: ['C6(表 11・1):チオアセトアミドと NH₃ で、Ⅲ族を硫化物・水酸化物としてまとめて沈殿 → NaClO + HCl で溶かす', 'NaOH(過剰)+ H₂O₂ で「Fe・Ni の沈殿」と「Al・Cr(CrO₄²⁻)の溶液」に分け、それぞれ確認反応へ'],
+  build(g) { const scr = screen(5.2, 3.25); scr.position.set(0, 2.2, 0); g.add(scr); g.scr = scr; },
+  update(t, g) { const n = Math.min(TREE3.length, Math.floor(seg(t, 0.3, 11) * (TREE3.length + 0.99))); g.scr.draw((c2) => drawTree(c2, TREE3, n)); camera.position.set(0, 2.2, 6.0); camera.lookAt(0, 2.2, 0); }
+});
+
+addScene({
+  name: 'D1 炭酸塩と NH₄Cl', dur: 14,
+  cap: ['D1:Ba²⁺ 3 本(第一:NH₄Cl + NH₃、第二:NH₃、第三:なし)に (NH₄)₂CO₃ → 湯浴 10 分。白色沈殿 BaCO₃ の量と粒の違いを見る', 'NH₄Cl を 10 滴まで足すと沈殿が溶けて減る:CO₃²⁻ + NH₄⁺ ⇄ HCO₃⁻ + NH₃ で CO₃²⁻ が減るため'],
+  build(g) {
+    g.bt = bath(); g.bt.position.set(0, 0, -0.2); g.add(g.bt);
+    g.t = [0, 1, 2].map((i) => { const t = tube(C11.ba); t.position.set(-0.6 + i * 0.6, 0.25, -0.2); g.add(t); return t; });
+    ['第一', '第二', '第三'].forEach((n, i) => g.add(at(label(n, { size: 0.24 }), -0.6 + i * 0.6, 2.95, -0.2)));
+    g.ck = clock(); g.ck.position.set(2.4, 2.6, 0); g.ck.scale.setScalar(0.8); g.add(g.ck);
+    g.l = label('NH₄Cl を 10 滴まで', { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); g.l.position.set(-1.9, 3.3, 0); g.add(g.l);
+  },
+  update(t, g) {
+    const full = [0.7, 1.0, 0.45];
+    g.t.forEach((tb, i) => {
+      const grow = seg(t, 0.5, 2) * 0.6 + seg(t, 2, 8) * 0.4;
+      const loss = i < 2 ? seg(t, 9, 12.5) * (i === 0 ? 0.3 : 0.5) : 0;
+      tb.setPpt(full[i] * grow * (1 - loss), C11.wh);
+      tb.setLevel(tb.lv, mix(C11.ba, C11.wh, (1 - seg(t, 2, 8)) * seg(t, 0.5, 1.5) * 0.6));
+    });
+    g.ck.hand.rotation.z = -seg(t, 2, 8) * Math.PI * 2;
+    g.l.visible = t > 8.8;
+    camera.position.set(0, 2.3, 5.4); camera.lookAt(0, 1.3, 0);
+  }
+});
+
+addScene({
+  name: 'D2 クロム酸塩とシュウ酸塩', dur: 15,
+  cap: ['D2:K₂CrO₄ で Ba²⁺ だけが黄色沈殿 BaCrO₄ → 6 M HNO₃ で溶ける(橙色 Cr₂O₇²⁻)→ H₂O₂ で加熱すると淡青色(Cr³⁺ に還元)', '二分して飽和 CaSO₄・H₂SO₄ → どちらも白色 BaSO₄。Ca²⁺ はシュウ酸アンモニウムで、NH₃ 性なら白色沈殿 CaC₂O₄、酸性では沈殿しない'],
+  build(g) {
+    g.ba = tube(C11.ba); g.ba.position.set(-1.8, 0, 0); g.add(g.ba); g.add(at(label('Ba²⁺', { size: 0.28 }), -1.8, 2.85, 0));
+    g.ca = tube(C11.ba); g.ca.position.set(-0.6, 0, 0); g.add(g.ca); g.add(at(label('Ca²⁺', { size: 0.28 }), -0.6, 2.85, 0));
+    g.s1 = tube(C11.pb); g.s1.position.set(0.8, 0, 0); g.add(g.s1); g.add(at(label('飽和 CaSO₄', { size: 0.22 }), 0.8, 2.85, 0));
+    g.s2 = tube(C11.pb); g.s2.position.set(1.6, 0, 0); g.add(g.s2); g.add(at(label('H₂SO₄', { size: 0.22 }), 1.6, 2.85, 0));
+    g.c1 = tube(C11.ye); g.c1.position.set(2.6, 0, 0); g.add(g.c1); g.add(at(label('NH₃', { size: 0.22 }), 2.6, 2.85, 0));
+    g.c2 = tube(C11.ye); g.c2.position.set(3.4, 0, 0); g.add(g.c2); g.add(at(label('HCl', { size: 0.22 }), 3.4, 2.85, 0));
+    g.lb = [['K₂CrO₄', 0.3, 3], ['6 M HNO₃', 3.2, 5.2], ['H₂O₂ + 加熱', 5.4, 8]].map(([n, a, b]) => { const l = label(n, { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(-1.2, 3.35, 0); g.add(l); return l; });
+    g.ox = label('(NH₄)₂C₂O₄', { size: 0.24, bg: 'rgba(255,240,180,0.95)' }); g.ox.position.set(3.0, 3.3, 0); g.add(g.ox);
+  },
+  update(t, g) {
+    g.lb.forEach((l) => (l.visible = t > l.userData.a && t < l.userData.b));
+    g.ba.setPpt(seg(t, 0.8, 2.2) * (1 - seg(t, 3.5, 5)), C11.ye);
+    let col = mix(C11.ba, C11.ye, seg(t, 0.8, 2) * 0.3); col = mix(col, C11.or, seg(t, 3.5, 5)); col = mix(col, C11.pb, seg(t, 5.8, 7.8));
+    g.ba.setLevel(0.9, col);
+    g.ca.setLevel(0.9, mix(C11.ba, C11.ye, seg(t, 0.8, 2)));
+    const sh = t > 8.2; g.s1.visible = g.s2.visible = sh;
+    g.s1.setPpt(seg(t, 8.8, 10.2) * 0.6, C11.wh); g.s2.setPpt(seg(t, 9.2, 10.6) * 0.8, C11.wh);
+    g.c1.visible = g.c2.visible = t > 10.8; g.ox.visible = t > 11.2;
+    g.c1.setPpt(seg(t, 11.8, 13.6) * 0.7, C11.wh);
+    camera.position.set(0.8, 2.1, 7.2); camera.lookAt(0.8, 1.2, 0);
+  }
+});
+
+const TREE4 = [
+  [150, 40, 340, 'Ⅳ族の検液(+ 飽和 NH₄Cl 1 滴)', '#4a3a6a'],
+  [110, 100, 420, 'NH₃ + (NH₄)₂CO₃、湯浴(上澄みで確認)', '#20344a', 0],
+  [30, 165, 290, '沈殿:BaCO₃ CaCO₃', '#6a4a2a', 1],
+  [370, 165, 240, '濾液:Ⅴ族以下', '#2a4a6a', 1],
+  [10, 230, 360, 'CH₃COOH で溶かす → K₂CrO₄', '#20344a', 2],
+  [10, 295, 280, '沈殿:BaCrO₄(黄)', '#6a4a2a', 4],
+  [320, 295, 300, '濾液:Ca²⁺', '#2a4a6a', 4],
+  [10, 360, 280, 'HNO₃・H₂O₂ → H₂SO₄:白', '#7a2020', 5],
+  [320, 360, 300, 'NH₃ + (NH₄)₂C₂O₄:白', '#7a2020', 6]
+];
+addScene({
+  name: 'D3 Ⅳ族の系統分析', dur: 13,
+  cap: ['D3(表 11・2):NH₃ と (NH₄)₂CO₃ で Ba²⁺・Ca²⁺ を炭酸塩として沈殿 → 酢酸で溶かし、K₂CrO₄ で Ba²⁺ だけを BaCrO₄ に', 'BaCrO₄ は細かく脱脂綿を通りやすい(濁ったら濾し直す)。Ba²⁺ は BaSO₄、Ca²⁺ は CaC₂O₄ の白色沈殿で確認'],
+  build(g) { const scr = screen(5.2, 3.25); scr.position.set(0, 2.2, 0); g.add(scr); g.scr = scr; },
+  update(t, g) { const n = Math.min(TREE4.length, Math.floor(seg(t, 0.3, 11) * (TREE4.length + 0.99))); g.scr.draw((c2) => drawTree(c2, TREE4, n)); camera.position.set(0, 2.2, 6.0); camera.lookAt(0, 2.2, 0); }
+});
+
+addScene({
+  name: 'Ⅴ族 K⁺ と Mg²⁺', dur: 14,
+  cap: ['E1〜E3:K⁺ は Na₃[Co(NO₂)₆] で黄色沈殿。ただし NH₄⁺ も同じ黄色沈殿をつくるので、先にアンモニウム塩を除く(Ag⁺ を使うなら Cl⁻ も除く)', 'E4:Mg²⁺ に NH₃ を加えると Mg(OH)₂ が沈殿するが、NH₄Cl があると OH⁻ が減って沈殿しない → Ⅲ族の分族で Mg²⁺ を残せる'],
+  build(g) {
+    g.k = tube(C11.ba); g.k.position.set(-2.4, 0, 0); g.add(g.k); g.add(at(label('K⁺', { size: 0.28 }), -2.4, 2.85, 0));
+    g.n = tube(C11.ba); g.n.position.set(-1.4, 0, 0); g.add(g.n); g.add(at(label('NH₄⁺ だけ', { size: 0.24 }), -1.4, 2.85, 0));
+    g.m1 = tube(C11.ba); g.m1.position.set(0.8, 0, 0); g.add(g.m1); g.add(at(label('Mg²⁺ + NH₃', { size: 0.22 }), 0.8, 2.85, 0));
+    g.m2 = tube(C11.ba); g.m2.position.set(2.0, 0, 0); g.add(g.m2); g.add(at(label('+ NH₄Cl + NH₃', { size: 0.22 }), 2.0, 2.85, 0));
+    g.l1 = label('Na₃[Co(NO₂)₆]', { size: 0.26, bg: 'rgba(255,240,180,0.95)' }); g.l1.position.set(-1.9, 3.35, 0); g.add(g.l1);
+    g.w = label('NH₄⁺ でも黄色:妨害', { size: 0.24, bg: 'rgba(255,214,214,0.95)' }); g.w.position.set(-1.4, 0.4, 0.7); g.add(g.w);
+  },
+  update(t, g) {
+    g.k.setPpt(seg(t, 1, 3) * 0.6, C11.ye); g.k.setLevel(0.9, mix(C11.ba, C11.ye, seg(t, 0.8, 2) * 0.5));
+    g.n.setPpt(seg(t, 1.5, 3.5) * 0.5, C11.ye); g.n.setLevel(0.9, mix(C11.ba, C11.ye, seg(t, 0.8, 2) * 0.5));
+    g.w.visible = t > 4 && t < 8;
+    g.m1.setPpt(seg(t, 8, 10) * 0.7, C11.wh);
+    g.m2.setPpt(0, C11.wh);
+    camera.position.set(-0.2, 2.0, 6.6); camera.lookAt(-0.2, 1.2, 0);
+  }
+});
+
+addScene({
+  name: 'まとめ', dur: 7,
+  cap: ['まとめ:pH・NH₄⁺・酸化還元を調節して、溶解度積の差でイオンを順に沈殿させて分ける', '課題 C1・C2・D1・D2 と参考課題(溶解度の計算 E2 など)は「課題の解説」のページで'],
+  build(g) {
+    g.add(rack(6, 0.8));
+    [[C11.fe, C11.rb], [C11.ni, C11.red], [C11.ye, C11.ye], [C11.al, C11.red], [C11.ba, C11.wh], [C11.ba, C11.ye]].forEach(([c, p], i) => { const t = tube(c); t.position.set(-2.0 + i * 0.8, 0.1, 0); t.setPpt(0.6, p); g.add(t); });
+  },
+  update(t, g) { g.rotation.y = t * 0.12 - 0.4; camera.position.set(0, 1.9, 6.0 - t * 0.08); camera.lookAt(0, 1.2, 0); }
+});
+
+// ---------- 再生
+const starts = []; let total = 0; S.forEach((s) => { starts.push(total); total += s.dur; });
+let cur = -1;
+function setScene(i) {
+  if (i === cur) return;
+  if (G) { scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
+  G = new THREE.Group(); scene.add(G); S[i].build(G); cur = i;
+  document.querySelectorAll('#chap button').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+function wrap(g, text, maxW) {
+  const lines = []; let line = '';
+  for (const ch of text) { if (g.measureText(line + ch).width > maxW && line) { lines.push(line); line = ch; } else line += ch; }
+  if (line) lines.push(line); return lines;
+}
+function overlay(i, lt) {
+  const s = S[i];
+  ctx.drawImage(renderer.domElement, 0, 0);
+  if (s.title) {
+    const a = Math.min(1, lt / 0.8);
+    ctx.fillStyle = `rgba(16,29,43,${0.78 * a})`; ctx.fillRect(0, 70, W, 170);
+    ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.font = 'bold 54px "Yu Gothic","Hiragino Sans",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(s.cap[0], W / 2, 150); ctx.font = '30px "Yu Gothic","Hiragino Sans",sans-serif'; ctx.fillText(s.cap[1], W / 2, 205); ctx.textAlign = 'left';
+    return;
+  }
+  // 場面名(左上)
+  ctx.font = 'bold 30px "Yu Gothic","Hiragino Sans",sans-serif';
+  const nw = ctx.measureText(s.name).width + 36;
+  ctx.fillStyle = 'rgba(46,123,214,0.92)'; ctx.fillRect(24, 22, nw, 52);
+  ctx.fillStyle = '#fff'; ctx.fillText(s.name, 42, 58);
+  // 字幕(下)
+  ctx.font = 'bold 27px "Yu Gothic","Hiragino Sans",sans-serif';
+  const l1 = wrap(ctx, s.cap[0], W - 120);
+  ctx.font = '23px "Yu Gothic","Hiragino Sans",sans-serif';
+  const l2 = wrap(ctx, s.cap[1], W - 120);
+  const hh = 26 + l1.length * 38 + l2.length * 32;
+  ctx.fillStyle = 'rgba(16,29,43,0.78)'; ctx.fillRect(0, H - hh, W, hh);
+  let y = H - hh + 40;
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 27px "Yu Gothic","Hiragino Sans",sans-serif';
+  l1.forEach((l) => { ctx.fillText(l, 60, y); y += 38; });
+  ctx.fillStyle = '#cfe3f7'; ctx.font = '23px "Yu Gothic","Hiragino Sans",sans-serif';
+  l2.forEach((l) => { ctx.fillText(l, 60, y); y += 32; });
+  // 進行バー
+  const T = starts[i] + lt;
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(0, H - 6, W, 6);
+  ctx.fillStyle = '#2e7bd6'; ctx.fillRect(0, H - 6, W * T / total, 6);
+}
+function renderAt(T) {
+  T = Math.max(0, Math.min(total - 0.001, T));
+  let i = 0; while (i < S.length - 1 && T >= starts[i + 1]) i++;
+  setScene(i);
+  const lt = T - starts[i];
+  S[i].update(lt, G);
+  renderer.render(scene, camera);
+  overlay(i, lt);
+  bar.value = Math.round(T / total * 1000);
+  const f = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+  timeEl.textContent = f(T) + ' / ' + f(total);
+}
+const bar = document.getElementById('bar'), timeEl = document.getElementById('time'), playB = document.getElementById('play');
+const chap = document.getElementById('chap');
+S.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.name; b.onclick = () => { T0 = starts[i]; if (!playing) renderAt(T0); }; chap.appendChild(b); });
+let playing = false, T0 = 0, last = 0;
+function loop(now) {
+  if (!playing) return;
+  T0 += (now - last) / 1000; last = now;
+  if (T0 >= total) { T0 = total - 0.001; renderAt(T0); playing = false; playB.textContent = '▶ 再生'; onEnd && onEnd(); return; }
+  renderAt(T0); requestAnimationFrame(loop);
+}
+let onEnd = null;
+function play() { if (T0 >= total - 0.01) T0 = 0; playing = true; last = performance.now(); playB.textContent = '⏸ 一時停止'; requestAnimationFrame(loop); }
+function pause() { playing = false; playB.textContent = '▶ 再生'; }
+playB.onclick = () => (playing ? pause() : play());
+out.onclick = () => (playing ? pause() : play());
+bar.oninput = () => { T0 = bar.value / 1000 * total; renderAt(T0); };
+document.getElementById('prev').onclick = () => { const i = Math.max(0, cur - (T0 - starts[cur] < 1 ? 1 : 0)); T0 = starts[i]; renderAt(T0); };
+document.getElementById('next').onclick = () => { const i = Math.min(S.length - 1, cur + 1); T0 = starts[i]; renderAt(T0); };
+// 動画ファイルとして保存(再生しながら記録)
+document.getElementById('rec').onclick = () => {
+  if (!window.MediaRecorder) { alert('このブラウザでは保存できません'); return; }
+  const stream = out.captureStream(30);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6e6 });
+  const chunks = []; rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  rec.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    window.__lastVideo = blob;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jikken11-tejun.webm'; a.click();
+  };
+  T0 = 0; onEnd = () => { onEnd = null; setTimeout(() => rec.stop(), 300); };
+  rec.start(500); play();
+};
+window.__video = { total, renderAt, starts, S };
+window.__autoRec = (url) => {
+  const stream = out.captureStream(30);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6e6 });
+  const chunks = []; rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  window.__recState = 'recording';
+  rec.onstop = async () => { const blob = new Blob(chunks, { type: 'video/webm' }); window.__recState = 'uploading ' + blob.size; const r = await fetch(url, { method: 'POST', body: blob }); window.__recState = 'done ' + blob.size + ' ' + (await r.text()); };
+  T0 = 0; onEnd = () => { onEnd = null; setTimeout(() => rec.stop(), 300); };
+  rec.start(1000); play();
+};
+renderAt(0);
+})();
+</script>
+</body>
+</html>

@@ -28,8 +28,8 @@
   </header>
 
   <main class="note">
-    <h1>第七週(第十一回)手順の解説動画:無機陽イオンの定性分析 II</h1>
-    <div class="meta">基礎化学実験 実験11(テキスト p.133〜138 の手順)を、3D のアニメーションで順に見せます。器具の形・液の色・量は目安です(実際の操作は、テキストと指導教員の指示に従うこと)。</div>
+    <h1>第七週(第十回)手順の解説動画:無機陽イオンの定性分析 I</h1>
+    <div class="meta">基礎化学実験 実験10(テキスト p.127〜132 の操作と手順)を、3D のアニメーションで順に見せます。器具の形・液の色・量は目安です(実際の操作は、テキストと指導教員の指示に従うこと)。</div>
 
     <div class="player">
       <canvas id="out" width="1280" height="720"></canvas>
@@ -45,7 +45,7 @@
     </div>
 
     <nav class="pager">
-      <a href="index.html">← 第七週(第十一回)</a>
+      <a href="index.html">← 第七週(第十回)</a>
       <a href="prep.html">予習ノート</a>
       <a href="explanation.html">課題の解説 →</a>
     </nav>
@@ -280,6 +280,54 @@ function bubblesIn(n) {
   return g;
 }
 
+
+// ---------- 実験10 用の色(部品は w8scenes.js の前半を流用:tube、rack、bath、dripper、drawTree、bubblesIn)
+const C10 = {
+  ag: new THREE.Color(0xeef4f7), cd: new THREE.Color(0xeef4f7), cu: new THREE.Color(0x8fc0ee), hg: new THREE.Color(0xeef4f7),
+  wh: new THREE.Color(0xf6f6f6), ye: new THREE.Color(0xf0d23a), aiy: new THREE.Color(0xf3e48a), bk: new THREE.Color(0x1a1a1a),
+  rb: new THREE.Color(0x8b3a1a), br: new THREE.Color(0x7a4a1e), deep: new THREE.Color(0x1f3fb0), pink: new THREE.Color(0xf08ab4),
+  bw: new THREE.Color(0xa9c8ea)
+};
+// 濾過管(脱脂綿入り)と加圧バルブ
+function filterTube() {
+  const g = new THREE.Group(); const gm = glassMat(); gm.opacity = 0.35;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.9, 18, 1, true), gm); body.position.y = 1.15; g.add(body);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.13, 0.25, 18, 1, true), gm); cone.position.y = 2.22; g.add(cone);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 10), gm); tip.position.y = 0.06; g.add(tip);
+  const cot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), new THREE.MeshPhongMaterial({ color: 0xfbfbf4 })); cot.scale.set(1, 0.9, 1); cot.position.y = 0.32; g.add(cot);
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 1, 16), liqMat(C.water)); g.add(liq); g.liq = liq;
+  const ppt = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 1, 16), new THREE.MeshPhongMaterial({ color: 0xffffff, depthTest: false })); ppt.renderOrder = 3; g.add(ppt); g.ppt = ppt;
+  g.set = (lv, col, ph, pcol) => { liq.visible = lv > 0.02; liq.scale.y = Math.max(0.01, lv); liq.position.y = 0.42 + lv / 2; if (col) liq.material.color.copy(col); ppt.visible = ph > 0.01; ppt.scale.y = Math.max(0.01, ph); ppt.position.y = 0.42 + ph / 2; if (pcol) ppt.material.color.copy(pcol); };
+  g.set(0, null, 0);
+  return g;
+}
+function bulb() {
+  const g = new THREE.Group();
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), new THREE.MeshPhongMaterial({ color: 0x7a3f2a })); ball.position.y = 0.75; g.add(ball); g.ball = ball;
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.08, 0.6, 16), new THREE.MeshPhongMaterial({ color: 0x7a3f2a })); neck.position.y = 0.22; g.add(neck);
+  return g;
+}
+// pH − log[M²⁺] の画面(予習問題 10・3、10・4)
+function drawPH(c2, u) {
+  axes(c2, 'pH', 'log[M²⁺]');
+  const X = (p) => 70 + p / 5 * 540, Y = (l) => 30 + (2 - l) / 9 * 310;
+  c2.font = '20px sans-serif'; c2.fillStyle = '#9fb2c6';
+  [0, 1, 2, 3, 4, 5].forEach((p) => c2.fillText(p, X(p) - 6, 366)); [0, -2, -4, -6].forEach((l) => c2.fillText(l, 30, Y(l) + 6));
+  const line = (y, col) => { c2.setLineDash([8, 6]); c2.strokeStyle = col; c2.lineWidth = 2; c2.beginPath(); c2.moveTo(70, Y(y)); c2.lineTo(610, Y(y)); c2.stroke(); c2.setLineDash([]); };
+  line(-1.60, '#ff7a59'); line(-4.60, '#7fc8ff');
+  const L = [['CdS', -2.99, '#ffd34d'], ['NiS', 4.64, '#7be38a'], ['FeS', 5.94, '#d98a5a']];
+  L.forEach(([n, b, col], k) => {
+    if (u < k / 3) return; const f = (p) => b - 2 * p;
+    const p0 = Math.max(0, (b - 2) / 2), p1 = Math.min(5, (b + 7) / 2), pe = p0 + (p1 - p0) * Math.min(1, (u - k / 3) * 3);
+    c2.strokeStyle = col; c2.lineWidth = 4; c2.beginPath(); c2.moveTo(X(p0), Y(f(p0))); c2.lineTo(X(pe), Y(f(pe))); c2.stroke();
+    c2.fillStyle = col; c2.font = 'bold 22px sans-serif'; c2.fillText(n, X(p0) + 12, Y(f(p0)) + 22);
+  });
+  if (u >= 1) {
+    c2.fillStyle = 'rgba(255,224,138,0.18)'; c2.fillRect(X(0.81), 30, X(3.12) - X(0.81), 310);
+    c2.fillStyle = '#ffe08a'; c2.font = 'bold 22px "Yu Gothic",sans-serif'; c2.fillText('pH 0.81〜3.12:Ⅱ族は沈殿、Ⅲ族は溶ける', X(0.85), 330);
+  }
+}
+
 // ---------- 場面
 const S = [];
 function addScene(o) { S.push(o); }
@@ -287,229 +335,160 @@ let G = null;
 
 addScene({
   name: 'はじめに', dur: 6, title: true,
-  cap: ['実験11 無機陽イオンの定性分析 II', '沈殿のでき方・溶け方の違いで、混ざったイオンを順に分けて確かめる'],
+  cap: ['実験10 無機陽イオンの定性分析 I', 'Ⅰ族(Ag⁺)とⅡ族(Cd²⁺・Cu²⁺・Hg²⁺)を、沈殿のでき方の違いで分けて確かめる'],
   build(g) {
-    const r = rack(4, 1.0); r.position.set(0, 0, 0); g.add(r);
-    [[C11.fe, 'Fe³⁺'], [C11.ni, 'Ni²⁺'], [C11.cr, 'Cr³⁺'], [C11.al, 'Al³⁺']].forEach(([c, n], i) => { const t = tube(c); t.position.set(-1.5 + i, 0.1, 0); g.add(t); g.add(at(label(n, { size: 0.3 }), -1.5 + i, 2.8, 0)); });
+    g.add(rack(4, 1.0));
+    [[C10.ag, 'Ag⁺'], [C10.cd, 'Cd²⁺'], [C10.cu, 'Cu²⁺'], [C10.hg, 'Hg²⁺']].forEach(([c, n], i) => { const t = tube(c); t.position.set(-1.5 + i, 0.1, 0); g.add(t); g.add(at(label(n, { size: 0.3 }), -1.5 + i, 2.8, 0)); });
   },
   update(t, g) { g.rotation.y = Math.sin(t * 0.5) * 0.3; camera.position.set(0, 2.0, 6.6); camera.lookAt(0, 1.4, 0); }
 });
 
 addScene({
-  name: 'C1 水酸化物の沈殿', dur: 13,
-  cap: ['C1:0.1 M の Fe³⁺・Ni²⁺・Cr³⁺・Al³⁺ を 5 滴ずつ + 水 1 mL → 6 M NaOH を 1 滴ずつ:赤褐・緑・灰緑・白の沈殿', 'さらに NaOH を加えると、Cr(OH)₃ と Al(OH)₃ だけが溶ける([Cr(OH)₄]⁻ 緑、[Al(OH)₄]⁻ 無色)=両性水酸化物'],
+  name: '半微量法:加圧濾過', dur: 12,
+  cap: ['半微量法の濾過:脱脂綿を詰めた濾過管に、沈殿を含む液を全部注ぎ、加圧バルブを静かに押して濾液を押し出す', '押したままバルブの先をずらしてから外す(離すと逆流する)。脱脂綿の上の沈殿は、少量の液で何回も洗う'],
   build(g) {
-    g.add(rack(4, 1.0));
-    g.cols = [[C11.fe, C11.rb], [C11.ni, C11.gr], [C11.cr, C11.gg], [C11.al, C11.wh]];
-    g.t = g.cols.map(([c], i) => { const t = tube(c); t.position.set(-1.5 + i, 0.1, 0); g.add(t); return t; });
-    ['Fe(OH)₃', 'Ni(OH)₂', 'Cr(OH)₃', 'Al(OH)₃'].forEach((n, i) => g.add(at(label(n, { size: 0.24 }), -1.5 + i, 2.85, 0)));
-    g.d = dripper(C.water); g.add(g.d);
-    g.l1 = label('6 M NaOH', { size: 0.3, bg: 'rgba(224,214,245,0.95)' }); g.l1.position.set(-2.8, 3.3, 0); g.add(g.l1);
-    g.s1 = label('溶ける', { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); g.s1.position.set(1.0, 0.6, 0.6); g.add(g.s1);
+    const ft = filterTube(); ft.position.set(0, 1.0, 0); g.add(ft); g.ft = ft;
+    const rt = tube(C.water, 0.05); rt.position.set(0, -0.15, 0); rt.scale.setScalar(1.05); g.add(rt); g.rt = rt;
+    const b = bulb(); g.add(b); g.b = b;
+    g.add(at(label('濾過管', { size: 0.26 }), -1.1, 2.6, 0)); g.add(at(label('脱脂綿', { size: 0.24, bg: 'rgba(255,240,180,0.95)' }), 0.9, 1.35, 0.3)); g.add(at(label('加圧バルブ', { size: 0.26 }), 1.2, 4.3, 0));
+    g.add(at(label('濾液', { size: 0.24 }), 0.85, 0.3, 0.3));
   },
   update(t, g) {
-    const x1 = kf(t, [[0.5, -1.5], [4.5, 1.5]]), x2 = kf(t, [[6, -1.5], [9.5, 1.5]]);
-    g.d.position.set(t < 5.2 ? x1 : x2, 2.6, 0); g.d.visible = t > 0.3 && t < 10;
-    g.t.forEach((tb, i) => {
-      const [c, p] = g.cols[i]; const ti = 0.8 + i * 1.2;
-      const amt = seg(t, ti, ti + 0.8);
-      const dis = i >= 2 ? seg(t, 6.5 + (i - 2) * 1.2 + 1.2, 7.5 + (i - 2) * 1.2 + 1.6) : 0;
-      tb.setPpt(amt * (1 - dis), p);
-      const liq = i === 2 ? mix(mix(c, C11.al, amt * 0.7), C11.crg, dis) : mix(c, C11.al, amt * 0.7);
-      tb.setLevel(tb.lv, liq);
-    });
-    g.s1.visible = t > 9.5;
-    camera.position.set(0, 2.1, 6.4); camera.lookAt(0, 1.2, 0);
+    const pour = seg(t, 0.5, 2.5), press = seg(t, 3.5, 8);
+    g.ft.set(1.4 * pour * (1 - press), C.water, 0.12 * pour, C10.wh);
+    g.rt.setLevel(0.05 + 0.6 * press, C.water);
+    g.b.visible = t > 2.8 && t < 10.5;
+    g.b.position.set(0, 3.25 + (t < 3.3 ? 0.6 * (1 - seg(t, 2.8, 3.3)) : 0) + (t > 9 ? 0.8 * seg(t, 9, 10.5) : 0), 0);
+    g.b.rotation.z = t > 8.5 && t < 9.5 ? 0.3 * Math.sin(seg(t, 8.5, 9.5) * Math.PI) : 0;
+    g.b.ball.scale.setScalar(1 - 0.25 * Math.sin(seg(t, 3.5, 8) * Math.PI * 3) ** 2 * (t > 3.5 && t < 8 ? 1 : 0));
+    camera.position.set(0.3, 1.6, 6.2); camera.lookAt(0, 1.0, 0);
   }
 });
 
 addScene({
-  name: 'C2 Fe³⁺ の確認', dur: 9,
-  cap: ['C2:Fe(OH)₃ を 6 M HCl で溶かして二分 → 一方に NH₄SCN:血赤色([Fe(SCN)]²⁺)', 'もう一方に K₄[Fe(CN)₆]:濃青色沈殿(ベルリンブルー)'],
+  name: 'A1 AgCl と過剰の Cl⁻', dur: 15,
+  cap: ['A1:Ag⁺ に 6 M HCl(または飽和 NH₄Cl)を 1 滴ずつ:白色沈殿 AgCl → 加えすぎると [AgCl₂]⁻ になって溶ける → 水で薄めると再び沈殿', 'NH₃ を加えると [Ag(NH₃)₂]⁺ になって溶け(フェノールフタレインが赤)、HCl で酸性に戻すと AgCl が再び沈殿'],
   build(g) {
-    g.a = tube(C11.fe); g.a.position.set(-1, 0, 0); g.add(g.a); g.b = tube(C11.fe); g.b.position.set(1, 0, 0); g.add(g.b);
-    g.add(at(label('NH₄SCN', { size: 0.3, bg: 'rgba(255,225,225,0.95)' }), -1, 3.2, 0)); g.add(at(label('K₄[Fe(CN)₆]', { size: 0.3, bg: 'rgba(214,236,255,0.95)' }), 1, 3.2, 0));
-    g.da = dripper(C.water); g.add(g.da); g.db = dripper(C11.ye); g.add(g.db);
+    g.a = tube(C10.ag); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
+    g.lb = [['6 M HCl を 1 滴ずつ', 0.3, 5], ['水 1 mL', 5.2, 7.2], ['6 M NH₃(フェノールフタレイン)', 7.6, 11], ['6 M HCl', 11.3, 14.5]].map(([n, a, b]) => { const l = label(n, { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(0, 3.3, 0); g.add(l); return l; });
+    g.st = label('', { size: 0.1 }); g.add(g.st);
   },
   update(t, g) {
-    g.da.position.set(-1, 2.6, 0); g.da.visible = t > 0.8 && t < 3.5;
-    g.db.position.set(1, 2.6, 0); g.db.visible = t > 4 && t < 6.6;
-    g.a.setLevel(0.9, mix(C11.fe, C11.red, seg(t, 2, 3.5)));
-    g.b.setLevel(0.9, mix(C11.fe, C11.db, seg(t, 5.2, 7) * 0.7)); g.b.setPpt(seg(t, 5.2, 7.5), C11.db);
-    camera.position.set(0, 1.9, 4.8); camera.lookAt(0, 1.2, 0);
-  }
-});
-
-addScene({
-  name: 'C3 Ni²⁺ の確認', dur: 11,
-  cap: ['C3:Ni(OH)₂ を 6 M HCl で溶かす → 1 M (NH₄)₂CO₃ を、泡(CO₂)が出なくなるまで 1 滴ずつ(酸を中和)', '6 M NH₃ 2 滴 → 1 % ジメチルグリオキシム 2 滴:赤色沈殿。酸性のままだと沈殿しない'],
-  build(g) {
-    g.a = tube(C11.ni); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
-    g.bb = bubblesIn(14); g.add(g.bb);
-    g.lb = ['(NH₄)₂CO₃', 'NH₃', 'ジメチルグリオキシム'].map((n) => { const l = label(n, { size: 0.3, bg: 'rgba(255,240,180,0.95)' }); l.position.set(0, 3.25, 0); g.add(l); return l; });
-  },
-  update(t, g) {
-    g.d.position.set(0, 2.6, 0); g.d.visible = t > 0.5 && t < 9;
-    g.lb.forEach((l, i) => (l.visible = t > [0.5, 4.5, 6.2][i] && t < [4.4, 6.1, 9.5][i]));
-    g.bb.visible = t > 1 && t < 4.2; g.bb.tick(t, 0.2, 0.85);
-    g.a.setPpt(seg(t, 7, 9), C11.red);
-    g.a.setLevel(0.9, mix(C11.ni, mix(C11.ni, C11.red, 0.5), seg(t, 7, 9)));
-    camera.position.set(0, 1.7, 3.6); camera.lookAt(0, 1.1, 0);
-  }
-});
-
-addScene({
-  name: 'C4 Cr³⁺ の確認', dur: 14,
-  cap: ['C4:[Cr(OH)₄]⁻(緑)に 3 % H₂O₂ → 数分加熱:黄色の CrO₄²⁻ に酸化(Cr +3 → +6)。加熱で余分な H₂O₂ を分解', 'チモールフタレイン(青)→ 6 M CH₃COOH で中和(無色に)→ Pb(CH₃COO)₂:黄色沈殿 PbCrO₄'],
-  build(g) {
-    g.bt = bath(0.8); g.bt.position.set(-1.6, 0, -0.1); g.add(g.bt);
-    g.a = tube(C11.crg); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
-    g.lb = [['3 % H₂O₂', 0.5, 2.5], ['加熱', 2.8, 5.5], ['チモールフタレイン', 6, 7.4], ['6 M CH₃COOH', 7.6, 9.6], ['Pb(CH₃COO)₂', 10, 13]].map(([n, a, b]) => { const l = label(n, { size: 0.3, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; g.add(l); return l; });
-  },
-  update(t, g) {
-    const inB = kf(t, [[2.6, 0], [3.2, 1], [5.4, 1], [6, 0]]);
-    g.a.position.set(-1.6 * inB + 0.6 * (1 - inB), 0.3 * inB, 0);
-    g.d.position.set(g.a.position.x, 2.6 + g.a.position.y, 0); g.d.visible = (t > 0.5 && t < 2.4) || t > 6;
-    g.lb.forEach((l) => { l.visible = t > l.userData.a && t < l.userData.b; l.position.set(g.a.position.x, 3.4 + g.a.position.y, 0); });
-    let col = mix(C11.crg, C11.ye, seg(t, 3, 5.5));
-    col = mix(col, mix(C11.ye, C11.blue, 0.75), seg(t, 6.3, 7) * (1 - seg(t, 8, 9.5)));
-    g.a.setLevel(0.9, col);
-    g.a.setPpt(seg(t, 10.8, 12.5), C11.ye);
-    camera.position.set(-0.4, 2.0, 5.2); camera.lookAt(-0.4, 1.2, 0);
-  }
-});
-
-addScene({
-  name: 'C5 Al³⁺ の確認', dur: 11,
-  cap: ['C5:[Al(OH)₄]⁻(無色)にフェノールフタレイン(赤)→ 6 M CH₃COOH で赤が消えるまで + 5 滴(弱酸性に)', '0.2 % アルミノン → 湯浴 1〜2 分 → 1 M (NH₄)₂CO₃ 2 滴:赤色沈殿(Al(OH)₃ に色素が吸着した「レーキ」)'],
-  build(g) {
-    g.a = tube(C11.al); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
-    g.lb = [['フェノールフタレイン', 0.4, 2], ['6 M CH₃COOH', 2.2, 4.4], ['アルミノン', 4.6, 6.4], ['(NH₄)₂CO₃', 7.4, 10.5]].map(([n, a, b]) => { const l = label(n, { size: 0.3, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(0, 3.25, 0); g.add(l); return l; });
-  },
-  update(t, g) {
-    g.d.position.set(0, 2.6, 0); g.d.visible = t > 0.4 && t < 8.5;
+    g.d.position.set(0, 2.6, 0); g.d.visible = t > 0.3 && t < 14.5 && !(t > 5 && t < 7.6);
     g.lb.forEach((l) => (l.visible = t > l.userData.a && t < l.userData.b));
-    let col = mix(C11.al, C11.pink, seg(t, 0.8, 1.8) * (1 - seg(t, 2.8, 4.2)));
-    col = mix(col, mix(C11.al, C11.red, 0.35), seg(t, 5, 6.4));
-    g.a.setLevel(0.9, col); g.a.setPpt(seg(t, 8, 10), C11.red);
-    camera.position.set(0, 1.7, 3.6); camera.lookAt(0, 1.1, 0);
+    const ppt = seg(t, 0.8, 2) * (1 - seg(t, 3, 4.8)) + seg(t, 5.5, 6.8) * (1 - seg(t, 8.2, 10)) + seg(t, 11.8, 13.2);
+    g.a.setPpt(ppt * 0.7, C10.wh);
+    g.a.setLevel(t < 5.2 ? 0.9 : 0.9 + 0.5 * seg(t, 5.2, 6), mix(C10.ag, C10.pink, seg(t, 8.5, 9.5) * (1 - seg(t, 11.5, 12.2)) * 0.7));
+    camera.position.set(0, 1.3, 4.6); camera.lookAt(0, 0.6, 0);
   }
 });
 
-const TREE3 = [
-  [170, 40, 300, 'Ⅲ族の検液(+6 M HCl)', '#4a3a6a'],
-  [130, 100, 380, 'チオアセトアミド → NH₃ で黄色(弱塩基性)', '#20344a', 0],
-  [20, 170, 300, '沈殿:Al(OH)₃ Cr(OH)₃ FeS NiS', '#6a4a2a', 1],
-  [360, 170, 260, '濾液:Ⅳ族以下', '#2a4a6a', 1],
-  [20, 235, 300, 'NaClO + HCl で溶かす → NaOH + H₂O₂', '#20344a', 2],
-  [10, 305, 270, '沈殿:Fe(OH)₃ Ni(OH)₂', '#6a4a2a', 4],
-  [300, 305, 330, '濾液:[Al(OH)₄]⁻ CrO₄²⁻', '#2a4a6a', 4],
-  [10, 365, 270, 'SCN⁻ 血赤/DMG 赤色沈殿', '#7a2020', 5],
-  [300, 365, 330, 'アルミノン 赤/Pb²⁺ 黄色沈殿', '#7a2020', 6]
-];
 addScene({
-  name: 'C6 Ⅲ族の系統分析', dur: 13,
-  cap: ['C6(表 11・1):チオアセトアミドと NH₃ で、Ⅲ族を硫化物・水酸化物としてまとめて沈殿 → NaClO + HCl で溶かす', 'NaOH(過剰)+ H₂O₂ で「Fe・Ni の沈殿」と「Al・Cr(CrO₄²⁻)の溶液」に分け、それぞれ確認反応へ'],
-  build(g) { const scr = screen(5.2, 3.25); scr.position.set(0, 2.2, 0); g.add(scr); g.scr = scr; },
-  update(t, g) { const n = Math.min(TREE3.length, Math.floor(seg(t, 0.3, 11) * (TREE3.length + 0.99))); g.scr.draw((c2) => drawTree(c2, TREE3, n)); camera.position.set(0, 2.2, 6.0); camera.lookAt(0, 2.2, 0); }
+  name: 'A2 AgI', dur: 10,
+  cap: ['A2:Ag⁺ に 1 M NH₄I を 1 滴ずつ:黄色沈殿 AgI → 加え続けると [AgI₂]⁻ になって溶ける → 水を加えると再沈殿', '6 M NH₃ を加えても AgI は溶けない(AgCl よりずっと溶けにくい)'],
+  build(g) {
+    g.a = tube(C10.ag); g.add(g.a); g.d = dripper(C.water); g.add(g.d);
+    g.lb = [['1 M NH₄I を 1 滴ずつ', 0.3, 4.4], ['水を 1 滴ずつ', 4.6, 6.6], ['6 M NH₃', 7, 9.6]].map(([n, a, b]) => { const l = label(n, { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(0, 3.3, 0); g.add(l); return l; });
+    g.no = label('溶けない', { size: 0.3, bg: 'rgba(255,214,214,0.95)' }); g.no.position.set(0.9, 0.6, 0.4); g.add(g.no);
+  },
+  update(t, g) {
+    g.d.position.set(0, 2.6, 0); g.d.visible = t > 0.3 && t < 9.5;
+    g.lb.forEach((l) => (l.visible = t > l.userData.a && t < l.userData.b));
+    g.a.setPpt((seg(t, 0.8, 2) * (1 - seg(t, 2.8, 4.2)) + seg(t, 5, 6.2)) * 0.7, C10.ye);
+    g.a.setLevel(0.9 + 0.3 * seg(t, 4.6, 6.4), mix(C10.ag, C10.aiy, seg(t, 3, 4.2) * (1 - seg(t, 5, 6))));
+    g.no.visible = t > 8.2;
+    camera.position.set(0, 1.3, 4.6); camera.lookAt(0, 0.6, 0);
+  }
 });
 
 addScene({
-  name: 'D1 炭酸塩と NH₄Cl', dur: 14,
-  cap: ['D1:Ba²⁺ 3 本(第一:NH₄Cl + NH₃、第二:NH₃、第三:なし)に (NH₄)₂CO₃ → 湯浴 10 分。白色沈殿 BaCO₃ の量と粒の違いを見る', 'NH₄Cl を 10 滴まで足すと沈殿が溶けて減る:CO₃²⁻ + NH₄⁺ ⇄ HCO₃⁻ + NH₃ で CO₃²⁻ が減るため'],
+  name: 'B1 ヘキサシアノ鉄(Ⅱ)酸イオン', dur: 8,
+  cap: ['B1:Cd²⁺ と Cu²⁺ に 0.025 M K₄[Fe(CN)₆] を 3 滴', 'Cd²⁺:白色沈殿 Cd₂[Fe(CN)₆]/Cu²⁺:赤褐色沈殿 Cu₂[Fe(CN)₆](Cu²⁺ の確認反応)'],
+  build(g) {
+    g.a = tube(C10.cd); g.a.position.set(-0.9, 0, 0); g.add(g.a); g.b = tube(C10.cu); g.b.position.set(0.9, 0, 0); g.add(g.b);
+    g.add(at(label('Cd²⁺', { size: 0.28 }), -0.9, 2.85, 0)); g.add(at(label('Cu²⁺', { size: 0.28 }), 0.9, 2.85, 0));
+    g.add(at(label('K₄[Fe(CN)₆]', { size: 0.3, bg: 'rgba(255,240,180,0.95)' }), 0, 3.4, 0));
+  },
+  update(t, g) {
+    g.a.setPpt(seg(t, 1, 3) * 0.6, C10.wh); g.b.setPpt(seg(t, 1.5, 3.5) * 0.6, C10.rb);
+    g.b.setLevel(0.9, mix(C10.cu, C10.rb, seg(t, 1.5, 3.5) * 0.4));
+    camera.position.set(0, 1.3, 5.2); camera.lookAt(0, 0.6, 0);
+  }
+});
+
+addScene({
+  name: 'B2 アンモニアとの反応', dur: 13,
+  cap: ['B2:NH₃ を少し加えると水酸化物の沈殿(Cd(OH)₂ 白色、Cu(OH)₂ 青白色)', 'NH₃ を過剰に加えると、アンミン錯イオン [Cd(NH₃)₄]²⁺(無色)・[Cu(NH₃)₄]²⁺(深青色)になって溶ける。NH₄Cl を足しても沈殿は戻らない'],
+  build(g) {
+    g.a = tube(C10.cd); g.a.position.set(-0.9, 0, 0); g.add(g.a); g.b = tube(C10.cu); g.b.position.set(0.9, 0, 0); g.add(g.b);
+    g.add(at(label('Cd²⁺', { size: 0.28 }), -0.9, 2.85, 0)); g.add(at(label('Cu²⁺', { size: 0.28 }), 0.9, 2.85, 0));
+    g.lb = [['6 M NH₃ 少し', 0.3, 4.5], ['6 M NH₃ 3 滴', 4.8, 8.6], ['飽和 NH₄Cl 3 滴', 9, 12.6]].map(([n, a, b]) => { const l = label(n, { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(0, 3.4, 0); g.add(l); return l; });
+  },
+  update(t, g) {
+    g.lb.forEach((l) => (l.visible = t > l.userData.a && t < l.userData.b));
+    const p = seg(t, 1, 3) * (1 - seg(t, 5.5, 7.5));
+    g.a.setPpt(p * 0.6, C10.wh); g.b.setPpt(p * 0.6, C10.bw);
+    g.b.setLevel(0.9, mix(C10.cu, C10.deep, seg(t, 5.5, 7.5)));
+    camera.position.set(0, 1.3, 5.2); camera.lookAt(0, 0.6, 0);
+  }
+});
+
+addScene({
+  name: 'B3 ネスラー反応', dur: 8,
+  cap: ['B3:Hg²⁺ に 6 M NH₃ 6 滴、1 M NH₄I 1 滴、6 M NaOH 3〜7 滴', '褐色の沈殿ができる(ネスラー反応)。Hg²⁺ の確認反応'],
+  build(g) { g.a = tube(C10.hg); g.add(g.a); g.d = dripper(C.water); g.add(g.d); g.add(at(label('NH₃ → NH₄I → NaOH', { size: 0.28, bg: 'rgba(255,240,180,0.95)' }), 0, 3.3, 0)); },
+  update(t, g) { g.d.position.set(0, 2.6, 0); g.d.visible = t < 4.5; g.a.setPpt(seg(t, 3.5, 6) * 0.6, C10.br); g.a.setLevel(0.9, mix(C10.hg, C10.br, seg(t, 3.5, 6) * 0.5)); camera.position.set(0, 1.3, 4.4); camera.lookAt(0, 0.6, 0); }
+});
+
+addScene({
+  name: 'B4 硫化物の沈殿', dur: 13,
+  cap: ['B4:Cd²⁺・Cu²⁺・Hg²⁺ に 6 M HCl 2 滴とチオアセトアミド → 沸騰湯浴で 10 分:H₂S がゆっくり出て硫化物が沈殿(CdS 黄色、CuS・HgS 黒色)', '6 M HCl を 1 滴ずつ 10 滴まで加えると、CdS だけが溶ける(溶解度積が最も大きい)'],
   build(g) {
     g.bt = bath(); g.bt.position.set(0, 0, -0.2); g.add(g.bt);
-    g.t = [0, 1, 2].map((i) => { const t = tube(C11.ba); t.position.set(-0.6 + i * 0.6, 0.25, -0.2); g.add(t); return t; });
-    ['第一', '第二', '第三'].forEach((n, i) => g.add(at(label(n, { size: 0.24 }), -0.6 + i * 0.6, 2.95, -0.2)));
-    g.ck = clock(); g.ck.position.set(2.4, 2.6, 0); g.ck.scale.setScalar(0.8); g.add(g.ck);
-    g.l = label('NH₄Cl を 10 滴まで', { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); g.l.position.set(-1.9, 3.3, 0); g.add(g.l);
+    g.t = [C10.cd, C10.cu, C10.hg].map((c, i) => { const t = tube(c); t.position.set(-0.6 + i * 0.6, 0.25, -0.2); g.add(t); return t; });
+    ['Cd²⁺', 'Cu²⁺', 'Hg²⁺'].forEach((n, i) => g.add(at(label(n, { size: 0.24 }), -0.6 + i * 0.6, 2.95, -0.2)));
+    g.ck = clock(); g.ck.position.set(2.3, 2.6, 0); g.ck.scale.setScalar(0.8); g.add(g.ck);
+    g.l = label('6 M HCl 10 滴', { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); g.l.position.set(-1.9, 3.3, 0); g.add(g.l);
   },
   update(t, g) {
-    const full = [0.7, 1.0, 0.45];
-    g.t.forEach((tb, i) => {
-      const grow = seg(t, 0.5, 2) * 0.6 + seg(t, 2, 8) * 0.4;
-      const loss = i < 2 ? seg(t, 9, 12.5) * (i === 0 ? 0.3 : 0.5) : 0;
-      tb.setPpt(full[i] * grow * (1 - loss), C11.wh);
-      tb.setLevel(tb.lv, mix(C11.ba, C11.wh, (1 - seg(t, 2, 8)) * seg(t, 0.5, 1.5) * 0.6));
-    });
-    g.ck.hand.rotation.z = -seg(t, 2, 8) * Math.PI * 2;
-    g.l.visible = t > 8.8;
-    camera.position.set(0, 2.3, 5.4); camera.lookAt(0, 1.3, 0);
+    const p = seg(t, 1, 6);
+    g.t[0].setPpt(p * 0.6 * (1 - seg(t, 9, 11.5)), C10.ye); g.t[1].setPpt(p * 0.6, C10.bk); g.t[2].setPpt(p * 0.6, C10.bk);
+    g.ck.hand.rotation.z = -seg(t, 1, 7) * Math.PI * 2; g.l.visible = t > 8.5;
+    camera.position.set(0, 1.8, 5.8); camera.lookAt(0, 0.8, 0);
   }
 });
 
-addScene({
-  name: 'D2 クロム酸塩とシュウ酸塩', dur: 15,
-  cap: ['D2:K₂CrO₄ で Ba²⁺ だけが黄色沈殿 BaCrO₄ → 6 M HNO₃ で溶ける(橙色 Cr₂O₇²⁻)→ H₂O₂ で加熱すると淡青色(Cr³⁺ に還元)', '二分して飽和 CaSO₄・H₂SO₄ → どちらも白色 BaSO₄。Ca²⁺ はシュウ酸アンモニウムで、NH₃ 性なら白色沈殿 CaC₂O₄、酸性では沈殿しない'],
-  build(g) {
-    g.ba = tube(C11.ba); g.ba.position.set(-1.8, 0, 0); g.add(g.ba); g.add(at(label('Ba²⁺', { size: 0.28 }), -1.8, 2.85, 0));
-    g.ca = tube(C11.ba); g.ca.position.set(-0.6, 0, 0); g.add(g.ca); g.add(at(label('Ca²⁺', { size: 0.28 }), -0.6, 2.85, 0));
-    g.s1 = tube(C11.pb); g.s1.position.set(0.8, 0, 0); g.add(g.s1); g.add(at(label('飽和 CaSO₄', { size: 0.22 }), 0.8, 2.85, 0));
-    g.s2 = tube(C11.pb); g.s2.position.set(1.6, 0, 0); g.add(g.s2); g.add(at(label('H₂SO₄', { size: 0.22 }), 1.6, 2.85, 0));
-    g.c1 = tube(C11.ye); g.c1.position.set(2.6, 0, 0); g.add(g.c1); g.add(at(label('NH₃', { size: 0.22 }), 2.6, 2.85, 0));
-    g.c2 = tube(C11.ye); g.c2.position.set(3.4, 0, 0); g.add(g.c2); g.add(at(label('HCl', { size: 0.22 }), 3.4, 2.85, 0));
-    g.lb = [['K₂CrO₄', 0.3, 3], ['6 M HNO₃', 3.2, 5.2], ['H₂O₂ + 加熱', 5.4, 8]].map(([n, a, b]) => { const l = label(n, { size: 0.28, bg: 'rgba(255,240,180,0.95)' }); l.userData = { a, b }; l.position.set(-1.2, 3.35, 0); g.add(l); return l; });
-    g.ox = label('(NH₄)₂C₂O₄', { size: 0.24, bg: 'rgba(255,240,180,0.95)' }); g.ox.position.set(3.0, 3.3, 0); g.add(g.ox);
-  },
-  update(t, g) {
-    g.lb.forEach((l) => (l.visible = t > l.userData.a && t < l.userData.b));
-    g.ba.setPpt(seg(t, 0.8, 2.2) * (1 - seg(t, 3.5, 5)), C11.ye);
-    let col = mix(C11.ba, C11.ye, seg(t, 0.8, 2) * 0.3); col = mix(col, C11.or, seg(t, 3.5, 5)); col = mix(col, C11.pb, seg(t, 5.8, 7.8));
-    g.ba.setLevel(0.9, col);
-    g.ca.setLevel(0.9, mix(C11.ba, C11.ye, seg(t, 0.8, 2)));
-    const sh = t > 8.2; g.s1.visible = g.s2.visible = sh;
-    g.s1.setPpt(seg(t, 8.8, 10.2) * 0.6, C11.wh); g.s2.setPpt(seg(t, 9.2, 10.6) * 0.8, C11.wh);
-    g.c1.visible = g.c2.visible = t > 10.8; g.ox.visible = t > 11.2;
-    g.c1.setPpt(seg(t, 11.8, 13.6) * 0.7, C11.wh);
-    camera.position.set(0.8, 2.1, 7.2); camera.lookAt(0.8, 1.2, 0);
-  }
-});
-
-const TREE4 = [
-  [150, 40, 340, 'Ⅳ族の検液(+ 飽和 NH₄Cl 1 滴)', '#4a3a6a'],
-  [110, 100, 420, 'NH₃ + (NH₄)₂CO₃、湯浴(上澄みで確認)', '#20344a', 0],
-  [30, 165, 290, '沈殿:BaCO₃ CaCO₃', '#6a4a2a', 1],
-  [370, 165, 240, '濾液:Ⅴ族以下', '#2a4a6a', 1],
-  [10, 230, 360, 'CH₃COOH で溶かす → K₂CrO₄', '#20344a', 2],
-  [10, 295, 280, '沈殿:BaCrO₄(黄)', '#6a4a2a', 4],
-  [320, 295, 300, '濾液:Ca²⁺', '#2a4a6a', 4],
-  [10, 360, 280, 'HNO₃・H₂O₂ → H₂SO₄:白', '#7a2020', 5],
-  [320, 360, 300, 'NH₃ + (NH₄)₂C₂O₄:白', '#7a2020', 6]
+const TREE2 = [
+  [150, 40, 340, 'Ⅱ族の検液(+6 M HCl 2 滴)', '#4a3a6a'],
+  [110, 100, 420, 'チオアセトアミド、湯浴 10 分 → 濾過・洗浄', '#20344a', 0],
+  [30, 165, 290, '沈殿:CdS(黄)CuS HgS(黒)', '#6a4a2a', 1],
+  [380, 165, 230, '濾液:Ⅲ族以下', '#2a4a6a', 1],
+  [10, 230, 300, 'HCl で CdS だけ溶かす', '#20344a', 2],
+  [10, 295, 300, '残渣 CuS HgS → 熱 HNO₃', '#6a4a2a', 4],
+  [330, 295, 300, '濾液 Cd²⁺ → NH₃・H₂S:黄', '#7a2020', 4],
+  [10, 360, 300, 'HgS → NaClO・HCl → ネスラー:褐', '#7a2020', 5],
+  [330, 360, 300, 'Cu²⁺ → [Fe(CN)₆]⁴⁻:赤褐', '#7a2020', 5]
 ];
 addScene({
-  name: 'D3 Ⅳ族の系統分析', dur: 13,
-  cap: ['D3(表 11・2):NH₃ と (NH₄)₂CO₃ で Ba²⁺・Ca²⁺ を炭酸塩として沈殿 → 酢酸で溶かし、K₂CrO₄ で Ba²⁺ だけを BaCrO₄ に', 'BaCrO₄ は細かく脱脂綿を通りやすい(濁ったら濾し直す)。Ba²⁺ は BaSO₄、Ca²⁺ は CaC₂O₄ の白色沈殿で確認'],
+  name: 'B5 Ⅱ族の系統分析', dur: 13,
+  cap: ['B5(表 10・4):弱い酸性でチオアセトアミドを加え、Ⅱ族をまとめて硫化物として沈殿させる', '溶けやすい順に溶かし分ける:CdS は HCl、CuS は熱硝酸、HgS は NaClO + HCl。それぞれ確認反応へ'],
   build(g) { const scr = screen(5.2, 3.25); scr.position.set(0, 2.2, 0); g.add(scr); g.scr = scr; },
-  update(t, g) { const n = Math.min(TREE4.length, Math.floor(seg(t, 0.3, 11) * (TREE4.length + 0.99))); g.scr.draw((c2) => drawTree(c2, TREE4, n)); camera.position.set(0, 2.2, 6.0); camera.lookAt(0, 2.2, 0); }
+  update(t, g) { const n = Math.min(TREE2.length, Math.floor(seg(t, 0.3, 11) * (TREE2.length + 0.99))); g.scr.draw((c2) => drawTree(c2, TREE2, n)); camera.position.set(0, 1.9, 7.6); camera.lookAt(0, 1.75, 0); }
 });
 
 addScene({
-  name: 'Ⅴ族 K⁺ と Mg²⁺', dur: 14,
-  cap: ['E1〜E3:K⁺ は Na₃[Co(NO₂)₆] で黄色沈殿。ただし NH₄⁺ も同じ黄色沈殿をつくるので、先にアンモニウム塩を除く(Ag⁺ を使うなら Cl⁻ も除く)', 'E4:Mg²⁺ に NH₃ を加えると Mg(OH)₂ が沈殿するが、NH₄Cl があると OH⁻ が減って沈殿しない → Ⅲ族の分族で Mg²⁺ を残せる'],
-  build(g) {
-    g.k = tube(C11.ba); g.k.position.set(-2.4, 0, 0); g.add(g.k); g.add(at(label('K⁺', { size: 0.28 }), -2.4, 2.85, 0));
-    g.n = tube(C11.ba); g.n.position.set(-1.4, 0, 0); g.add(g.n); g.add(at(label('NH₄⁺ だけ', { size: 0.24 }), -1.4, 2.85, 0));
-    g.m1 = tube(C11.ba); g.m1.position.set(0.8, 0, 0); g.add(g.m1); g.add(at(label('Mg²⁺ + NH₃', { size: 0.22 }), 0.8, 2.85, 0));
-    g.m2 = tube(C11.ba); g.m2.position.set(2.0, 0, 0); g.add(g.m2); g.add(at(label('+ NH₄Cl + NH₃', { size: 0.22 }), 2.0, 2.85, 0));
-    g.l1 = label('Na₃[Co(NO₂)₆]', { size: 0.26, bg: 'rgba(255,240,180,0.95)' }); g.l1.position.set(-1.9, 3.35, 0); g.add(g.l1);
-    g.w = label('NH₄⁺ でも黄色:妨害', { size: 0.24, bg: 'rgba(255,214,214,0.95)' }); g.w.position.set(-1.4, 0.4, 0.7); g.add(g.w);
-  },
-  update(t, g) {
-    g.k.setPpt(seg(t, 1, 3) * 0.6, C11.ye); g.k.setLevel(0.9, mix(C11.ba, C11.ye, seg(t, 0.8, 2) * 0.5));
-    g.n.setPpt(seg(t, 1.5, 3.5) * 0.5, C11.ye); g.n.setLevel(0.9, mix(C11.ba, C11.ye, seg(t, 0.8, 2) * 0.5));
-    g.w.visible = t > 4 && t < 8;
-    g.m1.setPpt(seg(t, 8, 10) * 0.7, C11.wh);
-    g.m2.setPpt(0, C11.wh);
-    camera.position.set(-0.2, 2.0, 6.6); camera.lookAt(-0.2, 1.2, 0);
-  }
+  name: '予習問題:pH と溶解度', dur: 13,
+  cap: ['予習問題 10・3:[S²⁻] = K[H₂S]/[H⁺]² なので、log[M²⁺] = 23.17 − pKsp − 2pH(傾き −2 の直線)', '予習問題 10・4:CdS が沈殿しきり(pH ≥ 0.81)、NiS が溶けている(pH ≤ 3.12)範囲で、Ⅱ族とⅢ族を分けられる'],
+  build(g) { const scr = screen(5.2, 3.25); scr.position.set(0, 2.2, 0); g.add(scr); g.scr = scr; },
+  update(t, g) { g.scr.draw((c2) => drawPH(c2, seg(t, 0.5, 10))); camera.position.set(0, 1.9, 7.6); camera.lookAt(0, 1.75, 0); }
 });
 
 addScene({
   name: 'まとめ', dur: 7,
-  cap: ['まとめ:pH・NH₄⁺・酸化還元を調節して、溶解度積の差でイオンを順に沈殿させて分ける', '課題 C1・C2・D1・D2 と参考課題(溶解度の計算 E2 など)は「課題の解説」のページで'],
+  cap: ['まとめ:Cl⁻ でⅠ族(AgCl)、弱い酸性の H₂S でⅡ族(硫化物)を分け、錯イオンや酸化を使って一つずつ確かめる', '課題 A1・A2・B1 と予習問題の解答は「予習ノート」「課題の解説」のページで'],
   build(g) {
-    g.add(rack(6, 0.8));
-    [[C11.fe, C11.rb], [C11.ni, C11.red], [C11.ye, C11.ye], [C11.al, C11.red], [C11.ba, C11.wh], [C11.ba, C11.ye]].forEach(([c, p], i) => { const t = tube(c); t.position.set(-2.0 + i * 0.8, 0.1, 0); t.setPpt(0.6, p); g.add(t); });
+    g.add(rack(5, 0.8));
+    [[C10.ag, C10.wh], [C10.ag, C10.ye], [C10.cd, C10.ye], [C10.cu, C10.rb], [C10.hg, C10.br]].forEach(([c, p], i) => { const t = tube(c); t.position.set(-1.6 + i * 0.8, 0.1, 0); t.setPpt(0.6, p); g.add(t); });
   },
   update(t, g) { g.rotation.y = t * 0.12 - 0.4; camera.position.set(0, 1.9, 6.0 - t * 0.08); camera.lookAt(0, 1.2, 0); }
 });
@@ -600,7 +579,7 @@ document.getElementById('rec').onclick = () => {
   rec.onstop = () => {
     const blob = new Blob(chunks, { type: 'video/webm' });
     window.__lastVideo = blob;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jikken11-tejun.webm'; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jikken10-tejun.webm'; a.click();
   };
   T0 = 0; onEnd = () => { onEnd = null; setTimeout(() => rec.stop(), 300); };
   rec.start(500); play();
