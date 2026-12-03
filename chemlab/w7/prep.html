@@ -53,91 +53,69 @@
 
     <h2>目的</h2>
     <div class="goal">
-      <p>水溶液中に共存する金属イオンを、<b>族ごとに系統的に沈殿・分離</b>し、互いの妨害のない状態で一つずつ<b>検出・確認</b>する(定性分析)。液性(pH)による化学平衡の制御、酸化還元、錯形成を組み合わせて使う(テキスト 10・1 節)。</p>
-      <ol>
-        <li>実験 10 では Ⅰ族(Ag⁺)と Ⅱ族(Cd²⁺、Cu²⁺、Hg²⁺)を、<b>半微量法</b>(1 mL 前後の液を試験管で扱う)で分離・検出する練習をする。</li>
-        <li>実験 11 で Ⅲ〜Ⅴ族、実験 12 で未知試料(10 種のうち 3 種)の分析を行う(テキスト 10・2 節)。</li>
-      </ol>
+      <p>共存する金属イオンを、<b>族ごとに沈殿・分離</b>して一つずつ<b>確認</b>する(定性分析)。今回は Ⅰ族(Ag⁺)と Ⅱ族(Cd²⁺、Cu²⁺、Hg²⁺)を、半微量法で扱う(テキスト 10・1、10・2 節)。</p>
     </div>
 
     <h2 id="key">この実験のキー概念</h2>
-    <p>手順の一つひとつは、次の 6 つの考え方の組合わせです。各操作での使われ方は <a href="guide.html">手順の解説</a>。</p>
+    <p>詳しい説明と各操作での使われ方は <a href="guide.html">手順の解説</a>。</p>
 
     <div class="box basic">
       <div class="label">① 族と系統分析</div>
-      <p>性質の似たイオンを、まず「族」にまとめて分け(表 10・1)、族の中で一つずつ分けてから確認反応を行う。いきなり確認すると、ほかのイオンが同じような色・沈殿を出して妨害するから。</p>
-      <div class="tscroll"><table class="cmp">
-        <tr><th>族</th><th>沈殿のさせ方(表 10・1)</th><th>イオン</th></tr>
-        <tr><td>Ⅰ族</td><td>Cl⁻ で塩化物</td><td>Ag⁺</td></tr>
-        <tr><td>Ⅱ族</td><td>酸性で S²⁻ → 硫化物</td><td>Cd²⁺、Cu²⁺、Hg²⁺</td></tr>
-        <tr><td>Ⅲ族</td><td>塩基性で水酸化物・硫化物</td><td>Fe³⁺、Ni²⁺、Cr³⁺、Al³⁺(実験 11)</td></tr>
-        <tr><td>Ⅳ・Ⅴ族</td><td>炭酸塩/沈殿しない</td><td>Ba²⁺、Ca²⁺/Mg²⁺、K⁺(実験 11)</td></tr>
-      </table></div>
+      <p>似たイオンを族にまとめて分けてから、族の中で一つずつ確認する(妨害を避けるため)。Ⅰ族 = Cl⁻ で塩化物(Ag⁺)、Ⅱ族 = 酸性で硫化物(Cd²⁺、Cu²⁺、Hg²⁺)、Ⅲ族以下は実験 11(表 10・1)。</p>
     </div>
 
     <div class="box basic">
       <div class="label">② 溶解度積 Ksp</div>
-      <p>難溶性の塩 MX が水と接しているとき、$[\mathrm{M}][\mathrm{X}]=K_\mathrm{sp}$(一定)。液の中のイオン濃度の積が $K_\mathrm{sp}$ を<b>超えると沈殿</b>し、下回ると沈殿は<b>溶ける</b>。硫化物の $K_\mathrm{sp}$ は CdS $7\times10^{-27}$、α-NiS $3\times10^{-19}\ \mathrm{M^2}$(テキスト p.124)のように何桁も違い、これが Ⅱ族とⅢ族を分ける根拠になる。</p>
-      <p><b>直感:</b> $K_\mathrm{sp}$ は「溶けていられる量の天井」。沈殿を溶かすには、M か X を液から<b>取り上げて</b>天井より下にすればよい(③〜⑤ はその方法)。</p>
+      <p>$[\mathrm{M}][\mathrm{X}]$ が $K_\mathrm{sp}$ を超えると沈殿、下回ると溶ける。CdS $7\times10^{-27}$、α-NiS $3\times10^{-19}\ \mathrm{M^2}$(テキスト p.124)のように何桁も違う。</p>
+      <p><b>直感:</b> $K_\mathrm{sp}$ は「溶けていられる量の天井」。沈殿を溶かすには、M か X を液から取り上げればよい(③〜⑤)。</p>
     </div>
 
     <div class="box basic">
-      <div class="label">③ pH で S²⁻ の量を変える</div>
-      <p>H₂S は 2 段階で電離し、$[\mathrm{S^{2-}}]=\dfrac{K[\mathrm{H_2S}]}{[\mathrm{H^+}]^2}$($K=K_1K_2$、予習問題 10・1)。<b>pH が 1 下がると [S²⁻] は 100 分の 1</b>。だから、弱い酸性では溶けにくい Ⅱ族の硫化物だけが沈殿し(B5)、強い酸では CdS だけが溶ける(B4)。逆に塩基性にすると S²⁻ が増え、どの硫化物も沈殿する(B5 の Cd²⁺ の確認)。</p>
-      <p>H₂S の出どころは<b>チオアセトアミド</b> CH₃CSNH₂:酸性で加熱すると加水分解して H₂S をゆっくり出す。毒ガスを直接扱わずにすみ、粒の大きい沈殿ができる。</p>
+      <div class="label">③ pH で S²⁻ を調節する</div>
+      <p>$[\mathrm{S^{2-}}]=K[\mathrm{H_2S}]/[\mathrm{H^+}]^2$ なので、<b>pH が 1 下がると [S²⁻] は 1/100</b>。弱い酸性では溶けにくい Ⅱ族だけが沈殿し、強い酸では CdS だけが溶ける。H₂S はチオアセトアミドを酸性で加熱して、液の中でゆっくり発生させる(毒ガスを扱わずにすみ、粒の大きい沈殿ができる)。</p>
+      <p><b>直感:</b> S²⁻ は H⁺ に捕まって H₂S に戻る。pH は S²⁻ の量を何桁も変えられる「調整ダイヤル」。</p>
     </div>
 
     <div class="box basic">
       <div class="label">④ 錯イオン</div>
-      <p>金属イオンに、非共有電子対をもつ分子・イオン(配位子:NH₃、Cl⁻、I⁻、OH⁻、CN⁻ など)が配位結合したもの。金属イオンを「抱え込む」ので、沈殿から引きはがして溶かせる。</p>
-      <ul>
-        <li>$\mathrm{AgCl}+\mathrm{2NH_3}\to\mathrm{[Ag(NH_3)_2]^+}+\mathrm{Cl^-}$(Ag⁺ の確認)、$\mathrm{Cu^{2+}}$ + NH₃ → $\mathrm{[Cu(NH_3)_4]^{2+}}$(深青色)</li>
-        <li>沈殿をつくる相手でも、<b>多すぎると錯イオンになって溶かす</b>:$\mathrm{AgCl}+\mathrm{Cl^-}\to\mathrm{[AgCl_2]^-}$(A1)、$\mathrm{AgI}+\mathrm{I^-}\to\mathrm{[AgI_2]^-}$(A2)、$\mathrm{Hg^{2+}}+\mathrm{4I^-}\to\mathrm{[HgI_4]^{2-}}$(B3)</li>
-        <li>配位子が変わると色が変わる(B6)。錯イオンの名前:[Fe(CN)₆]⁴⁻ = ヘキサシアニド鉄(Ⅱ)酸イオン、[Cu(NH₃)₄]²⁺ = テトラアンミン銅(Ⅱ)イオン</li>
-      </ul>
+      <p>配位子(NH₃、Cl⁻、I⁻)が金属イオンを抱え込むと沈殿が溶ける:$\mathrm{AgCl}+\mathrm{2NH_3}\to\mathrm{[Ag(NH_3)_2]^+}+\mathrm{Cl^-}$。沈殿をつくる Cl⁻・I⁻ も<b>多すぎると</b> $\mathrm{[AgCl_2]^-}$、$\mathrm{[AgI_2]^-}$ になって溶かす(A1・A2)。AgI は $K_\mathrm{sp}$ が小さすぎて NH₃ では溶けない。</p>
     </div>
 
     <div class="box basic">
       <div class="label">⑤ 酸化して溶かす</div>
-      <p>酸に溶けない CuS・HgS は、相手の S²⁻ を<b>酸化して S(単体)に壊す</b>と溶ける。CuS は熱い HNO₃ で溶け、$K_\mathrm{sp}$ が桁違いに小さい HgS は溶けない。HgS は、さらに強い NaClO(+ HCl)で、酸化と Cl⁻ の錯イオン [HgCl₄]²⁻ を同時に使ってやっと溶ける(B5)。</p>
+      <p>酸に溶けない CuS は、熱い HNO₃ で S²⁻ を S に酸化して溶かす。さらに溶けにくい HgS は、NaClO の酸化と Cl⁻ の錯イオン [HgCl₄]²⁻ を同時に使って溶かす(B5)。</p>
     </div>
 
     <div class="box basic">
-      <div class="label">⑥ 共通イオン効果と緩衝液</div>
-      <p>$\mathrm{NH_3}+\mathrm{H_2O}\rightleftharpoons\mathrm{ NH_4^+}+\mathrm{OH^-}$ に NH₄⁺(NH₄Cl)を加えると平衡が左に寄り、[OH⁻] が下がる(共通イオン効果)。NH₃ と NH₄⁺ の混合液は pH 9 前後に保たれる緩衝液で、水酸化物の沈殿を抑えながら、アンミン錯イオンをつくれる(B2、実験 11 のⅢ族)。</p>
+      <div class="label">⑥ 共通イオン効果</div>
+      <p>$\mathrm{NH_3}+\mathrm{H_2O}\rightleftharpoons\mathrm{ NH_4^+}+\mathrm{OH^-}$ に NH₄Cl を加えると左に寄り、[OH⁻] が下がる。水酸化物の沈殿を抑えたまま、アンミン錯イオンをつくれる(B2)。</p>
     </div>
 
     <div class="box basic">
-      <div class="label">確認反応の色(観察の目安)</div>
+      <div class="label">確認反応の色</div>
       <div class="tscroll"><table class="cmp">
-        <tr><th>イオン</th><th>反応</th><th>色</th></tr>
-        <tr><td>Ag⁺</td><td>AgCl(NH₃ に溶け、酸で再沈殿)/AgI</td><td><span class="sw" style="background:#f2f2f2"></span>白/<span class="sw" style="background:#e8c21a"></span>黄</td></tr>
-        <tr><td>Cd²⁺</td><td>CdS/Cd₂[Fe(CN)₆]/Cd(OH)₂</td><td><span class="sw" style="background:#e8c21a"></span>黄/<span class="sw" style="background:#f2f2f2"></span>白/白</td></tr>
-        <tr><td>Cu²⁺</td><td>Cu₂[Fe(CN)₆]/[Cu(NH₃)₄]²⁺/CuS</td><td><span class="sw" style="background:#8b3a1a"></span>赤褐/<span class="sw" style="background:#1f3c9a"></span>深青/<span class="sw" style="background:#1d1d1d"></span>黒</td></tr>
-        <tr><td>Hg²⁺</td><td>ネスラー反応(Hg₂NI·H₂O)/HgS</td><td><span class="sw" style="background:#7a4a1e"></span>褐/<span class="sw" style="background:#1d1d1d"></span>黒</td></tr>
+        <tr><th>イオン</th><th>沈殿・液の色</th></tr>
+        <tr><td>Ag⁺</td><td>AgCl <span class="sw" style="background:#f2f2f2"></span>白(NH₃ に溶ける)、AgI <span class="sw" style="background:#e8c21a"></span>黄(溶けない)</td></tr>
+        <tr><td>Cd²⁺</td><td>CdS <span class="sw" style="background:#e8c21a"></span>黄</td></tr>
+        <tr><td>Cu²⁺</td><td>Cu₂[Fe(CN)₆] <span class="sw" style="background:#8b3a1a"></span>赤褐、[Cu(NH₃)₄]²⁺ <span class="sw" style="background:#1f3c9a"></span>深青、CuS <span class="sw" style="background:#1d1d1d"></span>黒</td></tr>
+        <tr><td>Hg²⁺</td><td>ネスラー反応 <span class="sw" style="background:#7a4a1e"></span>褐、HgS <span class="sw" style="background:#1d1d1d"></span>黒</td></tr>
       </table></div>
     </div>
 
-    <h2>半微量法の器具と操作(テキスト 10・4 節 2)</h2>
+    <h2>半微量法の操作</h2>
     <ul>
-      <li>1 mL 前後の液を<b>試験管</b>で扱う(液量は 1/3 まで、加熱は湯浴)。濃縮・乾固は<b>蒸発管</b>で、口を人に向けない。1 滴 ≈ 0.05 mL、検液は 0.1 M。</li>
-      <li><b>加圧濾過</b>:湿らせた脱脂綿を濾過管に詰め、液も沈殿も全部注いでバルブで押し出す。<b>押したまま先をずらしてから外す</b>(図 10・2、10・3)。</li>
-      <li><b>洗浄</b>は少量で何回も、そのたびに押し出す。沈殿は加熱・振り混ぜで<b>熟成</b>させてから濾す。</li>
-      <li>沈殿を溶かすときは、脱脂綿の上に試薬を注いで自然に流下させる(遅ければ湯浴で温める、図 10・4)。</li>
+      <li>試験管で 1 mL 前後(1 滴 ≈ 0.05 mL)、加熱は湯浴、濃縮は蒸発管(口を人に向けない)。</li>
+      <li>加圧濾過は<b>押したまま先をずらしてから外す</b>。沈殿は少量の水で何回も洗う。</li>
+      <li>沈殿は加熱・振り混ぜで熟成させてから濾す。溶かすときは脱脂綿の上に試薬を注ぎ、自然に流下させる。</li>
     </ul>
 
     <h2 id="yoshu">予習問題(テキスト p.125)</h2>
-    <p class="meta">答えの要点。一歩ずつの解き方と、実際の液の pH での確かめは <a href="guide.html#yoshu">手順の解説</a>。</p>
+    <p class="meta">要点のみ。解き方は <a href="guide.html#yoshu">手順の解説</a>。</p>
     <div class="box ex">
-      <div class="label">10・1、10・2</div>
-      $$K=\frac{[\mathrm{H^+}]^2[\mathrm{S^{2-}}]}{[\mathrm{H_2S}]}=K_1K_2=(5.7\times10^{-8})(1.2\times10^{-15})=6.8\times10^{-23}\ \mathrm{M^2},\qquad[\mathrm{S^{2-}}]=\frac{K[\mathrm{H_2S}]}{[\mathrm{H^+}]^2}$$
-      <p>$K_\mathrm{sp}=[\mathrm{M^{2+}}][\mathrm{S^{2-}}]$ に代入して対数をとる(導出):</p>
-      $$\log_{10}[\mathrm{M^{2+}}]=-\mathrm{p}K_\mathrm{sp}-\log_{10}K-\log_{10}[\mathrm{H_2S}]-2\,\mathrm{pH}$$
-      <p>[M²⁺] は、その pH で溶けていられる最大の濃度。</p>
-    </div>
-    <div class="box ex">
-      <div class="label">10・3 各硫化物の直線と図</div>
-      <p>[H₂S] = 0.1 M で $\log_{10}[\mathrm{M^{2+}}]=23.17-\mathrm{p}K_\mathrm{sp}-2\,\mathrm{pH}$(傾き −2)。</p>
+      <div class="label">10・1〜10・4</div>
+      <p><b>10・1</b> $K=K_1K_2=6.8\times10^{-23}\ \mathrm{M^2}$、$[\mathrm{S^{2-}}]=K[\mathrm{H_2S}]/[\mathrm{H^+}]^2$</p>
+      <p><b>10・2</b> $\log_{10}[\mathrm{M^{2+}}]=-\mathrm{p}K_\mathrm{sp}-\log_{10}K-\log_{10}[\mathrm{H_2S}]-2\,\mathrm{pH}$</p>
+      <p><b>10・3</b> [H₂S] = 0.1 M で $\log_{10}[\mathrm{M^{2+}}]=23.17-\mathrm{p}K_\mathrm{sp}-2\,\mathrm{pH}$(傾き −2 の直線)。</p>
       <div class="tscroll"><table class="cmp">
         <tr><th>硫化物</th><th>Ksp [M²]</th><th>log₁₀[M²⁺]</th></tr>
         <tr><td>CdS</td><td>7×10⁻²⁷(テキスト)</td><td>−2.99 − 2pH</td></tr>
@@ -146,43 +124,36 @@
         <tr><td>FeS</td><td><mark>6×10⁻¹⁸</mark></td><td>5.94 − 2pH</td></tr>
         <tr><td>NiS(α)</td><td>3×10⁻¹⁹(テキスト)</td><td>4.64 − 2pH</td></tr>
       </table></div>
-      <p class="meta">黄色は一般的な文献値(補足)。テキストの表 12・1 の値に差し替えること(結論は変わらない)。Fe³⁺ は H₂S で Fe²⁺ に還元されるので FeS で考える。</p>
+      <p class="meta">黄色は一般的な値(補足)。表 12・1 の値に差し替える(結論は変わらない)。</p>
       <figure class="fig">
         <svg viewBox="0 0 480 360" width="480" role="img" aria-label="pH と log[M2+] の関係"><rect x="124.8" y="30" width="184.8" height="300" fill="var(--accent)" opacity="0.10"/><line class="ax" x1="60" y1="330" x2="470" y2="330"/><line class="ax" x1="60" y1="330" x2="60" y2="22"/><line class="thin" x1="60" y1="330" x2="60" y2="335"/><text class="tj" x="56" y="350">0</text><line class="thin" x1="140" y1="330" x2="140" y2="335"/><text class="tj" x="136" y="350">1</text><line class="thin" x1="220" y1="330" x2="220" y2="335"/><text class="tj" x="216" y="350">2</text><line class="thin" x1="300" y1="330" x2="300" y2="335"/><text class="tj" x="296" y="350">3</text><line class="thin" x1="380" y1="330" x2="380" y2="335"/><text class="tj" x="376" y="350">4</text><line class="thin" x1="460" y1="330" x2="460" y2="335"/><text class="tj" x="456" y="350">5</text><line class="thin" x1="55" y1="30" x2="60" y2="30"/><text class="tj" x="38" y="34">2</text><line class="thin" x1="55" y1="96.66666666666666" x2="60" y2="96.66666666666666"/><text class="tj" x="38" y="100.66666666666666">0</text><line class="thin" x1="55" y1="163.33333333333331" x2="60" y2="163.33333333333331"/><text class="tj" x="30" y="167.33333333333331">-2</text><line class="thin" x1="55" y1="230" x2="60" y2="230"/><text class="tj" x="30" y="234">-4</text><line class="thin" x1="55" y1="296.66666666666663" x2="60" y2="296.66666666666663"/><text class="tj" x="30" y="300.66666666666663">-6</text><line x1="60" y1="150.06866637759876" x2="470" y2="150.06866637759876" stroke="#d9534f" stroke-width="1.6" stroke-dasharray="6 4"/><text class="tm" x="372" y="145.06866637759876" fill="#d9534f">0.025 M(溶けている)</text><line x1="60" y1="250.06866637759876" x2="470" y2="250.06866637759876" stroke="#2f7fd0" stroke-width="1.6" stroke-dasharray="6 4"/><text class="tm" x="330" y="265.0686663775988" fill="#2f7fd0">0.025×10⁻³ M(沈殿しきった)</text><line x1="60" y1="196.16666666666666" x2="220.60000000000002" y2="330" stroke="#d4a017" stroke-width="2.6"/><text class="tt" x="96" y="223.49999999999997" fill="#d4a017">CdS</text><line x1="165.79999999999998" y1="30" x2="460" y2="275.1666666666667" stroke="#3a9a52" stroke-width="2.6"/><text class="tt" x="201.79999999999998" y="57.33333333333334" fill="#3a9a52">NiS</text><line x1="217.8" y1="30" x2="460" y2="231.83333333333331" stroke="#8b3a1a" stroke-width="2.6"/><text class="tt" x="253.8" y="57.33333333333334" fill="#8b3a1a">FeS</text><line class="dash" x1="124.8" y1="330" x2="124.8" y2="30"/><line class="dash" x1="309.6" y1="330" x2="309.6" y2="30"/><text class="ta" x="110.8" y="20">0.81</text><text class="ta" x="295.6" y="20">3.12</text><text class="ta" x="168" y="300">Ⅱ族は沈殿、Ⅲ族は溶ける</text><text class="tm" x="66" y="318">CuS・HgS の線は −12、−29 から始まり、図のずっと下(常に沈殿)</text><text class="tm" x="6" y="14">log₁₀[M²⁺]</text><text class="tm" x="440" y="350">pH</text></svg>
-        <figcaption>各直線より下の濃度なら溶けていられる。赤の破線(0.025 M)より上なら全部溶け、青の破線(0.025×10⁻³ M)より下なら 99.9 % 沈殿。色の帯が答えの pH 領域。</figcaption>
+        <figcaption>直線より下なら溶けていられる。赤の破線 0.025 M、青の破線 0.025×10⁻³ M。色の帯が答え。</figcaption>
       </figure>
-    </div>
-    <div class="box ex">
-      <div class="label">10・4 Ⅱ族とⅢ族を分ける pH</div>
-      <p>CdS が沈殿しきる:$-2.99-2\,\mathrm{pH}\le-4.60$ → pH ≥ 0.81。NiS が溶けている:$4.64-2\,\mathrm{pH}\ge-1.60$ → pH ≤ 3.12。よって <b>0.81 ≤ pH ≤ 3.12</b>。B4・B5 で 6 M HCl を 2 滴だけにするのはこのため。Ⅲ族の上限に 0.025×10⁻³ M の線を使う(pH 4.6)のは誤り。</p>
+      <p><b>10・4</b> CdS が沈殿しきる(≤ 0.025×10⁻³ M)のは pH ≥ 0.81、NiS が溶けている(≥ 0.025 M)のは pH ≤ 3.12。よって <b>0.81 ≤ pH ≤ 3.12</b>。6 M HCl を 2 滴だけにするのはこのため。Ⅲ族の上限に 0.025×10⁻³ M の線(pH 4.6)を使うのは誤り。</p>
     </div>
 
     <h2>実験手順(フローチャート)</h2>
-    <p class="meta">一人ですべて行う。必須実験は必ず、参考実験は時間に余裕があれば。保護眼鏡を着用。Ag⁺・Cd²⁺・Cu²⁺・Hg²⁺ を含む反応液と洗浄液は廃液タンクへ(Hg を含むものは黄色の A 分類)。最初にお湯を沸かしておくと効率がよい。</p>
+    <p class="meta">保護眼鏡を着用。重金属の廃液はタンクへ(Hg は黄色の A 分類)。最初にお湯を沸かしておく。</p>
 
     <span class="cap">A. Ⅰ族(Ag⁺)</span>
     <ol class="flow">
-      <li><b>A1 ①</b>:0.01 M Ag⁺(水 1 mL + 0.1 M Ag⁺ 2 滴)を 1 滴ずつ 2 本に、水 3 滴 → 一方に 6 M HCl、他方に飽和 NH₄Cl を、1 滴ずつ<b>溶けるまで</b><span class="sub">白色沈殿 AgCl → 加えすぎると溶ける</span></li>
-      <li><b>A1 ②</b>:両方に水 1 mL → 変化(再び沈殿するか)</li>
-      <li><b>A1 ③</b>:NH₄Cl の方にフェノールフタレイン 1 滴 → 6 M NH₃ を 1 滴ずつ(塩基性で赤、沈殿が溶ける)→ 6 M HCl で再び酸性に(白色沈殿)</li>
-      <li><b>A2 ①</b>:0.01 M Ag⁺ 3 滴 + 水 3 滴 → 1 M NH₄I を 1 滴ずつ:何滴で溶けるか(黄色沈殿 AgI → 溶ける)</li>
-      <li><b>A2 ②</b>:水を 1 滴ずつ(再沈殿)→ 沈殿が出たら 6 M NH₃:溶けるか</li>
+      <li><b>A1</b>:0.01 M Ag⁺ 1 滴 + 水 3 滴 を 2 本 → 6 M HCl / 飽和 NH₄Cl を溶けるまで 1 滴ずつ(白色 → 溶ける)→ 水 1 mL(再沈殿)→ NH₄Cl の方にフェノールフタレイン、6 M NH₃(赤、溶ける)→ 6 M HCl(白色沈殿)</li>
+      <li><b>A2</b>:0.01 M Ag⁺ 3 滴 + 水 3 滴 → 1 M NH₄I を 1 滴ずつ(黄色 → 何滴で溶けるか)→ 水を 1 滴ずつ(再沈殿)→ 6 M NH₃(溶けない)</li>
     </ol>
 
     <span class="cap">B. Ⅱ族(Cd²⁺、Cu²⁺、Hg²⁺)</span>
     <ol class="flow">
-      <li><b>B1</b>:Cd²⁺、Cu²⁺ 各 1 滴 + 水 1 mL → 0.025 M K₄[Fe(CN)₆] 3 滴 → 沈殿(Cd:白、Cu:赤褐色)</li>
-      <li><b>B2</b>:Cd²⁺、Cu²⁺ 各 1 滴 + 水 1 mL → 6 M NH₃ 1 滴(沈殿しなければ、沈殿するまで 0.1 M 検液を足す)→ 6 M NH₃ 3 滴(溶ける)→ 飽和 NH₄Cl 3 滴</li>
-      <li><b>B3</b>:Hg²⁺ 1 滴 + 水 1 mL → 6 M NH₃ 6 滴、1 M NH₄I 1 滴、6 M NaOH 3〜7 滴 → 褐色沈殿(ネスラー反応)</li>
-      <li><b>B4</b>:Cd²⁺、Cu²⁺、Hg²⁺ 各 3 滴 + 水 1 mL + 6 M HCl 2 滴 → 5 % チオアセトアミド 3 滴 → 沸騰湯浴で 10 分観察 → 6 M HCl を 1 滴ずつ 10 滴まで:どれが溶けるか(CdS だけ)</li>
+      <li><b>B1</b>:Cd²⁺、Cu²⁺ 各 1 滴 + 水 1 mL → K₄[Fe(CN)₆] 3 滴(Cd 白、Cu 赤褐色)</li>
+      <li><b>B2</b>:同上 → 6 M NH₃ 1 滴(沈殿しなければ検液を足す)→ 3 滴(溶ける)→ 飽和 NH₄Cl 3 滴</li>
+      <li><b>B3</b>:Hg²⁺ 1 滴 + 水 1 mL → 6 M NH₃ 6 滴、1 M NH₄I 1 滴、6 M NaOH 3〜7 滴(褐色沈殿)</li>
+      <li><b>B4</b>:Cd²⁺、Cu²⁺、Hg²⁺ 各 3 滴 + 水 1 mL + 6 M HCl 2 滴 → チオアセトアミド 3 滴、沸騰湯浴 10 分 → 6 M HCl を 10 滴まで(CdS だけ溶ける)</li>
     </ol>
 
-    <span class="cap">B5 Ⅱ族の系統分析(表 10・4)</span>
-    <p>脚注 *13「前もって表 10・4 をもとに実験手順のフローチャートを作成せよ」に当たる図。</p>
+    <span class="cap">B5 Ⅱ族の系統分析(表 10・4、脚注 *13 のフローチャート)</span>
     
     <div class="tree">
-      <div class="node"><b>Ⅱ族用の検液</b>:水 1 mL + 0.1 M Cd²⁺・Cu²⁺・Hg²⁺ 各 5 滴 + 6 M HCl 2 滴<span class="sub">未知試料なら、Ⅰ族を濾別した濾液に 6 M HCl 1 滴(脚注 *14)。HCl はこれより多く入れない(Cd²⁺ が沈殿しにくくなる:予習問題 10・4)</span></div>
-      <div class="arrow">↓ 5 % チオアセトアミド 5 滴、穏やかに沸騰している湯浴で 10 分加熱(粒が見えなくなるまでしっかり)</div>
+      <div class="node"><b>Ⅱ族用の検液</b>:水 1 mL + 0.1 M Cd²⁺・Cu²⁺・Hg²⁺ 各 5 滴 + 6 M HCl 2 滴<span class="sub">HCl はこれより多く入れない(予習問題 10・4)</span></div>
+      <div class="arrow">↓ 5 % チオアセトアミド 5 滴、穏やかに沸騰している湯浴で 10 分加熱</div>
       <div class="arrow">↓ 濾別、水 1 mL で洗う → さらに水 1 mL で 3 回洗う(洗液は捨てる)</div>
       <div class="split wide">
         <div class="br"><span class="tag p">沈殿</span> CdS <span class="sw" style="background:#e8c21a"></span>、CuS <span class="sw" style="background:#1d1d1d"></span>、HgS <span class="sw" style="background:#1d1d1d"></span>
@@ -203,7 +174,7 @@
             </div>
             <div class="br"><span class="tag f">濾液</span> Cd²⁺
               <div class="arrow">↓ 6 M NH₃ 15〜16 滴で中和 → 5 % チオアセトアミド 3 滴、5 分加熱</div>
-              <div class="node"><b>Cd²⁺</b>:<span class="ok">黄色沈殿 CdS</span> <span class="sw" style="background:#e8c21a"></span><span class="sub">黒っぽいときは Cu²⁺・Hg²⁺ の混入(加熱・洗浄の不足)</span></div>
+              <div class="node"><b>Cd²⁺</b>:<span class="ok">黄色沈殿 CdS</span> <span class="sw" style="background:#e8c21a"></span></div>
             </div>
           </div>
         </div>
@@ -211,17 +182,17 @@
       </div>
     </div>
 
-    <span class="cap">参考実験 B6:銅(Ⅱ)錯体の色</span>
+    <span class="cap">参考実験 B6</span>
     <ol class="flow">
-      <li>Cu²⁺ 3 滴ずつ 4 本:(a) 6 M HCl 15 滴(クロロ錯体)、(b) 6 M NH₃ 8〜10 滴(アンミン錯体)、(c) 6 M NaOH 10 滴(ヒドロキソ錯体)、(d) 0.5 M ロシェル塩 7〜8 滴 + 6 M NaOH 2 滴(酒石酸錯体)→ 色を比べる</li>
+      <li>Cu²⁺ 3 滴ずつ 4 本に (a) 6 M HCl、(b) 6 M NH₃、(c) 6 M NaOH、(d) ロシェル塩 + NaOH → 錯体の色を比べる</li>
     </ol>
 
-    <h2>予想・注意のポイント</h2>
+    <h2>注意のポイント</h2>
     <ul>
-      <li><b>B5 の HCl は 2 滴まで</b>(予習問題 10・4)、<b>加熱は十分に</b>:どちらが崩れても CdS が沈殿しきらない。</li>
-      <li><b>沈殿はよく洗う</b>:Cd²⁺ の確認で黒っぽければ Cu²⁺・Hg²⁺ の混入。HNO₃ の前に Cl⁻ を洗い流す。</li>
+      <li>B5:<b>HCl は 2 滴まで、加熱は十分に</b>(崩れると CdS が沈殿しきらない)。沈殿はよく洗う。</li>
+      <li>Cd²⁺ の確認で黒っぽければ、Cu²⁺・Hg²⁺ の混入(加熱・洗浄の不足)。</li>
       <li>CuS・HgS を溶かすときは湯浴で温める。NaClO は温めすぎると脱脂綿を傷める。</li>
-      <li><b>A1</b>:Cl⁻ を入れすぎると AgCl が溶ける(<a href="explanation.html#a1">課題 A1</a>)。</li>
+      <li>A1:Cl⁻ を入れすぎると AgCl が溶ける(<a href="explanation.html#a1">課題 A1</a>)。</li>
     </ul>
 
     <nav class="pager">
