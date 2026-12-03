@@ -49,7 +49,7 @@
 
   <main class="note">
     <h1>第八週(第十一回)実験予習ノート:無機陽イオンの定性分析 II</h1>
-    <div class="meta">基礎化学実験 実験11(テキスト p.133〜138)／目的、イオンごとの反応、手順、系統分析のフローチャート。手順は <a href="video.html">3D の解説動画</a> でも見られます</div>
+    <div class="meta">基礎化学実験 実験11(テキスト p.133〜138)／目的、キー概念、イオンごとの反応と色、手順、系統分析のフローチャート。手順は <a href="video.html">3D の解説動画</a> でも見られます</div>
 
     <h2>目的</h2>
     <div class="goal">
@@ -60,16 +60,45 @@
       </ol>
     </div>
 
-    <h2>原理の要点</h2>
-    <ul>
-      <li><b>沈殿をつくるか溶けるかは、溶解度積で決まる</b>(補足):$\mathrm{M(OH)_n}$ の沈殿は $[\mathrm{M^{n+}}][\mathrm{OH^-}]^n$ が溶解度積 $K_\mathrm{sp}$ を超えるとできる。だから <b>pH や共存イオンの量を調節</b>すれば、溶解度積の差を利用して、イオンを選んで沈殿させられる。これが系統分析の考え方。</li>
-      <li><b>両性水酸化物</b>:Al(OH)₃ と Cr(OH)₃ は、過剰の OH⁻ と錯イオン $\mathrm{[Al(OH)_4]^-}$、$\mathrm{[Cr(OH)_4]^-}$ をつくって溶ける(C1)。Fe(OH)₃、Ni(OH)₂ は溶けない。これで 2 組に分けられる。</li>
-      <li><b>酸化数を変えて分ける・見分ける</b>:Cr³⁺ は塩基性で H₂O₂ に酸化されると黄色の CrO₄²⁻ になり、Pb²⁺ や Ba²⁺ と黄色沈殿をつくる(C4、D2)。</li>
-      <li><b>NH₄⁺ のはたらき</b>:NH₄Cl を加えると、NH₃ の電離が抑えられて OH⁻ が減り(緩衝液になる)、Mg(OH)₂ が沈殿しにくくなる。炭酸イオンも $\mathrm{CO_3^{2-}}+\mathrm{NH_4^+}\rightleftharpoons\mathrm{ HCO_3^-}+\mathrm{NH_3}$ で減る(D1、E2)。量の加減が分離の決め手。</li>
-      <li><b>チオアセトアミド</b> CH₃CSNH₂ は、加熱すると水と反応して H₂S を少しずつ出す(補足)。硫化物の沈殿をつくるのに使う(C6)。</li>
-    </ul>
+    <h2 id="key">この実験のキー概念</h2>
+    <p>手順の一つひとつは、次の 6 つの考え方の組合わせです(実験 10 の溶解度積・錯イオンの考え方の続き)。</p>
 
-    <h2>イオンごとの反応と色(予習用のまとめ)</h2>
+    <div class="box basic">
+      <div class="label">① Ⅲ〜Ⅴ族の分け方</div>
+      <p>Ⅰ・Ⅱ族を除いた液を、<b>NH₃ と NH₄Cl で弱い塩基性</b>にすると Ⅲ族が水酸化物・硫化物として沈殿する(表 11・1)。その濾液に <b>CO₃²⁻</b> を加えると Ⅳ族(Ba²⁺、Ca²⁺)が炭酸塩として沈殿し(表 11・2)、最後まで溶けて残るのが Ⅴ族(K⁺、Mg²⁺)。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">② 水酸化物の溶けやすさと pH</div>
+      <p>$\mathrm{M(OH)_n}$ は $[\mathrm{M^{n+}}][\mathrm{OH^-}]^n$ が溶解度積 $K_\mathrm{sp}$ を超えると沈殿する。pH が 1 上がると [OH⁻] は 10 倍なので、溶けていられる $[\mathrm{M^{n+}}]$ は $10^n$ 分の 1 になる(導出)。$K_\mathrm{sp}$ の差は何十桁もあるので、0.01 M のとき、Fe(OH)₃ は pH 2 前後でもう沈殿し、Mg(OH)₂ は pH 10 近くまで沈殿しない(一般的な値による目安。補足)。</p>
+      <p><b>直感:</b> 3 価のイオンは OH⁻ を 3 つもつかまえるので、少しの塩基で沈殿する。1 価・2 価の軽いイオンほど、強い塩基性まで溶けている。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">③ 両性水酸化物</div>
+      <p>Al(OH)₃ と Cr(OH)₃ は、酸にも、<b>過剰の OH⁻ にも溶ける</b>(OH⁻ が配位子になって錯イオンをつくる):</p>
+      $$\mathrm{Al(OH)_3}+\mathrm{OH^-}\longrightarrow\mathrm{[Al(OH)_4]^-}$$
+      <p>Fe(OH)₃、Ni(OH)₂ は溶けない。過剰の NaOH で、Ⅲ族を「Fe・Ni」と「Al・Cr」の 2 組に分けられる(C1)。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">④ 共通イオン効果と緩衝液</div>
+      <p>$\mathrm{NH_3}+\mathrm{H_2O}\rightleftharpoons\mathrm{ NH_4^+}+\mathrm{OH^-}$ に NH₄Cl を加えると平衡が左に寄り、[OH⁻] が下がる。NH₃/NH₄⁺ の液は pH 9 前後の緩衝液で、Ⅲ族の水酸化物は沈殿させるが、Mg(OH)₂ は沈殿させない(E4)。NH₄⁺ は $\mathrm{CO_3^{2-}}+\mathrm{NH_4^+}\rightleftharpoons\mathrm{ HCO_3^-}+\mathrm{NH_3}$ で炭酸イオンも減らすので、多すぎると Ⅳ族の炭酸塩が沈殿しきらない(D1)。<b>NH₄Cl の量の加減が、族を分ける決め手</b>。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">⑤ 酸化数を変える(Cr)</div>
+      <p>Cr³⁺ は、塩基性で H₂O₂ に酸化されると黄色のクロム酸イオンになる(C4):</p>
+      $$2\,\mathrm{[Cr(OH)_4]^-}+3\,\mathrm{H_2O_2}+2\,\mathrm{OH^-}\longrightarrow2\,\mathrm{CrO_4^{2-}}+8\,\mathrm{H_2O}$$
+      <p>CrO₄²⁻ は Pb²⁺・Ba²⁺ と黄色の沈殿をつくる(確認反応、Ⅳ族の分離)。酸性にすると $\mathrm{2CrO_4^{2-}}+\mathrm{2H^+}\rightleftharpoons\mathrm{ Cr_2O_7^{2-}}+\mathrm{H_2O}$(黄 → 橙)。余った H₂O₂ は、酸性で Cr(Ⅵ) を Cr³⁺ に戻すので、加熱して分解しておく。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">⑥ キレート・レーキと検出限界</div>
+      <p>ジメチルグリオキシムは 1 分子が 2 か所で Ni²⁺ をはさむ<b>キレート</b>配位子で、赤い沈殿をつくる。酸性では配位子が H⁺ に取られて沈殿しないので、中和してから加える(C3)。アルミノンは Al(OH)₃ に吸着して赤い<b>レーキ</b>をつくる(C5)。どの確認反応にも、見える最小の濃度(<b>検出限界</b>)と、ほかのイオンによる<b>妨害</b>がある(C7、E1〜E3)。</p>
+    </div>
+
+    <h2>イオンごとの反応と確認反応の色</h2>
     <div class="tscroll"><table class="cmp">
       <tr><th>イオン</th><th>NaOH を少し</th><th>NaOH を過剰</th><th>確認反応</th></tr>
       <tr><td>Fe³⁺(黄褐色)</td><td>Fe(OH)₃ 赤褐色 <span class="sw" style="background:#8b3a1a"></span></td><td>溶けない</td><td>SCN⁻ で血赤色 <span class="sw" style="background:#c0262d"></span>、[Fe(CN)₆]⁴⁻ で濃青色沈殿 <span class="sw" style="background:#1f3c9a"></span>(C2)</td></tr>
@@ -180,12 +209,10 @@
 
     <h2>予想・注意のポイント</h2>
     <ul>
-      <li><b>C3・C6 の Ni²⁺</b>:ジメチルグリオキシムの赤色沈殿は、液が酸性だとできない。HCl を (NH₄)₂CO₃ で中和しきってから NH₃ を加える(参考課題 C4)。</li>
-      <li><b>C4</b>:H₂O₂ で酸化したあと、よく加熱して余分な H₂O₂ を分解しておく。残っていると、酸性にしたとき CrO₄²⁻ を Cr³⁺ に戻してしまう(課題 C2)。</li>
-      <li><b>D1</b>:沈殿の量と粒の様子は、NH₃ と NH₄Cl の量で変わる。直後・数分後・10 分後を比べて記録する。</li>
-      <li><b>D3</b>:BaCrO₄ は細かく脱脂綿を通りやすい。濾液が濁ったら濾し直す。</li>
+      <li><b>Ni²⁺</b>(C3・C6):HCl を (NH₄)₂CO₃ で中和しきってからジメチルグリオキシム(キー概念 ⑥)。</li>
+      <li><b>C4</b>:H₂O₂ で酸化したあと、よく加熱して余分な H₂O₂ を分解(キー概念 ⑤)。</li>
+      <li><b>D1</b>:沈殿の量・粒は NH₃ と NH₄Cl の量で変わる。直後・数分後・10 分後を記録。<b>D3</b>:BaCrO₄ は細かいので、濁ったら濾し直す。</li>
       <li>硫化物の沈殿は空気で酸化されるので、濡れているうちに次の操作へ(表 11・1)。</li>
-      <li>課題は <a href="explanation.html">課題の解答と解説</a> へ。</li>
     </ul>
 
     <nav class="pager">
