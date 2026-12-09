@@ -623,6 +623,8 @@
       <tr><td>行基本変形</td><td>行を $\lambda$ 倍 → $\lambda$ 倍、他の行の定数倍を足す → 不変、入れかえ → $-1$ 倍</td><td><a href="weeks/week-04.html#s3" data-xref>第4回 3.</a></td></tr>
       <tr><td>可逆性</td><td>$A$ が可逆 $\iff\det A\ne0$</td><td><a href="weeks/week-04.html#s4" data-xref>第4回 4.</a></td></tr>
       <tr><td>サイズを下げる</td><td>$\det\begin{pmatrix}a&\ast\\0&A\end{pmatrix}=a\det A$</td><td><a href="weeks/week-04.html#s6" data-xref>第4回 6.</a></td></tr>
+      <tr><td>ラプラス展開</td><td>$\det A=\sum_q a_{pq}(-1)^{p+q}\det A^{(p,q)}$(行でも列でも)</td><td><a href="weeks/week-05.html#s7" data-xref>第5回 7.</a></td></tr>
+      <tr><td>逆行列</td><td>$A^{-1}=\frac1{\det A}\tilde A$(余因子行列)</td><td><a href="weeks/week-05.html#s10" data-xref>第5回 10.</a></td></tr>
       <tr><td>積・転置</td><td>$\det(AB)=\det A\det B$、$\det A^{\mathsf T}=\det A$</td><td><a href="weeks/week-04.html#s8" data-xref>第4回 8.</a>・<a href="weeks/week-04.html#s9" data-xref>9.</a></td></tr>
     </table>
     <p>上のブロック三角行列の公式は、第4回の「サイズを下げる」公式をくり返し使うと得られます(右下のブロックを掃き出して三角にしていく)。</p>
@@ -630,7 +632,7 @@
       <div class="label">直感で理解する</div>
       <p>行列式は「その行列で、体積が何倍になるか」(向きが裏返るなら負)。積の公式は「2倍してから3倍すれば6倍」、$\det=0$ は「ぺちゃんこにつぶれて、元に戻せない(可逆でない)」ということです。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a></p>
 
     <!-- ===================== m: 行列の積・転置 ===================== -->
     <h2 id="matrix">m. 行列の積・転置・複素共役</h2>
@@ -654,7 +656,7 @@
       <div class="label">直感で理解する</div>
       <p>転置で順番が逆になるのは、靴下と靴に似ています:「靴下をはいてから靴をはく」の逆は「靴を脱いでから靴下を脱ぐ」。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a></p>
 
     <!-- ===================== n: 行基本変形 ===================== -->
     <h2 id="rowred">n. 行基本変形・基本行列・行標準形</h2>
@@ -676,7 +678,7 @@
       <p>正方行列 $A$ について:$A$ が可逆 ⇔ 行標準形が単位行列 ⇔ 基本行列 $E_1,\dots,E_k$ があって $E_k\cdots E_1A=I_n$(このとき $A^{-1}=E_k\cdots E_1$)。逆行列は、$(A\mid I_n)$ に同じ行基本変形を施して $(I_n\mid A^{-1})$ にすれば求まる(掃き出し法)。</p>
     </div>
     <p><b>直感:</b> 行基本変形は「連立方程式の式どうしを足し引きする操作」。解を変えないので、式を一番見やすい形(行標準形)まで整理できる。0 だけの行が出るのは「式が実は重複していた」とき。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-04.html#w-rowred" data-xref>第4回 1.1 行基本変形・基本行列・行標準形</a><a href="weeks/week-04.html#s4" data-xref>第4回 4. 可逆 ⇔ 行列式 ≠ 0</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-04.html#w-rowred" data-xref>第4回 1.1 行基本変形・基本行列・行標準形</a><a href="weeks/week-04.html#s4" data-xref>第4回 4. 可逆 ⇔ 行列式 ≠ 0</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#w-rowred" data-xref>第5回 1.1 基本行列と逆行列</a></p>
 
     <!-- ===================== o: 帰納法 ===================== -->
     <h2 id="induction">o. 数学的帰納法</h2>
@@ -691,7 +693,7 @@
     <div class="box ex"><div class="label">例</div>
       <p>$1+2+\cdots+k=\frac{k(k+1)}2$。(i) $k=1$:$1=\frac{1\cdot2}2$ ✓。(ii) $k$ で正しいとすると、$1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$ で $k+1$ でも正しい。</p></div>
     <p>「手順を1段ずつ進める」構成(シュミットの直交化で $v_1',v_2',\dots$ を順に作る、など)の証明は、帰納法で書くのが自然です。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a></p>
 
     <!-- ===================== p: 面積と行列式 ===================== -->
     <h2 id="area">p. 平行四辺形の面積と 2×2 の行列式</h2>
