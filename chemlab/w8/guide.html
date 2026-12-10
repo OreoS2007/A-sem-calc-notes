@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第八週 手順の解説 | 基礎化学実験 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <style>
+    .flow { list-style: none; margin: 14px 0 22px; padding: 0; }
+    .flow > li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 22px; }
+    .flow > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--accent); font-weight: 700; font-size: 1.1rem; line-height: 1; }
+    .flow .sub { display: block; color: var(--muted); font-size: .88em; margin-top: 2px; }
+    .flow .key { color: var(--thm); font-weight: 700; }
+    .cap { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: .9rem; margin: 6px 0; }
+    .goal { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+    .goal ol { margin: 4px 0 0; padding-left: 1.4em; }
+  </style>
+  <style>
+    .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
+    .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
+    .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tree .split.wide { grid-template-columns: 3fr 1fr; }
+    .tree .br { border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px; }
+    .tree .tag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 5px; padding: 0 7px; margin-bottom: 4px; }
+    .tree .tag.p { background: #7a5c2e; color: #fff; } .tree .tag.f { background: #2e6a8a; color: #fff; }
+    .tree .ok { font-weight: 700; color: var(--thm); }
+    .tree .sub { display: block; color: var(--muted); font-size: .86em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    main.note p, main.note li, main.note .box { overflow-wrap: anywhere; }
+    main.note { overflow-x: clip; }
+    .tscroll { position: relative; }
+    .sw { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: -1px; border: 1px solid #0003; margin-right: 3px; }
+    @media (max-width: 640px) { .tree .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">基礎化学実験</a><a href="index.html">第八週</a><a href="prep.html">予習ノート</a><a href="guide.html">手順の解説</a><a href="explanation.html">課題の解説</a><a href="video.html">解説動画</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第八週(第十一回)手順の解説:各操作で起こる反応と、その意図</h1>
+    <div class="meta">基礎化学実験 実験11 無機陽イオンの定性分析 II(テキスト p.133〜138)。手順ごとに「何を入れると → 何が起こり(反応式)→ なぜその操作をするのか」を説明します。手順の一覧と系統分析の樹形図は <a href="prep.html">予習ノート</a>、課題の答案は <a href="explanation.html">課題の解説</a>、動きは <a href="video.html">解説動画</a>。</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#big">全体の考え方:5 つの道具</a></li>
+        <li><a href="#common">この実験に共通する操作</a></li>
+        <li><a href="#c1">必須実験 C1 水酸化物の沈殿と、過剰の NaOH</a></li>
+        <li><a href="#c2">必須実験 C2 Fe³⁺ の確認反応</a></li>
+        <li><a href="#c3">必須実験 C3 Ni²⁺ の確認反応</a></li>
+        <li><a href="#c4">必須実験 C4 Cr³⁺ の確認反応</a></li>
+        <li><a href="#c5">必須実験 C5 Al³⁺ の確認反応</a></li>
+        <li><a href="#c6">参考実験 C6 Ⅲ族の系統分析(一歩ずつ)</a></li>
+        <li><a href="#c7">参考実験 C7 Ni²⁺ の検出限界と妨害</a></li>
+        <li><a href="#d1">必須実験 D1 炭酸塩の沈殿と NH₄Cl</a></li>
+        <li><a href="#d2">必須実験 D2 クロム酸塩・硫酸塩・シュウ酸塩</a></li>
+        <li><a href="#d3">必須実験 D3 Ⅳ族の系統分析(一歩ずつ)</a></li>
+        <li><a href="#e">参考実験 E1〜E4 Ⅴ族(K⁺、Mg²⁺)</a></li>
+        <li><a href="#cite">式・内容の出典</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="big">全体の考え方:5 つの道具</h2>
+    <p>実験 10 と同じく「まとめて沈殿させる → 一つずつ溶かし出す → 色のつく反応で確かめる」のくり返しです。ただし今回の主役は硫化物ではなく、<b>水酸化物と、炭酸・クロム酸・硫酸・シュウ酸の塩</b>です。どの操作も次の 5 つの道具の組合わせでできています。</p>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>道具</th><th>何をするか</th><th>この実験での例</th></tr>
+      <tr><td>① 水酸化物の溶けやすさと pH</td><td>[OH⁻] を加減して、溶解度積の小さい水酸化物だけを沈殿させる</td><td>NH₃ + NH₄Cl の弱い塩基性で Ⅲ族は沈殿、Mg²⁺ は溶けたまま(C6、E4)</td></tr>
+      <tr><td>② 両性</td><td>OH⁻ を過剰にすると、OH⁻ が配位子になって溶ける</td><td>Al(OH)₃、Cr(OH)₃ だけが過剰の NaOH に溶ける(C1、C6)</td></tr>
+      <tr><td>③ 錯イオン・キレート・レーキ</td><td>金属イオンを抱え込んで、色をつける・溶かしておく</td><td>[Fe(SCN)]²⁺、ジメチルグリオキシム、アルミノン、ロシェル塩、[Ni(NH₃)₆]²⁺</td></tr>
+      <tr><td>④ 酸化還元</td><td>酸化数を変えて、別のふるまいをするイオンにする</td><td>H₂O₂ で Cr(Ⅲ) → CrO₄²⁻(C4)、NaClO で NiS を溶かす(C6)、酸性の H₂O₂ で Cr(Ⅵ) → Cr³⁺(D2)</td></tr>
+      <tr><td>⑤ 陰イオンの選び分け</td><td>相手の陰イオンを変えると、溶解度積の大小が入れかわる</td><td>CO₃²⁻ で Ba・Ca をまとめて、CrO₄²⁻ で Ba だけ、C₂O₄²⁻ で Ca(D1〜D3)</td></tr>
+    </table></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>水酸化物 M(OH)ₙ の「天井」は $[\mathrm{M^{n+}}][\mathrm{OH^-}]^n=K_\mathrm{sp}$。[OH⁻] が n 乗で効くので、3 価のイオン(Fe³⁺、Al³⁺、Cr³⁺)は少しの塩基で沈殿し、2 価の Mg²⁺ は強い塩基性まで沈殿しません。<b>NH₄Cl は「塩基性の強さのつまみ」</b>で、NH₃ だけより [OH⁻] を何十分の 1 にも下げられます。この実験の操作の多くは、このつまみの加減です(キー概念 ②④。<a href="prep.html">予習ノート</a>)。</p>
+    </div>
+
+    <h2 id="common">この実験に共通する操作</h2>
+    <p>試験管・加圧濾過・湯浴などの半微量法の操作と意図は、実験 10 と同じです(<a href="../w7/guide.html#semi">第七週の手順の解説</a>)。今回とくに気をつけるのは次の点です。</p>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>操作</th><th>意図</th></tr>
+      <tr><td>1 人で行う。検液・試薬は滴下瓶から「滴」で(1 滴 ≈ 0.05 mL)</td><td>0.1 M の検液 1 滴に金属イオンは 5 µmol。量の見積もりは「滴数 × 0.05 mL × 濃度」でできる</td></tr>
+      <tr><td>H₂O₂ で色が変わらなければ、新しい H₂O₂ を補充して加え直す(脚注 *1・*7)</td><td>H₂O₂ は置いておくと分解して O₂ と水になり、酸化・還元する力がなくなる</td></tr>
+      <tr><td>指示薬(フェノールフタレイン、チモールフタレイン、ニュートラルレッド)を 1 滴</td><td>「どこまで酸・塩基を足したか」を色で知る。沈殿させるか溶かすかが pH で決まるので、目分量にしない</td></tr>
+      <tr><td>二分して、別々の確認反応</td><td>一つの反応だけでは、別のイオンによる見まちがいを否定できない。2 つの反応が両方合えば確か</td></tr>
+    </table></div>
+
+    <h2 id="c1">必須実験 C1 水酸化物の沈殿と、過剰の NaOH(テキスト 11・2 節)</h2>
+
+    <div class="box ex">
+      <div class="label">① 6 M NaOH を 1 滴ずつ:沈殿の色</div>
+      <p><b>操作</b> 0.1 M Fe³⁺、Ni²⁺、Cr³⁺、Al³⁺ を 5 滴ずつ別の試験管にとり、水 1 mL。6 M NaOH を 1 滴ずつ加え、沈殿の色を見る。</p>
+
+      $$\mathrm{Fe^{3+}} + 3\,\mathrm{OH^-} \longrightarrow \mathrm{Fe(OH)_3}\downarrow$$
+      $$\mathrm{Ni^{2+}} + 2\,\mathrm{OH^-} \longrightarrow \mathrm{Ni(OH)_2}\downarrow$$
+      $$\mathrm{Cr^{3+}} + 3\,\mathrm{OH^-} \longrightarrow \mathrm{Cr(OH)_3}\downarrow$$
+      $$\mathrm{Al^{3+}} + 3\,\mathrm{OH^-} \longrightarrow \mathrm{Al(OH)_3}\downarrow$$
+      <p><b>起こること</b> Fe(OH)₃ 赤褐色 <span class="sw" style="background:#8b3a1a"></span>、Ni(OH)₂ 緑色 <span class="sw" style="background:#4f8f4a"></span>、Cr(OH)₃ 灰緑色 <span class="sw" style="background:#6f8a6a"></span>、Al(OH)₃ 白色のゲル状 <span class="sw" style="background:#f2f2f2"></span>。</p>
+      <p><b>意図</b> 沈殿の色は、あとの系統分析で「いまどのイオンの沈殿を見ているか」の手がかりになる。ここで 4 本を並べて目に焼きつけておく。</p>
+      <p><b>1 滴ずつの理由</b>(導出):金属は 5 滴 × 0.05 mL × 0.1 M = 25 µmol。沈殿に要る OH⁻ は 3 価なら 75 µmol。6 M NaOH 1 滴は 300 µmol で、<b>1 滴でもう 4 倍</b>ある。Al・Cr は、1 滴目で沈殿ができたあと、混ぜると過剰の OH⁻ で溶けはじめることがあるので、滴下した直後の色をよく見る。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② さらに 1〜2 滴ずつ:どれが溶けるか</div>
+      <p><b>操作</b> さらに 6 M NaOH を 1〜2 滴ずつ加え、どの沈殿が溶けるかを見る。この 4 本を C2〜C5 で使う。</p>
+
+      $$\mathrm{Al(OH)_3} + \mathrm{OH^-} \longrightarrow \mathrm{[Al(OH)_4]^-}$$
+      $$\mathrm{Cr(OH)_3} + \mathrm{OH^-} \longrightarrow \mathrm{[Cr(OH)_4]^-}$$
+      <p><b>起こること</b> Al(OH)₃ は溶けて無色、Cr(OH)₃ は溶けて緑色 <span class="sw" style="background:#4f8f4a"></span> の液になる。Fe(OH)₃、Ni(OH)₂ は溶けない。</p>
+      <p><b>意図</b> <b>両性水酸化物</b>(Al、Cr)と、そうでないもの(Fe、Ni)を分けられることを確かめる。これが系統分析(C6 ③)で Ⅲ族を「Fe・Ni」と「Al・Cr」の 2 組に分ける操作そのもの。全過程の反応式は <a href="explanation.html#c1">課題 C1</a>。</p>
+    </div>
+
+    <h2 id="c2">必須実験 C2 Fe³⁺ の確認反応</h2>
+
+    <div class="box ex">
+      <div class="label">沈殿を HCl で溶かし、二分 → SCN⁻ と [Fe(CN)₆]⁴⁻</div>
+      <p><b>操作</b> C1 の Fe(OH)₃ に 6 M HCl を加えて溶かし、二分する。一方に 0.1 M NH₄SCN、他方に 0.025 M K₄[Fe(CN)₆]。</p>
+
+      $$\mathrm{Fe(OH)_3} + 3\,\mathrm{H^+} \longrightarrow \mathrm{Fe^{3+}} + 3\,\mathrm{H_2O}$$
+      $$\mathrm{Fe^{3+}} + \mathrm{SCN^-} \rightleftharpoons \mathrm{[Fe(SCN)]^{2+}}$$
+      $$4\,\mathrm{Fe^{3+}} + 3\,\mathrm{[Fe(CN)_6]^{4-}} \longrightarrow \mathrm{Fe_4[Fe(CN)_6]_3}\downarrow$$
+      <p><b>起こること</b> SCN⁻ で血赤色 <span class="sw" style="background:#c0262d"></span> の液、[Fe(CN)₆]⁴⁻ で濃青色 <span class="sw" style="background:#1f3c9a"></span> の沈殿(プルシアンブルー。補足)。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>酸で溶かしてから</b>:確認反応の相手は液の中の Fe³⁺。沈殿のままでは反応しない。</li>
+        <li><b>2 つの反応で確かめる</b>:どちらも Fe³⁺ にとても敏感で、ほかの Ⅲ族のイオンでは同じ色にならない。2 つとも出れば Fe³⁺ は確実。</li>
+        <li>[Fe(SCN)]²⁺ は錯イオンなので沈殿ではなく<b>液の色</b>で見る。SCN⁻ がさらに多いと [Fe(SCN)ₙ]⁽³⁻ⁿ⁾⁺ もでき、色が濃くなる(補足)。</li>
+      </ul>
+    </div>
+
+    <h2 id="c3">必須実験 C3 Ni²⁺ の確認反応</h2>
+
+    <div class="box ex">
+      <div class="label">① 沈殿を HCl で溶かす → (NH₄)₂CO₃ を泡が出なくなるまで</div>
+      <p><b>操作</b> C1 の Ni(OH)₂ を 6 M HCl で溶かし、1 M (NH₄)₂CO₃ を 1 滴ずつ、振り混ぜながら泡が出なくなるまで加える。</p>
+
+      $$\mathrm{Ni(OH)_2} + 2\,\mathrm{H^+} \longrightarrow \mathrm{Ni^{2+}} + 2\,\mathrm{H_2O}$$
+      $$\mathrm{CO_3^{2-}} + 2\,\mathrm{H^+} \longrightarrow \mathrm{CO_2}\uparrow + \mathrm{H_2O}$$
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>酸を消す</b>:次のジメチルグリオキシムの反応は H⁺ を出す反応なので、酸が残っていると沈殿ができない(③)。</li>
+        <li><b>なぜ NH₃ ではなく (NH₄)₂CO₃ で中和するのか</b>(補足):酸がある間は CO₂ の泡が出るので、<b>泡が止まった = 酸がなくなった</b>と目で分かる。指示薬なしで中和の終わりが見える。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② 6 M NH₃ を 2 滴 → ③ ジメチルグリオキシム 2 滴</div>
+      <p><b>操作</b> 6 M NH₃ 2 滴、1 % ジメチルグリオキシム 2 滴。</p>
+
+      $$\mathrm{Ni^{2+}} + 6\,\mathrm{NH_3} \longrightarrow \mathrm{[Ni(NH_3)_6]^{2+}}$$
+      $$\mathrm{Ni^{2+}} + 2\,\mathrm{H_2dmg} \longrightarrow \mathrm{Ni(Hdmg)_2}\downarrow + 2\,\mathrm{H^+}$$
+      <p class="meta">H₂dmg はジメチルグリオキシム(H を 2 つもつ分子)。1 分子が 2 か所の N で Ni²⁺ をはさむキレート配位子(補足)。</p>
+      <p><b>起こること</b> 赤色(牡丹色)の細かい沈殿 <span class="sw" style="background:#c0262d"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>NH₃ で弱い塩基性</b>にして、反応で出る H⁺ をすぐ消す。これで右向きの反応が進みきる。</li>
+        <li>NH₃ は Ni²⁺ を [Ni(NH₃)₆]²⁺ として抱え込むので、塩基性にしても Ni(OH)₂ は沈殿しない。Ni²⁺ はジメチルグリオキシムの方とより強く結びつくので、錯イオンから移って赤い沈殿になる。</li>
+        <li>赤い沈殿は Ni²⁺ にほぼ特有なので、<b>Ni²⁺ の確認反応</b>になる。</li>
+      </ul>
+    </div>
+
+    <h2 id="c4">必須実験 C4 Cr³⁺ の確認反応</h2>
+
+    <div class="box ex">
+      <div class="label">H₂O₂ で酸化 → 加熱 → 酢酸で中和 → Pb²⁺</div>
+      <p><b>操作</b> C1 で NaOH に溶かした液([Cr(OH)₄]⁻、緑)に 3 % H₂O₂ 1〜2 滴、数分加熱(緑 → 黄)。チモールフタレイン 1 滴、6 M CH₃COOH で中和(青 → 無色)。0.05 M Pb(CH₃COO)₂ 1 滴。</p>
+
+      $$2\,\mathrm{[Cr(OH)_4]^-} + 3\,\mathrm{H_2O_2} + 2\,\mathrm{OH^-} \longrightarrow 2\,\mathrm{CrO_4^{2-}} + 8\,\mathrm{H_2O}$$
+      $$2\,\mathrm{H_2O_2} \longrightarrow 2\,\mathrm{H_2O} + \mathrm{O_2}\uparrow$$
+      $$\mathrm{Pb^{2+}} + \mathrm{CrO_4^{2-}} \longrightarrow \mathrm{PbCrO_4}\downarrow$$
+      <p><b>起こること</b> 緑の液が黄色 <span class="sw" style="background:#e8c21a"></span>(CrO₄²⁻)になり、最後に黄色の沈殿 PbCrO₄ <span class="sw" style="background:#e8c21a"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>酸化数を +3 → +6 に変える</b>:Cr(Ⅲ) のままでは、特有の沈殿をつくれない。クロム酸イオン CrO₄²⁻ にすると、Pb²⁺(や Ba²⁺)と黄色の沈殿をつくる。H₂O₂ は塩基性では酸化剤としてはたらく。</li>
+        <li><b>加熱で余った H₂O₂ を分解</b>:残っていると、次に酸性側にしたとき H₂O₂ が還元剤になり、Cr(Ⅵ) を Cr³⁺ に戻してしまう(D2 ③ と同じ反応)。</li>
+        <li><b>チモールフタレイン</b>(塩基性で青、pH 約 9.3 以下で無色。変色域は補足)は「強い塩基性が終わった」目印。Pb²⁺ を強い塩基性に入れると Pb(OH)₂ や [Pb(OH)₄]²⁻ になってしまう。</li>
+        <li><b>酢酸(弱い酸)を使う</b>:強い酸だと $\mathrm{2CrO_4^{2-}}+\mathrm{2H^+}\rightleftharpoons\mathrm{ Cr_2O_7^{2-}}+\mathrm{H_2O}$ で橙色の二クロム酸イオンに変わり、CrO₄²⁻ が減る。</li>
+        <li>全過程の反応式と確かめは <a href="explanation.html#c2">課題 C2</a>。</li>
+      </ul>
+    </div>
+
+    <h2 id="c5">必須実験 C5 Al³⁺ の確認反応</h2>
+
+    <div class="box ex">
+      <div class="label">酢酸で弱酸性 → アルミノン → (NH₄)₂CO₃</div>
+      <p><b>操作</b> C1 で NaOH に溶かした液([Al(OH)₄]⁻)にフェノールフタレイン 1 滴。赤色が消えるまで 6 M CH₃COOH、さらに 5 滴。0.2 % アルミノン 1 滴、湯浴で 1〜2 分。1 M (NH₄)₂CO₃ 2 滴。</p>
+
+      $$\mathrm{[Al(OH)_4]^-} + 4\,\mathrm{CH_3COOH} \longrightarrow \mathrm{Al^{3+}} + 4\,\mathrm{CH_3COO^-} + 4\,\mathrm{H_2O}$$
+      $$2\,\mathrm{Al^{3+}} + 3\,\mathrm{CO_3^{2-}} + 3\,\mathrm{H_2O} \longrightarrow 2\,\mathrm{Al(OH)_3}\downarrow + 3\,\mathrm{CO_2}\uparrow$$
+      <p><b>起こること</b> 赤色の沈殿(レーキ)<span class="sw" style="background:#c0262d"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>酢酸を「赤が消えるまで + 5 滴」</b>:NaOH を消して、酢酸と酢酸イオンの<b>弱酸性の緩衝液</b>にする。Al³⁺ が液に出てきて、アルミノン(色素)と結びつける状態になる。</li>
+        <li><b>アルミノン + 加熱</b>:色素が Al³⁺ と結びつく反応を速める。</li>
+        <li><b>(NH₄)₂CO₃ を 2 滴</b>(補足):液を中性〜弱い塩基性に寄せて Al(OH)₃ を沈殿させる。色素はこの Al(OH)₃ に吸着して、赤い沈殿(<b>レーキ</b> = 色素を吸着した水酸化物の沈殿)になる。沈殿に吸着していない色素の赤色は弱い塩基性で薄れるので、<b>赤い沈殿が見えれば Al³⁺</b> と判定できる。</li>
+      </ul>
+    </div>
+
+    <h2 id="c6">参考実験 C6 Ⅲ族の系統分析(表 11・1)</h2>
+    <p>4 種類が混ざった液から、一つずつ取り出して確かめます。樹形図(脚注 *2 のフローチャート)は <a href="prep.html">予習ノート</a>。番号は樹形図の ①〜⑨ と同じです。</p>
+
+    <div class="box ex">
+      <div class="label">① 弱い塩基性にして、硫化物と水酸化物にまとめて沈殿</div>
+      <p><b>操作</b> Ⅲ族の検液(水 1 mL + Al³⁺、Cr³⁺、Ni²⁺、Fe³⁺ 各 2 滴 + 6 M HCl 2 滴)に 5 % チオアセトアミド 3 滴、3 分加熱。ニュートラルレッド 1 滴、6 M NH₃ を 1 滴ずつ、よく振って液が黄色になるまで。チオアセトアミド 2 滴、5 分加熱。濾過し、沈殿を水 1 mL で洗う(濡れているうちに次へ)。</p>
+
+      $$\mathrm{CH_3CSNH_2} + 2\,\mathrm{H_2O} + \mathrm{H^+} \longrightarrow \mathrm{CH_3COOH} + \mathrm{NH_4^+} + \mathrm{H_2S}$$
+      $$2\,\mathrm{Fe^{3+}} + \mathrm{H_2S} \longrightarrow 2\,\mathrm{Fe^{2+}} + \mathrm{S}\downarrow + 2\,\mathrm{H^+}$$
+      $$\mathrm{Fe^{2+}} + \mathrm{H_2S} + 2\,\mathrm{NH_3} \longrightarrow \mathrm{FeS}\downarrow + 2\,\mathrm{NH_4^+}$$
+      $$\mathrm{Ni^{2+}} + \mathrm{H_2S} + 2\,\mathrm{NH_3} \longrightarrow \mathrm{NiS}\downarrow + 2\,\mathrm{NH_4^+}$$
+      $$\mathrm{Al^{3+}} + 3\,\mathrm{NH_3} + 3\,\mathrm{H_2O} \longrightarrow \mathrm{Al(OH)_3}\downarrow + 3\,\mathrm{NH_4^+}$$
+      $$\mathrm{Cr^{3+}} + 3\,\mathrm{NH_3} + 3\,\mathrm{H_2O} \longrightarrow \mathrm{Cr(OH)_3}\downarrow + 3\,\mathrm{NH_4^+}$$
+      <p><b>起こること</b> 黒い沈殿(FeS、NiS)<span class="sw" style="background:#1d2a3a"></span> に、白・灰緑の水酸化物が混じる。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>先に酸性でチオアセトアミド 3 分</b>:酸性のうちに H₂S を出して、Fe³⁺ を Fe²⁺ に還元しておく(補足)。Fe³⁺ のままだと、あとで H₂S を酸化して硫黄を出し、沈殿が汚れる。</li>
+        <li><b>ニュートラルレッドが黄色になるまで</b>(変色域はおよそ pH 6.8 赤 〜 8.0 黄。補足):「弱い塩基性」まで NH₃ を入れた目印。HCl から NH₄Cl ができているので、液は NH₃/NH₄⁺ の緩衝液になる。</li>
+        <li><b>強い塩基性にしない理由</b>:① Al(OH)₃、Cr(OH)₃ は両性なので、OH⁻ が多すぎると溶けて濾液に逃げる。② 未知試料では、Mg²⁺ まで Mg(OH)₂ として沈殿してしまう(NH₄⁺ が [OH⁻] を下げて、これを防ぐ:<a href="explanation.html#e2">参考課題 E2</a>)。</li>
+        <li><b>濡れているうちに次へ</b>(表 11・1):硫化物は空気中の O₂ で酸化されて性質が変わる(NiS は溶けにくくなる、など。補足)。</li>
+        <li>濾液はⅣ族以下。今回は捨てる(脚注 *5)。</li>
+      </ul>
+      <p class="meta">黒い沈殿で色が見にくいときは、アンモニア臭がするまで 6 M NH₃ を数滴(脚注 *4)。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② NaClO + HCl で沈殿をすべて溶かし、濃縮</div>
+      <p><b>操作</b> 沈殿に 1 M NaClO 5 滴 + 6 M HCl 5 滴、湯浴 2〜3 分で溶かす。加圧バルブで押し出し、水 1 mL で洗った液と合わせる。蒸発管で 1〜2 滴まで濃縮し、冷えたら水 1 mL。</p>
+
+      $$\mathrm{Al(OH)_3} + 3\,\mathrm{H^+} \longrightarrow \mathrm{Al^{3+}} + 3\,\mathrm{H_2O}$$
+      $$\mathrm{FeS} + 2\,\mathrm{H^+} \longrightarrow \mathrm{Fe^{2+}} + \mathrm{H_2S}\uparrow$$
+      $$\mathrm{NiS} + \mathrm{ClO^-} + 2\,\mathrm{H^+} \longrightarrow \mathrm{Ni^{2+}} + \mathrm{S}\downarrow + \mathrm{Cl^-} + \mathrm{H_2O}$$
+      $$2\,\mathrm{Fe^{2+}} + \mathrm{ClO^-} + 2\,\mathrm{H^+} \longrightarrow 2\,\mathrm{Fe^{3+}} + \mathrm{Cl^-} + \mathrm{H_2O}$$
+      <p class="meta">Cr(OH)₃ も Al(OH)₃ と同じように H⁺ で溶ける。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>HCl だけでは NiS が溶け残る</b>:溶解度積の計算では溶けるはずだが、沈殿した NiS はもっと溶けにくい形に変わる。NaClO の酸化力で S²⁻ を S に壊して、溶かしきる(<a href="explanation.html#c3">参考課題 C3</a>)。</li>
+        <li>同時に Fe²⁺ が Fe³⁺ に戻る。あとの Fe³⁺ の確認(SCN⁻ で血赤色)にそのまま使える。</li>
+        <li><b>1〜2 滴まで濃縮</b>:余った NaClO・Cl₂・HCl を飛ばす。NaClO が残ると、あとの Ni²⁺ の赤い沈殿を壊す(C7 ①)。酸が多く残ると、次の NaOH が大量に要る。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">③ NaOH で強い塩基性 + H₂O₂ → 濾過</div>
+      <p><b>操作</b> チモールフタレイン 1 滴、沈殿ができるか青色になるまで 6 M NaOH、さらに 5 滴。3 % H₂O₂ 3 滴、2〜3 分加熱。濾過する(洗液:6 M NaOH 1 滴を含む水 1 mL)。</p>
+
+      $$\mathrm{Fe^{3+}} + 3\,\mathrm{OH^-} \longrightarrow \mathrm{Fe(OH)_3}\downarrow$$
+      $$\mathrm{Ni^{2+}} + 2\,\mathrm{OH^-} \longrightarrow \mathrm{Ni(OH)_2}\downarrow$$
+      $$\mathrm{Al^{3+}} + 4\,\mathrm{OH^-} \longrightarrow \mathrm{[Al(OH)_4]^-}$$
+      $$2\,\mathrm{[Cr(OH)_4]^-} + 3\,\mathrm{H_2O_2} + 2\,\mathrm{OH^-} \longrightarrow 2\,\mathrm{CrO_4^{2-}} + 8\,\mathrm{H_2O}$$
+      <p><b>起こること</b> 沈殿:Fe(OH)₃ 赤褐色 <span class="sw" style="background:#8b3a1a"></span>、Ni(OH)₂ 緑色 <span class="sw" style="background:#4f8f4a"></span>。濾液:[Al(OH)₄]⁻(無色)、CrO₄²⁻(黄色)<span class="sw" style="background:#e8c21a"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>両性で 2 組に分ける</b>(C1 ②):Fe・Ni は沈殿、Al・Cr は溶液へ。</li>
+        <li><b>「青くなってから、さらに 5 滴」</b>(導出):5 滴 = 1.5 mmol の OH⁻ が余り、液 約 1.4 mL で [OH⁻] ≈ 1 M。Al(各 2 滴 = 10 µmol)を [Al(OH)₄]⁻ にしておくのに十分な余裕。</li>
+        <li><b>H₂O₂ で Cr を CrO₄²⁻ にしておく</b>:Cr(Ⅵ) にしておけば、あとで酢酸で酸性側にしても水酸化物に戻らず、黄色で Cr の有無が分かり、そのまま Pb²⁺ で確かめられる(C4 と同じ)。加熱は酸化を進め、余った H₂O₂ を分解するため。</li>
+        <li><b>洗液に NaOH を入れる</b>(補足):純水で洗うと脱脂綿の上の液の塩基性が弱まり、溶けていた Al(OH)₃ がそこで沈殿してしまう。洗液も塩基性にして、Al・Cr を濾液側へ流しきる。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">④ 沈殿 Fe(OH)₃・Ni(OH)₂:HCl で溶かし、二分して Fe と Ni を確認</div>
+      <p><b>操作</b> 沈殿を 6 M HCl 数滴で溶かし、水 1 mL × 2 で洗い合わせて二分。Fe³⁺:NH₄SCN、K₄[Fe(CN)₆](C2)。Ni²⁺:(Fe³⁺ があればロシェル塩 1 滴)→ (NH₄)₂CO₃ を泡が出なくなるまで → 6 M NH₃ 2 滴 → ジメチルグリオキシム 2 滴(C3)。</p>
+
+      $$\mathrm{Fe^{3+}} + \mathrm{SCN^-} \rightleftharpoons \mathrm{[Fe(SCN)]^{2+}}$$
+      $$\mathrm{Ni^{2+}} + 2\,\mathrm{H_2dmg} \longrightarrow \mathrm{Ni(Hdmg)_2}\downarrow + 2\,\mathrm{H^+}$$
+      <p><b>起こること</b> Fe³⁺ があれば血赤色 <span class="sw" style="background:#c0262d"></span>・濃青色沈殿 <span class="sw" style="background:#1f3c9a"></span>、Ni²⁺ があれば赤色沈殿 <span class="sw" style="background:#c0262d"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li>Fe と Ni は分けずに、<b>互いに邪魔しない確認反応</b>で別々に確かめる。</li>
+        <li><b>ロシェル塩</b>(酒石酸カリウムナトリウム)は、Fe³⁺ を酒石酸イオンの錯体として抱え込む(<b>マスキング</b>。補足)。これがないと、NH₃ で塩基性にしたとき Fe(OH)₃ の赤褐色の沈殿ができて、Ni の赤い沈殿が見分けにくい。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑤ 濾液 [Al(OH)₄]⁻・CrO₄²⁻:酢酸で弱酸性にし、二分して Al と Cr を確認</div>
+      <p><b>操作</b> 青色が消えるまで 6 M CH₃COOH、さらに 5 滴(無色なら Cr³⁺ はない)→ 二分。Al³⁺:アルミノン(C5)。Cr³⁺:Pb(CH₃COO)₂(C4)。</p>
+
+      $$\mathrm{[Al(OH)_4]^-} + 4\,\mathrm{CH_3COOH} \longrightarrow \mathrm{Al^{3+}} + 4\,\mathrm{CH_3COO^-} + 4\,\mathrm{H_2O}$$
+      $$\mathrm{Pb^{2+}} + \mathrm{CrO_4^{2-}} \longrightarrow \mathrm{PbCrO_4}\downarrow$$
+      <p><b>起こること</b> Al³⁺ があれば赤色のレーキ <span class="sw" style="background:#c0262d"></span>、Cr があれば黄色沈殿 <span class="sw" style="background:#e8c21a"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li>酢酸の弱酸性は、アルミノンの反応(C5)にも、PbCrO₄ の沈殿(C4)にもちょうどよい。強い酸を使わないので、CrO₄²⁻ が Cr₂O₇²⁻ に変わりすぎない。</li>
+        <li><b>液が無色なら Cr はない</b>:CrO₄²⁻ の黄色が、それ自体で Cr の目印になる。</li>
+      </ul>
+    </div>
+
+    <h2 id="c7">参考実験 C7 Ni²⁺ の検出限界と妨害</h2>
+
+    <div class="box ex">
+      <div class="label">① 10 倍ずつ薄めて、赤い沈殿が見える最小の濃度を探す</div>
+      <p><b>操作</b> 0.1 M Ni²⁺ 2 滴を水で 1 mL に(約 10⁻² M)。その 2 滴を 1 mL に(約 10⁻³ M)…を 10⁻⁶ M までくり返す。純水 1 mL(ブランク)も用意。それぞれに 1 M (NH₄)₂CO₃ 1 滴 + ジメチルグリオキシム 2 滴。</p>
+
+      <p><b>意図</b></p>
+      <ul>
+        <li>2 滴(0.1 mL)を 1 mL にすると 1/10 になる(導出)。濃度を 10 倍刻みで変えて、<b>どこから見えなくなるか(検出限界)</b>を調べる。</li>
+        <li><b>ブランク</b>:試薬だけでも沈殿や色が出ないかを確かめる。見えたものが Ni²⁺ によるものだと言うための比較。</li>
+        <li>系統分析では、洗液で液がどんどん増えて薄まる。検出限界を知っておくと、「薄めすぎて見逃す」のを避けられる。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② 妨害:NaClO と HCl</div>
+      <p><b>操作</b> (a)赤い沈殿に 5 % NaClO を 1 滴ずつ:何滴で赤色が消えるか。(b)先に 1 M HCl 3 滴を加えてから試薬:沈殿ができるか(できなければ (NH₄)₂CO₃ を 1 滴ずつ)。</p>
+
+      $$\mathrm{Ni^{2+}} + 2\,\mathrm{H_2dmg} \rightleftharpoons \mathrm{Ni(Hdmg)_2}\downarrow + 2\,\mathrm{H^+}$$
+      <p><b>意図</b></p>
+      <ul>
+        <li>(a)強い酸化剤は、ジメチルグリオキシムや錯体を壊す(補足)。だから C6 ② のあと、NaClO を濃縮で除いておく。</li>
+        <li>(b)H⁺ が多いと、上の平衡が左に戻って沈殿ができない。(NH₄)₂CO₃ で酸を消すと沈殿が現れる。C3 で中和してから試薬を入れる理由。</li>
+        <li>注意点のまとめは <a href="explanation.html#c4">参考課題 C4</a>。</li>
+      </ul>
+    </div>
+
+    <h2 id="d1">必須実験 D1 炭酸塩の沈殿と NH₄Cl</h2>
+
+    <div class="box ex">
+      <div class="label">① 3 つの条件で (NH₄)₂CO₃ → 湯浴 10 分</div>
+      <p><b>操作</b> 0.1 M Ba²⁺ 3 滴ずつ 3 本 + 水 1 mL。第一:飽和 NH₄Cl 1 滴 + 6 M NH₃ 3 滴、第二:6 M NH₃ 3 滴、第三:なし。それぞれに 1 M (NH₄)₂CO₃ 2 滴、湯浴で 10 分。</p>
+
+      $$\mathrm{Ba^{2+}} + \mathrm{CO_3^{2-}} \longrightarrow \mathrm{BaCO_3}\downarrow$$
+      $$\mathrm{CO_3^{2-}} + \mathrm{NH_4^+} \rightleftharpoons \mathrm{HCO_3^-} + \mathrm{NH_3}$$
+      <p><b>起こること</b> 白色の沈殿 <span class="sw" style="background:#f2f2f2"></span>。沈殿の量・でき方が 3 本で違う(NH₃ のみ の第二がいちばん多いと予想)。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>CO₃²⁻ の量は液の塩基性で決まる</b>ことを確かめる。NH₄⁺ が多いと下の平衡が右へ進み、Ba²⁺ と組める CO₃²⁻ が減る。NH₃ が多いと左へ戻って CO₃²⁻ が増える。</li>
+        <li><b>湯浴 10 分</b>:細かい沈殿が大きな粒に育つ(熟成)。直後と 10 分後で比べ、加熱の効果を見る。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② NH₄Cl を 10 滴まで → ③ Ca²⁺ でも</div>
+      <p><b>操作</b> 第一と第二に、飽和 NH₄Cl を 1 滴ずつ 10 滴まで加えて加熱し、変化を見る。0.1 M Ca²⁺ を、① でいちばんよく沈殿した条件にして CaCO₃ をつくる。</p>
+
+      $$\mathrm{BaCO_3} + \mathrm{NH_4^+} \longrightarrow \mathrm{Ba^{2+}} + \mathrm{HCO_3^-} + \mathrm{NH_3}$$
+      $$\mathrm{Ca^{2+}} + \mathrm{CO_3^{2-}} \longrightarrow \mathrm{CaCO_3}\downarrow$$
+      <p><b>意図</b> NH₄⁺ が多すぎると、いったんできた炭酸塩まで溶けることを確かめる。Ⅲ族の分族で多量の NH₄Cl ができるので、<b>Ⅳ族の分族の前に NH₄⁺ 塩を減らす(D3 の検液の前処理、脚注 *9)</b>理由になる。解答と平衡定数の計算は <a href="explanation.html#d1">課題 D1</a>。</p>
+    </div>
+
+    <h2 id="d2">必須実験 D2 クロム酸塩・硫酸塩・シュウ酸塩</h2>
+
+    <div class="box ex">
+      <div class="label">① K₂CrO₄ で Ba²⁺ だけを沈殿</div>
+      <p><b>操作</b> 0.1 M Ca²⁺、Ba²⁺ 各 3 滴 + 水 1 mL に、0.5 M K₂CrO₄ 1 滴。</p>
+
+      $$\mathrm{Ba^{2+}} + \mathrm{CrO_4^{2-}} \longrightarrow \mathrm{BaCrO_4}\downarrow$$
+      <p><b>起こること</b> Ba²⁺ の方だけに黄色の沈殿 <span class="sw" style="background:#e8c21a"></span>。Ca²⁺ は沈殿しない(CaCrO₄ は水に溶ける)。</p>
+      <p><b>意図</b> 炭酸塩ではどちらも沈殿した Ba と Ca を、<b>相手の陰イオンを CrO₄²⁻ に変える</b>ことで分けられることを確かめる(道具 ⑤)。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② HNO₃ で溶かす → ③ H₂O₂ で還元 → 二分して SO₄²⁻</div>
+      <p><b>操作</b> 沈殿に 6 M HNO₃ 3 滴(溶けて橙色)。3 % H₂O₂ 3 滴、湯浴で加熱(淡青色)。二分して、一方に飽和 CaSO₄ 5 滴、他方に 3 M H₂SO₄ 1 滴。</p>
+
+      $$2\,\mathrm{BaCrO_4} + 2\,\mathrm{H^+} \longrightarrow 2\,\mathrm{Ba^{2+}} + \mathrm{Cr_2O_7^{2-}} + \mathrm{H_2O}$$
+      $$\mathrm{Cr_2O_7^{2-}} + 3\,\mathrm{H_2O_2} + 8\,\mathrm{H^+} \longrightarrow 2\,\mathrm{Cr^{3+}} + 3\,\mathrm{O_2}\uparrow + 7\,\mathrm{H_2O}$$
+      $$\mathrm{Ba^{2+}} + \mathrm{SO_4^{2-}} \longrightarrow \mathrm{BaSO_4}\downarrow$$
+      <p><b>起こること</b> 橙色 <span class="sw" style="background:#e07a1a"></span> → 淡青色 <span class="sw" style="background:#9fb7e0"></span>。どちらの試験管にも白色の沈殿 BaSO₄ <span class="sw" style="background:#f2f2f2"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>強酸で溶かす</b>:H⁺ が CrO₄²⁻ を Cr₂O₇²⁻(橙)に変えて取り上げるので、BaCrO₄ が溶ける。</li>
+        <li><b>酸性の H₂O₂ は還元剤</b>:C4 とは逆に、Cr(Ⅵ) を Cr³⁺ に戻す。橙〜黄の色を消しておくと、白い BaSO₄ が見やすい。</li>
+        <li><b>飽和 CaSO₄ でも BaSO₄ が沈殿する</b>:CaSO₄ のわずかな SO₄²⁻ でも Ba²⁺ は沈殿する = BaSO₄ は CaSO₄ よりずっと溶けにくい。だから SO₄²⁻ は、Ca²⁺ がいても Ba²⁺ だけを確かめられる。数による確かめは <a href="explanation.html#d2">課題 D2</a>。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">④ シュウ酸塩:塩基性と酸性で比べる</div>
+      <p><b>操作</b> ① で沈殿しなかった方(Ca²⁺)を二分し、一方に 6 M NH₃ 1 滴、他方に 1 M HCl 1 滴。両方に 0.05 M (NH₄)₂C₂O₄ 2 滴、湯浴で加熱。</p>
+
+      $$\mathrm{Ca^{2+}} + \mathrm{C_2O_4^{2-}} \longrightarrow \mathrm{CaC_2O_4}\downarrow$$
+      $$\mathrm{C_2O_4^{2-}} + \mathrm{H^+} \rightleftharpoons \mathrm{HC_2O_4^-}$$
+      <p><b>起こること</b> NH₃ の方に白色の沈殿 <span class="sw" style="background:#f2f2f2"></span>。HCl の方は沈殿しない(またはごく少ない)。</p>
+      <p><b>意図</b> C₂O₄²⁻ も塩基(H⁺ を受け取る)なので、酸性では HC₂O₄⁻・H₂C₂O₄ になって減る。<b>Ca²⁺ の確認は塩基性で</b>行う理由(D3 ⑤)。</p>
+    </div>
+
+    <h2 id="d3">必須実験 D3 Ⅳ族の系統分析(表 11・2)</h2>
+    <p>Ba²⁺ だけの検液、Ca²⁺ だけの検液の 2 本で行い、それぞれ目的のイオンだけが検出されることを確かめます。番号は <a href="prep.html">予習ノート</a> の樹形図の ①〜⑤ と同じです。</p>
+
+    <div class="box ex">
+      <div class="label">① NH₃ + (NH₄)₂CO₃ で炭酸塩にまとめて沈殿</div>
+      <p><b>操作</b> Ⅳ族の検液(水 1 mL + Ba²⁺ または Ca²⁺ 5 滴 + 飽和 NH₄Cl 1 滴)に 6 M NH₃ 3 滴 + 1 M (NH₄)₂CO₃ 5 滴、湯浴に保つ。沈殿が沈んだら上澄みに (NH₄)₂CO₃ を 1 滴、沈殿ができなくなるまでくり返す。濾過し、沈殿を「(NH₄)₂CO₃ 1 滴を加えた水 1 mL」で洗う。</p>
+
+      $$\mathrm{Ba^{2+}} + \mathrm{CO_3^{2-}} \longrightarrow \mathrm{BaCO_3}\downarrow$$
+      $$\mathrm{Ca^{2+}} + \mathrm{CO_3^{2-}} \longrightarrow \mathrm{CaCO_3}\downarrow$$
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>NH₄Cl を 1 滴だけ</b>:未知試料では Mg²⁺ が Mg(OH)₂・MgCO₃ として一緒に沈殿するのを防ぐ。多すぎると CO₃²⁻ が減って Ba・Ca が沈殿しきらない(D1)。「少しだけ」がちょうどよい。</li>
+        <li><b>NH₃ で塩基性に</b>:CO₃²⁻ を HCO₃⁻ にさせないため。</li>
+        <li><b>上澄みに 1 滴足して確かめる</b>:沈殿しきったかの確認。残ると Ⅴ族の方に漏れ、Ⅳ族の見落とし・Ⅴ族の誤認につながる。</li>
+        <li><b>洗液に (NH₄)₂CO₃ を入れる</b>(補足):純水で洗うと、わずかに溶ける炭酸塩が洗液に溶けて減る。CO₃²⁻ を少し入れておくと、共通イオン効果で溶けにくくなる。</li>
+      </ul>
+      <p class="meta">未知試料なら、検液はⅢ族の濾液を蒸発管で、ニュートラルレッドが黄 → 赤に変わり液が澄むまで煮沸し、約 2 mL にしたもの(脚注 *9)。煮沸で NH₃ と H₂S を追い出し、NH₄⁺ 塩を減らす。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">② 酢酸で溶かし、CH₃COONH₄ + K₂CrO₄ で Ba²⁺ だけを沈殿</div>
+      <p><b>操作</b> 6 M CH₃COOH 5 滴で溶かし、水 1 mL で洗い合わせる。1 M CH₃COONH₄ 2 滴 + 0.5 M K₂CrO₄ 2 滴、振って沈殿があれば濾別(沈殿は水 0.5 mL で洗い、洗液は濾液へ)。</p>
+
+      $$\mathrm{BaCO_3} + 2\,\mathrm{CH_3COOH} \longrightarrow \mathrm{Ba^{2+}} + 2\,\mathrm{CH_3COO^-} + \mathrm{CO_2}\uparrow + \mathrm{H_2O}$$
+      $$\mathrm{Ba^{2+}} + \mathrm{CrO_4^{2-}} \longrightarrow \mathrm{BaCrO_4}\downarrow$$
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>酢酸で溶かす</b>:炭酸塩は弱い酸でも CO₂ を出して溶ける。強い酸を使わないので、次の CrO₄²⁻ が Cr₂O₇²⁻ に変わりすぎない。</li>
+        <li><b>CH₃COONH₄ を入れる</b>(補足):酢酸と酢酸イオンの緩衝液にして、pH を弱酸性(5 前後)に保つ。この pH なら CrO₄²⁻ が十分残り BaCrO₄ は沈殿するが、CaCrO₄ は沈殿しない。</li>
+        <li><b>BaCrO₄ は非常に細かい</b>:脱脂綿を通り抜けやすい。濾液が濁ったら、脱脂綿を増やして濾し直す(脚注 *11)。残ると Ca²⁺ の確認に黄色が混じる。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">③④ 沈殿 BaCrO₄:Ba²⁺ の確認</div>
+      <p><b>操作</b> 6 M HNO₃ 5 滴で溶かす(橙色)→ 3 % H₂O₂ 3 滴、湯浴で加熱(淡青色)→ 3 M H₂SO₄ 1 滴。</p>
+
+      $$\mathrm{Ba^{2+}} + \mathrm{SO_4^{2-}} \longrightarrow \mathrm{BaSO_4}\downarrow$$
+      <p><b>起こること</b> 白色の沈殿 <span class="sw" style="background:#f2f2f2"></span> = Ba²⁺ がある証拠。</p>
+      <p><b>意図</b> D2 ②③ と同じ:黄色の BaCrO₄ を溶かし、色を消してから、もう一つの反応(BaSO₄)で確かめる。<b>黄色の沈殿だけで Ba と決めず、2 つ目の反応で確かめる</b>。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑤ 濾液 Ca²⁺:濃縮 → 塩基性でシュウ酸塩</div>
+      <p><b>操作</b> 蒸発管で約 1 mL に濃縮 → 6 M NH₃ 1 滴 + 0.05 M (NH₄)₂C₂O₄ 5 滴、静置。</p>
+
+      $$\mathrm{Ca^{2+}} + \mathrm{C_2O_4^{2-}} \longrightarrow \mathrm{CaC_2O_4}\downarrow$$
+      <p><b>起こること</b> 白色の沈殿 <span class="sw" style="background:#f2f2f2"></span> = Ca²⁺ がある証拠。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>濃縮</b>:洗液を合わせて液が増え、薄まっている。白い沈殿は少ないと見落としやすいので、液を減らして見やすくする(補足)。</li>
+        <li><b>NH₃ で塩基性に</b>:② の酢酸で弱酸性なので、そのままでは C₂O₄²⁻ が HC₂O₄⁻ になって沈殿しにくい(D2 ④)。</li>
+      </ul>
+    </div>
+
+    <h2 id="e">参考実験 E1〜E4 Ⅴ族(K⁺、Mg²⁺)</h2>
+
+    <div class="box ex">
+      <div class="label">E1・E2 K⁺ とヘキサニトロコバルト(Ⅲ)酸ナトリウム、Ag⁺ の効果</div>
+      <p><b>操作</b> E1:水 1 mL + 0.1 M K⁺ 2 滴(または 5 滴)に 0.43 M Na₃[Co(NO₂)₆]。Ag⁺ だけでも試す。E2:K⁺ を 10⁻²〜10⁻⁵ M に薄め、E1 で沈殿しなかった程度の Ag⁺ を加えて検出限界を調べる(Ag⁺ だけのブランクも)。</p>
+
+      $$2\,\mathrm{K^+} + \mathrm{Na^+} + \mathrm{[Co(NO_2)_6]^{3-}} \longrightarrow \mathrm{K_2Na[Co(NO_2)_6]}\downarrow$$
+      $$2\,\mathrm{K^+} + \mathrm{Ag^+} + \mathrm{[Co(NO_2)_6]^{3-}} \longrightarrow \mathrm{K_2Ag[Co(NO_2)_6]}\downarrow$$
+      <p><b>起こること</b> 黄色の沈殿 <span class="sw" style="background:#e8c21a"></span>。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li>K⁺ はほとんどの塩が水に溶けるので、沈殿をつくれる数少ない試薬で確かめる。</li>
+        <li><b>Ag⁺ を加えると感度が上がる</b>(補足):Na の代わりに Ag が入った塩はさらに溶けにくいので、薄い K⁺ でも沈殿する。ただし Ag⁺ が多すぎると K⁺ がなくても沈殿するので、E1 で「Ag⁺ だけでは沈殿しない量」を確かめ、ブランクと比べる。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">E3 妨害:NH₄⁺ と Cl⁻</div>
+      <p><b>操作</b> ① 水 1 mL + 6 M NH₃ 1 滴 + 試薬。② 水 2 mL + 0.1 M HCl 1 滴 + 試薬 4 滴 + 0.1 M Ag⁺ 1 滴。</p>
+
+      $$2\,\mathrm{NH_4^+} + \mathrm{Na^+} + \mathrm{[Co(NO_2)_6]^{3-}} \longrightarrow \mathrm{(NH_4)_2Na[Co(NO_2)_6]}\downarrow$$
+      $$\mathrm{Ag^+} + \mathrm{Cl^-} \longrightarrow \mathrm{AgCl}\downarrow$$
+      <p><b>意図</b></p>
+      <ul>
+        <li>① <b>NH₄⁺ は K⁺ とほぼ同じ大きさの 1 価の陽イオン</b>で、同じ黄色の沈殿をつくる。K⁺ がなくても沈殿が出てしまう → K⁺ の検出の前に、蒸発乾固・強熱でアンモニウム塩を除く理由。</li>
+        <li>② Cl⁻ があると Ag⁺ が AgCl(白)になり、感度を上げる効果がなくなる → 液性の調整には HCl ではなく酢酸を使う理由。</li>
+        <li>まとめは <a href="explanation.html#e1">参考課題 E1</a>。</li>
+      </ul>
+    </div>
+
+    <div class="box ex">
+      <div class="label">E4 Mg²⁺ と NH₄Cl、チタンイエロー</div>
+      <p><b>操作</b> Mg²⁺ 5 滴 + 水 1 mL を 2 本、一方にだけ飽和 NH₄Cl 1 滴 → 両方に 6 M NH₃ 3 滴。沈殿した方(ⓐ)の濾液と、沈殿しなかった方(ⓑ)に、チタンイエロー + NaOH を加えて量を比べる。Al³⁺ でも NH₄Cl + NH₃(ⓒ)→ 濾液にアルミノン。</p>
+
+      $$\mathrm{Mg^{2+}} + 2\,\mathrm{NH_3} + 2\,\mathrm{H_2O} \longrightarrow \mathrm{Mg(OH)_2}\downarrow + 2\,\mathrm{NH_4^+}$$
+      $$\mathrm{Mg^{2+}} + 2\,\mathrm{OH^-} \longrightarrow \mathrm{Mg(OH)_2}\downarrow$$
+      <p><b>起こること</b> NH₄Cl のない ⓐ は白い沈殿、ⓑ は沈殿しない。チタンイエロー + NaOH で、赤い沈殿 <span class="sw" style="background:#c0262d"></span>(Mg(OH)₂ に色素が吸着したレーキ)。ⓑ の方が多い。ⓒ の Al は沈殿しきり、濾液にアルミノンの赤は出ない。</p>
+      <p><b>意図</b></p>
+      <ul>
+        <li><b>NH₄Cl は [OH⁻] を約 60 分の 1 に下げる</b>ので、Mg(OH)₂ は溶けていられる量が数千倍になる。一方、溶解度積がずっと小さい Al(OH)₃ は、同じ条件でも沈殿しきる。<b>Ⅲ族の分族で Mg²⁺ をⅤ族まで残せる理由</b>(計算は <a href="explanation.html#e2">参考課題 E2</a>)。</li>
+        <li><b>確認は NaOH で</b>:NH₃ では塩基性が足りず Mg(OH)₂ ができにくい。強い塩基で Mg(OH)₂ を沈殿させ、色素を吸着させる(C5 のアルミノンと同じレーキ)。</li>
+        <li>Ⅴ族の系統分析の例は <a href="explanation.html#e4">参考課題 E4</a>。</li>
+      </ul>
+    </div>
+
+    <h2 id="cite">式・内容の出典</h2>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>式・内容</th><th>出典</th></tr>
+      <tr><td>各手順の試薬・量・時間、観察すべきこと、系統分析の操作(表 11・1、11・2)、脚注 *1〜*11、1 滴 ≈ 0.05 mL</td><td>テキスト 11・2 節(p.133〜138)</td></tr>
+      <tr><td>半微量法の操作(加圧濾過、湯浴、洗浄、熟成)</td><td>テキスト 10・4 節 2(第七週の手順の解説)</td></tr>
+      <tr><td>試薬の物質量(C1 の OH⁻、C6 ③ の [OH⁻])、10 倍ずつの希釈</td><td>導出(テキストの量からの計算)</td></tr>
+      <tr><td>水酸化物の沈殿と両性、Fe³⁺ の SCN⁻・[Fe(CN)₆]⁴⁻ の反応、炭酸塩・クロム酸塩・硫酸塩・シュウ酸塩の沈殿、Cr の酸化還元</td><td>補足(高校化学の無機化学。Cr の式は酸化数の変化から組み立てた)</td></tr>
+      <tr><td>チオアセトアミドの加水分解、H₂S による Fe³⁺ の還元、NaClO による硫化物と Fe²⁺ の酸化、ジメチルグリオキシム・アルミノン・チタンイエロー・ヘキサニトロコバルト(Ⅲ)酸塩の反応、ロシェル塩のマスキング、Ag⁺ による感度の向上</td><td>補足(一般的な分析化学の知識)</td></tr>
+      <tr><td>指示薬の変色域(ニュートラルレッド、チモールフタレイン)</td><td>補足(一般的な値)</td></tr>
+      <tr><td>各操作の意図のうち「補足」と書いたもの((NH₄)₂CO₃ で中和する理由、洗液に NaOH・(NH₄)₂CO₃ を入れる理由、CH₃COONH₄ の役割、濃縮の理由など)</td><td>補足(反応式からの推論)</td></tr>
+    </table></div>
+
+    <nav class="pager">
+      <a href="prep.html">← 予習ノート</a>
+      <a href="index.html">第八週(第十一回)</a>
+      <a href="explanation.html">課題の解説 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
