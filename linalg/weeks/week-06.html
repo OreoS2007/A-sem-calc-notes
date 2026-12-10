@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第6回 クラメールの公式・ランクと小行列式 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第6回:クラメールの公式・ランクと小行列式</h1>
+    <div class="meta">線形代数学②(東京大学 教養学部 秋学期)／板書 p.1〜p.21(板書にページ番号がないため、PDF の順に数えています)</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a></li>
+        <li><a href="#s1">準備:この回で使う基礎</a>
+          <div class="sub">ラプラス展開と余因子行列(第5回)／連立1次方程式と逆行列／階数と行標準形／置換と符号(第3回)</div></li>
+        <li><a href="#s2">第5回の復習</a>(p.2–4)</li>
+        <li><a href="#s3">定理2.7.2 の証明:$A\tilde A=(\det A)I_n$</a>(p.5–8)</li>
+        <li><a href="#s4">連立1次方程式のクラメールの公式</a>(定理2.7.3、p.8–11)</li>
+        <li><a href="#s5">小行列式</a>(§2.8、定義2.8.1、p.12)</li>
+        <li><a href="#s6">ランクと小行列式</a>(定理2.8.2、p.13–17)</li>
+        <li><a href="#s7">例:多項式が出てくる行列式</a>(p.18–19)</li>
+        <li><a href="#s8">例:置換行列の行列式</a>(p.20–21)</li>
+        <li><a href="#s9">具体例で練習</a></li>
+        <li><a href="#s10">まとめ(この回で覚えること)</a></li>
+        <li><a href="#s11">この回のノートについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0">0. この回の全体像</h2>
+    <p>第5回で作った道具(余因子・ラプラス展開・余因子行列)を使って、行列式の応用を3つ見ます。</p>
+    <ol>
+      <li><b>逆行列の公式の証明</b>(§3)。第5回で「証明は次回」とされた $A\tilde A=\tilde AA=(\det A)I_n$ を示します。</li>
+      <li><b>連立1次方程式を行列式で解く</b>(§4、クラメールの公式)。$A\boldsymbol x=\boldsymbol b$ の解が $x_q=\dfrac{\det A_q}{\det A}$ と書けます。</li>
+      <li><b>ランク(階数)を行列式で言いかえる</b>(§5・§6)。「0 でない小行列式の最大の大きさ」がランクに等しい。</li>
+    </ol>
+    <p>最後に、ラプラス展開の練習として、多項式が出てくる行列式と、置換行列の行列式を計算します(§7・§8)。</p>
+    <div class="box thm">
+      <div class="label">この回のゴール</div>
+      <p>① $A\tilde A=\tilde AA=(\det A)I_n$。対角成分はラプラス展開、対角でない成分は「同じ行が2つある行列の行列式 $=0$」。<br>
+      ② クラメールの公式:$\det A\ne0$ なら $A\boldsymbol x=\boldsymbol b$ の解は $x_q=\dfrac{\det A_q}{\det A}$($A_q$ は第 $q$ 列を $\boldsymbol b$ に取りかえた行列)。<br>
+      ③ $k$ 次小行列式:$A$ から行と列を $k$ 個ずつ選んで作った $k\times k$ 行列の行列式。<br>
+      ④ $\operatorname{rank}A=\max\{k\mid 0\text{ でない }k\text{ 次小行列式がある}\}$。</p>
+    </div>
+    <p>紫色の枠は「基礎の復習」、黄色の枠は「板書にないが、流れを理解するために補った部分」、緑の枠は「直感で理解する」です。</p>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1">1. 準備:この回で使う基礎</h2>
+
+    <h3 id="w-det5">1.1 ラプラス展開と余因子行列(第5回)</h3>
+    <div class="box basic">
+      <div class="label">基礎:第5回の要点 <a class="xref-link" href="week-05.html#s7" data-xref>→ 第5回 7.</a><a class="xref-link" href="../basics.html#det" data-xref>→ まとめの表</a></div>
+      <p>$A=(a_{ij})\in M_n(\mathbb C)$ から第 $p$ 行と第 $q$ 列を除いた $(n-1)\times(n-1)$ 行列を $A^{(p,q)}$ と書きます。$(-1)^{p+q}\det A^{(p,q)}$ が <b>$(p,q)$-余因子</b>です(符号 $(-1)^{p+q}$ は、左上を $+$ とする市松模様)。</p>
+      <p><b>ラプラス展開:</b>どの行・どの列で展開してもよい。
+      $$\det A=\sum_{q=1}^na_{pq}(-1)^{p+q}\det A^{(p,q)}\ (\text{第 }p\text{ 行}),\qquad \det A=\sum_{p=1}^na_{pq}(-1)^{p+q}\det A^{(p,q)}\ (\text{第 }q\text{ 列}).$$</p>
+      <p><b>余因子行列 $\tilde A$:</b>$(i,j)$ 成分が「$A$ の<b>$(j,i)$</b>-余因子」$(-1)^{i+j}\det A^{(j,i)}$ である行列(添字が逆になる)。例:$\widetilde{\begin{pmatrix}a&b\\c&d\end{pmatrix}}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。</p>
+      <p><b>もう1つ使う性質:</b>2つの行が等しい行列の行列式は 0(その2行を入れかえても行列は同じなのに、行列式は $-1$ 倍になるから、$\det=-\det$ で $\det=0$)。</p>
+      <p><b>直感:</b> ラプラス展開は「大きな行列式を、1つ小さい行列式に分けて計算する」方法。0 の多い行・列を選ぶと楽になります。</p>
+    </div>
+
+    <h3 id="w-rowred">1.2 連立1次方程式・逆行列・行基本変形</h3>
+    <div class="box basic">
+      <div class="label">基礎:連立1次方程式と行基本変形 <a class="xref-link" href="../basics.html#rowred" data-xref>→ 詳しい解説</a></div>
+      <p>連立1次方程式 $\begin{cases}a_{11}x_1+\cdots+a_{1n}x_n=b_1\\\quad\vdots\\a_{n1}x_1+\cdots+a_{nn}x_n=b_n\end{cases}$ は、係数を並べた行列 $A$、未知数の列 $\boldsymbol x$、右辺の列 $\boldsymbol b$ を使って $A\boldsymbol x=\boldsymbol b$ と書けます。</p>
+      <p>$A$ が<b>可逆</b>なら、両辺に左から $A^{-1}$ を掛けて $\boldsymbol x=A^{-1}\boldsymbol b$。解はただ1つです。第4回で示したとおり、$A$ が可逆 $\iff\det A\ne0$。</p>
+      <p><b>行基本変形</b>(3種類):type 1 ある行を $\lambda\ (\ne0)$ 倍、type 2 ある行の $\lambda$ 倍を別の行に足す、type 3 2つの行を入れかえる。行基本変形はどれも「逆にたどれる」(逆の操作も行基本変形)ことが大事です。</p>
+      <p><b>直感:</b> 連立方程式の式を何倍かしたり、足し引きしたり、順番を入れかえたりしても、解は変わりません。それを行列の言葉で言ったのが行基本変形です。</p>
+    </div>
+
+    <h3 id="w-kerim">1.3 階数(ランク)と行標準形</h3>
+    <div class="box basic">
+      <div class="label">基礎:ランク <a class="xref-link" href="../basics.html#kerim" data-xref>→ 詳しい解説</a></div>
+      <p>$m\times n$ 行列 $A$ に行基本変形をくり返すと、<b>行標準形</b>(簡約階段形)にできます:各行の最初の 0 でない成分(<b>leading entry</b>、先頭の成分)が 1 で、下の行ほど右にずれ、leading entry のある列は、それ以外の成分がすべて 0。0 だけの行は一番下に集まります。</p>
+      <p>例:$\begin{pmatrix}1&2&0&3\\0&0&1&4\\0&0&0&0\end{pmatrix}$(leading entry は (1,1) と (2,3) の 1)。</p>
+      <p><b>ランク</b> $\operatorname{rank}A$ は、行標準形の leading entry の個数(= 0 でない行の数)。行基本変形でランクは変わりません。$\operatorname{rank}A=\dim\operatorname{Im}T_A$(像の次元)でもあります。</p>
+      <p><b>直感:</b> ランクは「行列の中に、本当に独立な情報が何行分あるか」。ほかの行の組み合わせで作れる行は、掃き出すと 0 の行になって消えます。</p>
+    </div>
+
+    <h3 id="w-perm">1.4 置換と符号(第3回)</h3>
+    <div class="box basic">
+      <div class="label">基礎:置換と符号 <a class="xref-link" href="week-03.html#s6" data-xref>→ 第3回 6.</a></div>
+      <p>$\{1,\dots,n\}$ から自分自身への全単射を<b>置換</b>といい、その全体を $\mathfrak S_n$ と書きます。$\sigma$ を $\begin{pmatrix}1&2&\cdots&n\\\sigma(1)&\sigma(2)&\cdots&\sigma(n)\end{pmatrix}$ と書きます(上の数が下の数に移る)。</p>
+      <p><b>符号</b> $\operatorname{sgn}(\sigma)$:$\sigma$ を互換(2つだけの入れかえ)の積で書いたとき、互換の個数が偶数なら $+1$、奇数なら $-1$。</p>
+      <p>行列式の定義:$\det A=\sum_{\sigma\in\mathfrak S_n}\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}$(各行から1つずつ、列が重ならないように選んで掛ける)。</p>
+      <p><b>直感:</b> 置換は「席替え」。符号は、その席替えを「2人の入れかえ」の何回で実現できるかの偶奇です。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2">2. 第5回の復習 <span class="page-tag">板書 p.2–4</span></h2>
+    <p>板書の最初の3ページは、前回の内容の再掲です。</p>
+    <ul>
+      <li>(p.2)余因子 $(-1)^{p+q}\det A^{(p,q)}$、第 $p$ 行・第 $q$ 列についてのラプラス展開。</li>
+      <li>(p.3)定理2.6.5:$\det\begin{pmatrix}A_1&B\\0&A_2\end{pmatrix}=\det A_1\det A_2$。</li>
+      <li>(p.4)§2.7 クラメールの公式、定義2.7.1 余因子行列 $\tilde A$($(i,j)$ 成分が $A$ の $(j,i)$-余因子)、例 $\widetilde{\begin{pmatrix}a&b\\c&d\end{pmatrix}}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。</li>
+    </ul>
+    <p>詳しくは <a href="week-05.html#s6">第5回 6.〜10.</a> を見てください。</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3">3. 定理2.7.2 の証明:$A\tilde A=(\det A)I_n$ <span class="page-tag">板書 p.5–8</span></h2>
+    <div class="box thm">
+      <div class="label">定理 2.7.2(板書 p.5)</div>
+      <p>$A\in M_n(\mathbb C)$ に対して
+      $$A\tilde A=\tilde AA=\det A\cdot I_n.$$
+      特に、$A$ が可逆であるならば $A^{-1}=\dfrac1{\det A}\tilde A$。これを<b>逆行列のクラメールの公式</b>という。</p>
+      <p>例($n=2$):$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。</p>
+    </div>
+    <p><b>何を示せばよいか:</b>$A\tilde A$ が「対角成分がすべて $\det A$、それ以外がすべて 0」の行列であること。$(i,j)$ 成分を1つずつ調べます。</p>
+    <div class="box proof"><div class="label">証明(板書 p.6–8)</div>
+      <p>$A\tilde A=\det A\cdot I_n$ を示す($\tilde AA=\det A\cdot I_n$ も同様に示せる)。</p>
+      <p>$1\le i,j\le n$ に対して、$A\tilde A$ の $(i,j)$ 成分は、行列の積の定義から
+      $$\sum_{k=1}^na_{ik}\cdot(\tilde A\text{ の }(k,j)\text{ 成分})=\sum_{k=1}^na_{ik}(-1)^{j+k}\det A^{(j,k)}\qquad\cdots(\star)$$
+      ($\tilde A$ の $(k,j)$ 成分は $A$ の $(j,k)$-余因子 $(-1)^{j+k}\det A^{(j,k)}$)。</p>
+      <p><b>$i=j$ のとき:</b>$(\star)=\sum_ka_{ik}(-1)^{i+k}\det A^{(i,k)}$ は、$\det A$ の第 $i$ 行についてのラプラス展開そのもの。よって $(\star)=\det A$。つまり $A\tilde A$ の対角成分は $\det A$。</p>
+      <p><b>$i\ne j$ のとき:</b>$A$ の第 $j$ 行を、$A$ の第 $i$ 行で置きかえた行列を $A'$ とする:
+      $$A'=\begin{pmatrix}&\ast&\\a_{i1}&\cdots&a_{in}\\&\ast&\\a_{i1}&\cdots&a_{in}\\&\ast&\end{pmatrix}\begin{matrix}\\\leftarrow\text{第 }i\text{ 行}\\\\\leftarrow\text{第 }j\text{ 行}\\\\\end{matrix}$$
+      $A'$ は同じ数が書かれた行を2つ持つので、$\det A'=0$。</p>
+      <p>一方、$A'$ を第 $j$ 行で展開すると、第 $j$ 行の成分は $a_{i1},\dots,a_{in}$ で、余因子は $A$ と同じ($A'$ と $A$ は第 $j$ 行しか違わず、余因子を作るときにはその第 $j$ 行を取り除くから、$A'^{(j,k)}=A^{(j,k)}$)。よって
+      $$\det A'=\sum_{k=1}^na_{ik}(-1)^{j+k}\det A^{(j,k)}=(\star).$$
+      したがって $(\star)=0$。つまり $A\tilde A$ の対角成分以外の成分は 0。</p>
+      <p>以上より $A\tilde A=\det A\cdot I_n$。$\det A\ne0$ なら両辺を $\det A$ で割って $A\cdot\frac1{\det A}\tilde A=I_n$(と $\frac1{\det A}\tilde A\cdot A=I_n$)なので、$A^{-1}=\frac1{\det A}\tilde A$。 $\square$</p></div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 220" width="640" role="img" aria-label="行を写した行列 A′ の行列式は 0"><rect x="40" y="40" width="200" height="28" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tm" x="140" y="59" style="text-anchor:middle">第 1 行</text><rect x="40" y="74" width="200" height="28" rx="4" style="fill:var(--accent);fill-opacity:.3;stroke:none"/><text class="tm" x="140" y="93" style="text-anchor:middle;fill:var(--accent)">第 i 行</text><rect x="40" y="108" width="200" height="28" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tm" x="140" y="127" style="text-anchor:middle">…</text><rect x="40" y="142" width="200" height="28" rx="4" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><text class="tm" x="140" y="161" style="text-anchor:middle;fill:var(--thm)">第 j 行 → 第 i 行の写し</text><rect x="40" y="176" width="200" height="28" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tm" x="140" y="195" style="text-anchor:middle">第 n 行</text><text class="tm" x="140" y="24" style="text-anchor:middle">A′(A の第 j 行だけを入れかえた)</text><line x1="254" y1="88" x2="254" y2="147.6" style="stroke:var(--thm);stroke-width:2;fill:none"/><polygon points="254,156 249.6,147 258.4,147" style="fill:var(--thm)"/><text class="tm" x="264" y="126" style="fill:var(--thm)">写す</text><text class="tj" x="330" y="60">A′ は同じ行が2つ → det A′ = 0</text><text class="tm" x="330" y="94">A′ を第 j 行で展開すると、</text><text class="tm" x="330" y="116">第 j 行の成分は a<tspan baseline-shift="-25%" font-size="75%">i1</tspan>, …, a<tspan baseline-shift="-25%" font-size="75%">in</tspan>(写した行)</text><text class="tm" x="330" y="138">余因子は A と同じ(第 j 行を除くから)</text><text class="tm" x="330" y="168" style="fill:var(--thm)">0 = det A′ = Σ<tspan baseline-shift="-25%" font-size="75%">k</tspan> a<tspan baseline-shift="-25%" font-size="75%">ik</tspan> (−1)<tspan baseline-shift="40%" font-size="75%">j+k</tspan> det A<tspan baseline-shift="40%" font-size="75%">(j,k)</tspan></text><text class="tm" x="330" y="192" style="fill:var(--thm)">= A Ã の (i, j) 成分</text></svg>
+      <figcaption>$i\ne j$ のとき:$A$ の第 $j$ 行を第 $i$ 行の写しに取りかえた $A'$ は、同じ行を2つ持つので $\det A'=0$。$A'$ を第 $j$ 行で展開した式が、ちょうど $A\tilde A$ の $(i,j)$ 成分になっている。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する:「正しい行の余因子」と「ちがう行の余因子」</div>
+      <p>ラプラス展開は「第 $i$ 行の成分 × 第 $i$ 行の余因子」を足すと $\det A$ になる、という式でした。では「第 $i$ 行の成分 × <b>第 $j$ 行の</b>余因子」を足すと何になるか。それは「第 $j$ 行に第 $i$ 行を書き写した行列」の行列式で、同じ行が2つあるので 0 です。余因子は、自分の行と組み合わせたときだけ $\det A$ を作り、ほかの行と組み合わせると打ち消し合って 0 になる、と覚えておけばよいでしょう。</p>
+    </div>
+    <div class="box ex"><div class="label">例($3\times3$ で確かめる)</div>
+      <p>第5回 §10 の $A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&10\end{pmatrix}$ では、$\tilde A=\begin{pmatrix}2&4&-3\\2&-11&6\\-3&6&-3\end{pmatrix}$、$A\tilde A=-3I_3$($\det A=-3$)。たとえば $(1,2)$ 成分は $1\cdot4+2\cdot(-11)+3\cdot6=0$、$(1,1)$ 成分は $1\cdot2+2\cdot2+3\cdot(-3)=-3$ です。</p></div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4">4. 連立1次方程式のクラメールの公式 <span class="page-tag">板書 p.8–11(定理2.7.3)</span></h2>
+    <div class="box thm">
+      <div class="label">定理 2.7.3(連立方程式系のクラメールの公式)</div>
+      <p>$A=(a_{ij})_{1\le i,j\le n}\in M_n(\mathbb C)$、$\boldsymbol b=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in\mathbb C^n$、$\boldsymbol x=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}$ として、連立1次方程式系
+      $$A\boldsymbol x=\boldsymbol b\qquad\cdots(1)$$
+      を考える。$\det A\ne0$ として、(1) の解が一意に存在する場合を考える。$1\le q\le n$ に対し、$A_q$ を $A$ の第 $q$ 列を $\boldsymbol b$ で置きかえたものとする:
+      $$A_q=\begin{pmatrix}a_{11}&\cdots&a_{1,q-1}&b_1&a_{1,q+1}&\cdots&a_{1n}\\\vdots&&\vdots&\vdots&\vdots&&\vdots\\a_{n1}&\cdots&a_{n,q-1}&b_n&a_{n,q+1}&\cdots&a_{nn}\end{pmatrix}.$$
+      すると、(1) の解は
+      $$x_q=\frac{\det A_q}{\det A}\qquad(1\le q\le n)$$
+      と書ける。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 620 210" width="620" role="img" aria-label="クラメールの公式で使う行列 A_q"><rect x="40" y="40" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="46" y="62">a<tspan baseline-shift="-25%" font-size="75%">11</tspan></text><rect x="76" y="40" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="82" y="62">a<tspan baseline-shift="-25%" font-size="75%">12</tspan></text><rect x="112" y="40" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.35;stroke:none"/><text class="tm" x="122" y="62" style="fill:var(--thm)">b<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><rect x="148" y="40" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="154" y="62">a<tspan baseline-shift="-25%" font-size="75%">14</tspan></text><rect x="40" y="76" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="46" y="98">a<tspan baseline-shift="-25%" font-size="75%">21</tspan></text><rect x="76" y="76" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="82" y="98">a<tspan baseline-shift="-25%" font-size="75%">22</tspan></text><rect x="112" y="76" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.35;stroke:none"/><text class="tm" x="122" y="98" style="fill:var(--thm)">b<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="148" y="76" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="154" y="98">a<tspan baseline-shift="-25%" font-size="75%">24</tspan></text><rect x="40" y="112" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="46" y="134">a<tspan baseline-shift="-25%" font-size="75%">31</tspan></text><rect x="76" y="112" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="82" y="134">a<tspan baseline-shift="-25%" font-size="75%">32</tspan></text><rect x="112" y="112" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.35;stroke:none"/><text class="tm" x="122" y="134" style="fill:var(--thm)">b<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="148" y="112" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="154" y="134">a<tspan baseline-shift="-25%" font-size="75%">34</tspan></text><rect x="40" y="148" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="46" y="170">a<tspan baseline-shift="-25%" font-size="75%">41</tspan></text><rect x="76" y="148" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="82" y="170">a<tspan baseline-shift="-25%" font-size="75%">42</tspan></text><rect x="112" y="148" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.35;stroke:none"/><text class="tm" x="122" y="170" style="fill:var(--thm)">b<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="148" y="148" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="154" y="170">a<tspan baseline-shift="-25%" font-size="75%">44</tspan></text><text class="tm" x="112" y="26" style="text-anchor:middle">A<tspan baseline-shift="-25%" font-size="75%">q</tspan>(ここでは q = 3)</text><text class="tm" x="128" y="202" style="text-anchor:middle;fill:var(--thm)">第 q 列だけ b</text><text class="tj" x="250" y="70">x<tspan baseline-shift="-25%" font-size="75%">q</tspan> = det A<tspan baseline-shift="-25%" font-size="75%">q</tspan> / det A</text><text class="tm" x="250" y="104">分母:もとの係数の行列 A の行列式(共通)</text><text class="tm" x="250" y="128">分子:第 q 列を右辺 b に取りかえた A<tspan baseline-shift="-25%" font-size="75%">q</tspan> の行列式</text><text class="tm" x="250" y="162">(det A ≠ 0 のとき。解がただ1つ)</text></svg>
+      <figcaption>$A_q$ は、$A$ の第 $q$ 列だけを右辺 $\boldsymbol b$ に取りかえた行列。</figcaption>
+    </figure>
+    <div class="box ex"><div class="label">まず例で($2\times2$)</div>
+      <p>$\begin{cases}2x+y=5\\x+3y=10\end{cases}$。$A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$、$\det A=6-1=5$。
+      $$x=\frac{\det\begin{pmatrix}5&1\\10&3\end{pmatrix}}{5}=\frac{15-10}5=1,\qquad y=\frac{\det\begin{pmatrix}2&5\\1&10\end{pmatrix}}{5}=\frac{20-5}5=3.$$
+      代入すると $2+3=5$、$1+9=10$ で、確かに解です。</p></div>
+    <div class="box proof"><div class="label">証明(板書 p.10–11)</div>
+      <p>$A\boldsymbol x=\boldsymbol b$ の両辺に、左から $\tilde A$ を掛けると、定理2.7.2($\tilde AA=\det A\cdot I_n$)より
+      $$\det A\cdot\boldsymbol x=\tilde AA\boldsymbol x=\tilde A\boldsymbol b.$$
+      第 $p$ 成分どうしを比べる。左辺の第 $p$ 成分は $\det A\cdot x_p$。右辺の第 $p$ 成分は($\tilde A$ の $(p,q)$ 成分が $A$ の $(q,p)$-余因子なので)
+      $$\det A\cdot x_p=\sum_{q=1}^n(-1)^{q+p}\det A^{(q,p)}\cdot b_q\qquad\cdots(2)$$
+      一方、$A_p$ を<b>第 $p$ 列</b>についてラプラス展開する。$A_p$ の第 $p$ 列は $b_1,\dots,b_n$ で、$A_p$ から第 $q$ 行と第 $p$ 列を除くと、置きかえた列が消えるので $A_p^{(q,p)}=A^{(q,p)}$($1\le q\le n$)。よって
+      $$\det A_p=\sum_{q=1}^nb_q\cdot(-1)^{q+p}\det A^{(q,p)}\qquad\cdots(3)$$
+      (2) と (3) の右辺は同じなので $\det A\cdot x_p=\det A_p$。$\det A\ne0$ で割って、$1\le p\le n$ に対して $x_p=\dfrac{\det A_p}{\det A}$。 $\square$</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:2×2 で「消去法」をすると出てくる</div>
+      <p>$\begin{cases}ax+by=e\\cx+dy=f\end{cases}$ で $y$ を消すために、1式を $d$ 倍、2式を $b$ 倍して引くと $(ad-bc)x=ed-bf$。つまり $x=\dfrac{ed-bf}{ad-bc}=\dfrac{\det\begin{pmatrix}e&b\\f&d\end{pmatrix}}{\det\begin{pmatrix}a&b\\c&d\end{pmatrix}}$。中学校以来の消去法を、どんな $n$ でも一気に書いたのがクラメールの公式です。</p>
+      <p>図形的には:$\det A$ は列ベクトルが張る平行四辺形(体積)。$\boldsymbol b=x_1\boldsymbol a_1+\cdots+x_n\boldsymbol a_n$ なので、第 $q$ 列を $\boldsymbol b$ に取りかえると、多重線形性と「同じ列が2つあると 0」から $\det A_q=x_q\det A$。$\boldsymbol a_q$ の代わりに $\boldsymbol b$ を使うと、体積がちょうど $x_q$ 倍になる、ということです。</p>
+    </div>
+    <div class="box note-box">
+      <div class="label">実際の計算について</div>
+      <p>クラメールの公式は「解を式で書ける」ことに価値があります(たとえば、係数が少し変わると解がどう変わるかを調べるとき)。数値の連立方程式を解くだけなら、$n$ が大きいと行列式を $n+1$ 個計算するのは大変なので、掃き出し法のほうが速いです。</p>
+    </div>
+    <p>(板書 p.9 の結論は「$x_i=\frac{\det A_i}{\det A}\ (1\le i\le n)$」と、定義で使った $q$ と別の文字で書かれていますが、同じ意味です。また、板書 p.8 の見出しの「定理7.2.3」は「定理2.7.3」の書き誤りと判断しました。)</p>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5">5. 小行列式 <span class="page-tag">板書 p.12(§2.8 行列のランクと小行列式、定義2.8.1)</span></h2>
+    <div class="box def">
+      <div class="label">定義 2.8.1(小行列式)</div>
+      <p>$A=(a_{ij})_{1\le i\le m,\,1\le j\le n}\in M_{m,n}(\mathbb C)$、$1\le k\le\min\{m,n\}$ に対して、
+      $$1\le p_1\lt\cdots\lt p_k\le m,\qquad 1\le q_1\lt\cdots\lt q_k\le n$$
+      があって
+      $$\det\bigl(a_{p_iq_j}\bigr)_{1\le i\le k,\,1\le j\le k}$$
+      と書けるものを、<b>$A$ の $k$ 次小行列式</b>という。</p>
+    </div>
+    <p><b>読み方:</b>$A$ の行から $k$ 本($p_1,\dots,p_k$ 行目)、列から $k$ 本($q_1,\dots,q_k$ 列目)を選び、その交わりにある $k\times k$ 個の成分を、元の並び順のまま取り出して行列式を計算したもの。$A$ は正方行列でなくてもかまいません。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 660 220" width="660" role="img" aria-label="小行列式は、行と列を同じ数だけ選んで作る"><rect x="70" y="50" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tj" x="88" y="75" style="text-anchor:middle">1</text><rect x="110" y="50" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tj" x="128" y="75" style="text-anchor:middle">1</text><rect x="150" y="50" width="36" height="36" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tj" x="168" y="75" style="text-anchor:middle">1</text><rect x="190" y="50" width="36" height="36" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tj" x="208" y="75" style="text-anchor:middle">1</text><rect x="70" y="90" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.4;stroke:none"/><text class="tj" x="88" y="115" style="text-anchor:middle">0</text><rect x="110" y="90" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.4;stroke:none"/><text class="tj" x="128" y="115" style="text-anchor:middle">1</text><rect x="150" y="90" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tj" x="168" y="115" style="text-anchor:middle">2</text><rect x="190" y="90" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tj" x="208" y="115" style="text-anchor:middle">3</text><rect x="70" y="130" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.4;stroke:none"/><text class="tj" x="88" y="155" style="text-anchor:middle">1</text><rect x="110" y="130" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.4;stroke:none"/><text class="tj" x="128" y="155" style="text-anchor:middle">2</text><rect x="150" y="130" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tj" x="168" y="155" style="text-anchor:middle">3</text><rect x="190" y="130" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.1;stroke:none"/><text class="tj" x="208" y="155" style="text-anchor:middle">0</text><text class="tm" x="56" y="114" style="text-anchor:middle;fill:var(--thm)">✓</text><text class="tm" x="56" y="154" style="text-anchor:middle;fill:var(--thm)">✓</text><text class="tm" x="88" y="40" style="text-anchor:middle;fill:var(--thm)">✓</text><text class="tm" x="128" y="40" style="text-anchor:middle;fill:var(--thm)">✓</text><text class="tm" x="148" y="192" style="text-anchor:middle">第2・3行と第1・2列を選ぶ</text><text class="tm" x="330" y="70">選んだ行と列の交わり(2×2)の行列式</text><text class="tj" x="330" y="98" style="fill:var(--thm)">= det ( 0 1 ; 1 2 ) = −1 ≠ 0</text><text class="tm" x="330" y="130">これが A の 2 次小行列式の1つ。</text><text class="tm" x="330" y="156">0 でない小行列式の最大の次数が rank A</text><text class="tm" x="330" y="180">(この A では 3 次にも 0 でないものがあり、rank 3)</text></svg>
+      <figcaption>$3\times4$ 行列から、第2・3行と第1・2列を選ぶと、2 次小行列式 $\det\begin{pmatrix}0&1\\1&2\end{pmatrix}=-1$ ができる。</figcaption>
+    </figure>
+    <div class="box ex"><div class="label">例</div>
+      <p>・1 次小行列式は、$A$ の成分そのもの($1\times1$ の行列式)。<br>
+      ・$n\times n$ 行列の $n$ 次小行列式は、$\det A$ ただ1つ。<br>
+      ・$n\times n$ 行列の $n-1$ 次小行列式は、$\det A^{(p,q)}$(1行・1列を除いたもの)。余因子は、これに符号をつけたものでした。<br>
+      ・$3\times4$ 行列の 2 次小行列式は、行の選び方 $\binom32=3$ 通り × 列の選び方 $\binom42=6$ 通り $=18$ 個あります。</p></div>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6">6. ランクと小行列式 <span class="page-tag">板書 p.13–17(定理2.8.2)</span></h2>
+    <div class="box thm">
+      <div class="label">定理 2.8.2</div>
+      <p>$A\in M_{m,n}(\mathbb C)$、$A\ne0$ に対して
+      $$\operatorname{rank}A=\max\left\{k\ \middle|\ \begin{matrix}1\le k\le\min\{m,n\},\\A\text{ の }k\text{ 次小行列式で 0 にならないものがある}\end{matrix}\right\}\qquad\cdots(\sharp)$$
+      となる。</p>
+    </div>
+    <p><b>意味:</b>ランクは、行基本変形(掃き出し)で定義された数でした。この定理は、ランクを「行列式が 0 でない正方形の部分を、どこまで大きく取れるか」と言いかえます。たとえば $n\times n$ 行列なら、「$\operatorname{rank}A=n\iff\det A\ne0$」(第4回の「可逆 $\iff\det\ne0$」)を含んでいます。</p>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>$k$ 次小行列式が 0 でない、というのは「選んだ $k$ 本の行(を選んだ列に制限したもの)が、本当にばらばらの方向を向いている」(一次独立)ということです。ランクは「独立な行が最大何本あるか」なので、0 でない小行列式の最大の大きさと一致するのは自然です。逆に $k$ がランクより大きいと、どの $k$ 本の行を選んでも、どれかが他の組み合わせで書けてしまい、行列式は 0 になります。</p>
+    </div>
+
+    <h3>証明の方針</h3>
+    <p>$A\ne0$ なら、$(\sharp)$ の右辺の集合は空でない(0 でない成分 = 0 でない 1 次小行列式がある)ので、最大値が存在します。これを $s(A)$ とおきます。示したいのは $s(A)=\operatorname{rank}A$。</p>
+    <ol>
+      <li><b>$A$ が行標準形のとき</b>に $s(A)=\operatorname{rank}A$ を示す(ステップ1)。</li>
+      <li><b>行基本変形で $s(A)$ が変わらない</b>ことを示す(ステップ2)。</li>
+      <li>$A$ を行標準形 $A^\sharp$ に変形すれば、$s(A)=s(A^\sharp)=\operatorname{rank}A^\sharp=\operatorname{rank}A$(ステップ3)。</li>
+    </ol>
+    <div class="box proof"><div class="label">ステップ1:行標準形のとき(板書 p.13–14)</div>
+      <p>$A$ が行標準形で、$r=\operatorname{rank}A$ とし、leading entry が $a_{1m_1},\dots,a_{rm_r}$ にあるとする($m_1\lt\cdots\lt m_r$)。</p>
+      <p><b>$s(A)\ge r$:</b>第 $1,\dots,r$ 行と第 $m_1,\dots,m_r$ 列を選ぶと、leading entry は 1 で、その列のほかの成分は 0 なので、$(a_{im_j})_{1\le i,j\le r}$ は単位行列 $I_r$。よって $\det(a_{im_j})_{i,j}=1\ne0$ で、$s(A)\ge r$。</p>
+      <p><b>$s(A)\le r$:</b>$A$ の第 $r+1$ 行より下はすべて 0 だけからなる。$r'\gt r$ 本の行を選ぶと、必ず 0 だけの行が含まれるので、$A$ の $r'$ 次小行列式はすべて 0。よって $s(A)\le r$。</p>
+      <p>したがって、行標準形に対しては定理が成り立つ。</p></div>
+    <div class="box proof"><div class="label">ステップ2:行基本変形で $s(A)$ は変わらない(板書 p.14–17)</div>
+      <p>$A'$ を $A$ に行基本変形を1回施したものとする。まず $s(A')\le s(A)$ を示す。</p>
+      <p><b>type 1</b>(第 $i$ 行を $\lambda$ 倍、$\lambda\ne0$):$A'$ の小行列式は、第 $i$ 行を含むなら $A$ の対応する小行列式の $\lambda$ 倍、含まないなら同じ。$\lambda\ne0$ なので、「0 である/ない」という性質は変わらない。</p>
+      <p><b>type 2</b>(第 $i$ 行の $\lambda$ 倍を第 $j$ 行に加える):$r'\gt s(A)$ とすると、$A'$ のすべての $r'$ 次小行列式は、$A$ の $r'$ 次小行列式の 1 次結合(定数倍の和)になる(下の $\sharp$ の説明)。$A$ の $r'$ 次小行列式はすべて 0 なので、$A'$ の $r'$ 次小行列式もすべて 0。よって $s(A')\le s(A)$。</p>
+      <p><b>type 3</b>(第 $i$ 行と第 $j$ 行の入れかえ):$A'$ の $r$ 次小行列式は、$A$ のある $r$ 次小行列式の $\pm1$ 倍になる(選んだ行の並び順が変わるだけ)。よって $s(A')=s(A)$。</p>
+      <p>いずれにせよ $s(A')\le s(A)$。一方、行基本変形は逆にたどれ、$A$ は $A'$ の行基本変形なので、同じ議論で $s(A)\le s(A')$。よって $s(A)=s(A')$:$s(A)$ は行基本変形で不変。</p></div>
+    <div class="box proof"><div class="label">ステップ3(板書 p.17)</div>
+      <p>$A^\sharp$ を $A$ の行標準形とすると、$s(A)=s(A^\sharp)=\operatorname{rank}(A^\sharp)=\operatorname{rank}(A)$。 $\square$</p></div>
+
+    <h3>$\sharp$ の説明:type 2 で小行列式がどう変わるか(板書 p.15–16)</h3>
+    <p>$A=\begin{pmatrix}1&1&1&1\\0&1&2&3\\1&2&3&0\end{pmatrix}$ の、第2・3行と第1・2列の小行列式 $\det\begin{pmatrix}0&1\\1&2\end{pmatrix}$ を見ます。</p>
+    <ul>
+      <li><b>第3行の $\lambda$ 倍を第2行に加える</b>と、この小行列式は
+      $$\det\begin{pmatrix}0+\lambda&1+2\lambda\\1&2\end{pmatrix}=\det\begin{pmatrix}0&1\\1&2\end{pmatrix}+\lambda\det\begin{pmatrix}1&2\\1&2\end{pmatrix}=\det\begin{pmatrix}0&1\\1&2\end{pmatrix}+0.$$
+      選んだ行どうしの操作なので、小行列式は変わりません(第4回の type 2 の性質そのもの)。</li>
+      <li><b>第1行の $\lambda$ 倍を第2行に加える</b>と(第1行は選んでいない)
+      $$\det\begin{pmatrix}0+\lambda&1+\lambda\\1&2\end{pmatrix}=\det\begin{pmatrix}0&1\\1&2\end{pmatrix}+\lambda\det\begin{pmatrix}1&1\\1&2\end{pmatrix}.$$
+      第2項の $\det\begin{pmatrix}1&1\\1&2\end{pmatrix}$ は、$A$ の<b>第1・3行</b>と第1・2列の小行列式。つまり、$A'$ の小行列式が、$A$ の2つの小行列式の 1 次結合になりました。</li>
+    </ul>
+    <p>一般に、type 2 のあとの小行列式は、多重線形性 (ML1)(ML2) で「元の小行列式 + $\lambda\times$(第 $j$ 行を第 $i$ 行に取りかえた小行列式)」に分かれ、後者は(行の並べかえで符号が変わることはあっても)$A$ の小行列式です。だから、$A$ の $r'$ 次小行列式がすべて 0 なら、$A'$ の $r'$ 次小行列式もすべて 0 です。</p>
+
+    <div class="box ex"><div class="label">例:ランクを小行列式で求める</div>
+      <p>$B=\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}$。第2行は第1行の2倍なので $\det B=0$(3 次小行列式は0)。一方、第1・3行と第1・2列の 2 次小行列式 $\det\begin{pmatrix}1&2\\1&0\end{pmatrix}=-2\ne0$。よって $\operatorname{rank}B=2$。掃き出しでも $\begin{pmatrix}1&0&1\\0&1&1\\0&0&0\end{pmatrix}$ となり、ランク2で一致します。</p></div>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7">7. 例:多項式が出てくる行列式 <span class="page-tag">板書 p.18–19</span></h2>
+    <div class="box ex"><div class="label">例(板書 p.18)</div>
+      <p>$(n+1)\times(n+1)$ 行列で、第 $1\sim n$ 行は対角に $t$、そのすぐ右に $-1$、最後の行が $a_0,a_1,\dots,a_n$、ほかは 0 のもの:
+      $$\det\begin{pmatrix}t&-1&&&\\&t&-1&&\\&&\ddots&\ddots&\\&&&t&-1\\a_0&a_1&\cdots&a_{n-1}&a_n\end{pmatrix}=a_0+a_1t+\cdots+a_nt^n.$$</p></div>
+    <p><b>方針:</b>最後の行(第 $n+1$ 行)についてラプラス展開します。$a_k$ は第 $k+1$ 列にあるので、
+    $$\det=\sum_{k=0}^n(-1)^{(n+1)+(k+1)}a_k\det(\text{第 }n+1\text{ 行と第 }k+1\text{ 列を除いた }n\times n\text{ 行列}).$$</p>
+    <figure class="fig">
+      <svg viewBox="0 0 680 280" width="680" role="img" aria-label="多項式の行列式の小行列はブロック対角"><rect x="50" y="40" width="110" height="110" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><rect x="160" y="150" width="110" height="110" rx="4" style="fill:var(--ex);fill-opacity:.28;stroke:none"/><rect x="50" y="40" width="220" height="220" rx="0" style="fill:none;stroke:var(--muted);stroke-width:1.2"/><text class="tm" x="105" y="89" style="text-anchor:middle">k × k</text><text class="tm" x="105" y="111" style="text-anchor:middle">対角に t、上に −1</text><text class="tm" x="215" y="199" style="text-anchor:middle">(n−k) × (n−k)</text><text class="tm" x="215" y="221" style="text-anchor:middle">対角に −1、下に t</text><text class="tj" x="215" y="101" style="text-anchor:middle">0</text><text class="tj" x="105" y="211" style="text-anchor:middle">0</text><text class="tm" x="320" y="70">a<tspan baseline-shift="-25%" font-size="75%">k</tspan> の項の小行列(最後の行と第 k+1 列を除く)</text><text class="tm" x="320" y="100">= ブロック対角。どちらのブロックも三角行列。</text><text class="tj" x="320" y="134" style="fill:var(--thm)">行列式 = t<tspan baseline-shift="40%" font-size="75%">k</tspan> · (−1)<tspan baseline-shift="40%" font-size="75%">n−k</tspan></text><text class="tm" x="320" y="166">符号 (−1)<tspan baseline-shift="40%" font-size="75%">(n+1)+(k+1)</tspan> と合わせると (−1)<tspan baseline-shift="40%" font-size="75%">2n+2</tspan> = 1</text><text class="tm" x="320" y="192">→ 項は a<tspan baseline-shift="-25%" font-size="75%">k</tspan>t<tspan baseline-shift="40%" font-size="75%">k</tspan>。足すと a<tspan baseline-shift="-25%" font-size="75%">0</tspan> + a<tspan baseline-shift="-25%" font-size="75%">1</tspan>t + … + a<tspan baseline-shift="-25%" font-size="75%">n</tspan>t<tspan baseline-shift="40%" font-size="75%">n</tspan></text></svg>
+      <figcaption>$a_k$ の項の小行列は、左上 $k\times k$(対角に $t$、上三角)と右下 $(n-k)\times(n-k)$(対角に $-1$、下三角)のブロック対角になる。</figcaption>
+    </figure>
+    <div class="box proof"><div class="label">計算(板書 p.18–19)</div>
+      <p>第 $n+1$ 行と第 $k+1$ 列を除くと、残りは
+      $$\begin{pmatrix}\begin{matrix}t&-1&&\\&\ddots&\ddots&\\&&t&-1\\&&&t\end{matrix}&0\\0&\begin{matrix}-1&&&\\t&-1&&\\&\ddots&\ddots&\\&&t&-1\end{matrix}\end{pmatrix}\begin{matrix}\}\,k\\\\\}\,n-k\end{matrix}$$
+      の形になります(第 $k$ 行の $-1$ は第 $k+1$ 列にあったので取り除かれ、右上のブロックは 0。第 $k+1$ 行の $t$ も第 $k+1$ 列にあったので取り除かれ、左下も 0)。第5回の系2.6.6(ブロック三角行列)と、三角行列の行列式は対角成分の積であることから、
+      $$\det(\cdots)=t^k\cdot(-1)^{n-k}.$$
+      符号と合わせると、$(-1)^{(n+1)+(k+1)}\cdot(-1)^{n-k}=(-1)^{2n+2}=1$。よって $a_k$ の項は $a_kt^k$ で、全部足すと $a_0+a_1t+\cdots+a_nt^n$。 $\square$</p></div>
+    <p>$k=0$ のときは左上のブロックがなく($t^0=1$)、$k=n$ のときは右下のブロックがありません($(-1)^0=1$)。この行列は、第7回以降で出てくる「固有多項式」の練習にもなっています。</p>
+    <div class="box ex"><div class="label">数値で確かめる</div>
+      <p>$n=3$、$t=2$、$(a_0,a_1,a_2,a_3)=(1,2,3,4)$ なら、$\det\begin{pmatrix}2&-1&0&0\\0&2&-1&0\\0&0&2&-1\\1&2&3&4\end{pmatrix}=1+2\cdot2+3\cdot4+4\cdot8=49$(数値計算でも 49)。</p></div>
+    <p>(板書では、$a_k$ の項の符号を $(-1)^{n+1+k}$、小行列の右下のブロックの大きさを $n+1-k$ と書いています。$a_0$ の項が $(-1)^{n+1+1}$ と書かれていることから、$a_k$ を第 $k+1$ 列と数えるのが正しく、符号は $(-1)^{n+k+2}$、右下のブロックは $n-k$ 次と直しました。結論は同じです。)</p>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8">8. 例:置換行列の行列式 <span class="page-tag">板書 p.20–21</span></h2>
+    <div class="box def">
+      <div class="label">置換行列(板書 p.20)</div>
+      <p>$\sigma\in\mathfrak S_n$(すなわち $\sigma:\{1,\dots,n\}\to\{1,\dots,n\}$ は全単射)に対し、$\sigma$ に対応する<b>置換行列</b> $P_\sigma=(p_{ij})_{1\le i,j\le n}$ を
+      $$p_{ij}=\begin{cases}1&(j=\sigma(i)\text{ のとき})\\0&(\text{それ以外})\end{cases}$$
+      で定める。各行・各列に 1 がちょうど1つずつある。このとき
+      $$\det P_\sigma=\operatorname{sgn}(\sigma).$$</p>
+    </div>
+    <div class="box proof"><div class="label">証明(板書 p.20)</div>
+      <p>定義から $\det P_\sigma=\sum_{\tau\in\mathfrak S_n}\operatorname{sgn}(\tau)p_{1\tau(1)}\cdots p_{n\tau(n)}$。積 $p_{1\tau(1)}\cdots p_{n\tau(n)}$ は、すべての $i$ で $\tau(i)=\sigma(i)$ のときだけ 1、それ以外は(どこかの因子が 0 なので)0。つまり $\tau=\sigma$ の項以外は 0 で、
+      $$\det P_\sigma=\operatorname{sgn}(\sigma)\underbrace{p_{1\sigma(1)}\cdots p_{n\sigma(n)}}_{=1}=\operatorname{sgn}(\sigma).\qquad\square$$</p></div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" width="640" role="img" aria-label="置換行列"><text class="tm" x="42" y="72" style="text-anchor:middle;fill:var(--muted)">1</text><rect x="60" y="50" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="75" y="71" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="94" y="50" width="30" height="30" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="109" y="71" style="text-anchor:middle">1</text><rect x="128" y="50" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="143" y="71" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="162" y="50" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="177" y="71" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="196" y="50" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="211" y="71" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="42" y="106" style="text-anchor:middle;fill:var(--muted)">2</text><rect x="60" y="84" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="75" y="105" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="94" y="84" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="109" y="105" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="128" y="84" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="143" y="105" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="162" y="84" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="177" y="105" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="196" y="84" width="30" height="30" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="211" y="105" style="text-anchor:middle">1</text><text class="tm" x="42" y="140" style="text-anchor:middle;fill:var(--muted)">3</text><rect x="60" y="118" width="30" height="30" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="75" y="139" style="text-anchor:middle">1</text><rect x="94" y="118" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="109" y="139" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="128" y="118" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="143" y="139" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="162" y="118" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="177" y="139" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="196" y="118" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="211" y="139" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="42" y="174" style="text-anchor:middle;fill:var(--muted)">4</text><rect x="60" y="152" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="75" y="173" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="94" y="152" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="109" y="173" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="128" y="152" width="30" height="30" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="143" y="173" style="text-anchor:middle">1</text><rect x="162" y="152" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="177" y="173" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="196" y="152" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="211" y="173" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="42" y="208" style="text-anchor:middle;fill:var(--muted)">5</text><rect x="60" y="186" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="75" y="207" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="94" y="186" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="109" y="207" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="128" y="186" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="143" y="207" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="162" y="186" width="30" height="30" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="177" y="207" style="text-anchor:middle">1</text><rect x="196" y="186" width="30" height="30" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="211" y="207" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="75" y="40" style="text-anchor:middle;fill:var(--muted)">1</text><text class="tm" x="109" y="40" style="text-anchor:middle;fill:var(--muted)">2</text><text class="tm" x="143" y="40" style="text-anchor:middle;fill:var(--muted)">3</text><text class="tm" x="177" y="40" style="text-anchor:middle;fill:var(--muted)">4</text><text class="tm" x="211" y="40" style="text-anchor:middle;fill:var(--muted)">5</text><text class="tm" x="145" y="242" style="text-anchor:middle">第 i 行の 1 は第 σ(i) 列</text><text class="tj" x="330" y="64">σ = (1 2 3 4 5 / 2 5 1 3 4)</text><text class="tm" x="330" y="96">各行・各列に 1 がちょうど1つ</text><text class="tm" x="330" y="122">定義の和で 0 にならない項は1つだけ</text><text class="tm" x="330" y="148">(各行で 1 を選ぶ並べ方 = σ そのもの)</text><text class="tj" x="330" y="182" style="fill:var(--thm)">det P = sgn(σ) = 1</text></svg>
+      <figcaption>$\sigma=\begin{pmatrix}1&2&3&4&5\\2&5&1&3&4\end{pmatrix}$ の置換行列。第 $i$ 行の 1 は第 $\sigma(i)$ 列にある。</figcaption>
+    </figure>
+    <div class="box ex"><div class="label">例(板書 p.21):$\operatorname{sgn}\begin{pmatrix}1&2&3&4&5\\2&5&1&3&4\end{pmatrix}=\,?$</div>
+      <p>置換行列の行列式を、ラプラス展開で計算します。第1列は第3行だけが 1 なので、
+      $$\det\begin{pmatrix}0&1&0&0&0\\0&0&0&0&1\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&1&0\end{pmatrix}=(-1)^{3+1}\det\begin{pmatrix}1&0&0&0\\0&0&0&1\\0&1&0&0\\0&0&1&0\end{pmatrix}=(-1)^{1+1}\det\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$$
+      $$=(-1)^{2+1}\det\begin{pmatrix}0&1\\1&0\end{pmatrix}=(-1)\cdot(-1)=1.$$
+      よって $\operatorname{sgn}(\sigma)=1$。</p>
+      <p><b>別の確かめ:</b>$\sigma$ は $1\to2\to5\to4\to3\to1$ と5つを1周させる置換(長さ5の巡回置換)。長さ $\ell$ の巡回置換は $\ell-1$ 個の互換の積なので、符号は $(-1)^4=1$。一致します。</p></div>
+    <p>(板書 p.21 の最後の段では、$3\times3$ の展開の符号を $(-1)^{1+2}$ と書いていますが、1 は第1列の第2行にあるので $(-1)^{2+1}$ です。値は同じ $-1$ です。)</p>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9">9. 具体例で練習(板書にない補足) <span class="page-tag">補足</span></h2>
+    <div class="box ex"><div class="label">問題 A:クラメールの公式($3\times3$)</div>
+      <p>$\begin{cases}x+y=3\\y+z=5\\x+z=4\end{cases}$ をクラメールの公式で解け。</p></div>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}$、$\det A=1\cdot1-1\cdot(0-1)+0=2$。
+      $$x=\frac12\det\begin{pmatrix}3&1&0\\5&1&1\\4&0&1\end{pmatrix}=\frac22=1,\quad y=\frac12\det\begin{pmatrix}1&3&0\\0&5&1\\1&4&1\end{pmatrix}=\frac42=2,\quad z=\frac12\det\begin{pmatrix}1&1&3\\0&1&5\\1&0&4\end{pmatrix}=\frac62=3.$$
+      (たとえば $x$ の分子は第1行で展開して $3(1-0)-1(5-4)+0=2$。)3式を足すと $2(x+y+z)=12$ からも $x+y+z=6$ で合います。</p></div>
+    <div class="box ex"><div class="label">問題 B:小行列式でランク</div>
+      <p>$\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$ のランクを、小行列式で求めよ。</p></div>
+    <div class="box proof"><div class="label">解答</div>
+      <p>2 次小行列式は3つ:$\det\begin{pmatrix}1&2\\2&4\end{pmatrix}=0$、$\det\begin{pmatrix}1&3\\2&6\end{pmatrix}=0$、$\det\begin{pmatrix}2&3\\4&6\end{pmatrix}=0$。すべて 0。1 次小行列式(成分)には 0 でないもの(たとえば 1)がある。よってランクは 1。(第2行が第1行の2倍なので、当然です。)</p></div>
+    <div class="box ex"><div class="label">問題 C:置換行列</div>
+      <p>$\sigma=\begin{pmatrix}1&2&3&4\\3&1&4&2\end{pmatrix}$ の符号を求めよ。</p></div>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$\sigma$ は $1\to3\to4\to2\to1$ の長さ4の巡回置換なので、互換3個の積で $\operatorname{sgn}(\sigma)=-1$。置換行列 $P_\sigma$(第1行の1が第3列、第2行が第1列、第3行が第4列、第4行が第2列)の行列式も、数値計算で $-1$ です。</p></div>
+
+    <!-- ===================== 10 ===================== -->
+    <h2 id="s10">10. まとめ(この回で覚えること)</h2>
+    <ul>
+      <li>$A\tilde A=\tilde AA=(\det A)I_n$:対角成分はラプラス展開、対角でない成分は「同じ行が2つある行列の行列式」で 0。可逆なら $A^{-1}=\frac1{\det A}\tilde A$。</li>
+      <li><b>クラメールの公式</b>:$\det A\ne0$ なら、$A\boldsymbol x=\boldsymbol b$ の解は $x_q=\dfrac{\det A_q}{\det A}$($A_q$ は第 $q$ 列を $\boldsymbol b$ にした行列)。証明は $\det A\cdot\boldsymbol x=\tilde A\boldsymbol b$ と、$A_q$ の第 $q$ 列での展開。</li>
+      <li><b>$k$ 次小行列式</b>:行と列を $k$ 個ずつ選んで作る $k\times k$ の行列式。</li>
+      <li>$\operatorname{rank}A=$ 0 でない小行列式の最大の次数。証明は「行標準形で確かめる」+「行基本変形で不変」。</li>
+      <li>置換行列 $P_\sigma$ の行列式は $\operatorname{sgn}(\sigma)$。</li>
+    </ul>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11">11. この回のノートについてのメモ</h2>
+    <p>板書は手書きの iPad ノートで、ページ番号がありません。PDF の順に数え、表紙を p.1 としました(p.1〜p.21)。板書の画像はこのサイトには載せていません。黄色の枠・基礎の枠・直感の枠・練習問題は、Claude が書き足したものです。</p>
+    <ol>
+      <li><b>p.2–4</b> は第5回の再掲です。</li>
+      <li><b>定理2.7.2 の証明(p.6)</b>では、$(\star)$ の符号が $(-1)^{k+j}$ と書かれています。$(-1)^{j+k}$ と同じです。p.8 の結論「$A\tilde A=\det I_n$」は「$\det A\cdot I_n$」の書き落としと判断しました。</li>
+      <li><b>連立方程式のクラメールの公式</b>の番号は、板書では「定理7.2.3」ですが、§2.7 の定理なので「定理2.7.3」と判断しました。結論は $x_i=\det A_i/\det A$ と、定義の文字 $q$ と別の文字で書かれています。</li>
+      <li><b>定理2.7.3 の証明(p.10)</b>では、$A_p$ の第 $p$ 列での展開の小行列を「$A_p^{(p,q)}=A^{(p,q)}$」と書いていますが、取り除くのは第 $q$ 行と第 $p$ 列なので、$A_p^{(q,p)}=A^{(q,p)}$ と直しました(その下の式 (3) は $A^{(q,p)}$ で正しく書かれています)。</li>
+      <li><b>定理2.8.2 の証明</b>で、板書は最大値を $S(A)$ と書いています。本文では $s(A)$ としました。type 2 の説明の「$\sharp$」は、定理の式 $(\sharp)$ とは別の、板書の欄外の印です。</li>
+      <li><b>p.18 の例</b>の $a_k$ の項の符号と、小行列の右下のブロックの大きさを直しました(§7 の最後)。</li>
+      <li><b>p.21</b> の $3\times3$ の展開の符号 $(-1)^{1+2}$ は $(-1)^{2+1}$ と直しました(値は同じ)。</li>
+      <li>本文の例・練習問題の値(クラメールの公式の解、ランク、49、置換の符号)は、数値計算で確かめました。</li>
+    </ol>
+
+    <nav class="pager">
+      <a href="week-05.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <a href="week-07.html">次の週 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

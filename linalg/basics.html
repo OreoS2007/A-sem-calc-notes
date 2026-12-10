@@ -65,6 +65,7 @@
             <li><a href="#rowred">行基本変形・基本行列・行標準形</a></li>
             <li><a href="#induction">数学的帰納法</a></li>
             <li><a href="#area">平行四辺形の面積と 2×2 の行列式</a></li>
+            <li><a href="#matrep">線形写像の行列表示と基底の取り替え</a></li>
           </ol></li>
       </ol>
     </nav>
@@ -368,7 +369,7 @@
       <div class="label">直感で理解する</div>
       <p>基底は「座標軸」です。一次独立は「無駄な軸がない(どの軸も、ほかの軸の組み合わせでは作れない)」、生成するは「軸が足りている(どのベクトルにも届く)」。次元は「独立に動かせるつまみの数」です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-basis" data-xref>1.5 基底と次元</a><a href="weeks/week-01.html#s8" data-xref>8. グラム行列</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-basis" data-xref>1.5 基底と次元</a><a href="weeks/week-01.html#s8" data-xref>8. グラム行列</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 基底</a></p>
 
     <!-- ===================== f: 平面・空間の内積 ===================== -->
     <h2 id="rnip">f. 平面・空間のベクトルと内積(高校+α)</h2>
@@ -544,7 +545,7 @@
       <div class="label">直感で理解する</div>
       <p>$\R^3$ の部分空間は「原点を通る、まっすぐで平らなもの」(原点だけ、原点を通る直線、原点を通る平面、$\R^3$ 全体)です。原点を通らない平面は、0 を含まないので部分空間ではありません。和 $V_1+V_2$ は「両方を含む、いちばん小さい平らなもの」、共通部分は「両方に共通の部分」(2枚の平面なら交わりの直線)です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p3" data-xref>演習 第1回 [3] 次元公式</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-02.html#s6" data-xref>第2回 6. 部分空間への制限</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p3" data-xref>演習 第1回 [3] 次元公式</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-02.html#s6" data-xref>第2回 6. 部分空間への制限</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 部分空間</a></p>
 
     <!-- ===================== j: 核と像 ===================== -->
     <h2 id="kerim">j. 核と像・次元定理・階数</h2>
@@ -582,7 +583,7 @@
       <div class="label">直感で理解する</div>
       <p>線形写像を「影絵」と考えます。3次元の物体に光を当てて壁に映すと、光の向きにそった方向は1点につぶれます(これが核)。壁に映った部分が像です。次元定理は「つぶれた次元 + 壁に残った次元 = 元の次元」($1+2=3$)という、次元の帳じりの式です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p2" data-xref>演習 第1回 [2] 像と核の基底</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p2" data-xref>演習 第1回 [2] 像と核の基底</a><a href="weeks/week-06.html#w-kerim" data-xref>第6回 1.3 ランク</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 核</a><a href="weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a></p>
 
     <!-- ===================== k: 多項式 ===================== -->
     <h2 id="poly">k. 多項式と、その零点の個数</h2>
@@ -625,6 +626,9 @@
       <tr><td>サイズを下げる</td><td>$\det\begin{pmatrix}a&\ast\\0&A\end{pmatrix}=a\det A$</td><td><a href="weeks/week-04.html#s6" data-xref>第4回 6.</a></td></tr>
       <tr><td>ラプラス展開</td><td>$\det A=\sum_q a_{pq}(-1)^{p+q}\det A^{(p,q)}$(行でも列でも)</td><td><a href="weeks/week-05.html#s7" data-xref>第5回 7.</a></td></tr>
       <tr><td>逆行列</td><td>$A^{-1}=\frac1{\det A}\tilde A$(余因子行列)</td><td><a href="weeks/week-05.html#s10" data-xref>第5回 10.</a></td></tr>
+      <tr><td>クラメールの公式</td><td>$x_q=\det A_q/\det A$($A_q$ は第 $q$ 列を $\boldsymbol b$ に)</td><td><a href="weeks/week-06.html#s4" data-xref>第6回 4.</a></td></tr>
+      <tr><td>ランク</td><td>$\operatorname{rank}A=$ 0 でない小行列式の最大次数</td><td><a href="weeks/week-06.html#s6" data-xref>第6回 6.</a></td></tr>
+      <tr><td>ヴァンデルモンド</td><td>$\det(x_j^{\,i-1})=\prod_{i\lt j}(x_j-x_i)$</td><td><a href="weeks/week-07.html#s2" data-xref>第7回 2.</a></td></tr>
       <tr><td>積・転置</td><td>$\det(AB)=\det A\det B$、$\det A^{\mathsf T}=\det A$</td><td><a href="weeks/week-04.html#s8" data-xref>第4回 8.</a>・<a href="weeks/week-04.html#s9" data-xref>9.</a></td></tr>
     </table>
     <p>上のブロック三角行列の公式は、第4回の「サイズを下げる」公式をくり返し使うと得られます(右下のブロックを掃き出して三角にしていく)。</p>
@@ -632,7 +636,7 @@
       <div class="label">直感で理解する</div>
       <p>行列式は「その行列で、体積が何倍になるか」(向きが裏返るなら負)。積の公式は「2倍してから3倍すれば6倍」、$\det=0$ は「ぺちゃんこにつぶれて、元に戻せない(可逆でない)」ということです。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a></p>
 
     <!-- ===================== m: 行列の積・転置 ===================== -->
     <h2 id="matrix">m. 行列の積・転置・複素共役</h2>
@@ -678,7 +682,7 @@
       <p>正方行列 $A$ について:$A$ が可逆 ⇔ 行標準形が単位行列 ⇔ 基本行列 $E_1,\dots,E_k$ があって $E_k\cdots E_1A=I_n$(このとき $A^{-1}=E_k\cdots E_1$)。逆行列は、$(A\mid I_n)$ に同じ行基本変形を施して $(I_n\mid A^{-1})$ にすれば求まる(掃き出し法)。</p>
     </div>
     <p><b>直感:</b> 行基本変形は「連立方程式の式どうしを足し引きする操作」。解を変えないので、式を一番見やすい形(行標準形)まで整理できる。0 だけの行が出るのは「式が実は重複していた」とき。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-04.html#w-rowred" data-xref>第4回 1.1 行基本変形・基本行列・行標準形</a><a href="weeks/week-04.html#s4" data-xref>第4回 4. 可逆 ⇔ 行列式 ≠ 0</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#w-rowred" data-xref>第5回 1.1 基本行列と逆行列</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-04.html#w-rowred" data-xref>第4回 1.1 行基本変形・基本行列・行標準形</a><a href="weeks/week-04.html#s4" data-xref>第4回 4. 可逆 ⇔ 行列式 ≠ 0</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#w-rowred" data-xref>第5回 1.1 基本行列と逆行列</a><a href="weeks/week-06.html#w-rowred" data-xref>第6回 1.2 連立1次方程式と行基本変形</a><a href="weeks/week-06.html#s6" data-xref>第6回 6. ランクと小行列式</a></p>
 
     <!-- ===================== o: 帰納法 ===================== -->
     <h2 id="induction">o. 数学的帰納法</h2>
@@ -693,7 +697,7 @@
     <div class="box ex"><div class="label">例</div>
       <p>$1+2+\cdots+k=\frac{k(k+1)}2$。(i) $k=1$:$1=\frac{1\cdot2}2$ ✓。(ii) $k$ で正しいとすると、$1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$ で $k+1$ でも正しい。</p></div>
     <p>「手順を1段ずつ進める」構成(シュミットの直交化で $v_1',v_2',\dots$ を順に作る、など)の証明は、帰納法で書くのが自然です。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a><a href="weeks/week-07.html#w-induction" data-xref>第7回 1.1 数学的帰納法</a></p>
 
     <!-- ===================== p: 面積と行列式 ===================== -->
     <h2 id="area">p. 平行四辺形の面積と 2×2 の行列式</h2>
@@ -712,6 +716,52 @@
       <p>平行四辺形を、底辺にそって横にずらしても(せん断)、底辺と高さが変わらないので面積は同じです。行列式の「ある行の定数倍を別の行に足しても変わらない」という性質は、この事実の言い換えです。</p>
     </div>
     <p class="used-in">この回で使う場所:<a href="weeks/week-03.html#w-area" data-xref>第3回 1.3 平行四辺形の面積と2×2行列式</a><a href="weeks/week-03.html#s5" data-xref>第3回 5. 行列式の動機</a></p>
+
+    <h2 id="matrep">q. 線形写像の行列表示と基底の取り替え</h2>
+    <p>線形写像は「矢印の規則」で、行列は「数の表」です。基底(目盛りの基準)を決めると、線形写像を行列で書けます。基底を取りかえると、同じ線形写像でも行列が変わります。</p>
+    <h3>座標</h3>
+    <div class="box def">
+      <div class="label">定義(座標)</div>
+      <p>$V$ の基底 $v=(v_1,\dots,v_n)$ を決めると、どの $x\in V$ もただ1通りに $x=c_1v_1+\cdots+c_nv_n$ と書ける。係数を並べた $\begin{pmatrix}c_1\\\vdots\\c_n\end{pmatrix}\in K^n$ を、基底 $v$ に関する $x$ の<b>座標</b>という。</p>
+      <p>写像 $T_v:K^n\to V$、$\boldsymbol c\mapsto c_1v_1+\cdots+c_nv_n$ は線形な全単射(同型)で、座標をとる操作は、その逆写像 $T_v^{-1}:V\to K^n$。</p>
+    </div>
+    <div class="box ex"><div class="label">例</div>
+      <p>$\R^2$ の基底 $v_1=(1,1)^{\mathsf T}$、$v_2=(1,-1)^{\mathsf T}$ では、$(3,1)^{\mathsf T}=2v_1+1\cdot v_2$ なので、座標は $(2,1)^{\mathsf T}$。標準基底での座標 $(3,1)^{\mathsf T}$ とは違う数になる。</p></div>
+    <h3>行列表示</h3>
+    <div class="box def">
+      <div class="label">定義(行列表示)</div>
+      <p>線形写像 $L:V\to W$、$V$ の基底 $v=(v_1,\dots,v_n)$、$W$ の基底 $w=(w_1,\dots,w_m)$ に対し、
+      $$L(v_j)=a_{1j}w_1+\cdots+a_{mj}w_m\qquad(1\le j\le n)$$
+      と書いたときの $m\times n$ 行列 $A=(a_{ij})$ を、基底 $v,w$ に関する $L$ の<b>行列表示</b>といい、$[L]^w_v$ と書く。<b>第 $j$ 列は「$L(v_j)$ の $w$ に関する座標」</b>。写像で書くと $[L]^w_v=T_w^{-1}\circ L\circ T_v$(座標 → ベクトル → 写す → 座標)。</p>
+      <p>$V=W$、$v=w$ のとき(線形変換)は、単に「基底 $v$ に関する行列表示」という。</p>
+    </div>
+    <p><b>使い方:</b>$x$ の座標が $\boldsymbol c$ なら、$L(x)$ の座標は $[L]^w_v\,\boldsymbol c$。つまり、基底を決めれば、線形写像の計算は「行列 × 縦ベクトル」の計算になる。</p>
+    <p><b>標準基底のとき:</b>$L=T_A:K^n\to K^m$、$\boldsymbol x\mapsto A\boldsymbol x$ の、標準基底に関する行列表示は $A$ 自身。$A$ の第 $j$ 列は $Ae_j$。</p>
+    <div class="box ex"><div class="label">例(微分)</div>
+      <p>$V=\langle\cos x,\sin x\rangle$、$D=\dfrac d{dx}:V\to V$。$D(\cos x)=-\sin x$、$D(\sin x)=\cos x$ なので、基底 $(\cos x,\sin x)$ に関する行列表示は $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$(第1列が $D(\cos x)$ の座標 $(0,-1)^{\mathsf T}$)。</p></div>
+    <h3>基底の取り替え</h3>
+    <div class="box def">
+      <div class="label">基底の変換行列</div>
+      <p>$V$ の2つの基底 $v,v'$ について、$v'_j$ の $v$ に関する座標を並べた行列
+      $$C^v_{v'}=\bigl(T_v^{-1}(v'_1)\,\big|\,\cdots\,\big|\,T_v^{-1}(v'_n)\bigr)$$
+      を<b>基底の変換行列</b>という($[\mathrm{id}_V]^v_{v'}$ と同じ)。$C^v_{v'}$ は可逆で、$(C^v_{v'})^{-1}=C^{v'}_v$、$C^u_{v}C^v_{v'}=C^u_{v'}$、$C^v_v=I$。</p>
+    </div>
+    <div class="box thm">
+      <div class="label">基底の取り替えの公式</div>
+      <p>$[L]^{w'}_{v'}=C^{w'}_{w}\,[L]^w_v\,C^v_{v'}$。特に線形変換 $T:V\to V$ では、$P=C^v_{v'}$ として
+      $$[T]_{v'}=P^{-1}[T]_vP.$$
+      $K^n$ で、$v$ が標準基底、$v'$ が基底 $v'_1,\dots,v'_n$ のときは、$P=(v'_1|\cdots|v'_n)$(新しい基底を列に並べた行列)で、$A'=P^{-1}AP$。</p>
+    </div>
+    <p><b>読み方:</b>右から順に、① 新しい座標を古い座標に直す($C^v_{v'}$)、② 古い座標で写す($[L]^w_v$)、③ 写った先の古い座標を新しい座標に直す($C^{w'}_w$)。</p>
+    <div class="box ex"><div class="label">例(微分を対角にする)</div>
+      <p>上の $D$ で、新しい基底 $(e^{ix},e^{-ix})$ をとる($e^{\pm ix}=\cos x\pm i\sin x$)。$P=C^{(\cos,\sin)}_{(e^{ix},e^{-ix})}=\begin{pmatrix}1&1\\i&-i\end{pmatrix}$ で、
+      $$P^{-1}\begin{pmatrix}0&1\\-1&0\end{pmatrix}P=\begin{pmatrix}i&0\\0&-i\end{pmatrix}.$$
+      実際 $D(e^{ix})=ie^{ix}$、$D(e^{-ix})=-ie^{-ix}$ なので、新しい基底では各基底ベクトルが定数倍されるだけ(対角化)。</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>同じ部屋の家具の配置を、「東西南北」の目盛りで書くか、「部屋の壁にそった」目盛りで書くかで、座標の数字は変わります。でも家具そのものは動いていません。行列表示も同じで、線形写像そのものは同じなのに、基底(目盛り)の取り方で数字が変わります。うまい目盛りを選ぶと、行列がとても簡単(たとえば対角行列)になることがあり、それを探すのが「対角化」です。</p>
+    </div>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-matrep" data-xref>第7回 1.2 行列表示と基底の取り替え</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a></p>
 
   </main>
 
