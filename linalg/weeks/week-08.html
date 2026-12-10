@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第8回 固有多項式とケーリー・ハミルトンの定理 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第8回:固有多項式とケーリー・ハミルトンの定理</h1>
+    <div class="meta">線形代数学②(東京大学 教養学部 秋学期)／板書 p.1〜p.18(板書にページ番号がないため、PDF の順に数えています)</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a></li>
+        <li><a href="#s1">準備:この回で使う基礎</a>
+          <div class="sub">対角化・固有値・相似(第7回)／行列式の積公式と余因子行列／多項式の根の個数／行列の和・積・べき</div></li>
+        <li><a href="#s2">第7回の復習と、定理3.1.10 の証明</a>(p.2–4)</li>
+        <li><a href="#s3">実数の基底で対角化できる条件</a>(系3.1.11、p.5)</li>
+        <li><a href="#s4">固有多項式</a>(§3.2、定義3.2.1〜系3.2.2、p.6–7)</li>
+        <li><a href="#s5">固有方程式:固有値は固有多項式の根</a>(定義3.2.3・定理3.2.4、p.8–9)</li>
+        <li><a href="#s6">固有多項式は基底によらない</a>(定理3.2.5、p.10–11)</li>
+        <li><a href="#s7">多項式に行列を代入する</a>(定義3.2.6、p.12)</li>
+        <li><a href="#s8">ケーリー・ハミルトンの定理</a>(定理3.2.7、p.13–15)</li>
+        <li><a href="#s9">固有ベクトルの一次独立性</a>(§3.3、補題3.3.1・定理3.3.2、p.16–18)</li>
+        <li><a href="#s10">具体例で練習</a></li>
+        <li><a href="#s11">まとめ(この回で覚えること)</a></li>
+        <li><a href="#s12">この回のノートについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0">0. この回の全体像</h2>
+    <p>第7回では、固有値を「$A\boldsymbol v=\mu\boldsymbol v$ となる $\boldsymbol v\ne\boldsymbol 0$ があるような $\mu$」と定義しました。でも、この定義のままでは、固有値を<b>どうやって見つけるか</b>が分かりません。この回の中心は、その答えです:</p>
+    <div class="box thm">
+      <div class="label">この回のゴール</div>
+      <p>① <b>固有多項式</b> $\varphi_A(t)=\det(tI_n-A)$ は、最高次の係数が 1 の $n$ 次式。$\varphi_A(0)=(-1)^n\det A$。<br>
+      ② $\alpha$ が $A$ の固有値 $\iff\varphi_A(\alpha)=0$(固有値は、固有方程式 $\varphi_A(t)=0$ の解)。<br>
+      ③ 固有多項式は、相似な行列で同じ(線形変換 $T$ の行列表示の基底によらない)。<br>
+      ④ <b>ケーリー・ハミルトンの定理</b>:$\varphi_A(A)=O_n$(固有多項式に $A$ 自身を代入すると零行列)。<br>
+      ⑤ 異なる固有値に対する固有ベクトルは、一次独立。</p>
+    </div>
+    <p>その前に、第7回で証明なしだった定理3.1.10(実行列の相似は実行列で実現できる)の証明と、その系(実数の基底で対角化できる条件)を見ます。</p>
+    <p>紫色の枠は「基礎の復習」、黄色の枠は「板書にないが、流れを理解するために補った部分」、緑の枠は「直感で理解する」です。</p>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1">1. 準備:この回で使う基礎</h2>
+
+    <h3 id="w-diag7">1.1 対角化・固有値・相似(第7回)</h3>
+    <div class="box basic">
+      <div class="label">基礎:第7回の要点 <a class="xref-link" href="week-07.html#s3" data-xref>→ 第7回 3.〜7.</a><a class="xref-link" href="../basics.html#matrep" data-xref>→ 行列表示</a></div>
+      <p><b>固有値・固有ベクトル:</b>$A\boldsymbol v=\mu\boldsymbol v$ となる $\boldsymbol v\ne\boldsymbol 0$ があるとき、$\mu$ を固有値、$\boldsymbol v$ を固有ベクトルという。</p>
+      <p><b>固有空間:</b>$V_\lambda^T=\{v\mid T(v)=\lambda v\}=\operatorname{Ker}(\lambda\,\mathrm{id}_V-T)$。部分空間で、$\lambda$ が固有値 $\iff V_\lambda^T\ne\{0\}$。</p>
+      <p><b>対角化可能:</b>ある基底での行列表示が対角行列になること。$\iff$ 固有ベクトルだけからなる基底がある。</p>
+      <p><b>相似:</b>$A\approx B\iff$ ある可逆な $U$ で $B=UAU^{-1}$。相似な行列は「同じ線形変換を、別の基底で見たもの」。$A$ が対角化可能 $\iff$ ある対角行列 $D$ と $A\approx D$。</p>
+      <p><b>直感:</b> 固有ベクトルは「変換しても向きが変わらない方向」、固有値はその方向の「伸び率」です。</p>
+    </div>
+
+    <h3 id="w-det8">1.2 行列式の積公式と余因子行列</h3>
+    <div class="box basic">
+      <div class="label">基礎:積公式・可逆性・余因子行列 <a class="xref-link" href="../basics.html#det" data-xref>→ 詳しい解説</a></div>
+      <p><b>積公式:</b>$\det(AB)=\det A\cdot\det B$(第4回)。特に $U$ が可逆なら $\det U\cdot\det U^{-1}=\det(UU^{-1})=\det I_n=1$ なので $\det U^{-1}=(\det U)^{-1}$。</p>
+      <p><b>可逆性:</b>$A$ が可逆 $\iff\det A\ne0\iff\operatorname{Ker}A=\{\boldsymbol 0\}$($A\boldsymbol x=\boldsymbol 0$ の解が $\boldsymbol 0$ だけ)。</p>
+      <p><b>定数倍:</b>$n\times n$ 行列で $\det(cA)=c^n\det A$(各行から $c$ を1つずつくくり出すので $n$ 個)。特に $\det(-A)=(-1)^n\det A$。</p>
+      <p><b>余因子行列:</b>$(i,j)$ 成分が $A$ の $(j,i)$-余因子である行列 $\tilde A$ について、$A\tilde A=\tilde AA=(\det A)I_n$(第6回)。この式は、成分が<b>文字 $t$ を含む</b>行列でもそのまま成り立ちます(証明はラプラス展開だけで、割り算を使わないから)。</p>
+      <p><b>直感:</b> 行列式は「体積の拡大率」。2回続けて変換すると、拡大率は掛け算になります(積公式)。</p>
+    </div>
+
+    <h3 id="w-poly8">1.3 多項式の根の個数</h3>
+    <div class="box basic">
+      <div class="label">基礎:多項式と、その零点の個数 <a class="xref-link" href="../basics.html#poly" data-xref>→ 詳しい解説</a></div>
+      <p>$f(t)=a_kt^k+\cdots+a_1t+a_0$($a_k\ne0$、$k\ge1$)のとき、$f(t)=0$ となる $t$ は<b>高々 $k$ 個</b>。理由:$f(c)=0$ なら $f(t)=(t-c)g(t)$($g$ は $k-1$ 次)と因数分解でき、これを繰り返すと根は $k$ 個を超えない。複素係数でも同じ。</p>
+      <p>したがって、0 でない多項式(どれかの係数が 0 でない多項式)は、有限個の $t$ を除いて 0 にならない。</p>
+      <p><b>代数学の基本定理</b>(複素係数の $n$ 次多項式 $(n\ge1)$ は、複素数の範囲で必ず根をもち、$n$ 個の1次式の積に分解できる)も、この先よく使います。</p>
+      <p><b>直感:</b> 0 でない多項式のグラフが $t$ 軸と交わるのは、有限回だけです。</p>
+    </div>
+
+    <h3 id="w-matrix8">1.4 行列の和・積・べき、一次独立</h3>
+    <div class="box basic">
+      <div class="label">基礎:行列の計算と一次独立 <a class="xref-link" href="../basics.html#matrix" data-xref>→ 行列の積</a><a class="xref-link" href="../basics.html#basis" data-xref>→ 一次独立</a></div>
+      <p>$n\times n$ 行列どうしは、和・定数倍・積が計算できます。<b>べき</b> $A^k=A\cdot A\cdots A$($k$ 個)、$A^0=I_n$。積は一般に交換できません($AB\ne BA$ のことがある)が、<b>$A$ のべきどうしは交換できます</b>($A^jA^k=A^{j+k}=A^kA^j$)。</p>
+      <p><b>一次独立:</b>$c_1v_1+\cdots+c_nv_n=0\Rightarrow c_1=\cdots=c_n=0$ が成り立つこと。「どれも、ほかの一次結合で書けない」と同じ。</p>
+      <p><b>直感:</b> 一次独立は「どのベクトルも、ほかのベクトルでは作れない、新しい方向を向いている」ことです。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2">2. 第7回の復習と、定理3.1.10 の証明 <span class="page-tag">板書 p.2–4</span></h2>
+    <p>板書 p.2 は、第7回の用語(対角化可能、固有値、固有ベクトル、固有空間、相似)の一覧です。相似の定義と、系3.1.9 が再掲されています:</p>
+    <ul>
+      <li>$A,B\in M_n(\mathbb C)$ について、$A\approx B\iff$ ある $U\in GL_n(\mathbb C)$ が存在して $B=UAU^{-1}$。</li>
+      <li>$A\in M_n(\mathbb C)$ が対角化可能 $\iff$ ある対角行列 $D$ が存在して $A\approx D$。</li>
+    </ul>
+    <div class="box thm">
+      <div class="label">定理 3.1.10(板書 p.3)</div>
+      <p>$A,B\in M_n(\R)$ かつ、複素行列として $A\approx B$ とする。このとき、ある $T\in GL_n(\R)$ が存在して $TAT^{-1}=B$ となる。</p>
+    </div>
+    <p><b>何が問題か:</b>$A\approx B$ を実現する $U$ は、一般には虚数を含む行列です。それを、実数だけの可逆行列に取りかえられる、というのが主張です。</p>
+    <div class="box proof"><div class="label">証明(板書 p.3–4)</div>
+      <p>$A\approx B$ より、ある $U\in GL_n(\mathbb C)$ で $UAU^{-1}=B$。$U$ の各成分を実部と虚部に分けて
+      $$U=P+iQ\qquad(P,Q\in M_n(\R))$$
+      とおく。$UAU^{-1}=B$ の両辺に右から $U$ を掛けると $UA=BU$ なので
+      $$(P+iQ)A=B(P+iQ),\qquad\text{つまり}\qquad PA+iQA=BP+iBQ.$$
+      $A,B,P,Q$ はすべて実行列なので、$PA,QA,BP,BQ$ も実行列。両辺の実部と虚部を比べて
+      $$PA=BP,\qquad QA=BQ.$$
+      ($P,Q$ が可逆とは限らないので、まだ $P$ を $T$ にはできない。)</p>
+      <p>そこで、数 $t$ に対して、上の2式を $1$ 倍と $t$ 倍して足すと
+      $$(P+tQ)A=B(P+tQ).$$
+      $f(t)=\det(P+tQ)$ とおくと、$f(t)$ は $t$ の(実係数の)高々 $n$ 次の多項式。$f(i)=\det(P+iQ)=\det U\ne0$ なので、$f(t)$ は多項式として 0 ではない。</p>
+      <p>よって、$f(t)$ の次数を $k$ とすると、高々 $k$ 個の $t$ を除いて $f(t)\ne0$。特に、$t_0\in\R$ であって $f(t_0)\ne0$ となるものがある。$T=P+t_0Q$ とすると、$T$ は実行列で $\det T=f(t_0)\ne0$ より $T\in GL_n(\R)$。そして $TA=BT$、つまり $TAT^{-1}=B$。 $\square$</p></div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 195" width="660" role="img" aria-label="実数の t0 を選ぶ"><line x1="40" y1="110" x2="600" y2="110" style="stroke:var(--muted);stroke-width:1.4"/><text class="tm" x="606" y="115">t ∈ ℝ</text><line x1="143" y1="103" x2="157" y2="117" style="stroke:var(--thm);stroke-width:2.4"/><line x1="143" y1="117" x2="157" y2="103" style="stroke:var(--thm);stroke-width:2.4"/><line x1="253" y1="103" x2="267" y2="117" style="stroke:var(--thm);stroke-width:2.4"/><line x1="253" y1="117" x2="267" y2="103" style="stroke:var(--thm);stroke-width:2.4"/><line x1="463" y1="103" x2="477" y2="117" style="stroke:var(--thm);stroke-width:2.4"/><line x1="463" y1="117" x2="477" y2="103" style="stroke:var(--thm);stroke-width:2.4"/><text class="tm" x="260" y="142" style="text-anchor:middle;fill:var(--thm)">× = f(t) = 0 となる t(有限個)</text><circle cx="360" cy="110" r="6" style="fill:var(--ex)"/><text class="tm" x="360" y="94" style="text-anchor:middle;fill:var(--ex)">t₀</text><text class="tm" x="360" y="40" style="text-anchor:middle;fill:var(--ex)">それ以外ならどこでもよい → T = P + t₀Q は可逆な実行列</text><text class="tm" x="320" y="176" style="text-anchor:middle">f(t) = det(P + tQ) は t の多項式で、f(i) = det U ≠ 0 なので 0 多項式ではない</text></svg>
+      <figcaption>$f(t)=\det(P+tQ)$ は 0 でない多項式なので、$f(t)=0$ となる実数 $t$ は有限個。それ以外の実数 $t_0$ を選べば、$T=P+t_0Q$ は可逆な実行列。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>$UA=BU$ という条件は、$U$ について<b>1次式</b>(線形)です。だから、条件を満たす行列を足したり実数倍したりしても、条件は満たされたまま。$P$ と $Q$ はどちらも条件を満たすので、$P+tQ$ もすべて条件を満たします。あとは、その中から「可逆なもの」を1つ選べばよい。可逆でないのは $\det=0$ のときだけで、それは「多項式が 0 になる、ごく少数の $t$」に限られる、というのが議論の核心です。</p>
+    </div>
+    <div class="box ex"><div class="label">例(板書にない補足)</div>
+      <p>$T_1$ を可逆な実行列として、$U=(1+i)T_1$ とすると、$P=Q=T_1$。このとき $f(t)=\det((1+t)T_1)=(1+t)^n\det T_1$ で、$f(t)=0$ となる実数は $t=-1$ だけ。$t_0=-1$ だけは選んではいけない($P+(-1)Q=O$)けれど、それ以外の実数ならどれでもよい(たとえば $t_0=0$ で $T=T_1$)。</p></div>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3">3. 実数の基底で対角化できる条件 <span class="page-tag">板書 p.5(系3.1.11)</span></h2>
+    <div class="box thm">
+      <div class="label">系 3.1.11</div>
+      <p>$A\in M_n(\R)$ に対して、次の ① ② は同値:</p>
+      <p>① $A$ は複素行列として対角化可能、かつ、$A$ のすべての固有値は実数である。</p>
+      <p>② $\R^n$ の基底 $v_1,\dots,v_n$ であって、$T_A:\R^n\to\R^n$ の $v_1,\dots,v_n$ による行列表示が対角行列になるようなものが存在する。</p>
+    </div>
+    <p><b>意味:</b>実行列を、<b>実数のベクトルだけを使って</b>対角化できるのは、「複素数で対角化できて、しかも固有値が全部実数」のときだ、ということです。</p>
+    <div class="box proof"><div class="label">証明(板書にない補足)</div>
+      <p>(②⇒①)$V=(v_1|\cdots|v_n)$ は実の可逆行列で、$V^{-1}AV=D$(実の対角行列)。これは複素行列としての対角化でもある。また、対角化したときの対角成分は固有値全体と一致する(第7回 定理3.1.6)ので、固有値はすべて実数。</p>
+      <p>(①⇒②)複素行列として、ある対角行列 $D$ と $A\approx D$。$D$ の対角成分は $A$ の固有値(定理3.1.6)なので、仮定からすべて実数、つまり $D\in M_n(\R)$。$A,D$ はどちらも実行列で、複素行列として相似なので、定理3.1.10 より、ある $T\in GL_n(\R)$ で $TAT^{-1}=D$。$V=T^{-1}$ の列を $v_1,\dots,v_n$ とすると、これは $\R^n$ の基底で(補題3.1.7 の実数版)、$V^{-1}AV=D$ なので、$v_1,\dots,v_n$ による $T_A$ の行列表示は対角行列 $D$。 $\square$</p></div>
+    <div class="box ex"><div class="label">例</div>
+      <p>・$\begin{pmatrix}2&1\\1&2\end{pmatrix}$:固有値 $1,3$(実数)で、実ベクトル $(1,-1)^{\mathsf T},(1,1)^{\mathsf T}$ で対角化できる(第7回)。<br>
+      ・$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$(90° 回転):複素数では固有値 $\pm i$ で対角化できるが、固有値が実数でないので、② は成り立たない。実際、平面を 90° 回すと、向きが変わらない実ベクトルはありません。</p></div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4">4. 固有多項式 <span class="page-tag">板書 p.6–7(§3.2 固有多項式・固有方程式)</span></h2>
+    <div class="box def">
+      <div class="label">定義 3.2.1(固有多項式、characteristic polynomial)</div>
+      <p>$A\in M_n(\mathbb C)$ の<b>固有多項式</b> $\varphi_A(t)$ を
+      $$\varphi_A(t)=\det(tI_n-A)$$
+      で定める。</p>
+    </div>
+    <p><b>読み方:</b>$tI_n-A$ は、$A$ の各成分に $-1$ を掛け、対角成分にだけ $t$ を足した行列です:
+    $$tI_n-A=\begin{pmatrix}t-a_{11}&-a_{12}&\cdots&-a_{1n}\\-a_{21}&t-a_{22}&\cdots&-a_{2n}\\\vdots&&\ddots&\vdots\\-a_{n1}&-a_{n2}&\cdots&t-a_{nn}\end{pmatrix}.$$
+    その行列式を、$t$ を文字のまま計算すると、$t$ の多項式になります。</p>
+    <div class="box ex"><div class="label">例($2\times2$、板書 p.9)</div>
+      <p>$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ のとき
+      $$\varphi_A(t)=\det\begin{pmatrix}t-a&-b\\-c&t-d\end{pmatrix}=(t-a)(t-d)-bc=t^2-(a+d)t+(ad-bc)=t^2-(\operatorname{tr}A)\,t+\det A.$$
+      ここで $\operatorname{tr}A=a+d$ は<b>トレース</b>(対角成分の和)。たとえば $\varphi_{\begin{pmatrix}0&-1\\1&0\end{pmatrix}}(t)=t^2+1=(t+i)(t-i)$。</p></div>
+    <div class="box thm">
+      <div class="label">定理 3.2.2</div>
+      <p>$\varphi_A(t)$ は<b>モニック</b>(最高次の係数が 1)な $n$ 次式である。つまり
+      $$\varphi_A(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$$
+      となる(ここの $a_k$ は、$A$ の成分ではなく、固有多項式の係数)。</p>
+    </div>
+    <div class="box proof"><div class="label">証明($n$ についての帰納法、板書 p.6–7)</div>
+      <p>$n=1$ のときは $\varphi_A(t)=t-a_{11}$ で正しい。$n-1$ のとき正しいとする。$A=(a_{ij})_{1\le i,j\le n}$ として、$\det(tI_n-A)$ を<b>第1列</b>についてラプラス展開する。第1列の成分は $t-a_{11},-a_{21},\dots,-a_{n1}$ なので
+      $$\varphi_A(t)=(t-a_{11})\det\bigl((tI_n-A)^{(1,1)}\bigr)+\sum_{i=2}^n(-1)^{i+1}(-a_{i1})\det\bigl((tI_n-A)^{(i,1)}\bigr).$$</p>
+      <p>・第1項:$(tI_n-A)$ から第1行・第1列を除くと $tI_{n-1}-A^{(1,1)}$ なので、$\det$ は $\varphi_{A^{(1,1)}}(t)$。帰納法の仮定より $t^{n-1}+(\text{高々 }n-2\text{ 次})$。</p>
+      <p>・第2項以降:$(tI_n-A)^{(i,1)}$($i\ge2$)の成分はどれも $t$ について高々1次なので、その行列式は高々 $n-1$ 次(実際は、$t$ を含む対角成分が2つ除かれているので高々 $n-2$ 次)。</p>
+      <p>よって
+      $$\varphi_A(t)=(t-a_{11})\bigl(t^{n-1}+\text{高々 }n-2\text{ 次式}\bigr)+\text{高々 }n-1\text{ 次式}=t^n+\text{高々 }n-1\text{ 次式}.\qquad\square$$</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>行列式は「各行から1つずつ、列が重ならないように選んで掛けたもの」の和でした。$t$ が入っているのは対角成分だけなので、$t^n$ が出てくるのは、対角成分を全部選んだ項 $(t-a_{11})(t-a_{22})\cdots(t-a_{nn})$ だけ。だから最高次は $t^n$ で、係数は 1 です。さらに $t^{n-1}$ の係数は $-(a_{11}+\cdots+a_{nn})=-\operatorname{tr}A$ になります(対角成分を全部選ぶ項以外は、対角成分を2つ以上選ばないので、$t^{n-1}$ に届かない)。</p>
+    </div>
+    <div class="box thm">
+      <div class="label">系 3.2.2(板書 p.7)</div>
+      <p>$A\in M_n(\mathbb C)$ に対して $\varphi_A(0)=(-1)^n\det A$。つまり、固有多項式の定数項は $(-1)^n\det A$。</p>
+    </div>
+    <div class="box proof"><div class="label">証明(板書にない補足)</div>
+      <p>$\varphi_A(0)=\det(0\cdot I_n-A)=\det(-A)=(-1)^n\det A$(各行から $-1$ をくくり出す)。 $\square$</p></div>
+    <p>$2\times2$ の例でも、定数項は $ad-bc=(-1)^2\det A$ になっています。</p>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5">5. 固有方程式:固有値は固有多項式の根 <span class="page-tag">板書 p.8–9(定義3.2.3・定理3.2.4)</span></h2>
+    <div class="box def">
+      <div class="label">定義 3.2.3(固有方程式、characteristic equation)</div>
+      <p>$A\in M_n(\mathbb C)$ に対して、$n$ 次方程式 $\varphi_A(t)=0$ を、$A$ の<b>固有方程式</b>という。</p>
+    </div>
+    <div class="box thm">
+      <div class="label">定理 3.2.4</div>
+      <p>$A\in M_n(\mathbb C)$、$\alpha\in\mathbb C$ に対して、以下は同値:<br>
+      (a) $\alpha$ は $A$ の固有値である。<br>
+      (b) $\varphi_A(\alpha)=0$。</p>
+    </div>
+    <div class="box proof"><div class="label">証明(板書 p.9)</div>
+      <p>$T=T_A$ として、
+      $$\text{(a)}\iff V_\alpha^T\ne\{0\}\iff\operatorname{Ker}(\alpha I_n-A)\ne\{\boldsymbol 0\}\iff\alpha I_n-A\text{ は可逆でない}\iff\det(\alpha I_n-A)=0\iff\text{(b)}.$$
+      (1つ目は固有空間の定義、2つ目は $V_\alpha^T=\operatorname{Ker}(\alpha I_n-A)$(第7回 系3.1.5)、3つ目と4つ目は可逆性の判定。) $\square$</p></div>
+    <figure class="fig">
+      <svg viewBox="0 0 680 280" width="680" role="img" aria-label="固有多項式のグラフと固有値"><line x1="30" y1="190" x2="290" y2="190" style="stroke:var(--muted);stroke-width:1.2"/><line x1="77.3" y1="240" x2="77.3" y2="40" style="stroke:var(--muted);stroke-width:1.2"/><text class="t" x="286" y="208" style="text-anchor:end">t</text><polyline points="45.2,35.6 47.3,41.6 49.5,47.6 51.7,53.5 53.8,59.3 56,64.9 58.2,70.5 60.3,76 62.5,81.3 64.7,86.6 66.8,91.7 69,96.7 71.2,101.7 73.3,106.5 75.5,111.2 77.7,115.8 79.8,120.3 82,124.8 84.2,129.1 86.3,133.2 88.5,137.3 90.7,141.3 92.8,145.2 95,149 97.2,152.7 99.3,156.2 101.5,159.7 103.7,163 105.8,166.3 108,169.4 110.2,172.5 112.3,175.4 114.5,178.2 116.7,181 118.8,183.6 121,186.1 123.2,188.5 125.3,190.8 127.5,193 129.7,195.1 131.8,197.1 134,199 136.2,200.8 138.3,202.5 140.5,204 142.7,205.5 144.8,206.9 147,208.1 149.2,209.3 151.3,210.3 153.5,211.2 155.7,212.1 157.8,212.8 160,213.4 162.2,214 164.3,214.4 166.5,214.7 168.7,214.9 170.8,215 173,215 175.2,214.9 177.3,214.7 179.5,214.3 181.7,213.9 183.8,213.4 186,212.8 188.2,212 190.3,211.2 192.5,210.2 194.7,209.2 196.8,208 199,206.7 201.2,205.4 203.3,203.9 205.5,202.3 207.7,200.6 209.8,198.8 212,196.9 214.2,194.9 216.3,192.8 218.5,190.6 220.7,188.3 222.8,185.9 225,183.4 227.2,180.7 229.3,178 231.5,175.2 233.7,172.2 235.8,169.2 238,166 240.2,162.7 242.3,159.4 244.5,155.9 246.7,152.3 248.8,148.6 251,144.9 253.2,141 255.3,137 257.5,132.9 259.7,128.7 261.8,124.4 264,119.9 266.2,115.4 268.3,110.8 270.5,106.1 272.7,101.2 274.8,96.3 277,91.2 279.2,86.1 281.3,80.8 283.5,75.5 285.7,70 287.8,64.4 290,58.8" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><circle cx="124.5" cy="190" r="5" style="fill:var(--thm)"/><text class="tm" x="124.5" y="210" style="text-anchor:middle;fill:var(--thm)">1</text><circle cx="219.1" cy="190" r="5" style="fill:var(--thm)"/><text class="tm" x="219.1" y="210" style="text-anchor:middle;fill:var(--thm)">3</text><text class="tm" x="160" y="24" style="text-anchor:middle">A = (2 1 ; 1 2):φ(t) = (t−1)(t−3)</text><text class="tm" x="160" y="266" style="text-anchor:middle;fill:var(--thm)">根 1, 3 = 固有値</text><line x1="370" y1="190" x2="630" y2="190" style="stroke:var(--muted);stroke-width:1.2"/><line x1="417.3" y1="240" x2="417.3" y2="40" style="stroke:var(--muted);stroke-width:1.2"/><text class="t" x="626" y="208" style="text-anchor:end">t</text><polyline points="370,140 372.2,142.2 374.3,144.4 376.5,146.4 378.7,148.3 380.8,150.1 383,151.9 385.2,153.5 387.3,155 389.5,156.4 391.7,157.7 393.8,158.9 396,159.9 398.2,160.9 400.3,161.8 402.5,162.6 404.7,163.2 406.8,163.8 409,164.2 411.2,164.6 413.3,164.8 415.5,165 417.7,165 419.8,164.9 422,164.8 424.2,164.5 426.3,164.1 428.5,163.6 430.7,163 432.8,162.3 435,161.5 437.2,160.6 439.3,159.6 441.5,158.4 443.7,157.2 445.8,155.9 448,154.4 450.2,152.9 452.3,151.2 454.5,149.5 456.7,147.6 458.8,145.7 461,143.6 463.2,141.4 465.3,139.2 467.5,136.8 469.7,134.3 471.8,131.7 474,129 476.2,126.2 478.3,123.3 480.5,120.3 482.7,117.2 484.8,113.9 487,110.6 489.2,107.2 491.3,103.6 493.5,100 495.7,96.2 497.8,92.4 500,88.4 502.2,84.4 504.3,80.2 506.5,75.9 508.7,71.6 510.8,67.1 513,62.5 515.2,57.8 517.3,53 519.5,48.1 521.7,43.1 523.8,38" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><text class="tm" x="500" y="24" style="text-anchor:middle">(0 −1 ; 1 0):φ(t) = t² + 1</text><text class="tm" x="500" y="266" style="text-anchor:middle">実数の根はない(固有値は ±i)</text></svg>
+      <figcaption>左:$\begin{pmatrix}2&1\\1&2\end{pmatrix}$ の固有多項式 $(t-1)(t-3)$ は、$t=1,3$ で 0。これが固有値。右:90° 回転 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ の固有多項式 $t^2+1$ は実数の根をもたない(固有値は $\pm i$)。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する:なぜ行列式で固有値が分かるのか</div>
+      <p>$A\boldsymbol v=\alpha\boldsymbol v$ は $(\alpha I_n-A)\boldsymbol v=\boldsymbol 0$ と同じです。$\boldsymbol v\ne\boldsymbol 0$ がこれを満たすのは、$\alpha I_n-A$ が「ある方向をぺしゃんこにつぶす」ときだけ。つぶれると体積の拡大率(行列式)は 0 になります。だから「$\alpha$ が固有値 $\iff\det(\alpha I_n-A)=0$」。こうして、「0 でない $\boldsymbol v$ を探す」問題が「$n$ 次方程式を解く」問題に置きかわりました。</p>
+    </div>
+    <div class="box note-box">
+      <div class="label">固有値・固有ベクトルの求め方(手順)</div>
+      <p>① $\varphi_A(t)=\det(tI_n-A)$ を計算する。② 固有方程式 $\varphi_A(t)=0$ を解いて、固有値 $\alpha$ を求める。③ 各固有値 $\alpha$ について、連立方程式 $(\alpha I_n-A)\boldsymbol v=\boldsymbol 0$ を掃き出し法で解く。その解全体が固有空間 $V_\alpha$ で、$\boldsymbol 0$ 以外の解が固有ベクトル。</p>
+    </div>
+    <div class="box ex"><div class="label">例</div>
+      <p>$A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$:$\operatorname{tr}A=7$、$\det A=10$ なので $\varphi_A(t)=t^2-7t+10=(t-2)(t-5)$。固有値は $2,5$。<br>
+      $\alpha=5$:$(5I-A)\boldsymbol v=\begin{pmatrix}1&-1\\-2&2\end{pmatrix}\boldsymbol v=\boldsymbol 0$ より $v_1=v_2$、固有ベクトル $(1,1)^{\mathsf T}$。<br>
+      $\alpha=2$:$\begin{pmatrix}-2&-1\\-2&-1\end{pmatrix}\boldsymbol v=\boldsymbol 0$ より $v_2=-2v_1$、固有ベクトル $(1,-2)^{\mathsf T}$。(第7回の練習問題 A と一致。)</p></div>
+    <p><b>注意:</b>代数学の基本定理より、$\varphi_A(t)=0$ は複素数の範囲で必ず解をもつので、<b>複素行列には必ず固有値がある</b>(少なくとも1つ、重複を数えて $n$ 個)。実数だけで考えると、上の90°回転のように固有値がないことがあります。この章で $\mathbb C$ を使う理由の1つです。</p>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6">6. 固有多項式は基底によらない <span class="page-tag">板書 p.10–11(定理3.2.5)</span></h2>
+    <div class="box thm">
+      <div class="label">定理 3.2.5</div>
+      <p>$V$ を $n$ 次元 $\mathbb C$-ベクトル空間、$T:V\to V$ を線形変換とし、$A$ を $T$ の $V$ のある基底による行列表示とする。このとき、$A$ の固有多項式 $\varphi_A(t)$ は、$V$ の基底のとり方によらない。(これを $T$ の<b>固有多項式</b>といい、$\varphi_T(t)$ と書く。)</p>
+    </div>
+    <div class="box proof"><div class="label">証明(板書 p.10–11)</div>
+      <p>$A'$ を、ほかの基底による $T$ の行列表示とすると $A\approx A'$(第7回)。つまり、ある $U\in GL_n(\mathbb C)$ で $UAU^{-1}=A'$。すると
+      $$\varphi_{A'}(t)=\det(tI_n-A')=\det(tI_n-UAU^{-1})=\det\bigl(U(tI_n-A)U^{-1}\bigr)\qquad(\star)$$
+      ($tI_n=U(tI_n)U^{-1}$ なので、$tI_n-UAU^{-1}=U(tI_n-A)U^{-1}$)。積公式より
+      $$(\star)=\det U\cdot\det(tI_n-A)\cdot\det U^{-1}=\det U\cdot(\det U)^{-1}\cdot\det(tI_n-A)=\det(tI_n-A)=\varphi_A(t)$$
+      ($\because\ 1=\det I_n=\det(UU^{-1})=\det U\det U^{-1}$)。 $\square$</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>固有値は「$T(v)=\alpha v$ となる $v\ne0$ があるか」という、基底を使わない言葉で決まっていました(第7回)。だから、固有値を根にもつ固有多項式も、基底によらないのは自然です。この定理のおかげで、行列でなく<b>線形変換そのもの</b>の固有多項式 $\varphi_T$ を考えられます。特に、相似な行列は、固有多項式・固有値・トレース・行列式がすべて同じです($\operatorname{tr}$ と $\det$ は固有多項式の係数だから)。</p>
+    </div>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7">7. 多項式に行列を代入する <span class="page-tag">板書 p.12(定義3.2.6)</span></h2>
+    <div class="box def">
+      <div class="label">定義 3.2.6(多項式への代入)</div>
+      <p>$f(t)=a_nt^n+\cdots+a_1t+a_0$($a_n,\dots,a_0\in\mathbb C$)とする。</p>
+      <p>(1) $A\in M_n(\mathbb C)$ に対して
+      $$f(A)=a_nA^n+\cdots+a_1A+a_0I_n$$
+      とおき、これを $f(t)$ への $A$ の<b>代入</b>という。</p>
+      <p>(2) $V$ を $\mathbb C$-ベクトル空間、$T:V\to V$ を線形変換とすると
+      $$f(T)=a_nT^n+\cdots+a_1T+a_0\,\mathrm{id}_V$$
+      とおく。ただし $T^n=T\circ\cdots\circ T$($n$ 個の合成)。</p>
+    </div>
+    <p><b>注意:</b>定数項 $a_0$ は、行列では $a_0I_n$、線形変換では $a_0\,\mathrm{id}_V$ にします(数と行列は足せないので、「$t^0$ に $A^0=I_n$ を代入した」と考える)。(ここの $n$ は多項式の次数で、行列の大きさとは無関係です。)</p>
+    <div class="box ex"><div class="label">例</div>
+      <p>$f(t)=t^2-3t+2$、$A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ なら、$A^2=\begin{pmatrix}1&3\\0&4\end{pmatrix}$ で
+      $$f(A)=\begin{pmatrix}1&3\\0&4\end{pmatrix}-3\begin{pmatrix}1&1\\0&2\end{pmatrix}+2\begin{pmatrix}1&0\\0&1\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}.$$
+      実はこの $f$ は $A$ の固有多項式 $(t-1)(t-2)$ そのものです(次の定理)。</p></div>
+    <p><b>性質:</b>$A$ のべきどうしは交換できるので、多項式の積はそのまま代入できます:$(fg)(A)=f(A)g(A)$。たとえば $f(t)=(t-1)(t-2)$ なら $f(A)=(A-I)(A-2I)$。</p>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8">8. ケーリー・ハミルトンの定理 <span class="page-tag">板書 p.13–15(定理3.2.7)</span></h2>
+    <div class="box thm">
+      <div class="label">定理 3.2.7(Cayley–Hamilton)</div>
+      <p>$A\in M_n(\mathbb C)$ に対して
+      $$\varphi_A(A)=O_n\ (\in M_n(\mathbb C)).$$
+      つまり、$A$ は自分自身の固有方程式を満たす。</p>
+    </div>
+    <div class="box ex"><div class="label">まず $2\times2$ で確かめる</div>
+      <p>$\varphi_A(t)=t^2-(a+d)t+(ad-bc)$ なので、主張は $A^2-(a+d)A+(ad-bc)I_2=O$。$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ なら $A^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}$、$\operatorname{tr}A=5$、$\det A=-2$ で
+      $$\begin{pmatrix}7&10\\15&22\end{pmatrix}-5\begin{pmatrix}1&2\\3&4\end{pmatrix}-2\begin{pmatrix}1&0\\0&1\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}.\ \checkmark$$</p></div>
+    <div class="box supp"><div class="label">よくある間違った「証明」(板書にない補足)</div>
+      <p>「$\varphi_A(t)=\det(tI_n-A)$ に $t=A$ を代入すると $\det(AI_n-A)=\det O=0$」は<b>誤り</b>です。左辺 $\varphi_A(A)$ は $n\times n$ の<b>行列</b>なのに、右辺の $\det(\cdots)$ は<b>数</b>です。$\det$ を計算する前の「$tI_n$」の $t$ は数として成分に入っているので、そこに行列を入れることはできません。正しい証明は、余因子行列を使って、次のように係数を比べます。</p></div>
+    <div class="box proof"><div class="label">証明(板書 p.13–15)</div>
+      <p><b>① 固有多項式を書く:</b>$\varphi_A(t)=t^n+\alpha_{n-1}t^{n-1}+\cdots+\alpha_1t+\alpha_0$($\alpha_{n-1},\dots,\alpha_0\in\mathbb C$)とおく。</p>
+      <p><b>② 余因子行列を $t$ で整理する:</b>$tI_n-A$ の $(i,j)$-余因子を $b_{ij}$ とおくと、$b_{ij}$ は $(n-1)\times(n-1)$ の行列式で、成分は $t$ について高々1次なので、$b_{ij}$ は $t$ について高々 $n-1$ 次の多項式。したがって、$tI_n-A$ の余因子行列は、$t$ の各べきの係数ごとにまとめて
+      $$\widetilde{tI_n-A}=t^{n-1}B_{n-1}+t^{n-2}B_{n-2}+\cdots+t^iB_i+\cdots+tB_1+B_0\qquad(B_{n-1},\dots,B_0\in M_n(\mathbb C))$$
+      と書ける($B_i$ は、各成分の $t^i$ の係数を並べた、$t$ を含まない行列)。</p>
+      <p><b>③ 余因子行列の公式:</b>$(tI_n-A)\cdot\widetilde{tI_n-A}=\det(tI_n-A)\cdot I_n=\varphi_A(t)I_n$ より
+      $$\varphi_A(t)I_n=(tI_n-A)\bigl(t^{n-1}B_{n-1}+\cdots+tB_1+B_0\bigr).$$</p>
+      <p><b>④ 展開して $t$ の係数を比べる:</b>左辺は $t^nI_n+t^{n-1}\alpha_{n-1}I_n+\cdots+t\alpha_1I_n+\alpha_0I_n$。右辺を展開すると
+      $$t^nB_{n-1}+t^{n-1}(B_{n-2}-AB_{n-1})+\cdots+t^i(B_{i-1}-AB_i)+\cdots+t(B_0-AB_1)-AB_0.$$
+      両辺は、成分が $t$ の多項式の行列として等しいので、$t$ の各べきの係数(行列)が等しい:
+      $$I_n=B_{n-1},\qquad\alpha_iI_n=B_{i-1}-AB_i\ (1\le i\le n-1),\qquad\alpha_0I_n=-AB_0.\qquad\cdots(\sharp)$$</p>
+      <p><b>⑤ $A$ を代入する:</b>定義3.2.6 より
+      $$\varphi_A(A)=A^n+\alpha_{n-1}A^{n-1}+\cdots+\alpha_1A+\alpha_0I_n=A^nI_n+A^{n-1}(\alpha_{n-1}I_n)+\cdots+A(\alpha_1I_n)+\alpha_0I_n.$$
+      $(\sharp)$ を代入すると
+      $$\varphi_A(A)=A^nB_{n-1}+A^{n-1}(B_{n-2}-AB_{n-1})+\cdots+A^i(B_{i-1}-AB_i)+\cdots+A(B_0-AB_1)-AB_0.$$
+      かっこを外して並べかえると、$A^nB_{n-1}$ と $-A^nB_{n-1}$、$A^{n-1}B_{n-2}$ と $-A^{n-1}B_{n-2}$、…、$AB_0$ と $-AB_0$ が打ち消し合い、
+      $$\varphi_A(A)=A^n(B_{n-1}-B_{n-1})+A^{n-1}(B_{n-2}-B_{n-2})+\cdots+A(B_0-B_0)=O_n.\qquad\square$$</p></div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 270" width="640" role="img" aria-label="ケーリー・ハミルトンの定理の証明で、項が打ち消し合う様子"><text class="tm" x="40" y="24" style="fill:var(--muted)">φ<tspan baseline-shift="-25%" font-size="75%">A</tspan>(A) の各項</text><text class="tm" x="330" y="24" style="fill:var(--muted)">(#) で書きかえると</text><text class="tm" x="40" y="46">Aⁿ · I</text><text class="tm" x="250" y="46" style="text-anchor:middle">=</text><text class="tm" x="330" y="46" style="fill:var(--accent)">Aⁿ B<tspan baseline-shift="-25%" font-size="75%">n−1</tspan></text><text class="tm" x="40" y="80">Aⁿ⁻¹ · α<tspan baseline-shift="-25%" font-size="75%">n−1</tspan>I</text><text class="tm" x="250" y="80" style="text-anchor:middle">=</text><text class="tm" x="330" y="80" style="fill:var(--accent)">Aⁿ⁻¹ B<tspan baseline-shift="-25%" font-size="75%">n−2</tspan></text><text class="tm" x="470" y="80" style="fill:var(--accent)">− Aⁿ B<tspan baseline-shift="-25%" font-size="75%">n−1</tspan></text><text class="tm" x="40" y="114">Aⁿ⁻² · α<tspan baseline-shift="-25%" font-size="75%">n−2</tspan>I</text><text class="tm" x="250" y="114" style="text-anchor:middle">=</text><text class="tm" x="330" y="114" style="fill:var(--accent)">Aⁿ⁻² B<tspan baseline-shift="-25%" font-size="75%">n−3</tspan></text><text class="tm" x="470" y="114" style="fill:var(--accent)">− Aⁿ⁻¹ B<tspan baseline-shift="-25%" font-size="75%">n−2</tspan></text><text class="tm" x="40" y="148">⋮</text><text class="tm" x="250" y="148" style="text-anchor:middle">=</text><text class="tm" x="330" y="148" style="fill:var(--accent)">⋮</text><text class="tm" x="470" y="148" style="fill:var(--accent)">⋮</text><text class="tm" x="40" y="182">A · α<tspan baseline-shift="-25%" font-size="75%">1</tspan>I</text><text class="tm" x="250" y="182" style="text-anchor:middle">=</text><text class="tm" x="330" y="182" style="fill:var(--accent)">A B<tspan baseline-shift="-25%" font-size="75%">0</tspan></text><text class="tm" x="470" y="182" style="fill:var(--accent)">− A² B<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><text class="tm" x="40" y="216">α<tspan baseline-shift="-25%" font-size="75%">0</tspan>I</text><text class="tm" x="250" y="216" style="text-anchor:middle">=</text><text class="tm" x="330" y="216" style="fill:var(--accent)"></text><text class="tm" x="470" y="216" style="fill:var(--accent)">− A B<tspan baseline-shift="-25%" font-size="75%">0</tspan></text><line x1="464" y1="72" x2="430" y2="44" style="stroke:var(--thm);stroke-width:1.4;stroke-dasharray:4 3"/><line x1="464" y1="106" x2="430" y2="78" style="stroke:var(--thm);stroke-width:1.4;stroke-dasharray:4 3"/><line x1="464" y1="208" x2="430" y2="180" style="stroke:var(--thm);stroke-width:1.4;stroke-dasharray:4 3"/><text class="tm" x="40" y="260">左の列を全部足すと φ<tspan baseline-shift="-25%" font-size="75%">A</tspan>(A)。右の列では、点線で結んだ2つの項が打ち消し合い、合計は O。</text></svg>
+      <figcaption>⑤ の計算。右の列の項は、点線で結んだものどうしが打ち消し合う(望遠鏡をたたむように、次々と消える)。</figcaption>
+    </figure>
+    <div class="box supp"><div class="label">証明の細かい点(板書にない補足)</div>
+      <p>・④ で「係数を比べてよい」のは、両辺の各成分が $t$ の多項式として等しいからです(すべての $t$ で等しい多項式は、係数も等しい)。<br>
+      ・⑤ では、$(\sharp)$ の式の左から $A^i$ を掛けています。$\alpha_i$ は数なので $A^i(\alpha_iI_n)=\alpha_iA^i$。行列の積は交換できないので、「④ の式の $t$ に $A$ を代入する」のではなく、「係数の等式 $(\sharp)$ に左から $A^i$ を掛けて足す」のがポイントです。</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:対角化できる場合</div>
+      <p>$A$ が対角化できて $A=VDV^{-1}$、$D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ なら、$A^k=VD^kV^{-1}$ なので $\varphi_A(A)=V\varphi_A(D)V^{-1}$。$\varphi_A(D)$ は対角成分が $\varphi_A(\lambda_1),\dots,\varphi_A(\lambda_n)$ の対角行列で、各 $\lambda_i$ は固有値(固有多項式の根)なので全部 0。つまり、対角化できる場合は「各固有ベクトルの方向で、$\varphi_A(\lambda_i)=0$ 倍になる」から $\varphi_A(A)=O$ なのです。定理は、対角化できない行列でも同じことが成り立つ、と言っています。</p>
+    </div>
+    <div class="box ex"><div class="label">応用:逆行列やべきの計算</div>
+      <p>$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ では $A^2-5A-2I=O$。これを $A(A-5I)=2I$ と書けば、$A^{-1}=\frac12(A-5I)=\begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}$(第6回の公式と一致)。また $A^2=5A+2I$ を何度も使えば、$A^3,A^4,\dots$ も $A$ と $I$ の1次結合で書けます。</p></div>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9">9. 固有ベクトルの一次独立性 <span class="page-tag">板書 p.16–18(§3.3)</span></h2>
+    <div class="box thm">
+      <div class="label">補題 3.3.1(板書 p.16)</div>
+      <p>$V$ を $\mathbb C$-ベクトル空間、$v_1,\dots,v_n\in V$、$A=(a_{ij})\in M_n(\mathbb C)$ とし、$\det A\ne0$ として $A^{-1}=(b_{ij})$ と書く。
+      $$w_i=\sum_{j=1}^na_{ij}v_j\qquad(1\le i\le n)$$
+      としたとき、
+      $$v_i=\sum_{k=1}^nb_{ik}w_k\qquad(1\le i\le n)$$
+      となる。</p>
+    </div>
+    <p><b>意味:</b>$v$ たちを、可逆な行列 $A$ の係数で混ぜて $w$ たちを作ると、逆行列 $A^{-1}$ の係数で混ぜ直せば $v$ たちに戻せる。特に、$v_1,\dots,v_n$ と $w_1,\dots,w_n$ は、同じ部分空間を生成します($\langle v_1,\dots,v_n\rangle=\langle w_1,\dots,w_n\rangle$)。ベクトルを数の代わりに使った「$\boldsymbol w=A\boldsymbol v\Rightarrow\boldsymbol v=A^{-1}\boldsymbol w$」です。</p>
+    <div class="box proof"><div class="label">証明(板書 p.17)</div>
+      <p>$1\le i\le n$ に対して
+      $$\sum_{k=1}^nb_{ik}w_k=\sum_{k=1}^nb_{ik}\Bigl(\sum_{j=1}^na_{kj}v_j\Bigr)=\sum_{j=1}^n\Bigl(\sum_{k=1}^nb_{ik}a_{kj}\Bigr)v_j.$$
+      かっこの中は $A^{-1}A=I_n$ の $(i,j)$ 成分なので、$i=j$ なら 1、それ以外は 0。よって $=v_i$。 $\square$</p></div>
+    <div class="box thm">
+      <div class="label">定理 3.3.2(板書 p.18)</div>
+      <p>$V$ を $\mathbb C$-ベクトル空間、$T:V\to V$ を線形変換、$\alpha_1,\dots,\alpha_n$ を $T$ の固有値の一部($i\ne j$ なら $\alpha_i\ne\alpha_j$)とする。$0\ne v_i\in V_{\alpha_i}^T$($1\le i\le n$)とすると、$v_1,\dots,v_n$ は一次独立である。</p>
+    </div>
+    <p><b>読み方:</b><b>互いに異なる固有値</b>に対する固有ベクトルを1つずつ選ぶと、それらは必ず一次独立。(ここの $n$ は選んだ固有値の個数で、$\dim V$ とは限りません。)板書には証明がなく、次回に続きます。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 320" width="640" role="img" aria-label="異なる固有値の固有ベクトルは一次独立"><line x1="30" y1="160" x2="310" y2="160" style="stroke:var(--muted);stroke-width:1"/><line x1="170" y1="280" x2="170" y2="40" style="stroke:var(--muted);stroke-width:1"/><line x1="50" y1="280" x2="290" y2="40" style="stroke:var(--thm);stroke-width:1.2;stroke-dasharray:6 4;opacity:.7"/><line x1="50" y1="40" x2="290" y2="280" style="stroke:var(--ex);stroke-width:1.2;stroke-dasharray:6 4;opacity:.7"/><line x1="170" y1="160" x2="224.1" y2="105.9" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="230,100 226.7,109.5 220.5,103.3" style="fill:var(--thm)"/><line x1="170" y1="160" x2="224.1" y2="214.1" style="stroke:var(--ex);stroke-width:3;fill:none"/><polygon points="230,220 220.5,216.7 226.7,210.5" style="fill:var(--ex)"/><text class="tm" x="236" y="100" style="fill:var(--thm)">v<tspan baseline-shift="-25%" font-size="75%">1</tspan>(固有値 3)</text><text class="tm" x="236" y="234" style="fill:var(--ex)">v<tspan baseline-shift="-25%" font-size="75%">2</tspan>(固有値 1)</text><text class="tm" x="360" y="60">もし v<tspan baseline-shift="-25%" font-size="75%">2</tspan> = c v<tspan baseline-shift="-25%" font-size="75%">1</tspan> なら</text><text class="tm" x="360" y="86">T(v<tspan baseline-shift="-25%" font-size="75%">2</tspan>) = c T(v<tspan baseline-shift="-25%" font-size="75%">1</tspan>) = 3 v<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><text class="tm" x="360" y="112">でも T(v<tspan baseline-shift="-25%" font-size="75%">2</tspan>) = 1 · v<tspan baseline-shift="-25%" font-size="75%">2</tspan>。3 ≠ 1 なので矛盾</text><text class="tm" x="360" y="150" style="fill:var(--thm)">1つのベクトルが、2つの違う倍率で</text><text class="tm" x="360" y="172" style="fill:var(--thm)">伸びることはできない</text><text class="tm" x="360" y="210">→ 違う固有値の固有ベクトルは、別の方向</text></svg>
+      <figcaption>2本の場合:$v_2$ が $v_1$ の定数倍なら、$T$ で写すと同じ倍率で伸びるはず。倍率(固有値)が違うので、$v_1,v_2$ は別の方向を向いている。</figcaption>
+    </figure>
+    <div class="box supp"><div class="label">証明の見通し(板書にない補足)</div>
+      <p>個数についての帰納法。$c_1v_1+\cdots+c_nv_n=0$ とする。両辺に $T-\alpha_n\mathrm{id}_V$ を施すと、$(T-\alpha_n\mathrm{id})(v_i)=(\alpha_i-\alpha_n)v_i$ なので
+      $$c_1(\alpha_1-\alpha_n)v_1+\cdots+c_{n-1}(\alpha_{n-1}-\alpha_n)v_{n-1}=0$$
+      ($v_n$ の項は消える)。帰納法の仮定で $v_1,\dots,v_{n-1}$ は一次独立なので $c_i(\alpha_i-\alpha_n)=0$、$\alpha_i\ne\alpha_n$ より $c_i=0$($i\lt n$)。残った $c_nv_n=0$ と $v_n\ne0$ から $c_n=0$。</p></div>
+    <div class="box note-box">
+      <div class="label">ここから分かること(次回以降)</div>
+      <p>$n$ 次正方行列 $A$ の固有多項式が<b>重根をもたない</b>(異なる固有値が $n$ 個ある)なら、それぞれの固有ベクトルを1つずつとると $n$ 個の一次独立なベクトルになり、$\mathbb C^n$ の基底になる。よって $A$ は対角化可能です(第7回 系3.1.3)。</p>
+    </div>
+
+    <!-- ===================== 10 ===================== -->
+    <h2 id="s10">10. 具体例で練習(板書にない補足) <span class="page-tag">補足</span></h2>
+    <div class="box ex"><div class="label">問題 A:3×3 の固有多項式</div>
+      <p>$A=\begin{pmatrix}1&2&0\\0&3&4\\1&0&2\end{pmatrix}$ の固有多項式を求め、定理3.2.2 と系3.2.2 を確かめよ。</p></div>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$\det\begin{pmatrix}t-1&-2&0\\0&t-3&-4\\-1&0&t-2\end{pmatrix}$ を第1行で展開する:
+      $$(t-1)\bigl((t-3)(t-2)-0\bigr)-(-2)\bigl(0\cdot(t-2)-(-4)(-1)\bigr)+0=(t-1)(t^2-5t+6)-8=t^3-6t^2+11t-14.$$
+      モニックな3次式(定理3.2.2)。$t^2$ の係数は $-6=-\operatorname{tr}A$。定数項は $-14$ で、$\det A=1\cdot6-2\cdot(0-4)+0=14$ なので $(-1)^3\det A=-14$(系3.2.2)。数値計算でも、$\varphi_A(A)=O$ が確かめられます。</p></div>
+    <div class="box ex"><div class="label">問題 B:三角行列</div>
+      <p>$A=\begin{pmatrix}2&0&0\\1&3&0\\4&5&1\end{pmatrix}$ の固有値を求めよ。</p></div>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$tI-A$ も下三角行列なので、行列式は対角成分の積:$\varphi_A(t)=(t-2)(t-3)(t-1)$。固有値は $1,2,3$(<b>三角行列の固有値は対角成分</b>)。3つの固有値が異なるので、定理3.3.2 より固有ベクトルは一次独立で、$A$ は対角化可能。</p></div>
+    <div class="box ex"><div class="label">問題 C:相似でない</div>
+      <p>$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ と $I_2$ は相似か。</p></div>
+    <div class="box proof"><div class="label">解答</div>
+      <p>固有多項式はどちらも $(t-1)^2$ で同じ。でも、$UI_2U^{-1}=I_2$ なので、$I_2$ と相似な行列は $I_2$ だけ。よって $A\not\approx I_2$。<b>固有多項式が同じでも、相似とは限らない</b>(定理3.2.5 の逆は成り立たない)。$A$ は固有値 1 だけで、固有空間 $\operatorname{Ker}(I-A)=\langle(1,0)^{\mathsf T}\rangle$ が1次元なので、対角化できません。</p></div>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11">11. まとめ(この回で覚えること)</h2>
+    <ul>
+      <li><b>定理3.1.10 の証明:</b>$U=P+iQ$ と分け、$PA=BP$、$QA=BQ$。$\det(P+tQ)$ は 0 でない多項式なので、$\det\ne0$ となる実数 $t_0$ がある。</li>
+      <li><b>系3.1.11:</b>実行列が実数の基底で対角化できる $\iff$ 複素数で対角化できて、固有値が全部実数。</li>
+      <li><b>固有多項式</b> $\varphi_A(t)=\det(tI_n-A)=t^n-(\operatorname{tr}A)t^{n-1}+\cdots+(-1)^n\det A$。</li>
+      <li>$\alpha$ が固有値 $\iff\varphi_A(\alpha)=0$。固有値は固有方程式を解いて求め、固有ベクトルは $(\alpha I-A)\boldsymbol v=\boldsymbol 0$ を解いて求める。</li>
+      <li>相似な行列は固有多項式が同じ($\det(U(tI-A)U^{-1})=\det(tI-A)$)。だから線形変換の固有多項式 $\varphi_T$ が定まる。</li>
+      <li><b>ケーリー・ハミルトン:</b>$\varphi_A(A)=O_n$。証明は、$tI-A$ の余因子行列を $t$ で整理し、係数を比べて打ち消し合わせる。</li>
+      <li>異なる固有値の固有ベクトルは一次独立(定理3.3.2)。</li>
+    </ul>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12">12. この回のノートについてのメモ</h2>
+    <p>板書は手書きの iPad ノートで、ページ番号がありません。PDF の順に数え、表紙を p.1 としました(p.1〜p.18)。板書の画像はこのサイトには載せていません。黄色の枠・基礎の枠・直感の枠・練習問題は、Claude が書き足したものです。</p>
+    <ol>
+      <li><b>定理3.1.10</b>(p.3)の仮定は「$A\sim B$」と書かれていますが、相似の記号 $\approx$ のことと判断しました。証明の $t$ は「$t\in\mathbb C$」と書かれていますが、最後に実数 $t_0$ を選ぶので、本文ではただ「数 $t$」としました。$f(t)$ は「実係数 $n$ 次多項式」と書かれていますが、正確には「高々 $n$ 次」です。</li>
+      <li><b>系3.1.11</b> は証明が板書にないので、定理3.1.10 と第7回の定理3.1.6 を使って補いました。</li>
+      <li><b>定理3.2.2 の証明</b>(p.7)では、ラプラス展開の符号を $(-1)^i$ と書いていますが、第1列での展開なので $(-1)^{i+1}$ です(次数の議論には影響しません)。</li>
+      <li><b>番号:</b>板書では「定理3.2.2」のすぐ後に「系3.2.2」があり、番号が重なっています。本文では板書どおり「系3.2.2」としました。固有方程式の定義と定理は「定義3.3.3」「定理3.3.4」と書かれていますが、§3.2 の中で、次が「定理3.2.5」なので、「定義3.2.3」「定理3.2.4」と判断しました。</li>
+      <li><b>定理3.2.4 の証明</b>(p.9)では「$\operatorname{Ker}(T_{\alpha I_n-A})$」「$V_T^\alpha$」と書かれています。本文では $\operatorname{Ker}(\alpha I_n-A)$、$V_\alpha^T$ と、第7回の記号にそろえました。</li>
+      <li><b>ケーリー・ハミルトンの定理の証明</b>(p.14–15)では、左辺を「$\varphi_n(t)I_n$」、途中の項を「$A^{n-1}(\alpha_{n-1}I_{n-1})$」と書いていますが、それぞれ $\varphi_A(t)I_n$、$A^{n-1}(\alpha_{n-1}I_n)$ と直しました。</li>
+      <li><b>補題3.3.1</b>(p.16)では $w$ の定義を「$w_j=\sum_ja_{ij}v_j\ (1\le i\le n)$」と書いていますが、添字を $w_i$ と直しました。</li>
+      <li><b>定理3.3.2</b> は板書に証明がありません(次回に続くと思われます)。証明の見通しを黄色の枠に書きました。</li>
+      <li>本文の例・練習問題の値(固有多項式、$\varphi_A(A)=O$、逆行列)は、数値計算で確かめました。</li>
+    </ol>
+
+    <nav class="pager">
+      <a href="week-07.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の週 →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

@@ -369,7 +369,7 @@
       <div class="label">直感で理解する</div>
       <p>基底は「座標軸」です。一次独立は「無駄な軸がない(どの軸も、ほかの軸の組み合わせでは作れない)」、生成するは「軸が足りている(どのベクトルにも届く)」。次元は「独立に動かせるつまみの数」です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-basis" data-xref>1.5 基底と次元</a><a href="weeks/week-01.html#s8" data-xref>8. グラム行列</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 基底</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-basis" data-xref>1.5 基底と次元</a><a href="weeks/week-01.html#s8" data-xref>8. グラム行列</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 基底</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 一次独立</a></p>
 
     <!-- ===================== f: 平面・空間の内積 ===================== -->
     <h2 id="rnip">f. 平面・空間のベクトルと内積(高校+α)</h2>
@@ -598,7 +598,7 @@
       <div class="label">直感で理解する</div>
       <p>0 でない多項式のグラフは、$x$ 軸と有限回しか交わりません($n$ 次なら高々 $n$ 回)。ある区間でずっと $x$ 軸にはりついているなら、それはもう $x$ 軸そのもの(零多項式)です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p1" data-xref>演習 第1回 [1] 多項式の空間</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p1" data-xref>演習 第1回 [1] 多項式の空間</a><a href="weeks/week-08.html#w-poly8" data-xref>第8回 1.3 多項式の根の個数</a><a href="weeks/week-08.html#s2" data-xref>第8回 2. 定理3.1.10 の証明</a></p>
 
     <!-- ===================== l: 行列式 ===================== -->
     <h2 id="det">l. 行列式の性質(まとめ)とブロック行列</h2>
@@ -629,6 +629,7 @@
       <tr><td>クラメールの公式</td><td>$x_q=\det A_q/\det A$($A_q$ は第 $q$ 列を $\boldsymbol b$ に)</td><td><a href="weeks/week-06.html#s4" data-xref>第6回 4.</a></td></tr>
       <tr><td>ランク</td><td>$\operatorname{rank}A=$ 0 でない小行列式の最大次数</td><td><a href="weeks/week-06.html#s6" data-xref>第6回 6.</a></td></tr>
       <tr><td>ヴァンデルモンド</td><td>$\det(x_j^{\,i-1})=\prod_{i\lt j}(x_j-x_i)$</td><td><a href="weeks/week-07.html#s2" data-xref>第7回 2.</a></td></tr>
+      <tr><td>固有多項式</td><td>$\varphi_A(t)=\det(tI_n-A)$、$\varphi_A(0)=(-1)^n\det A$、$\varphi_A(A)=O$</td><td><a href="weeks/week-08.html#s4" data-xref>第8回 4.</a>・<a href="weeks/week-08.html#s8" data-xref>8.</a></td></tr>
       <tr><td>積・転置</td><td>$\det(AB)=\det A\det B$、$\det A^{\mathsf T}=\det A$</td><td><a href="weeks/week-04.html#s8" data-xref>第4回 8.</a>・<a href="weeks/week-04.html#s9" data-xref>9.</a></td></tr>
     </table>
     <p>上のブロック三角行列の公式は、第4回の「サイズを下げる」公式をくり返し使うと得られます(右下のブロックを掃き出して三角にしていく)。</p>
@@ -636,7 +637,7 @@
       <div class="label">直感で理解する</div>
       <p>行列式は「その行列で、体積が何倍になるか」(向きが裏返るなら負)。積の公式は「2倍してから3倍すれば6倍」、$\det=0$ は「ぺちゃんこにつぶれて、元に戻せない(可逆でない)」ということです。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a><a href="weeks/week-08.html#w-det8" data-xref>第8回 1.2 積公式と余因子行列</a><a href="weeks/week-08.html#s6" data-xref>第8回 6. 固有多項式は基底によらない</a></p>
 
     <!-- ===================== m: 行列の積・転置 ===================== -->
     <h2 id="matrix">m. 行列の積・転置・複素共役</h2>
@@ -660,7 +661,7 @@
       <div class="label">直感で理解する</div>
       <p>転置で順番が逆になるのは、靴下と靴に似ています:「靴下をはいてから靴をはく」の逆は「靴を脱いでから靴下を脱ぐ」。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 行列のべき</a></p>
 
     <!-- ===================== n: 行基本変形 ===================== -->
     <h2 id="rowred">n. 行基本変形・基本行列・行標準形</h2>
@@ -761,7 +762,7 @@
       <div class="label">直感で理解する</div>
       <p>同じ部屋の家具の配置を、「東西南北」の目盛りで書くか、「部屋の壁にそった」目盛りで書くかで、座標の数字は変わります。でも家具そのものは動いていません。行列表示も同じで、線形写像そのものは同じなのに、基底(目盛り)の取り方で数字が変わります。うまい目盛りを選ぶと、行列がとても簡単(たとえば対角行列)になることがあり、それを探すのが「対角化」です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-matrep" data-xref>第7回 1.2 行列表示と基底の取り替え</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-matrep" data-xref>第7回 1.2 行列表示と基底の取り替え</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a><a href="weeks/week-08.html#w-diag7" data-xref>第8回 1.1 第7回の要点</a></p>
 
   </main>
 
