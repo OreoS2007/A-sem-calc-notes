@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>演習 第2回(直交化・内積を保つ写像・特別な行列式) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>線形代数演習 第2回:解説</h1>
+    <div class="meta">2026年10月20日(火)／担当:榎園／問題用紙の [1]〜[4](複素ベクトルの正規直交化、内積を保つ写像、ヴァンデルモンドの行列式と巡回行列式、交代行列の行列式)</div>
+
+    <div class="box note-box">
+      <div class="label">このページの使い方</div>
+      <p>各問は、① <b>問題</b> → ② <b>この問題で問われていること</b> → ③ <b>必要な概念</b>(紫色の枠。定義、意味、小さな例まで)→ ④ <b>解答</b>(答案にそのまま書ける形。各行の理由つき)→ ⑤ <b>確かめ・つまずきやすい点・別解</b> の順に書いてあります。</p>
+      <p>③ を読めば、その問題を解くのに必要な内容が一通りそろうようにしてあります。さらに詳しい説明は、講義ノートや<a href="../basics.html" data-xref>春学期のまとめ</a>へのリンクから読めます。</p>
+    </div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#p1">[1] $\mathbb C^n$ の基底の正規直交化</a>
+          <div class="sub">標準エルミート内積／シュミットの直交化法／(1) $n=2$／(2) $n=3$／確かめ</div></li>
+        <li><a href="#p2">[2] 内積を保つ写像は単射な線形写像</a>
+          <div class="sub">線形写像・単射／「ノルムが 0 ならベクトルは 0」を使う／解答／全射とは限らない例</div></li>
+        <li><a href="#p3">[3] ヴァンデルモンドの行列式と巡回行列式</a>
+          <div class="sub">(1) 行の操作と帰納法／(2) 1 の $n$ 乗根と固有ベクトル</div></li>
+        <li><a href="#p4">[4] 交代行列の行列式</a>
+          <div class="sub">(1) 奇数次は 0／(2) $n=4$ の展開／(3) 行列式は平方(パフィアン)</div></li>
+        <li><a href="#sum">まとめ(この回で身につけること)</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="p1">[1] $\mathbb C^n$ の基底の正規直交化</h2>
+    <div class="box ex">
+      <div class="label">問題 [1]</div>
+      <p>次の $\mathbb C^n$ の基底を正規直交化せよ($\mathbb C^n$ には標準エルミート内積を考える)。<br>
+      (1)($n=2$)$\begin{pmatrix}1\\2\end{pmatrix},\ \begin{pmatrix}2i\\1\end{pmatrix}$。　(2)($n=3$)$\begin{pmatrix}1\\0\\1\end{pmatrix},\ \begin{pmatrix}1\\1\\3\end{pmatrix},\ \begin{pmatrix}2i\\1\\1\end{pmatrix}$。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>与えられた基底に<b>シュミットの直交化法</b>を当てはめて、<b>正規直交基底</b>(長さ 1 で、互いに直交するベクトルの組)を作る計算問題です。</li>
+      <li>実数の場合との違いは、内積が<b>エルミート内積</b>で、2つ目の変数に複素共役がつくこと。係数の計算で共役を忘れると、直交しない答えになります。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:標準エルミート内積とノルム <a class="xref-link" href="../weeks/week-01.html#s7" data-xref>→ 第1回 7.</a><a class="xref-link" href="../basics.html#complex" data-xref>→ 複素数</a></div>
+      <p>$\boldsymbol v=(v_1,\dots,v_n)^{\mathsf T},\ \boldsymbol w=(w_1,\dots,w_n)^{\mathsf T}\in\mathbb C^n$ に対して
+      $$(\boldsymbol v,\boldsymbol w)=v_1\overline{w_1}+\cdots+v_n\overline{w_n}.$$
+      <b>第1変数については線形</b>($(\alpha\boldsymbol v,\boldsymbol w)=\alpha(\boldsymbol v,\boldsymbol w)$)、<b>第2変数については共役線形</b>($(\boldsymbol v,\alpha\boldsymbol w)=\bar\alpha(\boldsymbol v,\boldsymbol w)$)、<b>エルミート対称</b>($(\boldsymbol w,\boldsymbol v)=\overline{(\boldsymbol v,\boldsymbol w)}$)。</p>
+      <p>ノルム(長さ)は $\|\boldsymbol v\|=\sqrt{(\boldsymbol v,\boldsymbol v)}=\sqrt{|v_1|^2+\cdots+|v_n|^2}$。$z=a+bi$ なら $|z|^2=z\bar z=a^2+b^2$。</p>
+      <p>例:$(\begin{pmatrix}2i\\1\end{pmatrix},\begin{pmatrix}1\\2\end{pmatrix})=2i\cdot\bar1+1\cdot\bar2=2+2i$、$\|\begin{pmatrix}2i\\1\end{pmatrix}\|^2=|2i|^2+|1|^2=5$。</p>
+      <p><b>なぜ共役をつけるか:</b>共役をつけないと $(\boldsymbol v,\boldsymbol v)=v_1^2+\cdots$ が負や虚数になりえて(たとえば $i^2=-1$)、「長さ」の意味を失うからです。$v\bar v=|v|^2\ge0$ なので、共役をつければ必ず $\ge0$ になります。</p>
+      <p><b>直感:</b> 複素数1つは「平面の点」なので、$\mathbb C^n$ は実質 $2n$ 次元の空間。$|v_k|^2$ はその点までの距離の2乗で、ノルムは普通の距離そのものです。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:シュミットの直交化法 <a class="xref-link" href="../weeks/week-02.html#s8" data-xref>→ 第2回 8.</a></div>
+      <p>基底 $v_1,\dots,v_n$ から、次の手順で正規直交基底 $u_1,\dots,u_n$ を作る:</p>
+      <p>① $u_1=\dfrac{v_1}{\|v_1\|}$。<br>
+      ② $k=2,3,\dots$ の順に、$v_k$ から、すでに作った $u_1,\dots,u_{k-1}$ の方向の成分を引く:
+      $$\tilde v_k=v_k-\sum_{i=1}^{k-1}(v_k,u_i)\,u_i,\qquad u_k=\frac{\tilde v_k}{\|\tilde v_k\|}.$$</p>
+      <p><b>係数は $(v_k,u_i)$ の順番</b>(引かれる側 $v_k$ が第1変数)。こうすると $(\tilde v_k,u_j)=(v_k,u_j)-(v_k,u_j)\cdot(u_j,u_j)=0$ となって、直交します(エルミート内積でも、第1変数が線形なのでこの計算が成り立つ)。</p>
+      <p><b>直感:</b> 「床」(すでに作った $u_i$ たちの張る空間)への影を引くと、床に垂直な成分だけが残る。それを長さ 1 にそろえる、の繰り返しです。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 580 250" width="580" role="img" aria-label="グラム・シュミットの直交化"><polygon points="40,210 330,210 420,150 130,150" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.6"/><text class="tt" x="44" y="236" style="fill:var(--accent)">W<tspan baseline-shift="-25%" font-size="75%">1</tspan> = ⟨v<tspan baseline-shift="-25%" font-size="75%">1</tspan>, …, v<tspan baseline-shift="-25%" font-size="75%">n</tspan>⟩(床)</text><line x1="190" y1="190" x2="251.6" y2="195.3" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="260,196 250.7,199.6 251.4,190.8" style="fill:var(--accent)"/><text class="t" x="220" y="214" style="fill:var(--accent)">v<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><line x1="190" y1="190" x2="147.9" y2="174.8" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="140,172 150,170.9 147,179.2" style="fill:var(--accent)"/><text class="t" x="124" y="172" style="fill:var(--accent)">v<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><line x1="190" y1="190" x2="275.2" y2="66.9" style="stroke:var(--text);stroke-width:2.6;fill:none"/><polygon points="280,60 278.5,69.9 271.3,64.9" style="fill:var(--text)"/><text class="t" x="212" y="110" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan></text><line x1="190" y1="190" x2="271.7" y2="179.1" style="stroke:var(--ex);stroke-width:2.4;fill:none;stroke-dasharray:6 4"/><polygon points="280,178 271.7,183.6 270.5,174.8" style="fill:var(--ex)"/><text class="tm" x="296" y="200" style="fill:var(--ex);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">影 = Σ⟨v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan>, v<tspan baseline-shift="-25%" font-size="75%">i</tspan>⟩v<tspan baseline-shift="-25%" font-size="75%">i</tspan></text><line x1="280" y1="178" x2="280" y2="68.4" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="280,60 284.4,69 275.6,69" style="fill:var(--thm)"/><text class="tt" x="290" y="112" style="fill:var(--thm)">v<tspan baseline-shift="40%" font-size="75%">′</tspan><tspan baseline-shift="-25%" font-size="75%">n+1</tspan> = v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan> − 影</text><polygon points="280,166 290,166 290,178" style="fill:none;stroke:var(--text);stroke-width:1.2"/><text class="tj" x="20" y="26">影(射影)を引くと、床 W₁ に垂直な成分が残る。</text><text class="tj" x="20" y="48">それを長さ 1 にしたものが v<tspan baseline-shift="40%" font-size="75%">″</tspan><tspan baseline-shift="-25%" font-size="75%">n+1</tspan>。</text></svg>
+      <figcaption>シュミットの直交化の1ステップ(実数の場合の図)。$v_k$ から「床」への影を引いて、床に垂直な $\tilde v_k$ を作る。</figcaption>
+    </figure>
+
+    <h3>(1) $n=2$:解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$v_1=\begin{pmatrix}1\\2\end{pmatrix}$、$v_2=\begin{pmatrix}2i\\1\end{pmatrix}$ とする。</p>
+      <p><b>1本目:</b>$\|v_1\|^2=1+4=5$ より $u_1=\dfrac1{\sqrt5}\begin{pmatrix}1\\2\end{pmatrix}$。</p>
+      <p><b>2本目:</b>$(v_2,u_1)=\dfrac1{\sqrt5}(2i\cdot1+1\cdot2)=\dfrac{2+2i}{\sqrt5}$($u_1$ は実数なので共役をとっても同じ)。よって
+      $$\tilde v_2=v_2-(v_2,u_1)u_1=\begin{pmatrix}2i\\1\end{pmatrix}-\frac{2+2i}5\begin{pmatrix}1\\2\end{pmatrix}=\frac15\begin{pmatrix}-2+8i\\1-4i\end{pmatrix}=\frac{1-4i}5\begin{pmatrix}-2\\1\end{pmatrix}$$
+      ($(1-4i)(-2)=-2+8i$ を使ってくくり出した)。$\|\tilde v_2\|=\dfrac{|1-4i|}5\sqrt{4+1}=\dfrac{\sqrt{17}\sqrt5}{5}$ なので
+      $$u_2=\frac{\tilde v_2}{\|\tilde v_2\|}=\frac{1-4i}{\sqrt{17}}\cdot\frac1{\sqrt5}\begin{pmatrix}-2\\1\end{pmatrix}.$$</p>
+      <p>答:$u_1=\dfrac1{\sqrt5}\begin{pmatrix}1\\2\end{pmatrix}$、$u_2=\dfrac{1-4i}{\sqrt{85}}\begin{pmatrix}-2\\1\end{pmatrix}$。</p></div>
+    <div class="box note-box">
+      <div class="label">答えの形について:絶対値 1 の数を掛けてもよい</div>
+      <p>$\dfrac{1-4i}{\sqrt{17}}$ は絶対値 1 の複素数です。正規直交基底の1本に、絶対値 1 の数 $c$ を掛けても、長さ($\|cu\|=|c|\|u\|$)も直交性($(cu,u')=c(u,u')$)も変わりません。だから、$u_2=\dfrac1{\sqrt5}\begin{pmatrix}-2\\1\end{pmatrix}$ と答えても正規直交基底です。ただし「シュミットの直交化法の手順どおりの出力」は、上の、係数のついた形です。答案では、手順どおりの形を書いたうえで「絶対値 1 の定数倍を除いて」と添えると安全です。</p>
+    </div>
+
+    <h3>(2) $n=3$:解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$v_1=\begin{pmatrix}1\\0\\1\end{pmatrix}$、$v_2=\begin{pmatrix}1\\1\\3\end{pmatrix}$、$v_3=\begin{pmatrix}2i\\1\\1\end{pmatrix}$ とする。</p>
+      <p><b>1本目:</b>$\|v_1\|=\sqrt2$、$u_1=\dfrac1{\sqrt2}\begin{pmatrix}1\\0\\1\end{pmatrix}$。</p>
+      <p><b>2本目:</b>$(v_2,u_1)=\dfrac{1+3}{\sqrt2}=\dfrac4{\sqrt2}$。
+      $$\tilde v_2=v_2-\frac4{\sqrt2}u_1=\begin{pmatrix}1\\1\\3\end{pmatrix}-2\begin{pmatrix}1\\0\\1\end{pmatrix}=\begin{pmatrix}-1\\1\\1\end{pmatrix},\qquad u_2=\frac1{\sqrt3}\begin{pmatrix}-1\\1\\1\end{pmatrix}.$$</p>
+      <p><b>3本目:</b>$u_1,u_2$ は実数なので、内積の共役は効かない。
+      $$(v_3,u_1)=\frac{2i+1}{\sqrt2},\qquad(v_3,u_2)=\frac{-2i+1+1}{\sqrt3}=\frac{2-2i}{\sqrt3}.$$
+      よって
+      $$\tilde v_3=\begin{pmatrix}2i\\1\\1\end{pmatrix}-\frac{1+2i}2\begin{pmatrix}1\\0\\1\end{pmatrix}-\frac{2-2i}3\begin{pmatrix}-1\\1\\1\end{pmatrix}.$$
+      成分ごとに(分母を 6 にそろえて)計算する:
+      $$\text{第1成分}=\frac{12i-3-6i+4-4i}6=\frac{1+2i}6,\quad\text{第2成分}=1-\frac{2-2i}3=\frac{1+2i}3,\quad\text{第3成分}=\frac{6-3-6i-4+4i}6=\frac{-1-2i}6.$$
+      つまり $\tilde v_3=\dfrac{1+2i}6\begin{pmatrix}1\\2\\-1\end{pmatrix}$。$\|\tilde v_3\|=\dfrac{\sqrt5}6\sqrt6$ なので
+      $$u_3=\frac{1+2i}{\sqrt5}\cdot\frac1{\sqrt6}\begin{pmatrix}1\\2\\-1\end{pmatrix}.$$</p>
+      <p>答:$u_1=\dfrac1{\sqrt2}\begin{pmatrix}1\\0\\1\end{pmatrix}$、$u_2=\dfrac1{\sqrt3}\begin{pmatrix}-1\\1\\1\end{pmatrix}$、$u_3=\dfrac{1+2i}{\sqrt{30}}\begin{pmatrix}1\\2\\-1\end{pmatrix}$(絶対値 1 の定数倍を除いて $u_3=\frac1{\sqrt6}(1,2,-1)^{\mathsf T}$)。</p></div>
+
+    <h3>確かめ</h3>
+    <div class="box ex"><div class="label">直交性と長さの確認</div>
+      <p>(1) $(u_2,u_1)$ は $(-2,1)$ と $(1,2)$ の内積に比例:$-2+2=0$ ✓。<br>
+      (2) $(1,0,1)\cdot(-1,1,1)=0$、$(1,0,1)\cdot(1,2,-1)=0$、$(-1,1,1)\cdot(1,2,-1)=0$ ✓。長さは $\sqrt2,\sqrt3,\sqrt6$ で割ってあるので 1 ✓。(数値計算でも、$(u_i,u_j)=\delta_{ij}$ を確かめました。)</p></div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① 係数は $(v_k,u_i)$。順番を逆にして $(u_i,v_k)=\overline{(v_k,u_i)}$ を使うと、共役がずれて直交しません。たとえば (1) で $(u_1,v_2)=\frac{2-2i}{\sqrt5}$ を使うと、$\tilde v_2$ は $u_1$ と直交しない。<br>
+      ② ノルムの計算で $|1-4i|^2=1+16=17$。$(1-4i)^2$ と取り違えない。<br>
+      ③ 途中で出てくる複素数の係数をくくり出すと、計算が見通しよくなります(上の $\frac{1-4i}5$、$\frac{1+2i}6$)。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="p2">[2] 内積を保つ写像は単射な線形写像</h2>
+    <div class="box ex">
+      <div class="label">問題 [2]</div>
+      <p>内積空間 $V$ から自分自身への写像 $f:V\to V$ は、任意の $x,y\in V$ に対し $(f(x),f(y))=(x,y)$ を満たすとする。このとき $f$ は単射な線形写像であることを示せ。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>仮定は「内積を保つ」ことだけ。<b>$f$ が線形であることは仮定されていない</b>ので、まず線形性($f(x+y)=f(x)+f(y)$、$f(cx)=cf(x)$)を<b>示す</b>必要があります。</li>
+      <li>次に単射($f(x)=f(y)\Rightarrow x=y$)を示します。</li>
+      <li>$V$ は実内積空間でもエルミート内積空間でもよいように、両方で通じる証明を書きます。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:内積の性質(特に正定値) <a class="xref-link" href="../weeks/week-01.html#s3" data-xref>→ 第1回 3.</a><a class="xref-link" href="../weeks/week-01.html#s7" data-xref>→ 第1回 7.</a></div>
+      <p>内積は (i) 第1変数について線形、(ii) 対称(エルミートなら $(y,x)=\overline{(x,y)}$)、(iii) <b>正定値</b>:$(x,x)\ge0$ で、$(x,x)=0\iff x=0$。</p>
+      <p>(i)(ii) から、第2変数についても(共役)線形。だから、和の内積は展開できる:
+      $$(a+b,\,c+d)=(a,c)+(a,d)+(b,c)+(b,d).$$</p>
+      <p>この問題の鍵は (iii):<b>「ベクトル $z$ が 0 であることを示すには、$(z,z)=0$ を示せばよい」</b>。</p>
+      <p><b>直感:</b> 長さが 0 のベクトルは、零ベクトルしかありません。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:線形写像・単射 <a class="xref-link" href="../basics.html#linmap" data-xref>→ 線形写像</a><a class="xref-link" href="../basics.html#maps" data-xref>→ 単射</a></div>
+      <p><b>線形写像:</b>$f(x+y)=f(x)+f(y)$ と $f(cx)=cf(x)$ がすべての $x,y\in V$、スカラー $c$ で成り立つ写像。</p>
+      <p><b>単射:</b>$f(x)=f(y)\Rightarrow x=y$。線形写像なら、「$f(x)=0\Rightarrow x=0$」($\operatorname{Ker}f=\{0\}$)と同値。</p>
+      <p><b>直感:</b> 単射は「違うものは違うところに写る(つぶさない)」こと。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 305" width="640" role="img" aria-label="内積を保つ写像は平行四辺形を形を変えずに運ぶ"><path d="M60 220 L200 200 L240 90 L100 110 Z" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><line x1="200" y1="200" x2="240" y2="90" style="stroke:var(--muted);stroke-dasharray:4 3"/><line x1="100" y1="110" x2="240" y2="90" style="stroke:var(--muted);stroke-dasharray:4 3"/><line x1="60" y1="220" x2="191.7" y2="201.2" style="stroke:var(--accent);stroke-width:2.6;fill:none"/><polygon points="200,200 191.7,205.6 190.5,196.9" style="fill:var(--accent)"/><line x1="60" y1="220" x2="97.1" y2="117.9" style="stroke:var(--accent);stroke-width:2.6;fill:none"/><polygon points="100,110 101.1,120 92.8,117" style="fill:var(--accent)"/><line x1="60" y1="220" x2="233.2" y2="94.9" style="stroke:var(--text);stroke-width:1.8;fill:none"/><polygon points="240,90 235.3,98.8 230.1,91.7" style="fill:var(--text)"/><text class="tm" x="206" y="214" style="fill:var(--accent)">x</text><text class="tm" x="94" y="102" style="text-anchor:end;fill:var(--accent)">y</text><text class="tm" x="246" y="90">x + y</text><path d="M440 230 L534.2 124.5 L493.9 14.6 L399.7 120.1 Z" style="fill:var(--thm);fill-opacity:.12;stroke:none"/><line x1="534.2" y1="124.5" x2="493.9" y2="14.6" style="stroke:var(--muted);stroke-dasharray:4 3"/><line x1="399.7" y1="120.1" x2="493.9" y2="14.6" style="stroke:var(--muted);stroke-dasharray:4 3"/><line x1="440" y1="230" x2="528.6" y2="130.8" style="stroke:var(--thm);stroke-width:2.6;fill:none"/><polygon points="534.2,124.5 531.5,134.2 524.9,128.3" style="fill:var(--thm)"/><line x1="440" y1="230" x2="402.6" y2="128" style="stroke:var(--thm);stroke-width:2.6;fill:none"/><polygon points="399.7,120.1 407,127 398.7,130.1" style="fill:var(--thm)"/><line x1="440" y1="230" x2="491.9" y2="22.8" style="stroke:var(--text);stroke-width:1.8;fill:none"/><polygon points="493.9,14.6 496,24.4 487.5,22.3" style="fill:var(--text)"/><text class="tm" x="540.2" y="138.5" style="fill:var(--thm)">f(x)</text><text class="tm" x="393.7" y="112.1" style="text-anchor:end;fill:var(--thm)">f(y)</text><text class="tm" x="499.9" y="14.6">f(x) + f(y)</text><text class="tj" x="320" y="120" style="text-anchor:middle">→ f</text><text class="tm" x="320" y="270" style="text-anchor:middle">長さ・角度(内積)がすべて保たれるので、平行四辺形が形を変えずに運ばれる。</text><text class="tm" x="320" y="292" style="text-anchor:middle">だから f(x + y) は、平行四辺形の対角線 f(x) + f(y) と一致するしかない。</text></svg>
+      <figcaption>内積を保つ $f$ は、長さと角度をすべて保つ。だから $x,y$ の作る平行四辺形は、形を変えずに $f(x),f(y)$ の平行四辺形に写り、対角線 $x+y$ の行き先は $f(x)+f(y)$ しかありえない。</figcaption>
+    </figure>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① $f(x+y)=f(x)+f(y)$:</b>$z=f(x+y)-f(x)-f(y)$ とおき、$(z,z)=0$ を示す。内積を展開すると、$(z,z)$ は $(f(a),f(b))$($a,b\in\{x+y,x,y\}$)の形の9項に符号をつけた和になる。仮定 $(f(a),f(b))=(a,b)$ で各項を置きかえると、それは $w=(x+y)-x-y$ について $(w,w)$ を展開したものと<b>まったく同じ式</b>になる。$w=0$ なので
+      $$(z,z)=(w,w)=(0,0)=0.$$
+      正定値性より $z=0$、つまり $f(x+y)=f(x)+f(y)$。</p>
+      <p>(具体的に書くと:$(z,z)=(f(x+y),f(x+y))-(f(x+y),f(x))-(f(x+y),f(y))-(f(x),f(x+y))+(f(x),f(x))+(f(x),f(y))-(f(y),f(x+y))+(f(y),f(x))+(f(y),f(y))$ の各項から $f$ を外してよい。)</p>
+      <p><b>② $f(cx)=cf(x)$:</b>$z=f(cx)-cf(x)$ とおくと、
+      $$(z,z)=(f(cx),f(cx))-\bar c\,(f(cx),f(x))-c\,(f(x),f(cx))+c\bar c\,(f(x),f(x))$$
+      $$=(cx,cx)-\bar c(cx,x)-c(x,cx)+|c|^2(x,x)=|c|^2(x,x)\,(1-1-1+1)=0.$$
+      (実内積空間なら $\bar c=c$ と読む。)よって $z=0$、$f(cx)=cf(x)$。①②より $f$ は線形。</p>
+      <p><b>③ 単射:</b>$f$ は線形なので、$f(x)=0\Rightarrow x=0$ を示せばよい。$f(x)=0$ なら
+      $$(x,x)=(f(x),f(x))=(0,0)=0$$
+      なので、正定値性より $x=0$。よって $f$ は単射。 $\square$</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:「距離を保つ」から「まっすぐ」が出る</div>
+      <p>内積を保つと、長さ $\|f(x)\|=\|x\|$ だけでなく、2点の距離 $\|f(x)-f(y)\|=\|x-y\|$ も保たれます(展開すると内積だけで書けるから)。距離を保つ変換は、「ゆがめない」変換です。紙を曲げずに滑らせたり回したりするだけなので、平行四辺形は平行四辺形のまま運ばれ、線形性が自然に出てきます。距離が保たれるので、2点を1点に重ねる(単射でなくなる)こともできません。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点・補足</div>
+      <p>① 「$f$ は線形だから…」と、示すべきことを使ってしまうのが一番多い間違いです。線形性は仮定ではありません。<br>
+      ② 単射は示せますが、<b>全射とは限りません</b>。$V$ が有限次元なら、単射な線形写像 $V\to V$ は次元定理で全射にもなります($\dim\operatorname{Im}f=\dim V-\dim\operatorname{Ker}f=\dim V$)。でも無限次元では成り立ちません。たとえば、実数列 $(a_1,a_2,\dots)$ で有限個以外 0 のもの全体に、内積 $\sum a_kb_k$ を入れ、$f(a_1,a_2,\dots)=(0,a_1,a_2,\dots)$(右にずらす)とすると、内積を保つが、$(1,0,0,\dots)$ は像に入らない。問題文が「単射」までしか言っていないのは、このためです。<br>
+      ③ 「$z=0$ を示すのに $(z,z)=0$ を示す」は、内積空間でとてもよく使う技です。</p>
+    </div>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="p3">[3] ヴァンデルモンドの行列式と巡回行列式</h2>
+    <div class="box ex">
+      <div class="label">問題 [3]</div>
+      <p>次の等式を示せ。<br>
+      (1)(Vandermonde の行列式)$\det\begin{pmatrix}1&1&\cdots&1\\x_1&x_2&\cdots&x_n\\x_1^2&x_2^2&\cdots&x_n^2\\\vdots&\vdots&\ddots&\vdots\\x_1^{n-1}&x_2^{n-1}&\cdots&x_n^{n-1}\end{pmatrix}=\displaystyle\prod_{i\gt j}(x_i-x_j)$。<br>
+      (2)(巡回行列式)$\det\begin{pmatrix}x_1&x_2&\cdots&x_{n-1}&x_n\\x_n&x_1&\cdots&x_{n-2}&x_{n-1}\\x_{n-1}&x_n&\cdots&x_{n-3}&x_{n-2}\\\vdots&\vdots&\ddots&\vdots&\vdots\\x_2&x_3&\cdots&x_n&x_1\end{pmatrix}=\displaystyle\prod_{\zeta:\,1\text{ の }n\text{ 乗根}}(x_1+\zeta x_2+\cdots+\zeta^{n-1}x_n)$。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>(1) は、講義の<a href="../weeks/week-07.html#s2" data-xref>第7回 §2</a> で扱った定理2.9.1 そのものです($\prod_{i\gt j}(x_i-x_j)$ は、第7回の $\prod_{i\lt j}(x_j-x_i)$ と文字の付け方が違うだけ)。ここでは、講義とは少し違う(より短い)行の操作で証明します。</li>
+      <li>(2) は、各行が上の行を右に1つずらした<b>巡回行列</b>の行列式。右辺は「1 の $n$ 乗根 $\zeta$ すべてについての積」($n$ 個の因数)。(1) を道具として使います。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:行列式の基本性質 <a class="xref-link" href="../basics.html#det" data-xref>→ まとめの表</a><a class="xref-link" href="../weeks/week-04.html#s3" data-xref>→ 第4回 3.</a><a class="xref-link" href="../weeks/week-05.html#s8" data-xref>→ 第5回 8.</a></div>
+      <p>・ある行(列)の定数倍を<b>別の</b>行(列)に足しても、行列式は変わらない。<br>
+      ・ある行(列)が共通因数 $c$ をもてば、$c$ を外にくくり出せる(多重線形性)。<br>
+      ・<b>ラプラス展開</b>:第1列が $(1,0,\dots,0)^{\mathsf T}$ なら、$\det$ は「第1行・第1列を除いた行列」の $\det$ に等しい。<br>
+      ・積公式 $\det(AB)=\det A\det B$。</p>
+      <p><b>直感:</b> 行列式は体積。ある辺を別の辺の方向に「ずらす」(せん断)だけなら、体積は変わりません。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:1 の $n$ 乗根 <a class="xref-link" href="../basics.html#roots" data-xref>→ 詳しい解説</a></div>
+      <p>$\omega^n=1$ をみたす複素数 $\omega$ を <b>1 の $n$ 乗根</b>という。$\zeta=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$ とおくと、ド・モアブルの公式 $(\cos\theta+i\sin\theta)^k=\cos k\theta+i\sin k\theta$ より、
+      $$1,\ \zeta,\ \zeta^2,\ \dots,\ \zeta^{n-1}$$
+      の $n$ 個が 1 の $n$ 乗根で、<b>互いに異なる</b>(偏角が $0,\frac{2\pi}n,\dots$ と違う)。$t^n-1$ は $n$ 次式なので根は $n$ 個以下、したがってこれで全部です。</p>
+      <p>例:$n=2$ なら $1,-1$。$n=4$ なら $1,i,-1,-i$。$n=3$ なら $1,\omega,\omega^2$($\omega=\frac{-1+\sqrt3i}2$)。</p>
+      <p><b>直感:</b> 単位円を $n$ 等分した点。$\zeta$ を掛けるのは「$\frac{360^\circ}n$ 回す」ことで、$n$ 回回すと元に戻ります。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 300" width="640" role="img" aria-label="1のn乗根は単位円をn等分する"><line x1="20" y1="150" x2="280" y2="150" style="stroke:var(--muted);stroke-width:1"/><line x1="150" y1="280" x2="150" y2="20" style="stroke:var(--muted);stroke-width:1"/><circle cx="150" cy="150" r="100" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/><line x1="150" y1="150" x2="250" y2="150" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="250" cy="150" r="5" style="fill:var(--accent)"/><text class="tm" x="276" y="155" style="text-anchor:middle">1</text><line x1="150" y1="150" x2="200" y2="63.4" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="200" cy="63.4" r="5" style="fill:var(--accent)"/><text class="tm" x="211" y="49.3" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">1</tspan></text><line x1="150" y1="150" x2="100" y2="63.4" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="100" cy="63.4" r="5" style="fill:var(--accent)"/><text class="tm" x="89" y="49.3" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="150" y1="150" x2="50" y2="150" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="50" cy="150" r="5" style="fill:var(--accent)"/><text class="tm" x="28" y="155" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">3</tspan></text><line x1="150" y1="150" x2="100" y2="236.6" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="100" cy="236.6" r="5" style="fill:var(--accent)"/><text class="tm" x="89" y="260.7" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">4</tspan></text><line x1="150" y1="150" x2="200" y2="236.6" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="200" cy="236.6" r="5" style="fill:var(--accent)"/><text class="tm" x="211" y="260.7" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">5</tspan></text><text class="tm" x="172" y="144" style="fill:var(--thm)">60°</text><text class="tj" x="320" y="50">ζ = cos(2π/n) + i sin(2π/n)</text><text class="tm" x="320" y="80">1 の n 乗根は 1, ζ, ζ<tspan baseline-shift="40%" font-size="75%">2</tspan>, …, ζ<tspan baseline-shift="40%" font-size="75%">n−1</tspan> の n 個</text><text class="tm" x="320" y="104">(単位円を n 等分する点。図は n = 6)</text><text class="tm" x="320" y="140" style="fill:var(--thm)">どれも ω<tspan baseline-shift="40%" font-size="75%">n</tspan> = 1 をみたし、互いに異なる</text><text class="tm" x="320" y="170">t<tspan baseline-shift="40%" font-size="75%">n</tspan> − 1 = (t − 1)(t − ζ)…(t − ζ<tspan baseline-shift="40%" font-size="75%">n−1</tspan>)</text></svg>
+      <figcaption>1 の $n$ 乗根は、単位円を $n$ 等分する点($n=6$ の例)。</figcaption>
+    </figure>
+    <div class="box basic">
+      <div class="label">概念 3:固有ベクトルと「列に並べる」 <a class="xref-link" href="../weeks/week-07.html#s3" data-xref>→ 第7回 3.</a></div>
+      <p>$C\boldsymbol v_k=\lambda_k\boldsymbol v_k$($k=1,\dots,n$)なら、$\boldsymbol v_k$ を列に並べた $V=(\boldsymbol v_1|\cdots|\boldsymbol v_n)$ について
+      $$CV=(C\boldsymbol v_1|\cdots|C\boldsymbol v_n)=(\lambda_1\boldsymbol v_1|\cdots|\lambda_n\boldsymbol v_n)=V\operatorname{diag}(\lambda_1,\dots,\lambda_n).$$
+      両辺の行列式をとると $\det C\cdot\det V=\det V\cdot\lambda_1\cdots\lambda_n$。<b>$\det V\ne0$ なら</b> $\det C=\lambda_1\cdots\lambda_n$。</p>
+      <p><b>直感:</b> 固有ベクトルの方向に、それぞれ $\lambda_k$ 倍に伸ばす変換なので、体積の拡大率(行列式)は $\lambda_k$ の積です。</p>
+    </div>
+
+    <h3>(1) ヴァンデルモンドの行列式:解答</h3>
+    <div class="box proof"><div class="label">解答($n$ についての帰納法)</div>
+      <p>左辺を $\Delta(x_1,\dots,x_n)$ と書く。$n=2$ なら $\det\begin{pmatrix}1&1\\x_1&x_2\end{pmatrix}=x_2-x_1$ で成り立つ。$n\ge3$ とし、$n-1$ 個の変数では成り立つとする。</p>
+      <p><b>行の操作:</b>第 $n$ 行から第 $n-1$ 行の $x_1$ 倍を引き、次に第 $n-1$ 行から第 $n-2$ 行の $x_1$ 倍を引き、…、最後に第2行から第1行の $x_1$ 倍を引く(<b>下から順に</b>行うので、引くときに使う上の行はまだ元のまま)。第 $k$ 行($k\ge2$)の第 $j$ 列は
+      $$x_j^{k-1}-x_1\cdot x_j^{k-2}=(x_j-x_1)x_j^{k-2}$$
+      になる。どれも「別の行の定数倍を足す」操作なので行列式は変わらず、
+      $$\Delta=\det\begin{pmatrix}1&1&\cdots&1\\0&x_2-x_1&\cdots&x_n-x_1\\0&(x_2-x_1)x_2&\cdots&(x_n-x_1)x_n\\\vdots&\vdots&&\vdots\\0&(x_2-x_1)x_2^{n-2}&\cdots&(x_n-x_1)x_n^{n-2}\end{pmatrix}.$$</p>
+      <p><b>第1列で展開:</b>第1列は $(1,0,\dots,0)^{\mathsf T}$ なので、右下の $(n-1)\times(n-1)$ 行列の行列式に等しい。</p>
+      <p><b>くくり出す:</b>その行列の第 $j$ 列($j=2,\dots,n$)はすべて $(x_j-x_1)$ を因数にもつので、多重線形性で外に出すと
+      $$\Delta=\prod_{j=2}^n(x_j-x_1)\cdot\det\begin{pmatrix}1&\cdots&1\\x_2&\cdots&x_n\\\vdots&&\vdots\\x_2^{n-2}&\cdots&x_n^{n-2}\end{pmatrix}=\prod_{j=2}^n(x_j-x_1)\cdot\Delta(x_2,\dots,x_n).$$</p>
+      <p><b>帰納法の仮定:</b>$\Delta(x_2,\dots,x_n)=\prod_{n\ge i\gt j\ge2}(x_i-x_j)$。合わせると、$j=1$ の因数と $j\ge2$ の因数がそろって
+      $$\Delta(x_1,\dots,x_n)=\prod_{i\gt j}(x_i-x_j).\qquad\square$$</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:なぜ差の積になるのか</div>
+      <p>$x_i=x_j$ なら、第 $i$ 列と第 $j$ 列が同じになって行列式は 0。だから行列式は、$x$ たちの多項式として、すべての $(x_i-x_j)$ で割り切れるはず。次数を数えると、どちらも $0+1+\cdots+(n-1)=\frac{n(n-1)}2$ 次で一致するので、違いは定数倍だけ。対角成分の積 $x_2x_3^2\cdots x_n^{n-1}$ の係数を比べると、定数は 1 です。</p>
+    </div>
+    <div class="box ex"><div class="label">数値で確かめる</div>
+      <p>$(x_1,x_2,x_3)=(1,2,4)$:$\det\begin{pmatrix}1&1&1\\1&2&4\\1&4&16\end{pmatrix}=6=(2-1)(4-1)(4-2)$ ✓。(講義の第7回 §2 では、列の操作と行の操作を組み合わせた、別の証明をしています。)</p></div>
+
+    <h3>(2) 巡回行列式:解答</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 660 280" width="660" role="img" aria-label="巡回行列と、その固有ベクトル"><rect x="50" y="40" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.3;stroke:none"/><text class="tm" x="59" y="64">x<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><rect x="90" y="40" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><text class="tm" x="99" y="64">x<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="130" y="40" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.3;stroke:none"/><text class="tm" x="139" y="64">x<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="170" y="40" width="36" height="36" rx="4" style="fill:#8e6bd6;fill-opacity:.3;stroke:none"/><text class="tm" x="179" y="64">x<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="210" y="40" width="36" height="36" rx="4" style="fill:#c08a2b;fill-opacity:.3;stroke:none"/><text class="tm" x="219" y="64">x<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><rect x="50" y="80" width="36" height="36" rx="4" style="fill:#c08a2b;fill-opacity:.3;stroke:none"/><text class="tm" x="59" y="104">x<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><rect x="90" y="80" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.3;stroke:none"/><text class="tm" x="99" y="104">x<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><rect x="130" y="80" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><text class="tm" x="139" y="104">x<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="170" y="80" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.3;stroke:none"/><text class="tm" x="179" y="104">x<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="210" y="80" width="36" height="36" rx="4" style="fill:#8e6bd6;fill-opacity:.3;stroke:none"/><text class="tm" x="219" y="104">x<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="50" y="120" width="36" height="36" rx="4" style="fill:#8e6bd6;fill-opacity:.3;stroke:none"/><text class="tm" x="59" y="144">x<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="90" y="120" width="36" height="36" rx="4" style="fill:#c08a2b;fill-opacity:.3;stroke:none"/><text class="tm" x="99" y="144">x<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><rect x="130" y="120" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.3;stroke:none"/><text class="tm" x="139" y="144">x<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><rect x="170" y="120" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><text class="tm" x="179" y="144">x<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="210" y="120" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.3;stroke:none"/><text class="tm" x="219" y="144">x<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="50" y="160" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.3;stroke:none"/><text class="tm" x="59" y="184">x<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="90" y="160" width="36" height="36" rx="4" style="fill:#8e6bd6;fill-opacity:.3;stroke:none"/><text class="tm" x="99" y="184">x<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="130" y="160" width="36" height="36" rx="4" style="fill:#c08a2b;fill-opacity:.3;stroke:none"/><text class="tm" x="139" y="184">x<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><rect x="170" y="160" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.3;stroke:none"/><text class="tm" x="179" y="184">x<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><rect x="210" y="160" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><text class="tm" x="219" y="184">x<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="50" y="200" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><text class="tm" x="59" y="224">x<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="90" y="200" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.3;stroke:none"/><text class="tm" x="99" y="224">x<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="130" y="200" width="36" height="36" rx="4" style="fill:#8e6bd6;fill-opacity:.3;stroke:none"/><text class="tm" x="139" y="224">x<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="170" y="200" width="36" height="36" rx="4" style="fill:#c08a2b;fill-opacity:.3;stroke:none"/><text class="tm" x="179" y="224">x<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><rect x="210" y="200" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.3;stroke:none"/><text class="tm" x="219" y="224">x<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><text class="tm" x="150" y="262" style="text-anchor:middle">同じ色 = 同じ成分</text><text class="tm" x="300" y="56">各行は、上の行を右に1つずらしたもの</text><text class="tm" x="300" y="80">(右端からはみ出した成分は左端へ回る)</text><text class="tm" x="300" y="118" style="fill:var(--thm)">v = (1, ω, ω<tspan baseline-shift="40%" font-size="75%">2</tspan>, …, ω<tspan baseline-shift="40%" font-size="75%">n−1</tspan>)<tspan baseline-shift="40%" font-size="75%">T</tspan>(ω<tspan baseline-shift="40%" font-size="75%">n</tspan> = 1)とすると</text><text class="tj" x="300" y="144" style="fill:var(--thm)">C v = (x<tspan baseline-shift="-25%" font-size="75%">1</tspan> + ωx<tspan baseline-shift="-25%" font-size="75%">2</tspan> + … + ω<tspan baseline-shift="40%" font-size="75%">n−1</tspan>x<tspan baseline-shift="-25%" font-size="75%">n</tspan>) v</text><text class="tm" x="300" y="176">→ v は固有ベクトル。ω を n 個の 1 の n 乗根に</text><text class="tm" x="300" y="198">取りかえると、n 本の固有ベクトルがそろう</text></svg>
+      <figcaption>巡回行列 $C$($n=5$)。$(i,j)$ 成分は $x_{j-i+1}$(添字は $n$ で割った余りで考え、$1\sim n$ に読みかえる)。同じ色の斜めの帯に同じ成分が並ぶ。</figcaption>
+    </figure>
+    <div class="box proof"><div class="label">解答</div>
+      <p>左辺の行列を $C$ とする。$(i,j)$ 成分は $c_{ij}=x_{j-i+1}$(添字は $1,\dots,n$ の範囲に、$n$ を足し引きして読みかえる。たとえば第2行第1列は $x_0=x_n$)。$f(\omega)=x_1+\omega x_2+\cdots+\omega^{n-1}x_n$ とおく。</p>
+      <p><b>① 固有ベクトルを見つける:</b>$\omega^n=1$ をみたす $\omega$ について、$\boldsymbol v_\omega=(1,\omega,\omega^2,\dots,\omega^{n-1})^{\mathsf T}$ とおく。$C\boldsymbol v_\omega$ の第 $i$ 成分は
+      $$\sum_{j=1}^nc_{ij}\,\omega^{j-1}=\sum_{j=1}^nx_{j-i+1}\,\omega^{j-1}.$$
+      $k=j-i+1$(を $1\sim n$ に読みかえたもの)とおくと、$j$ が $1\sim n$ を一巡するとき $k$ も $1\sim n$ を一巡し、$j-1\equiv(k-1)+(i-1)\pmod n$。$\omega^n=1$ なので $\omega^{j-1}=\omega^{i-1}\omega^{k-1}$。よって
+      $$\text{第 }i\text{ 成分}=\omega^{i-1}\sum_{k=1}^nx_k\,\omega^{k-1}=f(\omega)\cdot\omega^{i-1}.$$
+      つまり $C\boldsymbol v_\omega=f(\omega)\,\boldsymbol v_\omega$。</p>
+      <p><b>② $n$ 本そろえる:</b>$\zeta=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$ とし、$\omega=1,\zeta,\dots,\zeta^{n-1}$ の $n$ 本を並べた $V=(\boldsymbol v_1|\boldsymbol v_\zeta|\cdots|\boldsymbol v_{\zeta^{n-1}})$ をつくる。①より
+      $$CV=V\operatorname{diag}\bigl(f(1),f(\zeta),\dots,f(\zeta^{n-1})\bigr).$$</p>
+      <p><b>③ $\det V\ne0$:</b>$V$ の第 $j$ 列は $(1,\zeta^{j-1},(\zeta^{j-1})^2,\dots)^{\mathsf T}$ なので、$V$ は (1) のヴァンデルモンド行列で $x_j=\zeta^{j-1}$ としたもの。(1) より $\det V=\prod_{i\gt j}(\zeta^{i-1}-\zeta^{j-1})$ で、$1,\zeta,\dots,\zeta^{n-1}$ は互いに異なるので $\det V\ne0$。</p>
+      <p><b>④ 行列式をとる:</b>② の両辺の行列式をとり、積公式を使うと $\det C\cdot\det V=\det V\cdot\prod_{k=0}^{n-1}f(\zeta^k)$。$\det V\ne0$ で割って
+      $$\det C=\prod_{k=0}^{n-1}f(\zeta^k)=\prod_{\zeta:\,1\text{ の }n\text{ 乗根}}(x_1+\zeta x_2+\cdots+\zeta^{n-1}x_n).\qquad\square$$</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:「回す」行列の固有ベクトル</div>
+      <p>巡回行列は「成分を1つずつ回す」構造をもっています。$(1,\omega,\omega^2,\dots)$ は、「1つずらすと全体が $\omega$ 倍になる」ベクトルなので、回す操作と相性がよく、固有ベクトルになります。音の波を周波数ごとに分ける「フーリエ変換」と同じ考え方で、巡回行列はフーリエ変換で対角化される、というのがこの問題の背景です。</p>
+    </div>
+    <div class="box ex"><div class="label">小さい場合で確かめる</div>
+      <p>$n=2$:$\det\begin{pmatrix}x_1&x_2\\x_2&x_1\end{pmatrix}=x_1^2-x_2^2=(x_1+x_2)(x_1-x_2)$。1 の2乗根は $\pm1$ なので、右辺も $(x_1+x_2)(x_1-x_2)$ ✓。<br>
+      $n=3$、$(x_1,x_2,x_3)=(1,2,3)$:$\det\begin{pmatrix}1&2&3\\3&1&2\\2&3&1\end{pmatrix}=18$。右辺:$f(1)=6$、$f(\omega)f(\omega^2)=|1+2\omega+3\omega^2|^2=3$ で、積は $18$ ✓(数値計算でも一致)。</p></div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① 右辺の積は「1 の $n$ 乗根すべて」で $n$ 個。$\zeta=1$ も含みます($f(1)=x_1+\cdots+x_n$)。<br>
+      ② ③ の $\det V\ne0$ を言わないと、④ で割れません。ここで (1) が効きます。<br>
+      ③ 添字の読みかえ($x_0=x_n$ など)で迷ったら、$n=3$ の行列を書いて確かめましょう。</p>
+    </div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="p4">[4] 交代行列の行列式</h2>
+    <div class="box ex">
+      <div class="label">問題 [4]</div>
+      <p>$A=(a_{ij})_{i,j=1,\dots,n}$ を $n$ 次交代行列、つまり ${}^tA=-A$ を満たすとする。このとき次を示せ。<br>
+      (1) $n$ が奇数のとき、$\det A=0$。<br>
+      (2) $n=4$ のとき、$\det A=(a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23})^2$。<br>
+      (3) $n$ は偶数のとき、$a_{ij}$ たちの $\frac n2$ 次多項式 $\varphi(A)$ が存在して、$\det A=\varphi(A)^2$。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>(1) は、転置と定数倍の行列式の性質だけで示せます。</li>
+      <li>(2) は、具体的な $4\times4$ の行列式の計算。ラプラス展開で地道に計算し、平方の形にまとめます。</li>
+      <li>(3) は、「交代行列の行列式は、いつも何かの2乗になる」という一般の定理です。(2) の $a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$ は、その「何か」($n=4$ の場合)。この多項式は<b>パフィアン</b>と呼ばれます。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:交代行列 <a class="xref-link" href="../basics.html#matrix" data-xref>→ 転置</a></div>
+      <p>${}^tA=-A$ は、成分で書くと $a_{ji}=-a_{ij}$(すべての $i,j$)。$i=j$ とおくと $a_{ii}=-a_{ii}$ なので、<b>対角成分はすべて 0</b>。自由に決められるのは、対角より上の $\frac{n(n-1)}2$ 個の成分 $a_{ij}$($i\lt j$)です。</p>
+      <p>例:$\begin{pmatrix}0&a\\-a&0\end{pmatrix}$、$\begin{pmatrix}0&a&b\\-a&0&c\\-b&-c&0\end{pmatrix}$。</p>
+      <p><b>直感:</b> 対角線を鏡にして、向かい合う成分が符号だけ逆。対角線上は自分自身と向かい合うので 0 しかありません。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 230" width="640" role="img" aria-label="交代行列の形"><rect x="40" y="34" width="42" height="42" rx="4" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="61" y="61" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="86" y="34" width="42" height="42" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><text class="tm" x="94" y="61">a<tspan baseline-shift="-25%" font-size="75%">12</tspan></text><rect x="132" y="34" width="42" height="42" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><text class="tm" x="140" y="61">a<tspan baseline-shift="-25%" font-size="75%">13</tspan></text><rect x="178" y="34" width="42" height="42" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><text class="tm" x="186" y="61">a<tspan baseline-shift="-25%" font-size="75%">14</tspan></text><rect x="40" y="80" width="42" height="42" rx="4" style="fill:var(--thm);fill-opacity:.28;stroke:none"/><text class="tm" x="43" y="107">−a<tspan baseline-shift="-25%" font-size="75%">12</tspan></text><rect x="86" y="80" width="42" height="42" rx="4" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="107" y="107" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="132" y="80" width="42" height="42" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><text class="tm" x="140" y="107">a<tspan baseline-shift="-25%" font-size="75%">23</tspan></text><rect x="178" y="80" width="42" height="42" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><text class="tm" x="186" y="107">a<tspan baseline-shift="-25%" font-size="75%">24</tspan></text><rect x="40" y="126" width="42" height="42" rx="4" style="fill:var(--thm);fill-opacity:.28;stroke:none"/><text class="tm" x="43" y="153">−a<tspan baseline-shift="-25%" font-size="75%">13</tspan></text><rect x="86" y="126" width="42" height="42" rx="4" style="fill:var(--thm);fill-opacity:.28;stroke:none"/><text class="tm" x="89" y="153">−a<tspan baseline-shift="-25%" font-size="75%">23</tspan></text><rect x="132" y="126" width="42" height="42" rx="4" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="153" y="153" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="178" y="126" width="42" height="42" rx="4" style="fill:var(--accent);fill-opacity:.28;stroke:none"/><text class="tm" x="186" y="153">a<tspan baseline-shift="-25%" font-size="75%">34</tspan></text><rect x="40" y="172" width="42" height="42" rx="4" style="fill:var(--thm);fill-opacity:.28;stroke:none"/><text class="tm" x="43" y="199">−a<tspan baseline-shift="-25%" font-size="75%">14</tspan></text><rect x="86" y="172" width="42" height="42" rx="4" style="fill:var(--thm);fill-opacity:.28;stroke:none"/><text class="tm" x="89" y="199">−a<tspan baseline-shift="-25%" font-size="75%">24</tspan></text><rect x="132" y="172" width="42" height="42" rx="4" style="fill:var(--thm);fill-opacity:.28;stroke:none"/><text class="tm" x="135" y="199">−a<tspan baseline-shift="-25%" font-size="75%">34</tspan></text><rect x="178" y="172" width="42" height="42" rx="4" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="199" y="199" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tj" x="250" y="56">転置すると −1 倍:ᵗA = −A</text><text class="tm" x="250" y="86">a<tspan baseline-shift="-25%" font-size="75%">ji</tspan> = −a<tspan baseline-shift="-25%" font-size="75%">ij</tspan>、特に a<tspan baseline-shift="-25%" font-size="75%">ii</tspan> = −a<tspan baseline-shift="-25%" font-size="75%">ii</tspan> より a<tspan baseline-shift="-25%" font-size="75%">ii</tspan> = 0</text><text class="tm" x="250" y="116" style="fill:var(--accent)">自由に選べるのは、対角より上(赤)の成分だけ</text><text class="tm" x="250" y="140" style="fill:var(--accent)">(n = 4 なら 6 個)</text><text class="tm" x="250" y="176" style="fill:var(--thm)">det A = (a₁₂a₃₄ − a₁₃a₂₄ + a₁₄a₂₃)²</text></svg>
+      <figcaption>$4\times4$ の交代行列。対角は 0、対角より下は、上の成分の $-1$ 倍。</figcaption>
+    </figure>
+    <div class="box basic">
+      <div class="label">概念 2:転置・定数倍・積と行列式 <a class="xref-link" href="../weeks/week-04.html#s9" data-xref>→ 第4回 9.</a><a class="xref-link" href="../basics.html#det" data-xref>→ まとめの表</a></div>
+      <p>・$\det{}^tA=\det A$(転置しても行列式は同じ)。<br>
+      ・$\det(cA)=c^n\det A$($n$ 個の行から $c$ を1つずつくくり出す)。特に $\det(-A)=(-1)^n\det A$。<br>
+      ・$\det(PQ)=\det P\det Q$、$\det{}^tP=\det P$。</p>
+      <p><b>直感:</b> 全部の辺を $-1$ 倍(向きを反転)すると、$n$ が奇数なら「裏返し」が1回残り、体積の符号が変わります。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 3:ブロック行列の掃き出し(行と列を同時に) <a class="xref-link" href="../weeks/week-05.html#s9" data-xref>→ 第5回 9.</a></div>
+      <p>$M=\begin{pmatrix}J&C\\-{}^tC&B\end{pmatrix}$($J$ が可逆)に、$P=\begin{pmatrix}I&-J^{-1}C\\O&I\end{pmatrix}$ を使って ${}^tPMP$ を計算すると、右上と左下のブロックが消える。$P$ はブロック三角で対角ブロックが単位行列なので $\det P=1$、したがって $\det({}^tPMP)=\det M$。これは「ある行の定数倍を別の行に足し、同じことを列にもする」操作をまとめて行ったものです。</p>
+      <p><b>直感:</b> 連立方程式で、最初の2つの変数を消去する操作の、行列式版です。</p>
+    </div>
+
+    <h3>(1) 奇数次:解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$\det A=\det{}^tA=\det(-A)=(-1)^n\det A$。$n$ が奇数なら $(-1)^n=-1$ なので $\det A=-\det A$、つまり $2\det A=0$ で $\det A=0$。 $\square$</p></div>
+    <p>例:$\det\begin{pmatrix}0&a&b\\-a&0&c\\-b&-c&0\end{pmatrix}=0\cdot(0+c^2)-a(0+bc)+b(ac-0)=0$ ✓。</p>
+
+    <h3>(2) $n=4$:解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$a=a_{12},\ b=a_{13},\ c=a_{14},\ d=a_{23},\ e=a_{24},\ f=a_{34}$ とおくと
+      $$A=\begin{pmatrix}0&a&b&c\\-a&0&d&e\\-b&-d&0&f\\-c&-e&-f&0\end{pmatrix}.$$
+      第1行でラプラス展開する。$(1,1)$ 成分は 0 なので、$(1,j)$ 成分($j=2,3,4$)に符号 $(-1)^{1+j}$ と、第1行・第 $j$ 列を除いた $3\times3$ 行列式 $M_{1j}$ を掛けて足す:$\det A=-aM_{12}+bM_{13}-cM_{14}$。</p>
+      <p>$$M_{12}=\det\begin{pmatrix}-a&d&e\\-b&0&f\\-c&-f&0\end{pmatrix}=-a(0+f^2)-d(0+cf)+e(bf-0)=-af^2-cdf+bef,$$
+      $$M_{13}=\det\begin{pmatrix}-a&0&e\\-b&-d&f\\-c&-e&0\end{pmatrix}=-a(0+ef)-0+e(be-cd)=-aef+be^2-cde,$$
+      $$M_{14}=\det\begin{pmatrix}-a&0&d\\-b&-d&0\\-c&-e&-f\end{pmatrix}=-a(df-0)-0+d(be-cd)=-adf+bde-cd^2.$$
+      (いずれも第1行で展開した。)よって
+      $$\det A=(a^2f^2+acdf-abef)+(-abef+b^2e^2-bcde)+(acdf-bcde+c^2d^2)$$
+      $$=a^2f^2+b^2e^2+c^2d^2-2abef+2acdf-2bcde=(af-be+cd)^2.$$
+      最後は $(p+q+r)^2=p^2+q^2+r^2+2pq+2pr+2qr$ で $p=af,\ q=-be,\ r=cd$ とした。元の記号に戻すと $\det A=(a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23})^2$。 $\square$</p></div>
+    <div class="box ex"><div class="label">覚え方</div>
+      <p>$\{1,2,3,4\}$ を2つずつの組に分ける方法は $\{12,34\},\{13,24\},\{14,23\}$ の3通り。各組の成分の積を、符号 $+,-,+$ で足したものが $\varphi(A)$ です。(符号は、$1,2,3,4$ を $1,3,2,4$ や $1,4,2,3$ と並べかえた置換の符号。)</p></div>
+
+    <h3>(3) 偶数次:解答</h3>
+    <p>一般の $n$ で行列式を展開するのは大変なので、<b>行列のサイズを2つずつ減らす帰納法</b>を使います。ただし、途中で分数が出てくるので、「多項式」であることを最後に別に確かめます。</p>
+    <div class="box proof"><div class="label">解答(ステップ1:どの体でも、交代行列の行列式は平方)</div>
+      <p><b>主張:</b>$K$ を、有理数・実数・複素数、または有理式(多項式の分数)全体のように、四則演算ができる数の集まり(体)とする。$K$ の元を成分とする $n$ 次交代行列 $M$($n$ 偶数)について、ある $g\in K$ があって $\det M=g^2$。</p>
+      <p>$n$ についての帰納法。$n=2$:$\det\begin{pmatrix}0&m\\-m&0\end{pmatrix}=m^2$。$n\ge4$ とし、$n-2$ では正しいとする。</p>
+      <p>・第1行がすべて 0 なら $\det M=0=0^2$。<br>
+      ・そうでなければ、$m_{1k}\ne0$ となる $k$ がある。第2行と第 $k$ 行、第2列と第 $k$ 列を同時に入れかえると(置換行列 $Q$ で ${}^tQMQ$)、交代行列のままで、行列式は $(\det Q)^2=1$ 倍で変わらず、$(1,2)$ 成分が $m_{1k}\ne0$ になる。そこで、はじめから $m_{12}\ne0$ としてよい。</p>
+      <p>・$M=\begin{pmatrix}J&C\\-{}^tC&B\end{pmatrix}$、$J=\begin{pmatrix}0&m_{12}\\-m_{12}&0\end{pmatrix}$、$C$ は $2\times(n-2)$、$B$ は $n-2$ 次交代行列、と分ける。$\det J=m_{12}^2\ne0$ なので $J$ は可逆。概念 3 の $P$ を使うと
+      $${}^tPMP=\begin{pmatrix}J&O\\O&S\end{pmatrix},\qquad S=B+{}^tC\,J^{-1}C.$$
+      ($S$ を確かめるには、ブロックの積を計算する。)$J^{-1}=\begin{pmatrix}0&-1/m_{12}\\1/m_{12}&0\end{pmatrix}$ も交代行列なので ${}^tS={}^tB+{}^tC\,{}^tJ^{-1}C=-B-{}^tCJ^{-1}C=-S$、つまり $S$ も交代行列。</p>
+      <p>・$\det M=\det({}^tPMP)=\det J\cdot\det S=m_{12}^2\det S$(ブロック対角)。帰納法の仮定で $\det S=h^2$($h\in K$)なので、$\det M=(m_{12}h)^2$。 $\square$</p></div>
+    <div class="box proof"><div class="label">解答(ステップ2:$\varphi$ は多項式)</div>
+      <p>$a_{ij}$($i\lt j$)を文字(変数)と考え、$K$ を、これらの文字の有理式(多項式 ÷ 0 でない多項式)全体とする。ステップ1より、$\det A=g^2$ となる有理式 $g$ がある。</p>
+      <p><b>$g$ は多項式:</b>$g=p/q$(約分済み、$p,q$ は多項式、$q$ は定数でないとする)と書くと、$q^2\det A=p^2$。$q$ の素因数(それ以上分解できない多項式)$r$ を1つとると、$r$ は $p^2$ を割り切るので $p$ を割り切る(多項式も、整数と同じように<b>素因数分解がただ1通り</b>)。これは約分済みに反する。よって $q$ は定数で、$g$ は多項式。</p>
+      <p><b>次数は $\frac n2$:</b>$\det A$ は、各項が $a_{ij}$ の $n$ 次の積からなる多項式(定義の各項は $n$ 個の成分の積)。$g$ の最高次の部分を $g_{\max}$、最低次の部分を $g_{\min}$ とすると、$g^2$ の最高次は $g_{\max}^2$、最低次は $g_{\min}^2$ で、どちらも $n$ 次。よって $g$ のすべての項は $\frac n2$ 次(<b>$\frac n2$ 次の斉次多項式</b>)。</p>
+      <p>$\varphi(A)=g$ とすれば、文字に実際の数を代入しても $\det A=\varphi(A)^2$ は成り立つ。 $\square$</p></div>
+    <div class="box ex"><div class="label">$n=4$ でステップ1をたどる</div>
+      <p>$J=\begin{pmatrix}0&a_{12}\\-a_{12}&0\end{pmatrix}$、$C=\begin{pmatrix}a_{13}&a_{14}\\a_{23}&a_{24}\end{pmatrix}$、$B=\begin{pmatrix}0&a_{34}\\-a_{34}&0\end{pmatrix}$。$S=B+{}^tCJ^{-1}C$ の $(1,2)$ 成分を計算すると
+      $$s_{12}=a_{34}+\frac{a_{14}a_{23}-a_{13}a_{24}}{a_{12}}.$$
+      よって $\det A=a_{12}^2s_{12}^2=(a_{12}s_{12})^2=(a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23})^2$。(2) の答えがもう一度出てきました。途中で $a_{12}$ で割っていますが、最後に掛け戻すと分母が消える、というのがステップ2の内容です。</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>交代行列は「2つずつのペア」で働く行列です。ステップ1の操作は、行列を $\begin{pmatrix}0&\ast\\-\ast&0\end{pmatrix}$ という $2\times2$ のブロックの並びに分解していく操作で、各ブロックの行列式は $\ast^2$ という平方。平方の積は平方なので、全体も平方になります。奇数次では、ペアを作れない1本が余り、その方向がつぶれて行列式が 0 になる、と見ることもできます。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① (1) で「$\det A=-\det A$ だから $\det A=0$」は、2で割れる数の世界(実数・複素数)だから言えることです。<br>
+      ② (2) は符号のミスが起きやすいので、$a=1$、ほか 0 などの簡単な値を入れて検算しましょう($A$ が $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ と 0 のブロックになり、$\det=0=(0)^2$)。数値計算でも、ランダムな整数の交代行列で $\det A=\varphi(A)^2$ を確かめました。<br>
+      ③ (3) で「平方根をとれば $\varphi$」とするのは不十分です。$\sqrt{\det A}$ が<b>多項式で</b>書けることが主張の中身だからです。</p>
+    </div>
+
+    <!-- ===================== まとめ ===================== -->
+    <h2 id="sum">まとめ(この回で身につけること)</h2>
+    <ul>
+      <li><b>エルミート内積での直交化:</b>係数は $(v_k,u_i)$(引かれる側が第1変数)。複素数の係数はくくり出すと見通しがよい。答えは絶対値 1 の定数倍の違いを除いて決まる。</li>
+      <li><b>内積を保つ写像:</b>線形性も単射も「$(z,z)=0\Rightarrow z=0$」で示す。$(z,z)$ を展開して、仮定で $f$ を外す。全射は、有限次元なら言えるが、一般には言えない。</li>
+      <li><b>ヴァンデルモンド:</b>下の行から「1つ上の行の $x_1$ 倍」を引き、第1列で展開し、各列から $(x_j-x_1)$ をくくり出して帰納法。</li>
+      <li><b>巡回行列式:</b>$(1,\omega,\dots,\omega^{n-1})$ が固有ベクトル(固有値 $f(\omega)$)。並べた行列はヴァンデルモンドで、1 の $n$ 乗根が互いに異なるから可逆。</li>
+      <li><b>交代行列:</b>奇数次は $\det A=(-1)^n\det A$ で 0。偶数次は2つずつ掃き出す帰納法で平方になり、平方根は多項式(パフィアン)。$n=4$ は $a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="ex-01.html">← 前の回</a>
+      <a href="../index.html">一覧へ</a>
+      <a href="ex-03.html">次の回 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>演習 第3回(余因子行列・三重対角行列の行列式・内積とグラム行列) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>線形代数演習 第3回:解説</h1>
+    <div class="meta">2026年11月3日(火)／担当:榎園／問題用紙の [1]〜[3](余因子行列と逆行列、三重対角行列の行列式、内積とグラム行列)</div>
+
+    <div class="box note-box">
+      <div class="label">このページの使い方</div>
+      <p>各問は、① <b>問題</b> → ② <b>この問題で問われていること</b> → ③ <b>必要な概念</b>(紫色の枠。定義、意味、小さな例まで)→ ④ <b>解答</b>(答案にそのまま書ける形。各行の理由つき)→ ⑤ <b>確かめ・つまずきやすい点・別解</b> の順に書いてあります。</p>
+      <p>③ を読めば、その問題を解くのに必要な内容が一通りそろうようにしてあります。さらに詳しい説明は、講義ノートや<a href="../basics.html" data-xref>春学期のまとめ</a>へのリンクから読めます。</p>
+    </div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#p1">[1] 余因子行列と逆行列</a>
+          <div class="sub">小行列・余因子・余因子行列／$A\tilde A=\det A\cdot I$／(1) 数の行列／(2) 文字 $x$ を含む行列(逆行列が存在する条件)</div></li>
+        <li><a href="#p2">[2] 三重対角行列の行列式</a>
+          <div class="sub">ラプラス展開で漸化式／差をとると等比数列／解答／小さい $n$ で確かめ</div></li>
+        <li><a href="#p3">[3] 対称双線形形式が内積であること・グラム行列</a>
+          <div class="sub">内積の条件／平方和に直す／(1) 解答／(2) グラム行列と行列式 $n+1$</div></li>
+        <li><a href="#sum">まとめ(この回で身につけること)</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="p1">[1] 余因子行列と逆行列</h2>
+    <div class="box ex">
+      <div class="label">問題 [1]</div>
+      <p>次の行列の余因子行列を求めよ。また、逆行列が存在する場合には、逆行列を求めよ。ただし、$x$ は実数とする。<br>
+      (1) $\begin{pmatrix}1&-2&2\\4&1&-1\\2&-1&3\end{pmatrix}$　　(2) $\begin{pmatrix}x-2&1&1\\0&2x-1&x-1\\-2&1&1\end{pmatrix}$</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>余因子行列 $\tilde A$ を、定義どおりに計算する問題です($3\times3$ なので、$2\times2$ の行列式を9個計算する)。</li>
+      <li>逆行列は、公式 $A^{-1}=\dfrac1{\det A}\tilde A$ で求めます。「存在する場合には」とあるので、$\det A\ne0$ かどうかを判定します。(2) では $\det$ が $x$ の式になるので、<b>$x$ の値によって場合分け</b>します。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:小行列・余因子・余因子行列 <a class="xref-link" href="../weeks/week-05.html#s6" data-xref>→ 第5回 6.</a><a class="xref-link" href="../weeks/week-05.html#s10" data-xref>→ 第5回 10.</a></div>
+      <p><b>小行列 $A^{(i,j)}$:</b>$A$ から第 $i$ 行と第 $j$ 列を取り除いた $(n-1)\times(n-1)$ 行列。</p>
+      <p><b>$(i,j)$-余因子:</b>$\Delta_{ij}=(-1)^{i+j}\det A^{(i,j)}$。符号 $(-1)^{i+j}$ は、左上を $+$ とする市松模様(下の図)。</p>
+      <p><b>余因子行列 $\tilde A$:</b>$(i,j)$ 成分が <b>$(j,i)$-余因子</b> $\Delta_{ji}$ である行列。つまり「余因子を、もとの位置に並べた行列 $(\Delta_{ij})$」を<b>転置したもの</b>。添字が逆になるところが一番の注意点です。</p>
+      <p>小さな例:$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ なら、余因子は $\Delta_{11}=d,\ \Delta_{12}=-c,\ \Delta_{21}=-b,\ \Delta_{22}=a$。並べると $\begin{pmatrix}d&-c\\-b&a\end{pmatrix}$、転置して $\tilde A=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$。</p>
+      <p><b>直感:</b> $\Delta_{ij}$ は「$a_{ij}$ を1だけ増やすと、$\det A$ がどれだけ増えるか」(行列式の $a_{ij}$ による偏微分)です。第 $i$ 行で展開した式 $\det A=\sum_ka_{ik}\Delta_{ik}$ を見ると分かります。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 600 275" width="600" role="img" aria-label="余因子の符号と、行・列を除いた行列"><rect x="40" y="40" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="58" y="65" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="80" y="40" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="98" y="65" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="120" y="40" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="138" y="65" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="160" y="40" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="178" y="65" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="40" y="80" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="58" y="105" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="80" y="80" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="98" y="105" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="120" y="80" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="138" y="105" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="160" y="80" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="178" y="105" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="40" y="120" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="58" y="145" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="80" y="120" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="98" y="145" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="120" y="120" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="138" y="145" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="160" y="120" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="178" y="145" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="40" y="160" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="58" y="185" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="80" y="160" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="98" y="185" style="text-anchor:middle;fill:var(--accent)">+</text><rect x="120" y="160" width="36" height="36" rx="4" style="fill:var(--thm);fill-opacity:.25;stroke:none"/><text class="tj" x="138" y="185" style="text-anchor:middle;fill:var(--thm)">−</text><rect x="160" y="160" width="36" height="36" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:none"/><text class="tj" x="178" y="185" style="text-anchor:middle;fill:var(--accent)">+</text><text class="tm" x="58" y="224">(p, q) の符号 (−1)<tspan baseline-shift="40%" font-size="75%">p+q</tspan></text><rect x="300" y="40" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="309" y="64">a<tspan baseline-shift="-25%" font-size="75%">11</tspan></text><rect x="340" y="40" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="349" y="64">a<tspan baseline-shift="-25%" font-size="75%">12</tspan></text><rect x="380" y="40" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="389" y="64" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">13</tspan></text><rect x="420" y="40" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="429" y="64">a<tspan baseline-shift="-25%" font-size="75%">14</tspan></text><rect x="300" y="80" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="309" y="104" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">21</tspan></text><rect x="340" y="80" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="349" y="104" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">22</tspan></text><rect x="380" y="80" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="389" y="104" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">23</tspan></text><rect x="420" y="80" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="429" y="104" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">24</tspan></text><rect x="300" y="120" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="309" y="144">a<tspan baseline-shift="-25%" font-size="75%">31</tspan></text><rect x="340" y="120" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="349" y="144">a<tspan baseline-shift="-25%" font-size="75%">32</tspan></text><rect x="380" y="120" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="389" y="144" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">33</tspan></text><rect x="420" y="120" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="429" y="144">a<tspan baseline-shift="-25%" font-size="75%">34</tspan></text><rect x="300" y="160" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="309" y="184">a<tspan baseline-shift="-25%" font-size="75%">41</tspan></text><rect x="340" y="160" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="349" y="184">a<tspan baseline-shift="-25%" font-size="75%">42</tspan></text><rect x="380" y="160" width="36" height="36" rx="4" style="fill:var(--muted);fill-opacity:.15;stroke:none"/><text class="tm" x="389" y="184" style="fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">43</tspan></text><rect x="420" y="160" width="36" height="36" rx="4" style="fill:var(--ex);fill-opacity:.25;stroke:none"/><text class="tm" x="429" y="184">a<tspan baseline-shift="-25%" font-size="75%">44</tspan></text><line x1="294" y1="98" x2="462" y2="98" style="stroke:var(--thm);stroke-width:2;opacity:.45"/><line x1="398" y1="34" x2="398" y2="202" style="stroke:var(--thm);stroke-width:2;opacity:.45"/><text class="tm" x="290" y="224">第2行・第3列を除く → A<tspan baseline-shift="40%" font-size="75%">(2,3)</tspan>(3×3)</text><text class="tm" x="290" y="244">緑の 9 個の行列式に符号 − をつけたもの</text><text class="tm" x="290" y="262">= (2,3)-余因子</text></svg>
+      <figcaption>余因子の符号 $(-1)^{i+j}$ は市松模様。左上が $+$。</figcaption>
+    </figure>
+    <div class="box basic">
+      <div class="label">概念 2:逆行列の公式 $A^{-1}=\frac1{\det A}\tilde A$ <a class="xref-link" href="../weeks/week-06.html#s3" data-xref>→ 第6回 3.(証明)</a><a class="xref-link" href="../basics.html#det" data-xref>→ まとめの表</a></div>
+      <p>どんな正方行列 $A$ でも $A\tilde A=\tilde AA=\det A\cdot I_n$。理由:$A\tilde A$ の $(i,i)$ 成分 $\sum_ka_{ik}\Delta_{ik}$ は第 $i$ 行のラプラス展開で $\det A$。$(i,j)$ 成分($i\ne j$)$\sum_ka_{ik}\Delta_{jk}$ は「第 $j$ 行を第 $i$ 行で置きかえた行列」の行列式で、同じ行が2つあるので 0。</p>
+      <p>よって、<b>$\det A\ne0$ なら $A$ は可逆で $A^{-1}=\frac1{\det A}\tilde A$</b>。逆に、$\det A=0$ なら $A$ は可逆でない(可逆なら $\det A\det A^{-1}=\det I=1$ となって矛盾)。</p>
+      <p><b>直感:</b> $\tilde A$ は「ほとんど逆行列」で、掛けると $\det A$ 倍の単位行列になる。だから $\det A$ で割れば逆行列。割れない($\det A=0$)ときは、逆行列もない。</p>
+    </div>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$A=\begin{pmatrix}1&-2&2\\4&1&-1\\2&-1&3\end{pmatrix}$ の9個の余因子 $\Delta_{ij}=(-1)^{i+j}\det A^{(i,j)}$ を計算する。</p>
+      <p>$$\Delta_{11}=+\begin{vmatrix}1&-1\\-1&3\end{vmatrix}=3-1=2,\quad\Delta_{12}=-\begin{vmatrix}4&-1\\2&3\end{vmatrix}=-(12+2)=-14,\quad\Delta_{13}=+\begin{vmatrix}4&1\\2&-1\end{vmatrix}=-4-2=-6,$$
+      $$\Delta_{21}=-\begin{vmatrix}-2&2\\-1&3\end{vmatrix}=-(-6+2)=4,\quad\Delta_{22}=+\begin{vmatrix}1&2\\2&3\end{vmatrix}=3-4=-1,\quad\Delta_{23}=-\begin{vmatrix}1&-2\\2&-1\end{vmatrix}=-(-1+4)=-3,$$
+      $$\Delta_{31}=+\begin{vmatrix}-2&2\\1&-1\end{vmatrix}=2-2=0,\quad\Delta_{32}=-\begin{vmatrix}1&2\\4&-1\end{vmatrix}=-(-1-8)=9,\quad\Delta_{33}=+\begin{vmatrix}1&-2\\4&1\end{vmatrix}=1+8=9.$$</p>
+      <p>余因子行列は、$(i,j)$ 成分に $\Delta_{ji}$ を置く(転置して並べる):
+      $$\tilde A=\begin{pmatrix}\Delta_{11}&\Delta_{21}&\Delta_{31}\\\Delta_{12}&\Delta_{22}&\Delta_{32}\\\Delta_{13}&\Delta_{23}&\Delta_{33}\end{pmatrix}=\begin{pmatrix}2&4&0\\-14&-1&9\\-6&-3&9\end{pmatrix}.$$</p>
+      <p>行列式は、第1行で展開して $\det A=1\cdot\Delta_{11}+(-2)\Delta_{12}+2\Delta_{13}=2+28-12=18\ne0$。よって $A$ は可逆で
+      $$A^{-1}=\frac1{18}\begin{pmatrix}2&4&0\\-14&-1&9\\-6&-3&9\end{pmatrix}.$$</p></div>
+    <div class="box ex"><div class="label">確かめ</div>
+      <p>$A\tilde A$ の第1行:$(1,-2,2)$ と $\tilde A$ の各列の積は $2+28-12=18$、$4+2-6=0$、$0-18+18=0$。第2行 $(4,1,-1)$:$8-14+6=0$、$16-1+3=18$、$0+9-9=0$。第3行 $(2,-1,3)$:$4+14-18=0$、$8+1-9=0$、$0-9+27=18$。$A\tilde A=18I$ ✓。</p>
+      <p>ついでに分かること:$\det A$ は、第1行と<b>第1列</b>の余因子の積の和でも求まる。$\tilde A$ の第1行 $(2,4,0)$ と $A$ の第1列 $(1,4,2)$ の積は $2+16+0=18$ ✓(これは $\tilde AA$ の $(1,1)$ 成分)。</p></div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$B=\begin{pmatrix}x-2&1&1\\0&2x-1&x-1\\-2&1&1\end{pmatrix}$ の余因子:</p>
+      <p>$$\Delta_{11}=+\begin{vmatrix}2x-1&x-1\\1&1\end{vmatrix}=(2x-1)-(x-1)=x,\quad\Delta_{12}=-\begin{vmatrix}0&x-1\\-2&1\end{vmatrix}=-2(x-1)=-2x+2,$$
+      $$\Delta_{13}=+\begin{vmatrix}0&2x-1\\-2&1\end{vmatrix}=2(2x-1)=4x-2,\quad\Delta_{21}=-\begin{vmatrix}1&1\\1&1\end{vmatrix}=0,\quad\Delta_{22}=+\begin{vmatrix}x-2&1\\-2&1\end{vmatrix}=x-2+2=x,$$
+      $$\Delta_{23}=-\begin{vmatrix}x-2&1\\-2&1\end{vmatrix}=-x,\quad\Delta_{31}=+\begin{vmatrix}1&1\\2x-1&x-1\end{vmatrix}=(x-1)-(2x-1)=-x,$$
+      $$\Delta_{32}=-\begin{vmatrix}x-2&1\\0&x-1\end{vmatrix}=-(x-2)(x-1),\quad\Delta_{33}=+\begin{vmatrix}x-2&1\\0&2x-1\end{vmatrix}=(x-2)(2x-1).$$</p>
+      <p>転置して並べると
+      $$\tilde B=\begin{pmatrix}x&0&-x\\-2x+2&x&-(x-2)(x-1)\\4x-2&-x&(x-2)(2x-1)\end{pmatrix}=\begin{pmatrix}x&0&-x\\-2x+2&x&-x^2+3x-2\\4x-2&-x&2x^2-5x+2\end{pmatrix}.$$</p>
+      <p><b>行列式:</b>第1行で展開して
+      $$\det B=(x-2)\Delta_{11}+1\cdot\Delta_{12}+1\cdot\Delta_{13}=(x-2)x+(-2x+2)+(4x-2)=x^2.$$</p>
+      <p><b>場合分け:</b></p>
+      <p>・$x\ne0$ のとき、$\det B=x^2\ne0$ なので可逆で
+      $$B^{-1}=\frac1{x^2}\begin{pmatrix}x&0&-x\\-2x+2&x&-x^2+3x-2\\4x-2&-x&2x^2-5x+2\end{pmatrix}.$$</p>
+      <p>・$x=0$ のとき、$\det B=0$ なので逆行列は存在しない。(このとき $\tilde B=\begin{pmatrix}0&0&0\\2&0&-2\\-2&0&2\end{pmatrix}$。)</p></div>
+    <div class="box proof"><div class="label">別解(行列式を楽に求める)</div>
+      <p>第1行から第3行を引くと(行列式は変わらない)、第1行は $(x,0,0)$ になる。第1行で展開して
+      $$\det B=\det\begin{pmatrix}x&0&0\\0&2x-1&x-1\\-2&1&1\end{pmatrix}=x\begin{vmatrix}2x-1&x-1\\1&1\end{vmatrix}=x\cdot x=x^2.$$
+      第1行と第3行がほとんど同じ(違いは $(1,1)$ 成分の $x$ だけ)であることに気づけば、$x=0$ で2つの行が一致して $\det=0$ になることも、すぐ分かります。</p></div>
+    <div class="box ex"><div class="label">具体的な値で確かめる</div>
+      <p>$x=1$:$B=\begin{pmatrix}-1&1&1\\0&1&0\\-2&1&1\end{pmatrix}$、$\tilde B=\begin{pmatrix}1&0&-1\\0&1&0\\2&-1&-1\end{pmatrix}$、$\det B=1$。$B\tilde B$ の第1行は $(-1+0+2,\ 0+1-1,\ 1+0-1)=(1,0,0)$ ✓。($x=0,1,2,3,-1.5$ で、数値計算でも $B\tilde B=x^2I$ を確かめました。)</p></div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>転置を忘れる。</b>余因子を元の位置に並べただけの行列 $(\Delta_{ij})$ は、余因子行列ではありません。(1) では $(\Delta_{ij})$ の第1行は $(2,-14,-6)$ で、$\tilde A$ の第1<b>列</b>になります。<br>
+      ② <b>符号 $(-1)^{i+j}$ を忘れる。</b>市松模様の $-$ の位置($\Delta_{12},\Delta_{21},\Delta_{23},\Delta_{32}$)に注意。<br>
+      ③ (2) で、$\det B=x^2$ から「$x^2\gt0$ だから必ず可逆」としないこと。$x=0$ を見落とします。<br>
+      ④ 検算は $A\tilde A=\det A\cdot I$ がいちばん確実。1行分だけでも確かめましょう。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="p2">[2] 三重対角行列の行列式</h2>
+    <div class="box ex">
+      <div class="label">問題 [2]</div>
+      <p>次の $n$ 次正方行列の行列式を求めよ。
+      $$\begin{pmatrix}1+x^2&x&0&\cdots&0\\x&1+x^2&x&\ddots&\vdots\\0&x&\ddots&\ddots&0\\\vdots&\ddots&\ddots&1+x^2&x\\0&\cdots&0&x&1+x^2\end{pmatrix}$$
+      (対角成分がすべて $1+x^2$、そのすぐ上とすぐ下が $x$、ほかは 0。)</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>$n$ が一般なので、成分を全部書き出して計算することはできません。行列式を $D_n$ とおいて、<b>$D_n$ を、より小さい $D_{n-1},D_{n-2}$ で表す式(漸化式)</b>を作り、それを解きます。</li>
+      <li>漸化式は、第1行でのラプラス展開から出てきます。0 が多いので、展開の項はほとんど消えます。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:ラプラス展開 <a class="xref-link" href="../weeks/week-05.html#s7" data-xref>→ 第5回 7.</a><a class="xref-link" href="../weeks/week-05.html#s8" data-xref>→ 第5回 8.</a></div>
+      <p>第 $i$ 行で展開:$\det A=\sum_{k=1}^na_{ik}(-1)^{i+k}\det A^{(i,k)}$。第 $j$ 列で展開:$\det A=\sum_{k=1}^na_{kj}(-1)^{k+j}\det A^{(k,j)}$。</p>
+      <p><b>0 の多い行・列を選ぶ</b>と、$a_{ik}=0$ の項が消えて計算が楽になります。たとえば第1列が $(a,0,\dots,0)^{\mathsf T}$ なら、$\det A=a\det A^{(1,1)}$。</p>
+      <p><b>直感:</b> $n$ 次の行列式を、$n-1$ 次の行列式の組み合わせに分解する道具。サイズが1ずつ下がるので、帰納法や漸化式と相性がよい。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:漸化式と等比数列の和 <a class="xref-link" href="../basics.html#induction" data-xref>→ 数学的帰納法</a></div>
+      <p>$D_n-D_{n-1}=r(D_{n-1}-D_{n-2})$ の形の漸化式なら、差 $E_n=D_n-D_{n-1}$ は公比 $r$ の等比数列:$E_n=r^{n-1}E_1$。$D_n=D_0+E_1+E_2+\cdots+E_n$ と足し戻せば $D_n$ が求まります。</p>
+      <p>等比数列の和:$1+r+r^2+\cdots+r^m=\dfrac{r^{m+1}-1}{r-1}$($r\ne1$)、$r=1$ なら $m+1$。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 250" width="660" role="img" aria-label="三重対角行列の行列式の漸化式"><rect x="40" y="40" width="32" height="32" rx="4" style="fill:var(--accent);fill-opacity:.45;stroke:none"/><text class="tm" x="56" y="62" style="text-anchor:middle">a</text><rect x="76" y="40" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="92" y="62" style="text-anchor:middle">x</text><rect x="112" y="40" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="128" y="62" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="148" y="40" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="164" y="62" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="184" y="40" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="200" y="62" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="40" y="76" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="56" y="98" style="text-anchor:middle">x</text><rect x="76" y="76" width="32" height="32" rx="4" style="fill:var(--accent);fill-opacity:.22;stroke:none"/><text class="tm" x="92" y="98" style="text-anchor:middle">a</text><rect x="112" y="76" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.22;stroke:none"/><text class="tm" x="128" y="98" style="text-anchor:middle">x</text><rect x="148" y="76" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="164" y="98" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="184" y="76" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="200" y="98" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="40" y="112" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="56" y="134" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="76" y="112" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.22;stroke:none"/><text class="tm" x="92" y="134" style="text-anchor:middle">x</text><rect x="112" y="112" width="32" height="32" rx="4" style="fill:var(--accent);fill-opacity:.22;stroke:none"/><text class="tm" x="128" y="134" style="text-anchor:middle">a</text><rect x="148" y="112" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.22;stroke:none"/><text class="tm" x="164" y="134" style="text-anchor:middle">x</text><rect x="184" y="112" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="200" y="134" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="40" y="148" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="56" y="170" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="76" y="148" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="92" y="170" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="112" y="148" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.22;stroke:none"/><text class="tm" x="128" y="170" style="text-anchor:middle">x</text><rect x="148" y="148" width="32" height="32" rx="4" style="fill:var(--accent);fill-opacity:.22;stroke:none"/><text class="tm" x="164" y="170" style="text-anchor:middle">a</text><rect x="184" y="148" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.22;stroke:none"/><text class="tm" x="200" y="170" style="text-anchor:middle">x</text><rect x="40" y="184" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="56" y="206" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="76" y="184" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="92" y="206" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="112" y="184" width="32" height="32" rx="4" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="128" y="206" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="148" y="184" width="32" height="32" rx="4" style="fill:var(--thm);fill-opacity:.22;stroke:none"/><text class="tm" x="164" y="206" style="text-anchor:middle">x</text><rect x="184" y="184" width="32" height="32" rx="4" style="fill:var(--accent);fill-opacity:.22;stroke:none"/><text class="tm" x="200" y="206" style="text-anchor:middle">a</text><rect x="73" y="73" width="146" height="146" rx="4" style="fill:none;stroke:var(--ex);stroke-width:2;stroke-dasharray:5 3"/><text class="tm" x="130" y="242" style="text-anchor:middle">a = 1 + x²(対角)</text><text class="tm" x="270" y="50">第1行で展開すると、0 でない項は2つ:</text><text class="tm" x="270" y="80">・(1,1) 成分 a × (緑の枠の行列式 D<tspan baseline-shift="-25%" font-size="75%">n−1</tspan>)</text><text class="tm" x="270" y="106">・(1,2) 成分 x × (−1) × det(…)</text><text class="tm" x="270" y="130">   この det は、第1列で展開すると x · D<tspan baseline-shift="-25%" font-size="75%">n−2</tspan></text><text class="tj" x="270" y="168" style="fill:var(--thm)">D<tspan baseline-shift="-25%" font-size="75%">n</tspan> = (1 + x²) D<tspan baseline-shift="-25%" font-size="75%">n−1</tspan> − x² D<tspan baseline-shift="-25%" font-size="75%">n−2</tspan></text></svg>
+      <figcaption>第1行で展開すると、$(1,1)$ 成分と $(1,2)$ 成分の2項だけが残る。$(1,1)$ の小行列は、同じ形でサイズが1つ小さい($D_{n-1}$)。</figcaption>
+    </figure>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>この $n$ 次行列の行列式を $D_n$ とする。$D_1=1+x^2$、$D_2=(1+x^2)^2-x^2=1+x^2+x^4$。</p>
+      <p><b>漸化式:</b>$n\ge3$ とし、第1行で展開する。第1行の 0 でない成分は $(1,1)$ 成分 $1+x^2$ と $(1,2)$ 成分 $x$ だけなので
+      $$D_n=(1+x^2)\det A^{(1,1)}-x\det A^{(1,2)}.$$
+      ・$A^{(1,1)}$(第1行と第1列を除く)は、同じ形の $n-1$ 次行列なので $\det A^{(1,1)}=D_{n-1}$。<br>
+      ・$A^{(1,2)}$(第1行と第2列を除く)は
+      $$A^{(1,2)}=\begin{pmatrix}x&x&0&\cdots\\0&1+x^2&x&\\0&x&1+x^2&\ddots\\\vdots&&\ddots&\ddots\end{pmatrix}$$
+      で、第1列が $(x,0,\dots,0)^{\mathsf T}$。第1列で展開すると $\det A^{(1,2)}=x\cdot D_{n-2}$(残るのは、同じ形の $n-2$ 次行列)。<br>
+      よって
+      $$D_n=(1+x^2)D_{n-1}-x^2D_{n-2}\qquad(n\ge3).$$
+      $D_0=1$ と決めると、$D_2=(1+x^2)D_1-x^2D_0=(1+x^2)^2-x^2$ となって $n=2$ でも成り立つ。</p>
+      <p><b>漸化式を解く:</b>移項すると
+      $$D_n-D_{n-1}=x^2(D_{n-1}-D_{n-2}).$$
+      差 $D_n-D_{n-1}$ は公比 $x^2$ の等比数列で、初項は $D_1-D_0=x^2$。したがって $D_n-D_{n-1}=x^2\cdot(x^2)^{n-1}=x^{2n}$。足し戻して
+      $$D_n=D_0+\sum_{k=1}^n(D_k-D_{k-1})=1+x^2+x^4+\cdots+x^{2n}.$$</p>
+      <p>答:$\det=1+x^2+x^4+\cdots+x^{2n}$($x^2\ne1$ なら $\dfrac{x^{2n+2}-1}{x^2-1}$、$x=\pm1$ なら $n+1$)。</p></div>
+    <div class="box ex"><div class="label">小さい $n$ で確かめる</div>
+      <p>$n=2$:$(1+x^2)^2-x^2=1+2x^2+x^4-x^2=1+x^2+x^4$ ✓。<br>
+      $n=3$、$x=2$:$\det\begin{pmatrix}5&2&0\\2&5&2\\0&2&5\end{pmatrix}=5(25-4)-2(10-0)=105-20=85$、$1+4+16+64=85$ ✓。(数値計算で $n=1,2,3,5$、$x=2,\,0.5,\,-3$ も一致。)</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:なぜ $1+x^2+\cdots+x^{2n}$ なのか</div>
+      <p>漸化式 $D_n-D_{n-1}=x^2(D_{n-1}-D_{n-2})$ は、「行列を1回り大きくするたびに、行列式の<b>増え方</b>が $x^2$ 倍になる」と読めます。$x=0$ なら行列は単位行列で、行列式はいつも $1$(増えない)。$x$ を入れると、1回り大きくするごとに $x^2, x^4, x^6,dots$ と増えていくので、合計が $1+x^2+\cdots+x^{2n}$ になります。$|x|\lt1$ なら増え方はどんどん小さくなり、$n\to\infty$ で $D_n\to\dfrac1{1-x^2}$ に近づきます。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① $A^{(1,2)}$ の形を正しく書くこと。第2列を除くので、第1列は $(x,0,0,\dots)$ が残ります($(1,1)$ の位置に元の $(2,1)$ 成分 $x$ が来る)。<br>
+      ② $(1,2)$ の項の符号は $(-1)^{1+2}=-1$。$-x\cdot x D_{n-2}=-x^2D_{n-2}$。<br>
+      ③ 漸化式を解いたら、$n=1,2$ で答えの式が合うか確かめる。<br>
+      ④ $x=1$ のとき、行列は対角が 2、隣が 1 の行列になり、答えは $n+1$。これは [3] (2) のグラム行列そのものです。</p>
+    </div>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="p3">[3] 対称双線形形式が内積であること・グラム行列</h2>
+    <div class="box ex">
+      <div class="label">問題 [3]</div>
+      <p>$n\ge2$ とし、$\R^n$ 上の対称双線形形式 $q:\R^n\times\R^n\to\R$ は、$\boldsymbol x={}^t(x_1,\dots,x_n)\in\R^n$ に対して
+      $$q(\boldsymbol x,\boldsymbol x)=2\,(x_1^2+x_1x_2+x_2^2+x_2x_3+\cdots+x_{n-1}^2+x_{n-1}x_n+x_n^2)$$
+      を満たすとする。<br>
+      (1) $(\boldsymbol x,\boldsymbol y):=q(\boldsymbol x,\boldsymbol y)$ で定めると、これは $\R^n$ の内積であることを示せ。<br>
+      (2) この内積の、標準基底に関するグラム行列を求め、その行列式を計算せよ。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>(1):内積の条件は「双線形・対称・正定値」。$q$ は対称双線形形式と仮定されているので、残るのは<b>正定値</b>:$q(\boldsymbol x,\boldsymbol x)\ge0$ で、等号は $\boldsymbol x=\boldsymbol 0$ のときだけ。</li>
+      <li>(2):グラム行列 $G=(q(\boldsymbol e_i,\boldsymbol e_j))_{i,j}$ を、与えられた $q(\boldsymbol x,\boldsymbol x)$ から読み取り、その行列式を求める([2] と同じく漸化式)。</li>
+      <li>注意:与えられているのは $q(\boldsymbol x,\boldsymbol x)$(同じベクトルを2つ入れた値)だけです。$q(\boldsymbol x,\boldsymbol y)$ は、対称双線形性から決まります(概念 3)。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:内積の定義 <a class="xref-link" href="../weeks/week-01.html#s3" data-xref>→ 第1回 3.</a></div>
+      <p>実ベクトル空間 $V$ 上の関数 $(\cdot,\cdot):V\times V\to\R$ が<b>内積</b>であるとは:<br>
+      (BL)<b>双線形</b>:各変数について線形。<br>
+      (S)<b>対称</b>:$(\boldsymbol x,\boldsymbol y)=(\boldsymbol y,\boldsymbol x)$。<br>
+      (P)<b>正定値</b>:$(\boldsymbol x,\boldsymbol x)\ge0$、かつ $(\boldsymbol x,\boldsymbol x)=0\Rightarrow\boldsymbol x=\boldsymbol 0$。</p>
+      <p>例:$\R^2$ で $q(\boldsymbol x,\boldsymbol x)=x_1^2-x_2^2$ となる対称双線形形式は、(BL)(S) をみたすが、$\boldsymbol x=(1,1)$ で $0$ になるので内積ではない。</p>
+      <p><b>直感:</b> (P) は「どのベクトルにも、正の長さ $\sqrt{(\boldsymbol x,\boldsymbol x)}$ がある」こと。長さが測れない(0 や負になる)方向があっては、内積と呼べません。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:グラム行列と、双線形形式の行列表示 <a class="xref-link" href="../weeks/week-02.html#s2" data-xref>→ 第2回 2.</a><a class="xref-link" href="../weeks/week-02.html#s3" data-xref>→ 第2回 3.</a></div>
+      <p>基底 $\boldsymbol e_1,\dots,\boldsymbol e_n$ に関する<b>グラム行列</b>は $G=(q(\boldsymbol e_i,\boldsymbol e_j))_{i,j}$。双線形性から
+      $$q(\boldsymbol x,\boldsymbol y)=\sum_{i,j}x_iy_j\,q(\boldsymbol e_i,\boldsymbol e_j)={}^t\boldsymbol x\,G\,\boldsymbol y.$$
+      特に $q(\boldsymbol x,\boldsymbol x)=\sum_{i,j}g_{ij}x_ix_j$。$G$ が対称なら、$x_i^2$ の係数は $g_{ii}$、$x_ix_j$($i\lt j$)の係数は $g_{ij}+g_{ji}=2g_{ij}$。</p>
+      <p>例:$q(\boldsymbol x,\boldsymbol x)=3x_1^2+4x_1x_2+5x_2^2$ なら $G=\begin{pmatrix}3&2\\2&5\end{pmatrix}$($x_1x_2$ の係数 4 を半分ずつ)。</p>
+      <p><b>直感:</b> グラム行列は、「基底ベクトルどうしの内積の一覧表」。この表があれば、どんなベクトルの内積も計算できます。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 3:$q(\boldsymbol x,\boldsymbol x)$ から $q(\boldsymbol x,\boldsymbol y)$ が決まる(極化) <a class="xref-link" href="../weeks/week-02.html#s3" data-xref>→ 第2回 3.</a></div>
+      <p>$q$ が対称双線形なら $q(\boldsymbol x+\boldsymbol y,\boldsymbol x+\boldsymbol y)=q(\boldsymbol x,\boldsymbol x)+2q(\boldsymbol x,\boldsymbol y)+q(\boldsymbol y,\boldsymbol y)$ なので
+      $$q(\boldsymbol x,\boldsymbol y)=\tfrac12\bigl(q(\boldsymbol x+\boldsymbol y,\boldsymbol x+\boldsymbol y)-q(\boldsymbol x,\boldsymbol x)-q(\boldsymbol y,\boldsymbol y)\bigr).$$
+      だから、対称双線形形式は「同じベクトルを2つ入れた値」だけで決まります。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 4:平方和に直す(平方完成) <a class="xref-link" href="../basics.html#quad" data-xref>→ 2次式</a></div>
+      <p>2次式が「いつも $\ge0$」を示す定番の方法は、<b>2乗の和の形</b>に書き直すこと。2乗は $\ge0$ なので和も $\ge0$、和が 0 なら各2乗が 0。</p>
+      <p>例:$2(x_1^2+x_1x_2+x_2^2)=x_1^2+(x_1+x_2)^2+x_2^2$。右辺を展開すると $x_1^2+x_1^2+2x_1x_2+x_2^2+x_2^2$ で一致します。</p>
+    </div>
+
+    <h3>(1) 解答</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 640 195" width="640" role="img" aria-label="正定値を平方和で見る"><line x1="80" y1="90" x2="190" y2="90" style="stroke:var(--thm);stroke-width:2.4"/><text class="tm" x="135" y="76" style="text-anchor:middle;fill:var(--thm)">(x<tspan baseline-shift="-25%" font-size="75%">1</tspan> + x<tspan baseline-shift="-25%" font-size="75%">2</tspan>)<tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="190" y1="90" x2="300" y2="90" style="stroke:var(--thm);stroke-width:2.4"/><text class="tm" x="245" y="76" style="text-anchor:middle;fill:var(--thm)">(x<tspan baseline-shift="-25%" font-size="75%">2</tspan> + x<tspan baseline-shift="-25%" font-size="75%">3</tspan>)<tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="300" y1="90" x2="410" y2="90" style="stroke:var(--thm);stroke-width:2.4"/><text class="tm" x="355" y="76" style="text-anchor:middle;fill:var(--thm)">(x<tspan baseline-shift="-25%" font-size="75%">3</tspan> + x<tspan baseline-shift="-25%" font-size="75%">4</tspan>)<tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="410" y1="90" x2="520" y2="90" style="stroke:var(--thm);stroke-width:2.4"/><text class="tm" x="465" y="76" style="text-anchor:middle;fill:var(--thm)">(x<tspan baseline-shift="-25%" font-size="75%">4</tspan> + x<tspan baseline-shift="-25%" font-size="75%">5</tspan>)<tspan baseline-shift="40%" font-size="75%">2</tspan></text><circle cx="80" cy="90" r="16" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text class="tm" x="80" y="95" style="text-anchor:middle">x<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><circle cx="190" cy="90" r="16" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text class="tm" x="190" y="95" style="text-anchor:middle">x<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><circle cx="300" cy="90" r="16" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text class="tm" x="300" y="95" style="text-anchor:middle">x<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><circle cx="410" cy="90" r="16" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text class="tm" x="410" y="95" style="text-anchor:middle">x<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><circle cx="520" cy="90" r="16" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text class="tm" x="520" y="95" style="text-anchor:middle">x<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><text class="tm" x="30" y="95" style="text-anchor:middle;fill:var(--ex)">x<tspan baseline-shift="-25%" font-size="75%">1</tspan><tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="44" y1="90" x2="64" y2="90" style="stroke:var(--ex);stroke-width:2"/><text class="tm" x="570" y="95" style="text-anchor:middle;fill:var(--ex)">x<tspan baseline-shift="-25%" font-size="75%">5</tspan><tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="536" y1="90" x2="556" y2="90" style="stroke:var(--ex);stroke-width:2"/><text class="tm" x="320" y="150" style="text-anchor:middle">q(x, x) = x₁² + (x₁+x₂)² + (x₂+x₃)² + … + (xₙ₋₁+xₙ)² + xₙ²(図は n = 5)</text><text class="tm" x="320" y="176" style="text-anchor:middle;fill:var(--thm)">= 0 なら、左端から順に x₁ = 0 → x₂ = −x₁ = 0 → … とドミノ式にすべて 0</text></svg>
+      <figcaption>$q(\boldsymbol x,\boldsymbol x)$ を、両端の $x_1^2,\ x_n^2$ と、隣どうしの和の2乗 $(x_i+x_{i+1})^2$ に分ける。鎖のように端から順に 0 が伝わる。</figcaption>
+    </figure>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$q$ は対称双線形形式と仮定されているので、(BL)(S) はみたされる。(P) を示す。</p>
+      <p><b>平方和に直す:</b>
+      $$q(\boldsymbol x,\boldsymbol x)=x_1^2+(x_1+x_2)^2+(x_2+x_3)^2+\cdots+(x_{n-1}+x_n)^2+x_n^2.\qquad(\ast)$$
+      (確かめ:右辺の $(x_i+x_{i+1})^2=x_i^2+2x_ix_{i+1}+x_{i+1}^2$ を $i=1,\dots,n-1$ について足すと、各 $x_k^2$ は、$k=1$ と $k=n$ では1回、それ以外では2回出てくる。両端の $x_1^2,\ x_n^2$ を足すと、どの $x_k^2$ もちょうど2回になる。$x_ix_{i+1}$ の係数は 2。よって右辺は $2\sum_kx_k^2+2\sum_ix_ix_{i+1}$ で、左辺と一致する。)</p>
+      <p><b>$\ge0$:</b>$(\ast)$ の右辺は実数の2乗の和なので $q(\boldsymbol x,\boldsymbol x)\ge0$。</p>
+      <p><b>$=0$ なら $\boldsymbol x=\boldsymbol 0$:</b>$q(\boldsymbol x,\boldsymbol x)=0$ なら、$(\ast)$ の各2乗がすべて 0。まず $x_1=0$。次に $x_1+x_2=0$ より $x_2=0$。以下同様に $x_2+x_3=0$ より $x_3=0$、…、$x_{n-1}+x_n=0$ より $x_n=0$。よって $\boldsymbol x=\boldsymbol 0$。</p>
+      <p>以上より、$(\boldsymbol x,\boldsymbol y):=q(\boldsymbol x,\boldsymbol y)$ は内積である。 $\square$</p></div>
+    <div class="box note-box">
+      <div class="label">補足:別の確かめ方(参考)</div>
+      <p>$(\ast)$ では、$x_1^2$ の項だけで $x_1=0$ が言えるので、端から順に 0 が伝わります($x_n^2$ の項は、左右対称にするために入れてあるだけです)。</p>
+      <p>参考:実対称行列 $G$ について、「${}^t\boldsymbol xG\boldsymbol x$ が正定値 ⇔ 左上の $k\times k$ 部分の行列式がすべて正($k=1,\dots,n$)」という判定法(シルヴェスターの判定法)が知られています。この $G$ では、左上の $k\times k$ 部分は同じ形なので、行列式は (2) の計算で $k+1\gt0$。講義でまだ扱っていないので、答案では上の平方和を使いましょう。</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>グラム行列:</b>標準基底 $\boldsymbol e_1,\dots,\boldsymbol e_n$ について $g_{ij}=q(\boldsymbol e_i,\boldsymbol e_j)$ を求める。</p>
+      <p>・$g_{ii}=q(\boldsymbol e_i,\boldsymbol e_i)$ は、$q(\boldsymbol x,\boldsymbol x)$ に $\boldsymbol x=\boldsymbol e_i$($x_i=1$、ほかは 0)を代入した値なので $2$。<br>
+      ・$i\ne j$ のとき、概念 3 より $g_{ij}=\frac12\bigl(q(\boldsymbol e_i+\boldsymbol e_j,\boldsymbol e_i+\boldsymbol e_j)-2-2\bigr)$。$\boldsymbol e_i+\boldsymbol e_j$ を代入すると、$|i-j|=1$ なら $2(1+1+1)=6$ で $g_{ij}=1$、$|i-j|\ge2$ なら $2(1+1)=4$ で $g_{ij}=0$。</p>
+      <p>よって
+      $$G=\begin{pmatrix}2&1&0&\cdots&0\\1&2&1&\ddots&\vdots\\0&1&\ddots&\ddots&0\\\vdots&\ddots&\ddots&2&1\\0&\cdots&0&1&2\end{pmatrix}$$
+      (対角が 2、すぐ上とすぐ下が 1、ほかは 0)。このとき $q(\boldsymbol x,\boldsymbol y)={}^t\boldsymbol xG\boldsymbol y=2\sum_kx_ky_k+\sum_{i=1}^{n-1}(x_iy_{i+1}+x_{i+1}y_i)$。</p>
+      <p><b>行列式:</b>$G$ の行列式を $G_n$ とする。[2] と同じく第1行で展開すると($(1,2)$ の小行列は第1列が $(1,0,\dots,0)^{\mathsf T}$)
+      $$G_n=2G_{n-1}-G_{n-2},\qquad G_1=2,\ G_2=4-1=3.$$
+      移項して $G_n-G_{n-1}=G_{n-1}-G_{n-2}=\cdots=G_2-G_1=1$。差が一定なので等差数列で、$G_n=G_1+(n-1)=n+1$。</p>
+      <p>答:$\det G=n+1$。</p></div>
+    <div class="box ex"><div class="label">確かめ</div>
+      <p>$n=3$:$\det\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}=2(4-1)-1(2-0)=4$ ✓。<br>
+      [2] で $x=1$ とすると、対角 $1+1=2$、隣 $1$ でちょうど $G$。[2] の答え $1+1+\cdots+1$($n+1$ 項)$=n+1$ とも一致します。(数値計算でも $n=1,2,3,4,6$ で $n+1$。)</p></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:グラム行列式は「体積の2乗」</div>
+      <p>内積のグラム行列の行列式は、基底ベクトルが張る平行体の(その内積で測った)<b>体積の2乗</b>です。内積なので体積は正、したがって $\det G\gt0$ でなければなりません。答えの $n+1\gt0$ は、これと矛盾しません(逆に、$\det G\le0$ と出たら、計算ミスか、そもそも内積でないかのどちらかです)。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① グラム行列の非対角成分を、$q(\boldsymbol x,\boldsymbol x)$ の $x_ix_{i+1}$ の係数 2 そのものにしない。係数 2 は $g_{i,i+1}+g_{i+1,i}$ なので、各成分は 1。<br>
+      ② (1) で「各係数が正だから正定値」は誤り。たとえば $x_1^2+3x_1x_2+x_2^2$ は係数がすべて正でも、$\boldsymbol x=(1,-1)$ で $-1\lt0$。平方和に直すのが確実です。<br>
+      ③ 正定値の「$=0$ なら $\boldsymbol x=\boldsymbol 0$」の部分を忘れない。$\ge0$ だけでは不十分です。</p>
+    </div>
+
+    <!-- ===================== まとめ ===================== -->
+    <h2 id="sum">まとめ(この回で身につけること)</h2>
+    <ul>
+      <li><b>余因子行列:</b>$\Delta_{ij}=(-1)^{i+j}\det A^{(i,j)}$ を計算し、<b>転置して</b>並べる。$A\tilde A=\det A\cdot I$ で検算。$\det A\ne0$ なら $A^{-1}=\frac1{\det A}\tilde A$。文字を含むときは、$\det=0$ となる値で場合分け。</li>
+      <li><b>三重対角行列:</b>第1行で展開して $D_n=(1+x^2)D_{n-1}-x^2D_{n-2}$。差をとると等比数列で、$D_n=1+x^2+\cdots+x^{2n}$。</li>
+      <li><b>内積であることの証明:</b>双線形・対称は仮定から。正定値は<b>平方和に直して</b>、端から順に 0 を伝える。</li>
+      <li><b>グラム行列:</b>$x_i^2$ の係数が対角成分、$x_ix_j$ の係数の半分が $(i,j)$ 成分。対角 2・隣 1 の行列式は $n+1$([2] の $x=1$ の場合)。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="ex-02.html">← 前の回</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の回 →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

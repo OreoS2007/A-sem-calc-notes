@@ -66,6 +66,7 @@
             <li><a href="#induction">数学的帰納法</a></li>
             <li><a href="#area">平行四辺形の面積と 2×2 の行列式</a></li>
             <li><a href="#matrep">線形写像の行列表示と基底の取り替え</a></li>
+            <li><a href="#roots">1 の $n$ 乗根</a></li>
           </ol></li>
       </ol>
     </nav>
@@ -113,7 +114,7 @@
       <div class="label">直感で理解する</div>
       <p>写像は自動販売機のようなものです。ボタン(入力 $x$)を押すと、決まった商品(出力 $f(x)$)がちょうど1つ出てくる。同じボタンで違う商品が出たり、何も出なかったりしたら、写像ではありません。直積 $X\times Y$ は「ボタンを2つ同時に押す」ときの、押し方の組全体です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-maps" data-xref>1.1 直積と写像の記号</a><a href="weeks/week-01.html#s3" data-xref>3. (抽象)内積</a><a href="weeks/week-03.html#w-maps3" data-xref>第3回 1.4 写像の合成と全単射</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-maps" data-xref>1.1 直積と写像の記号</a><a href="weeks/week-01.html#s3" data-xref>3. (抽象)内積</a><a href="weeks/week-03.html#w-maps3" data-xref>第3回 1.4 写像の合成と全単射</a><a href="exercises/ex-02.html#p2" data-xref>演習 第2回 [2] 単射</a></p>
 
     <!-- ===================== b: 複素数 ===================== -->
     <h2 id="complex">b. 複素数(共役・絶対値・極形式)</h2>
@@ -200,7 +201,7 @@
       <div class="label">直感で理解する</div>
       <p>複素数 $z$ を掛けるのは「$|z|$ 倍に伸ばして、$z$ の角度だけ回す」操作です。共役 $\bar z$ は実軸での鏡うつしで、回る向きが逆になります。だから $z\bar z$ では回転が打ち消し合い、伸びた分 $|z|^2$(正の実数)だけが残ります。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-complex" data-xref>1.2 複素数の共役と絶対値</a><a href="weeks/week-01.html#s7" data-xref>7. エルミート内積</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-complex" data-xref>1.2 複素数の共役と絶対値</a><a href="weeks/week-01.html#s7" data-xref>7. エルミート内積</a><a href="exercises/ex-02.html#p1" data-xref>演習 第2回 [1] エルミート内積での直交化</a></p>
 
     <!-- ===================== c: K-ベクトル空間 ===================== -->
     <h2 id="vspace">c. $K$-ベクトル空間($K=\R$ または $\mathbb{C}$)</h2>
@@ -313,7 +314,7 @@
       <div class="label">直感で理解する</div>
       <p>線形写像は「比例」の一般化です。入力を2倍すれば出力も2倍、2つの入力を足して入れれば出力も足し算になる。図形で言えば、原点を動かさず、まっすぐな線をまっすぐなまま、平行な線を平行なまま写す変換(回転・拡大・せん断など)です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-linmap" data-xref>1.4 線形写像</a><a href="weeks/week-01.html#s3" data-xref>3. (抽象)内積</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-linmap" data-xref>1.4 線形写像</a><a href="weeks/week-01.html#s3" data-xref>3. (抽象)内積</a><a href="exercises/ex-02.html#p2" data-xref>演習 第2回 [2] 内積を保つ写像</a></p>
 
     <!-- ===================== e: 基底 ===================== -->
     <h2 id="basis">e. 一次独立・基底・次元</h2>
@@ -473,7 +474,7 @@
       <div class="label">直感で理解する</div>
       <p>下に凸の放物線 $y=at^2+bt+c$ が、$t$ 軸より下にもぐらないかどうか。$t$ 軸と2点で交われば、その間でもぐる(判別式 $\gt0$)。接するだけなら判別式 $=0$、離れていれば $\lt0$ です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-quad" data-xref>1.7 2次式と判別式</a><a href="weeks/week-01.html#s5" data-xref>5. コーシー・シュワルツの不等式</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-quad" data-xref>1.7 2次式と判別式</a><a href="weeks/week-01.html#s5" data-xref>5. コーシー・シュワルツの不等式</a><a href="exercises/ex-03.html#p3" data-xref>演習 第3回 [3] 平方和に直す</a></p>
 
     <!-- ===================== h: 連続関数の積分 ===================== -->
     <h2 id="intpos">h. 連続関数の積分の性質</h2>
@@ -637,7 +638,7 @@
       <div class="label">直感で理解する</div>
       <p>行列式は「その行列で、体積が何倍になるか」(向きが裏返るなら負)。積の公式は「2倍してから3倍すれば6倍」、$\det=0$ は「ぺちゃんこにつぶれて、元に戻せない(可逆でない)」ということです。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a><a href="weeks/week-08.html#w-det8" data-xref>第8回 1.2 積公式と余因子行列</a><a href="weeks/week-08.html#s6" data-xref>第8回 6. 固有多項式は基底によらない</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a><a href="weeks/week-08.html#w-det8" data-xref>第8回 1.2 積公式と余因子行列</a><a href="weeks/week-08.html#s6" data-xref>第8回 6. 固有多項式は基底によらない</a><a href="exercises/ex-02.html#p3" data-xref>演習 第2回 [3] ヴァンデルモンド・巡回行列式</a><a href="exercises/ex-02.html#p4" data-xref>演習 第2回 [4] 交代行列</a><a href="exercises/ex-03.html#p1" data-xref>演習 第3回 [1] 余因子行列と逆行列</a></p>
 
     <!-- ===================== m: 行列の積・転置 ===================== -->
     <h2 id="matrix">m. 行列の積・転置・複素共役</h2>
@@ -661,7 +662,7 @@
       <div class="label">直感で理解する</div>
       <p>転置で順番が逆になるのは、靴下と靴に似ています:「靴下をはいてから靴をはく」の逆は「靴を脱いでから靴下を脱ぐ」。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 行列のべき</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 行列のべき</a><a href="exercises/ex-02.html#p4" data-xref>演習 第2回 [4] 交代行列</a></p>
 
     <!-- ===================== n: 行基本変形 ===================== -->
     <h2 id="rowred">n. 行基本変形・基本行列・行標準形</h2>
@@ -698,7 +699,7 @@
     <div class="box ex"><div class="label">例</div>
       <p>$1+2+\cdots+k=\frac{k(k+1)}2$。(i) $k=1$:$1=\frac{1\cdot2}2$ ✓。(ii) $k$ で正しいとすると、$1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$ で $k+1$ でも正しい。</p></div>
     <p>「手順を1段ずつ進める」構成(シュミットの直交化で $v_1',v_2',\dots$ を順に作る、など)の証明は、帰納法で書くのが自然です。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a><a href="weeks/week-07.html#w-induction" data-xref>第7回 1.1 数学的帰納法</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a><a href="weeks/week-07.html#w-induction" data-xref>第7回 1.1 数学的帰納法</a><a href="exercises/ex-03.html#p2" data-xref>演習 第3回 [2] 三重対角行列(漸化式)</a></p>
 
     <!-- ===================== p: 面積と行列式 ===================== -->
     <h2 id="area">p. 平行四辺形の面積と 2×2 の行列式</h2>
@@ -763,6 +764,42 @@
       <p>同じ部屋の家具の配置を、「東西南北」の目盛りで書くか、「部屋の壁にそった」目盛りで書くかで、座標の数字は変わります。でも家具そのものは動いていません。行列表示も同じで、線形写像そのものは同じなのに、基底(目盛り)の取り方で数字が変わります。うまい目盛りを選ぶと、行列がとても簡単(たとえば対角行列)になることがあり、それを探すのが「対角化」です。</p>
     </div>
     <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-matrep" data-xref>第7回 1.2 行列表示と基底の取り替え</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a><a href="weeks/week-08.html#w-diag7" data-xref>第8回 1.1 第7回の要点</a></p>
+
+    <h2 id="roots">r. 1 の $n$ 乗根</h2>
+    <p>$\omega^n=1$ となる複素数 $\omega$ を、<b>1 の $n$ 乗根</b>といいます。実数の範囲では $1$(と、$n$ が偶数なら $-1$)しかありませんが、複素数の範囲では、ちょうど $n$ 個あります。</p>
+    <h3>複素数の掛け算は「回転」</h3>
+    <div class="box def">
+      <div class="label">極形式と積</div>
+      <p>$0$ でない複素数は $z=r(\cos\theta+i\sin\theta)$($r=|z|$、$\theta$ は偏角)と書ける(<a href="#complex">b.</a>)。2つの積は
+      $$r_1(\cos\theta_1+i\sin\theta_1)\cdot r_2(\cos\theta_2+i\sin\theta_2)=r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr)$$
+      (<b>大きさを掛けて、偏角を足す</b>)。加法定理で展開すれば確かめられる。これを繰り返すと<b>ド・モアブルの公式</b>
+      $$(\cos\theta+i\sin\theta)^k=\cos k\theta+i\sin k\theta.$$</p>
+    </div>
+    <h3>1 の $n$ 乗根をすべて求める</h3>
+    <div class="box thm">
+      <div class="label">事実</div>
+      <p>$\zeta=\cos\dfrac{2\pi}n+i\sin\dfrac{2\pi}n$ とおくと、1 の $n$ 乗根は
+      $$1,\ \zeta,\ \zeta^2,\ \dots,\ \zeta^{n-1}$$
+      の $n$ 個で、これらは互いに異なる。したがって $t^n-1=(t-1)(t-\zeta)(t-\zeta^2)\cdots(t-\zeta^{n-1})$。</p>
+    </div>
+    <div class="box proof"><div class="label">理由</div>
+      <p>ド・モアブルの公式より $(\zeta^k)^n=\cos 2\pi k+i\sin 2\pi k=1$ なので、どれも 1 の $n$ 乗根。$\zeta^k$ の偏角は $\frac{2\pi k}n$ で、$k=0,1,\dots,n-1$ では $0\le\frac{2\pi k}n\lt2\pi$ の範囲で互いに違うから、互いに異なる。一方、$t^n-1$ は $n$ 次式なので、根は(因数定理により)$n$ 個以下。よってこれで全部で、因数定理で $t-\zeta^k$ を順に因数として取り出すと、上の因数分解になる。</p></div>
+    <div class="box ex"><div class="label">例</div>
+      <p>$n=2$:$1,-1$。$n=3$:$1,\ \omega=\frac{-1+\sqrt3\,i}2,\ \omega^2=\frac{-1-\sqrt3\,i}2$($t^3-1=(t-1)(t^2+t+1)$ の根)。$n=4$:$1,i,-1,-i$。</p></div>
+    <div class="box note-box">
+      <div class="label">よく使う性質</div>
+      <p>・$|\zeta^k|=1$、$\overline{\zeta^k}=\zeta^{-k}=\zeta^{n-k}$(単位円上の点の共役は、逆向きの回転)。<br>
+      ・$n\ge2$ なら $1+\zeta+\zeta^2+\cdots+\zeta^{n-1}=0$。(等比数列の和で $\frac{\zeta^n-1}{\zeta-1}=0$。図で見ると、正 $n$ 角形の頂点へのベクトルの和は、つり合って 0。)</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 300" width="640" role="img" aria-label="1のn乗根は単位円をn等分する"><line x1="20" y1="150" x2="280" y2="150" style="stroke:var(--muted);stroke-width:1"/><line x1="150" y1="280" x2="150" y2="20" style="stroke:var(--muted);stroke-width:1"/><circle cx="150" cy="150" r="100" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/><line x1="150" y1="150" x2="250" y2="150" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="250" cy="150" r="5" style="fill:var(--accent)"/><text class="tm" x="276" y="155" style="text-anchor:middle">1</text><line x1="150" y1="150" x2="200" y2="63.4" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="200" cy="63.4" r="5" style="fill:var(--accent)"/><text class="tm" x="211" y="49.3" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">1</tspan></text><line x1="150" y1="150" x2="100" y2="63.4" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="100" cy="63.4" r="5" style="fill:var(--accent)"/><text class="tm" x="89" y="49.3" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">2</tspan></text><line x1="150" y1="150" x2="50" y2="150" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="50" cy="150" r="5" style="fill:var(--accent)"/><text class="tm" x="28" y="155" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">3</tspan></text><line x1="150" y1="150" x2="100" y2="236.6" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="100" cy="236.6" r="5" style="fill:var(--accent)"/><text class="tm" x="89" y="260.7" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">4</tspan></text><line x1="150" y1="150" x2="200" y2="236.6" style="stroke:var(--accent);stroke-width:1;opacity:.5"/><circle cx="200" cy="236.6" r="5" style="fill:var(--accent)"/><text class="tm" x="211" y="260.7" style="text-anchor:middle">ζ<tspan baseline-shift="40%" font-size="75%">5</tspan></text><text class="tm" x="172" y="144" style="fill:var(--thm)">60°</text><text class="tj" x="320" y="50">ζ = cos(2π/n) + i sin(2π/n)</text><text class="tm" x="320" y="80">1 の n 乗根は 1, ζ, ζ<tspan baseline-shift="40%" font-size="75%">2</tspan>, …, ζ<tspan baseline-shift="40%" font-size="75%">n−1</tspan> の n 個</text><text class="tm" x="320" y="104">(単位円を n 等分する点。図は n = 6)</text><text class="tm" x="320" y="140" style="fill:var(--thm)">どれも ω<tspan baseline-shift="40%" font-size="75%">n</tspan> = 1 をみたし、互いに異なる</text><text class="tm" x="320" y="170">t<tspan baseline-shift="40%" font-size="75%">n</tspan> − 1 = (t − 1)(t − ζ)…(t − ζ<tspan baseline-shift="40%" font-size="75%">n−1</tspan>)</text></svg>
+      <figcaption>1 の $n$ 乗根は、単位円を $n$ 等分する点($n=6$)。$\zeta$ を掛けるたびに $\frac{360^\circ}n$ ずつ回る。</figcaption>
+    </figure>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>$\zeta$ を掛けるのは「時計の針を $\frac1n$ 周だけ回す」操作です。$n$ 回回すと1周して元の $1$ に戻るので $\zeta^n=1$。途中で止まる $n$ か所が、1 の $n$ 乗根です。</p>
+    </div>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-02.html#p3" data-xref>演習 第2回 [3] 巡回行列式</a></p>
 
   </main>
 
