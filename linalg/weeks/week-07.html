@@ -25,8 +25,9 @@
 
     <div class="box note-box need-legend">
       <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
-      <p>線形代数演習の小テスト(2024年12月24日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
-      <p>過去問の内容:[1] $\mathbb C^2$ の基底の正規直交化 ／ [2] 対称双線形形式が内積かどうか、グラム行列とその行列式、その対角化 ／ [3] 対角化可能かの判定と対角化 ／ [4] 直交行列による上三角化(まだ授業で扱っていない)／ [5] $A^3=-A$ をみたす行列の固有値 ／ [6] 行列式の等式(ラプラス展開)。</p>
+      <p>線形代数演習の小テスト(2024年12月24日(火)と 2025年12月23日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\mathbb C^2$ の基底の正規直交化 ／ [2] 対称双線形形式が内積かどうか、グラム行列とその行列式、その対角化 ／ [3] 対角化可能かの判定と対角化 ／ [4] 直交行列による上三角化(まだ授業で扱っていない)／ [5] $A^3=-A$ をみたす行列の固有値 ／ [6] 行列式の等式(ラプラス展開)。</p>
+      <p>2025年度:[1] $\mathbb C^2$ の正規直交化 ／ [2] 行列式の等式(2024年度 [6] と同じ)／ [3] 内積かどうか・グラム行列・対角化 ／ [4] 対角化可能かの判定(2問は 2024年度 [3] と同じ)／ [5] $A^4=A$ をみたす行列の固有値。<b>2年とも、ほぼ同じ型の問題が出ています。</b></p>
       <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
       <p>過去問は計算と「示せ」の問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました(定理の主張と使い方を覚えればよい)。</p>
       <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
@@ -209,7 +210,7 @@
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p5" data-xref>過去問の解説ページの [5]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
-    <div data-need="A" class="box kakomon renshu" id="r5-1"><div class="label">練習 [5]-1(過去問 [5] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r5-1" data-xref>→ 解説ページ</a></div>
+    <div data-need="A" class="box kakomon renshu" id="r5-1"><div class="label">練習 [5]-1(過去問 2024年度 [5] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r5-1" data-xref>→ 解説ページ</a></div>
       <p class="kk-tools">ねらい:過去問 [5] と同じ型。固有ベクトルに掛けて、数の式にする。</p>
       <p><b>問題</b> 正方行列 $A$ が (a) $A^2=A$、(b) $A^2-5A+6I=O$ を満たすとき、それぞれ $A$ が取りうる固有値を全て求めよ。</p>
       <details class="kk-ans"><summary>解答を見る</summary>
@@ -219,13 +220,31 @@
       <p>注意:(a) から「$A=O$ か $A=I$」とは言えない(例:$\begin{pmatrix}1&0\\0&0\end{pmatrix}$)。行列の式は、数の式のように因数分解して「どちらかが 0」とはできません。</p>
       </details>
     </div><!--kakomon-->
-    <div data-need="A" class="box kakomon renshu" id="r5-2"><div class="label">練習 [5]-2(過去問 [5] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r5-2" data-xref>→ 解説ページ</a></div>
+    <div data-need="A" class="box kakomon renshu" id="r5-2"><div class="label">練習 [5]-2(過去問 2024年度 [5] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r5-2" data-xref>→ 解説ページ</a></div>
       <p class="kk-tools">ねらい:固有値に加えて、行列式も使う発展問題。</p>
       <p><b>問題</b> $n$ 次の<b>実</b>正方行列 $A$ が $A^2=-I$ を満たすとき、(1) $A$ の固有値を全て求めよ。(2) $n$ は偶数であることを示せ。</p>
       <details class="kk-ans"><summary>解答を見る</summary>
       <p><b>(1)</b> $\lambda^2\boldsymbol v=-\boldsymbol v$ より $\lambda^2=-1$、$\lambda=\pm i$。実際 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ の固有値は $\pm i$ の両方。</p>
       <p><b>(2)</b> 両辺の行列式を取ると、積公式より $(\det A)^2=\det(-I)=(-1)^n$。$A$ は実行列なので $\det A$ は実数で、$(\det A)^2\ge0$。よって $(-1)^n\ge0$、つまり $(-1)^n=1$ で、$n$ は偶数。$\square$</p>
       <p>直感:平面の $90^\circ$ 回転は2回で $-1$ 倍。奇数次元の実空間には、どの向きも動かす「回転の組」を作れず、必ず1本は実の固有ベクトル(固有値は実数)が残ってしまいます。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon" id="kk25-p5"><div class="label">過去問:小テスト(2025年12月23日) [5] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#p5" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:固有値の定義と、1 の3乗根(春学期のまとめ)。</p>
+      <p><b>問題</b> 正方行列 $A$ が $A^4=A$ を満たすとき、$A$ が取りうる固有値を全て求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(必要)</b>$\lambda$ を $A$ の固有値、$\boldsymbol v\ne\boldsymbol 0$ をその固有ベクトルとする。$A\boldsymbol v=\lambda\boldsymbol v$ をくり返し使うと $A^4\boldsymbol v=\lambda^4\boldsymbol v$。一方 $A^4=A$ なので $A^4\boldsymbol v=A\boldsymbol v=\lambda\boldsymbol v$。よって
+      $$(\lambda^4-\lambda)\boldsymbol v=\boldsymbol 0.$$
+      $\boldsymbol v\ne\boldsymbol 0$ なので $\lambda^4-\lambda=\lambda(\lambda-1)(\lambda^2+\lambda+1)=0$。したがって
+      $$\lambda\in\Bigl\{0,\ 1,\ \frac{-1+\sqrt3\,i}2,\ \frac{-1-\sqrt3\,i}2\Bigr\}.$$</p>
+      <p><b>(十分)</b>どの値も実際に現れる:</p>
+      <ul>
+        <li>$A=O$:$O^4=O$ で、固有値は $0$。</li>
+        <li>$A=I$:$I^4=I$ で、固有値は $1$。</li>
+        <li>$A=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$:$A^2=\begin{pmatrix}-1&1\\-1&0\end{pmatrix}$、$A^3=A^2A=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I$ なので $A^4=A^3A=A$。$\varphi_A(t)=t(t+1)+1=t^2+t+1$ より、固有値は $\frac{-1\pm\sqrt3\,i}2$ の両方。</li>
+      </ul>
+      <p><b>答え</b> 取りうる固有値は $0,\ 1,\ \dfrac{-1+\sqrt3\,i}2,\ \dfrac{-1-\sqrt3\,i}2$ の4つ(実数の範囲に限るなら $0,1$)。</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2025.html#p5" data-xref>過去問の解説ページの [5]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
     <h2 id="s5" data-need="A">5. 固有空間 <span class="need need-a">必須</span> <span class="page-tag">板書 p.9(定義3.1.4・系3.1.5)</span></h2>

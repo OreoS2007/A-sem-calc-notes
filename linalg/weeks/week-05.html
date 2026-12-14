@@ -25,8 +25,9 @@
 
     <div class="box note-box need-legend">
       <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
-      <p>線形代数演習の小テスト(2024年12月24日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
-      <p>過去問の内容:[1] $\mathbb C^2$ の基底の正規直交化 ／ [2] 対称双線形形式が内積かどうか、グラム行列とその行列式、その対角化 ／ [3] 対角化可能かの判定と対角化 ／ [4] 直交行列による上三角化(まだ授業で扱っていない)／ [5] $A^3=-A$ をみたす行列の固有値 ／ [6] 行列式の等式(ラプラス展開)。</p>
+      <p>線形代数演習の小テスト(2024年12月24日(火)と 2025年12月23日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\mathbb C^2$ の基底の正規直交化 ／ [2] 対称双線形形式が内積かどうか、グラム行列とその行列式、その対角化 ／ [3] 対角化可能かの判定と対角化 ／ [4] 直交行列による上三角化(まだ授業で扱っていない)／ [5] $A^3=-A$ をみたす行列の固有値 ／ [6] 行列式の等式(ラプラス展開)。</p>
+      <p>2025年度:[1] $\mathbb C^2$ の正規直交化 ／ [2] 行列式の等式(2024年度 [6] と同じ)／ [3] 内積かどうか・グラム行列・対角化 ／ [4] 対角化可能かの判定(2問は 2024年度 [3] と同じ)／ [5] $A^4=A$ をみたす行列の固有値。<b>2年とも、ほぼ同じ型の問題が出ています。</b></p>
       <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
       <p>過去問は計算と「示せ」の問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました(定理の主張と使い方を覚えればよい)。</p>
       <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
@@ -338,8 +339,9 @@
     <p data-need="A"><b>特別な場合:</b>各ブロックが $1\times1$ なら、<b>三角行列の行列式は対角成分の積</b>です:$\det\begin{pmatrix}a_1&&\ast\\&\ddots&\\0&&a_n\end{pmatrix}=a_1a_2\cdots a_n$。</p>
 
     <!-- ===================== 10 ===================== -->
-    <div data-need="A" class="box kakomon" id="kk-p6"><div class="label">過去問:小テスト(2024年12月24日) [6] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p6" data-xref>→ 過去問の解説</a></div>
+    <div data-need="A" class="box kakomon" id="kk-p6"><div class="label">過去問:小テスト(2024年12月24日) [6] = 2025年度 [2] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p6" data-xref>→ 過去問の解説</a></div>
       <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:列に関するラプラス展開(8.)と、ブロック三角行列の行列式(この節)。</p>
+      <p class="kk-tools"><b>この問題は、2025年度の小テスト [2] にも、まったく同じ形で出ました</b>(→ <a href="../exercises/kakomon-2025.html#p2" data-xref>2025年度の解説</a>)。</p>
       <p><b>問題</b> 次の等式を示せ。$$\det\begin{pmatrix}a_0&-1&0&\cdots&0\\ a_1&x&-1&\ddots&\vdots\\ \vdots&&\ddots&\ddots&0\\ a_{n-1}&0&\cdots&x&-1\\ a_n&0&\cdots&0&x\end{pmatrix}=a_0x^n+a_1x^{n-1}+\cdots+a_n.$$</p>
       <details class="kk-ans"><summary>解答を見る</summary>
       <p>左辺の行列を $M$($(n+1)$ 次)とし、行と列を $0,1,\dots,n$ で数える。$M$ の成分は:第0列が $a_0,\dots,a_n$。第 $i$ 行($i\ge1$)は第 $i$ 列が $x$、第 $i+1$ 列が $-1$。第0行は第1列が $-1$。ほかは 0。</p>
@@ -364,7 +366,7 @@
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p6" data-xref>過去問の解説ページの [6]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
-    <div data-need="A" class="box kakomon renshu" id="r6-1"><div class="label">練習 [6]-1(過去問 [6] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r6-1" data-xref>→ 解説ページ</a></div>
+    <div data-need="A" class="box kakomon renshu" id="r6-1"><div class="label">練習 [6]-1(過去問 2024年度 [6] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r6-1" data-xref>→ 解説ページ</a></div>
       <p class="kk-tools">ねらい:過去問 [6] の係数を最後の行に置いた形(固有多項式 $\det(xI-C)$ の形)。第1列で展開して帰納法。</p>
       <p><b>問題</b> $n\ge1$ のとき、次の等式を示せ($n$ 次の行列)。
       $$\det\begin{pmatrix}x&-1&&&\\&x&-1&&\\&&\ddots&\ddots&\\&&&x&-1\\a_n&a_{n-1}&\cdots&a_2&x+a_1\end{pmatrix}$$
@@ -381,7 +383,7 @@
       <p>確かめ:$n=2$ で $\begin{vmatrix}x&-1\\a_2&x+a_1\end{vmatrix}=x^2+a_1x+a_2$ ✓。</p>
       </details>
     </div><!--kakomon-->
-    <div data-need="A" class="box kakomon renshu" id="r6-2"><div class="label">練習 [6]-2(過去問 [6] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r6-2" data-xref>→ 解説ページ</a></div>
+    <div data-need="A" class="box kakomon renshu" id="r6-2"><div class="label">練習 [6]-2(過去問 2024年度 [6] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r6-2" data-xref>→ 解説ページ</a></div>
       <p class="kk-tools">ねらい:展開ではなく、行・列の足し引きで三角行列にする型。</p>
       <p><b>問題</b> $n$ 次の行列で、対角成分がすべて $x$、それ以外の成分がすべて $1$ のものを $J_n$ とする。$\det J_n=(x+n-1)(x-1)^{n-1}$ を示せ。</p>
       <details class="kk-ans"><summary>解答を見る</summary>
