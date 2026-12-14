@@ -209,6 +209,25 @@
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p5" data-xref>過去問の解説ページの [5]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r5-1"><div class="label">練習 [5]-1(過去問 [5] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r5-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [5] と同じ型。固有ベクトルに掛けて、数の式にする。</p>
+      <p><b>問題</b> 正方行列 $A$ が (a) $A^2=A$、(b) $A^2-5A+6I=O$ を満たすとき、それぞれ $A$ が取りうる固有値を全て求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$A\boldsymbol v=\lambda\boldsymbol v$($\boldsymbol v\ne\boldsymbol 0$)とすると $A^2\boldsymbol v=\lambda^2\boldsymbol v$。</p>
+      <p><b>(a)</b> $\lambda^2\boldsymbol v=\lambda\boldsymbol v$ より $(\lambda^2-\lambda)\boldsymbol v=\boldsymbol 0$、$\boldsymbol v\ne\boldsymbol 0$ なので $\lambda(\lambda-1)=0$。$\lambda\in\{0,1\}$。実例:$A=O$ で $0$、$A=I$ で $1$。<b>答え $0,1$</b>。</p>
+      <p><b>(b)</b> $(\lambda^2-5\lambda+6)\boldsymbol v=\boldsymbol 0$ より $(\lambda-2)(\lambda-3)=0$。実例:$A=2I$、$A=3I$。<b>答え $2,3$</b>。</p>
+      <p>注意:(a) から「$A=O$ か $A=I$」とは言えない(例:$\begin{pmatrix}1&0\\0&0\end{pmatrix}$)。行列の式は、数の式のように因数分解して「どちらかが 0」とはできません。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r5-2"><div class="label">練習 [5]-2(過去問 [5] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r5-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:固有値に加えて、行列式も使う発展問題。</p>
+      <p><b>問題</b> $n$ 次の<b>実</b>正方行列 $A$ が $A^2=-I$ を満たすとき、(1) $A$ の固有値を全て求めよ。(2) $n$ は偶数であることを示せ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b> $\lambda^2\boldsymbol v=-\boldsymbol v$ より $\lambda^2=-1$、$\lambda=\pm i$。実際 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ の固有値は $\pm i$ の両方。</p>
+      <p><b>(2)</b> 両辺の行列式を取ると、積公式より $(\det A)^2=\det(-I)=(-1)^n$。$A$ は実行列なので $\det A$ は実数で、$(\det A)^2\ge0$。よって $(-1)^n\ge0$、つまり $(-1)^n=1$ で、$n$ は偶数。$\square$</p>
+      <p>直感:平面の $90^\circ$ 回転は2回で $-1$ 倍。奇数次元の実空間には、どの向きも動かす「回転の組」を作れず、必ず1本は実の固有ベクトル(固有値は実数)が残ってしまいます。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s5" data-need="A">5. 固有空間 <span class="need need-a">必須</span> <span class="page-tag">板書 p.9(定義3.1.4・系3.1.5)</span></h2>
     <div data-need="A" class="box def">
       <div class="label">定義 3.1.4(固有空間) <span class="need need-a">必須</span></div>

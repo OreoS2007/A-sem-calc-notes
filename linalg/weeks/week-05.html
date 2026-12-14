@@ -364,6 +364,34 @@
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p6" data-xref>過去問の解説ページの [6]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r6-1"><div class="label">練習 [6]-1(過去問 [6] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r6-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [6] の係数を最後の行に置いた形(固有多項式 $\det(xI-C)$ の形)。第1列で展開して帰納法。</p>
+      <p><b>問題</b> $n\ge1$ のとき、次の等式を示せ($n$ 次の行列)。
+      $$\det\begin{pmatrix}x&-1&&&\\&x&-1&&\\&&\ddots&\ddots&\\&&&x&-1\\a_n&a_{n-1}&\cdots&a_2&x+a_1\end{pmatrix}$$
+      $$=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n$$
+      (空白の成分は 0。)</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>左辺を $E_n(a_1,\dots,a_n)$ とする。$n=1$ は $\det(x+a_1)=x+a_1$ で成り立つ。</p>
+      <p>$n\ge2$ で、$n-1$ のとき成り立つとする。<b>第1列</b>(成分は $x,0,\dots,0,a_n$)で展開する。</p>
+      <ul>
+        <li>$(1,1)$ 成分 $x$ の小行列は、第1行・第1列を除いた $n-1$ 次の行列で、最後の行が $(a_{n-1},\dots,a_2,x+a_1)$ の同じ形。仮定より、行列式は $x^{n-1}+a_1x^{n-2}+\cdots+a_{n-1}$。</li>
+        <li>$(n,1)$ 成分 $a_n$(符号 $(-1)^{n+1}$)の小行列は、第 $1,\dots,n-1$ 行と第 $2,\dots,n$ 列で、対角が $-1$ の下三角行列。行列式は $(-1)^{n-1}$。</li>
+      </ul>
+      <p>よって $E_n=x(x^{n-1}+a_1x^{n-2}+\cdots+a_{n-1})+(-1)^{n+1}(-1)^{n-1}a_n=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n$。$\square$</p>
+      <p>確かめ:$n=2$ で $\begin{vmatrix}x&-1\\a_2&x+a_1\end{vmatrix}=x^2+a_1x+a_2$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r6-2"><div class="label">練習 [6]-2(過去問 [6] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r6-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:展開ではなく、行・列の足し引きで三角行列にする型。</p>
+      <p><b>問題</b> $n$ 次の行列で、対角成分がすべて $x$、それ以外の成分がすべて $1$ のものを $J_n$ とする。$\det J_n=(x+n-1)(x-1)^{n-1}$ を示せ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>① <b>第2列〜第 $n$ 列をすべて第1列に足す</b>(列の足し算で行列式は変わらない)。どの行も「$x$ が1つと $1$ が $n-1$ 個」なので、第1列はすべて $x+n-1$ になる。第1列から $x+n-1$ をくくり出すと、第1列がすべて 1 の行列になる。</p>
+      <p>② <b>第1行を、第2行〜第 $n$ 行から引く。</b>第1行は $(1,1,\dots,1)$、第 $i$ 行は $(1,\dots,x,\dots,1)$($i$ 番目が $x$)なので、引いた後の第 $i$ 行は $(0,\dots,0,x-1,0,\dots,0)$。</p>
+      <p>③ 上三角行列(対角は $1,x-1,\dots,x-1$)になったので
+      $$\det J_n=(x+n-1)\cdot1\cdot(x-1)^{n-1}.\qquad\square$$</p>
+      <p>確かめ:$n=2$ で $\begin{vmatrix}x&1\\1&x\end{vmatrix}=x^2-1=(x+1)(x-1)$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s10" data-need="Y">10. 余因子行列と逆行列の公式 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.20–21(§2.7 クラメールの公式)</span></h2>
     <div data-need="Y" class="box def">
       <div class="label">定義 2.7.1(余因子行列) <span class="need need-y">範囲内・過去問なし</span></div>

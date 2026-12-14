@@ -27,7 +27,7 @@
     <div class="box note-box">
       <div class="label">このページの使い方</div>
       <p>前年度の小テスト(実質的な期末試験)の全6問を、演習の解説と同じ形で解説します。各問は、① <b>問題</b> → ② <b>該当範囲</b>(授業のどの回・どの節の内容を使うか。リンクで飛べます)→ ③ <b>この問題で問われていること</b> → ④ <b>必要な概念</b>(紫色の枠)→ ⑤ <b>解答</b>(答案にそのまま書ける形)→ ⑥ <b>確かめ・つまずきやすい点</b> の順です。</p>
-      <p>各回のノートにも、その問題を解く道具がそろった位置に、赤い枠で問題と解答を抜粋しています(下の表の右の列)。ノートを読み進めながら、その場で解いてみてください。答えはすべて、数値計算で確かめてあります。</p>
+      <p>各回のノートにも、その問題を解く道具がそろった位置に、赤い枠で問題と解答を抜粋しています(下の表の右の列)。ノートを読み進めながら、その場で解いてみてください。そのすぐ後には、同じ型の<b>練習問題</b>(オリジナル、橙の枠)を置いています。このページでも、各問の最後にまとめてあります。答えはすべて、数値計算で確かめてあります。</p>
       <p>[4](直交行列による上三角化)は、第8回の時点では授業でまだ扱っていない内容です。使う道具はそろっているので、解き方を一から説明しています。</p>
     </div>
 
@@ -162,6 +162,34 @@
       ④ 最後に検算 $(\boldsymbol u_2,\boldsymbol u_1)=0$ をする。1行でできて、①〜③の間違いを全部見つけられます。</p>
     </div>
 
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [1] を意識して作った問題です。解答は折りたたんであります。</p>
+    <div class="box kakomon renshu" id="r1-1"><div class="label">練習 [1]-1(過去問 [1] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [1] と同じ手順。係数が複素数(実部も虚部もある)になる場合。</p>
+      <p><b>問題</b> $\mathbb C^2$ の基底 $\boldsymbol v_1=\begin{pmatrix}1\\i\end{pmatrix},\ \boldsymbol v_2=\begin{pmatrix}1+2i\\1\end{pmatrix}$ を正規直交化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\|\boldsymbol v_1\|^2=1+1=2$ なので $\boldsymbol u_1=\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}$。</p>
+      <p>$(\boldsymbol v_2,\boldsymbol v_1)=(1+2i)\cdot\overline1+1\cdot\overline{i}=1+2i-i=1+i$ なので、係数は $\dfrac{1+i}{2}$。</p>
+      <p>$$\begin{aligned}\boldsymbol w&=\boldsymbol v_2-\frac{1+i}2\boldsymbol v_1=\begin{pmatrix}1+2i-\frac{1+i}2\\[2pt]1-\frac{(1+i)i}2\end{pmatrix}\\&=\begin{pmatrix}\frac{1+3i}2\\[2pt]\frac{3-i}2\end{pmatrix}=\frac12\begin{pmatrix}1+3i\\3-i\end{pmatrix}.\end{aligned}$$
+      ($(1+i)i=i+i^2=-1+i$ なので、第2成分は $1-\frac{-1+i}2=\frac{3-i}2$。)</p>
+      <p>$\|\boldsymbol w\|^2=\frac14\bigl(|1+3i|^2+|3-i|^2\bigr)=\frac14(10+10)=5$。</p>
+      <p><b>答え</b> $\boldsymbol u_1=\dfrac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix},\ \boldsymbol u_2=\dfrac1{2\sqrt5}\begin{pmatrix}1+3i\\3-i\end{pmatrix}$。</p>
+      <p>検算:$(1+3i)\cdot1+(3-i)\cdot\overline{i}=1+3i+(3-i)(-i)=1+3i-3i+i^2=0$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="r1-2"><div class="label">練習 [1]-2(過去問 [1] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:空間が $\mathbb C^3$ になっても、手順はまったく同じ。</p>
+      <p><b>問題</b> $\mathbb C^3$ の2本のベクトル $\boldsymbol v_1=\begin{pmatrix}1\\0\\i\end{pmatrix},\ \boldsymbol v_2=\begin{pmatrix}1\\1\\1\end{pmatrix}$ を、この順に正規直交化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\|\boldsymbol v_1\|^2=1+0+1=2$、$\boldsymbol u_1=\frac1{\sqrt2}(1,0,i)^{\mathsf T}$。</p>
+      <p>$(\boldsymbol v_2,\boldsymbol v_1)=1\cdot1+1\cdot0+1\cdot\overline{i}=1-i$、係数 $\dfrac{1-i}2$。</p>
+      <p>$$\boldsymbol w=\begin{pmatrix}1\\1\\1\end{pmatrix}-\frac{1-i}2\begin{pmatrix}1\\0\\i\end{pmatrix}=\begin{pmatrix}\frac{1+i}2\\1\\\frac{1-i}2\end{pmatrix}$$
+      ($(1-i)i=i+1$ なので、第3成分は $1-\frac{1+i}2=\frac{1-i}2$。)</p>
+      <p>$\|\boldsymbol w\|^2=\frac24+1+\frac24=2$。</p>
+      <p><b>答え</b> $\boldsymbol u_1=\dfrac1{\sqrt2}\begin{pmatrix}1\\0\\i\end{pmatrix},\ \boldsymbol u_2=\dfrac1{2\sqrt2}\begin{pmatrix}1+i\\2\\1-i\end{pmatrix}$。</p>
+      </details>
+    </div><!--kakomon-->
+
     <h2 id="p2">[2] 対称双線形形式:内積かどうか・グラム行列・対角化</h2>
     <div class="box ex">
       <div class="label">問題 [2]</div>
@@ -284,6 +312,38 @@
       ④ $P^{-1}AP$ の対角成分の並び順は、$P$ の列の並び順と同じにします。</p>
     </div>
 
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [2] を意識して作った問題です。解答は折りたたんであります。</p>
+    <div class="box kakomon renshu" id="r2-1"><div class="label">練習 [2]-1(過去問 [2] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [2] と同じ3段の問題で、こちらは「内積になる」場合。正定値を示すには、平方和に直す。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ が $q(\boldsymbol x,\boldsymbol x)=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3+2x_1x_3$ を満たすとする。<br>
+      (1) $q$ は内積を定めるか。(2) 標準基底に関するグラム行列 $A$ と $\det A$ を求めよ。(3) $A$ を対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 定める。</b>$q(\boldsymbol x,\boldsymbol x)=(x_1+x_2+x_3)^2+x_1^2+x_2^2+x_3^2$(右辺を展開すると一致)。2乗の和なので $\ge0$。$=0$ なら $x_1=x_2=x_3=0$。よって正定値で、$q$ は対称双線形なので内積。</p>
+      <p><b>(2)</b> 対角は 2、$x_ix_j$ の係数 2 の半分 1 を非対角に:$A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$。$\det A=2(4-1)-1(2-1)+1(1-2)=6-1-1=4$。</p>
+      <p><b>(3)</b> 第2行・第3行を第1行に足すと、第1行は $(t-4)(1,1,1)$:
+      $$\varphi_A(t)=\begin{vmatrix}t-2&-1&-1\\-1&t-2&-1\\-1&-1&t-2\end{vmatrix}=(t-4)\begin{vmatrix}1&1&1\\-1&t-2&-1\\-1&-1&t-2\end{vmatrix}=(t-4)(t-1)^2.$$
+      (最後は、第1行を第2行・第3行に足すと、対角が $1,t-1,t-1$ の上三角。)</p>
+      <p>$\lambda=4$:$(4I-A)\boldsymbol x=\boldsymbol 0$ から $\boldsymbol x\parallel(1,1,1)$。$\lambda=1$:$(I-A)\boldsymbol x=\boldsymbol 0\iff x_1+x_2+x_3=0$、基底 $(1,-1,0),(1,0,-1)$。次元の和 $1+2=3$ なので対角化可能。</p>
+      <p><b>答え</b> $P=\begin{pmatrix}1&1&1\\1&-1&0\\1&0&-1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}4&0&0\\0&1&0\\0&0&1\end{pmatrix}$。</p>
+      <p>確かめ:固有値はすべて正($4,1,1$)で、(1) の「内積になる」と合っている。$\det A=4\cdot1\cdot1=4$ も一致。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="r2-2"><div class="label">練習 [2]-2(過去問 [2] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:対角成分(2乗の項の係数)が全部正でも、内積とは限らない例。反例の探し方。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ が $q(\boldsymbol x,\boldsymbol x)=x_1^2+x_2^2+x_3^2+4x_1x_3$ を満たすとする。<br>
+      (1) $q$ は内積を定めるか。(2) 標準基底に関するグラム行列 $A$ と $\det A$ を求めよ。(3) $A$ を対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 定めない。</b>$\boldsymbol x=(1,0,-1)$ で $q(\boldsymbol x,\boldsymbol x)=1+0+1-4=-2\lt0$。<br>
+      (探し方:$x_1x_3$ の項を負にしたいので $x_1$ と $x_3$ を逆符号にし、$x_2=0$ にする。$x_1^2+x_3^2+4x_1x_3$ は、$x_1=-x_3$ のとき $2x_1^2-4x_1^2\lt0$。)</p>
+      <p><b>(2)</b> $A=\begin{pmatrix}1&0&2\\0&1&0\\2&0&1\end{pmatrix}$。第2行で展開して $\det A=1\cdot\begin{vmatrix}1&2\\2&1\end{vmatrix}=1-4=-3$。</p>
+      <p><b>(3)</b> 第2行で展開:$\varphi_A(t)=(t-1)\begin{vmatrix}t-1&-2\\-2&t-1\end{vmatrix}=(t-1)\bigl((t-1)^2-4\bigr)=(t-1)(t-3)(t+1)$。<br>
+      $\lambda=1$:$(0,1,0)$。$\lambda=3$:$(1,0,1)$。$\lambda=-1$:$(1,0,-1)$。固有値が3つとも異なるので対角化可能。</p>
+      <p><b>答え</b> $P=\begin{pmatrix}0&1&1\\1&0&0\\0&1&-1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&0&0\\0&3&0\\0&0&-1\end{pmatrix}$。</p>
+      <p>確かめ:(1) の反例 $(1,0,-1)$ は、負の固有値 $-1$ の固有ベクトル。$\det A=1\cdot3\cdot(-1)=-3$ も一致。</p>
+      </details>
+    </div><!--kakomon-->
+
     <h2 id="p3">[3] 対角化可能かの判定</h2>
     <div class="box ex">
       <div class="label">問題 [3]</div>
@@ -370,6 +430,30 @@
       ④ 固有多項式を全部展開してから因数分解しようとすると大変。展開の途中で共通因数 $(t-1)$ や $(t-2)$ をくくり出します。</p>
     </div>
 
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [3] を意識して作った問題です。解答は折りたたんであります。</p>
+    <div class="box kakomon renshu" id="r3-1"><div class="label">練習 [3]-1(過去問 [3] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:固有値が重複していても、固有空間の次元が足りれば対角化できる例(過去問 [3] との対比)。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&-1&0\\0&2&0\\-1&-1&2\end{pmatrix}$ が対角化可能か判定し、可能なら対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>第2行は $(0,\ t-2,\ 0)$ なので、第2行で展開:
+      $$\varphi_A(t)=(t-2)\begin{vmatrix}t-1&0\\1&t-2\end{vmatrix}=(t-1)(t-2)^2.$$</p>
+      <p>重複した固有値 2:$2I-A=\begin{pmatrix}1&1&0\\0&0&0\\1&1&0\end{pmatrix}$。式は $x_1+x_2=0$ の1本だけで、自由な変数は2つ。$W(2)=\langle(1,-1,0),\ (0,0,1)\rangle$、$\dim W(2)=2$。</p>
+      <p>固有値 1:$I-A=\begin{pmatrix}0&1&0\\0&-1&0\\1&1&-1\end{pmatrix}$ から $x_2=0$、$x_3=x_1$。$W(1)=\langle(1,0,1)\rangle$。</p>
+      <p>$1+2=3$ なので<b>対角化可能</b>。$P=\begin{pmatrix}1&1&0\\0&-1&0\\1&0&1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&0&0\\0&2&0\\0&0&2\end{pmatrix}$。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="r3-2"><div class="label">練習 [3]-2(過去問 [3] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [3](2) と同じく「1つの列がほぼ 0」の形。固有空間が2次元でも、重複度 3 には足りない。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}3&0&1\\2&2&2\\-1&0&1\end{pmatrix}$ が対角化可能か判定し、可能なら対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>第2列は $(0,\ t-2,\ 0)$ なので、第2列で展開:
+      $$\varphi_A(t)=(t-2)\begin{vmatrix}t-3&-1\\1&t-1\end{vmatrix}=(t-2)\bigl((t-3)(t-1)+1\bigr)=(t-2)(t^2-4t+4)=(t-2)^3.$$</p>
+      <p>$2I-A=\begin{pmatrix}-1&0&-1\\-2&0&-2\\1&0&1\end{pmatrix}$。3行とも $(1,0,1)$ の倍数なので、式は $x_1+x_3=0$ の1本。$\dim W(2)=2$。</p>
+      <p>$2\lt3$ なので<b>対角化可能でない</b>。(別解:固有値が2だけなので、対角化できれば $A=2I$ のはず。$A\ne2I$ なので不可能。)</p>
+      </details>
+    </div><!--kakomon-->
+
     <h2 id="p4">[4] 直交行列による上三角化(授業ではまだ扱っていない内容)</h2>
     <div class="box ex">
       <div class="label">問題 [4]</div>
@@ -451,6 +535,36 @@
       ③ ${}^tPAP$ は、最後に必ず「対角より下が 0、対角が固有値」になっているか確認する。</p>
     </div>
 
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [4] を意識して作った問題です。解答は折りたたんであります。</p>
+    <div class="box kakomon renshu" id="r4-1"><div class="label">練習 [4]-1(過去問 [4] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:まず 2×2 で、上三角化の仕組みをつかむ。固有ベクトル1本と、それに直交する1本だけ。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&2\\-1&4\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\varphi_A(t)=(t-1)(t-4)+2=t^2-5t+6=(t-2)(t-3)$。</p>
+      <p>$\lambda=2$:$A-2I=\begin{pmatrix}-1&2\\-1&2\end{pmatrix}$ から $x_1=2x_2$、$\boldsymbol u_1=\frac1{\sqrt5}(2,1)$。直交する単位ベクトル $\boldsymbol u_2=\frac1{\sqrt5}(-1,2)$。</p>
+      <p>$A\boldsymbol u_1=2\boldsymbol u_1$。$A\boldsymbol u_2=\frac1{\sqrt5}(3,9)$ で、$(A\boldsymbol u_2,\boldsymbol u_1)=\frac{6+9}5=3$、$(A\boldsymbol u_2,\boldsymbol u_2)=\frac{-3+18}5=3$。</p>
+      <p><b>答え</b> $P=\dfrac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}2&3\\0&3\end{pmatrix}$。(対角は固有値 $2,3$。)</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="r4-2"><div class="label">練習 [4]-2(過去問 [4] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [4] と同じ 3×3。固有値 1 の固有ベクトル → 固有値 −1 の固有ベクトルを直交化 → 残りの1本。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&-2&2\\-2&1&1\\-2&2&0\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。(固有値は $1,-1,2$ である。)</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>固有値 1。</b>$A-I=\begin{pmatrix}0&-2&2\\-2&0&1\\-2&2&-1\end{pmatrix}$ から $x_2=x_3$、$2x_1=x_3$。$\boldsymbol v_1=(1,2,2)$、$\|\boldsymbol v_1\|=3$、$\boldsymbol u_1=\frac13(1,2,2)$。</p>
+      <p><b>固有値 −1。</b>$A+I=\begin{pmatrix}2&-2&2\\-2&2&1\\-2&2&1\end{pmatrix}$ から $x_1-x_2+x_3=0$、$-2x_1+2x_2+x_3=0$、よって $x_3=0$、$x_1=x_2$。$\boldsymbol v_2=(1,1,0)$。<br>
+      シュミット:$(\boldsymbol v_2,\boldsymbol u_1)=\frac{1+2}3=1$、$\boldsymbol w=\boldsymbol v_2-\boldsymbol u_1=\frac13(2,1,-2)$(長さ 1)。$\boldsymbol u_2=\frac13(2,1,-2)$。</p>
+      <p><b>残り。</b>$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル $\boldsymbol u_3=\frac13(2,-2,1)$。</p>
+      <p><b>各列(座標は内積で取り出す)。</b></p>
+      <ul>
+        <li>$A\boldsymbol u_1=\boldsymbol u_1$ → 第1列 $(1,0,0)$。</li>
+        <li>$A\boldsymbol u_2=\frac13(-4,-5,-2)$。$(A\boldsymbol u_2,\boldsymbol u_1)=\frac{-4-10-4}9=-2$、$(A\boldsymbol u_2,\boldsymbol u_2)=\frac{-8-5+4}9=-1$、$(A\boldsymbol u_2,\boldsymbol u_3)=\frac{-8+10-2}9=0$ → 第2列 $(-2,-1,0)$。</li>
+        <li>$A\boldsymbol u_3=\frac13(8,-5,-8)$。同様に $\frac{8-10-16}9=-2$、$\frac{16-5+16}9=3$、$\frac{16+10-8}9=2$ → 第3列 $(-2,3,2)$。</li>
+      </ul>
+      <p><b>答え</b> $P=\dfrac13\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&-2&-2\\0&-1&3\\0&0&2\end{pmatrix}$。</p>
+      </details>
+    </div><!--kakomon-->
+
     <h2 id="p5">[5] $A^3=-A$ を満たす行列の固有値</h2>
     <div class="box ex">
       <div class="label">問題 [5]</div>
@@ -512,6 +626,28 @@
       ② 「$\boldsymbol v\ne\boldsymbol 0$ だから」の一言を書く。$(\lambda^3+\lambda)\boldsymbol v=\boldsymbol 0$ から $\lambda^3+\lambda=0$ を出すには、$\boldsymbol v$ が 0 でないことが必要です。<br>
       ③ 「すべての $A$ が $0,\pm i$ を全部持つ」わけではない。「取りうる」=「どれかの $A$ で現れうる」の意味です。</p>
     </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [5] を意識して作った問題です。解答は折りたたんであります。</p>
+    <div class="box kakomon renshu" id="r5-1"><div class="label">練習 [5]-1(過去問 [5] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [5] と同じ型。固有ベクトルに掛けて、数の式にする。</p>
+      <p><b>問題</b> 正方行列 $A$ が (a) $A^2=A$、(b) $A^2-5A+6I=O$ を満たすとき、それぞれ $A$ が取りうる固有値を全て求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$A\boldsymbol v=\lambda\boldsymbol v$($\boldsymbol v\ne\boldsymbol 0$)とすると $A^2\boldsymbol v=\lambda^2\boldsymbol v$。</p>
+      <p><b>(a)</b> $\lambda^2\boldsymbol v=\lambda\boldsymbol v$ より $(\lambda^2-\lambda)\boldsymbol v=\boldsymbol 0$、$\boldsymbol v\ne\boldsymbol 0$ なので $\lambda(\lambda-1)=0$。$\lambda\in\{0,1\}$。実例:$A=O$ で $0$、$A=I$ で $1$。<b>答え $0,1$</b>。</p>
+      <p><b>(b)</b> $(\lambda^2-5\lambda+6)\boldsymbol v=\boldsymbol 0$ より $(\lambda-2)(\lambda-3)=0$。実例:$A=2I$、$A=3I$。<b>答え $2,3$</b>。</p>
+      <p>注意:(a) から「$A=O$ か $A=I$」とは言えない(例:$\begin{pmatrix}1&0\\0&0\end{pmatrix}$)。行列の式は、数の式のように因数分解して「どちらかが 0」とはできません。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="r5-2"><div class="label">練習 [5]-2(過去問 [5] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:固有値に加えて、行列式も使う発展問題。</p>
+      <p><b>問題</b> $n$ 次の<b>実</b>正方行列 $A$ が $A^2=-I$ を満たすとき、(1) $A$ の固有値を全て求めよ。(2) $n$ は偶数であることを示せ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b> $\lambda^2\boldsymbol v=-\boldsymbol v$ より $\lambda^2=-1$、$\lambda=\pm i$。実際 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ の固有値は $\pm i$ の両方。</p>
+      <p><b>(2)</b> 両辺の行列式を取ると、積公式より $(\det A)^2=\det(-I)=(-1)^n$。$A$ は実行列なので $\det A$ は実数で、$(\det A)^2\ge0$。よって $(-1)^n\ge0$、つまり $(-1)^n=1$ で、$n$ は偶数。$\square$</p>
+      <p>直感:平面の $90^\circ$ 回転は2回で $-1$ 倍。奇数次元の実空間には、どの向きも動かす「回転の組」を作れず、必ず1本は実の固有ベクトル(固有値は実数)が残ってしまいます。</p>
+      </details>
+    </div><!--kakomon-->
 
     <h2 id="p6">[6] 行列式の等式(ラプラス展開)</h2>
     <div class="box ex">
@@ -599,6 +735,37 @@
       ② 余因子の符号 $(-1)^{i+j}$ を忘れない。(A) では、符号 $(-1)^k$ と小行列の $(-1)^k$ が打ち消し合うのがポイントです。<br>
       ③ 「…」を含む行列式は、$n=2,3$ で具体的に書いて形を確かめてから、一般の $n$ の議論を書くと間違えにくい。</p>
     </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [6] を意識して作った問題です。解答は折りたたんであります。</p>
+    <div class="box kakomon renshu" id="r6-1"><div class="label">練習 [6]-1(過去問 [6] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [6] の係数を最後の行に置いた形(固有多項式 $\det(xI-C)$ の形)。第1列で展開して帰納法。</p>
+      <p><b>問題</b> $n\ge1$ のとき、次の等式を示せ($n$ 次の行列)。
+      $$\det\begin{pmatrix}x&-1&&&\\&x&-1&&\\&&\ddots&\ddots&\\&&&x&-1\\a_n&a_{n-1}&\cdots&a_2&x+a_1\end{pmatrix}$$
+      $$=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n$$
+      (空白の成分は 0。)</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>左辺を $E_n(a_1,\dots,a_n)$ とする。$n=1$ は $\det(x+a_1)=x+a_1$ で成り立つ。</p>
+      <p>$n\ge2$ で、$n-1$ のとき成り立つとする。<b>第1列</b>(成分は $x,0,\dots,0,a_n$)で展開する。</p>
+      <ul>
+        <li>$(1,1)$ 成分 $x$ の小行列は、第1行・第1列を除いた $n-1$ 次の行列で、最後の行が $(a_{n-1},\dots,a_2,x+a_1)$ の同じ形。仮定より、行列式は $x^{n-1}+a_1x^{n-2}+\cdots+a_{n-1}$。</li>
+        <li>$(n,1)$ 成分 $a_n$(符号 $(-1)^{n+1}$)の小行列は、第 $1,\dots,n-1$ 行と第 $2,\dots,n$ 列で、対角が $-1$ の下三角行列。行列式は $(-1)^{n-1}$。</li>
+      </ul>
+      <p>よって $E_n=x(x^{n-1}+a_1x^{n-2}+\cdots+a_{n-1})+(-1)^{n+1}(-1)^{n-1}a_n=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n$。$\square$</p>
+      <p>確かめ:$n=2$ で $\begin{vmatrix}x&-1\\a_2&x+a_1\end{vmatrix}=x^2+a_1x+a_2$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="r6-2"><div class="label">練習 [6]-2(過去問 [6] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:展開ではなく、行・列の足し引きで三角行列にする型。</p>
+      <p><b>問題</b> $n$ 次の行列で、対角成分がすべて $x$、それ以外の成分がすべて $1$ のものを $J_n$ とする。$\det J_n=(x+n-1)(x-1)^{n-1}$ を示せ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>① <b>第2列〜第 $n$ 列をすべて第1列に足す</b>(列の足し算で行列式は変わらない)。どの行も「$x$ が1つと $1$ が $n-1$ 個」なので、第1列はすべて $x+n-1$ になる。第1列から $x+n-1$ をくくり出すと、第1列がすべて 1 の行列になる。</p>
+      <p>② <b>第1行を、第2行〜第 $n$ 行から引く。</b>第1行は $(1,1,\dots,1)$、第 $i$ 行は $(1,\dots,x,\dots,1)$($i$ 番目が $x$)なので、引いた後の第 $i$ 行は $(0,\dots,0,x-1,0,\dots,0)$。</p>
+      <p>③ 上三角行列(対角は $1,x-1,\dots,x-1$)になったので
+      $$\det J_n=(x+n-1)\cdot1\cdot(x-1)^{n-1}.\qquad\square$$</p>
+      <p>確かめ:$n=2$ で $\begin{vmatrix}x&1\\1&x\end{vmatrix}=x^2-1=(x+1)(x-1)$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
 
     <h2 id="sum">まとめ(試験に向けて)</h2>
     <ul>

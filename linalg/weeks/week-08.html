@@ -256,6 +256,35 @@
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p2" data-xref>過去問の解説ページの [2]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r2-1"><div class="label">練習 [2]-1(過去問 [2] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r2-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [2] と同じ3段の問題で、こちらは「内積になる」場合。正定値を示すには、平方和に直す。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ が $q(\boldsymbol x,\boldsymbol x)=2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3+2x_1x_3$ を満たすとする。<br>
+      (1) $q$ は内積を定めるか。(2) 標準基底に関するグラム行列 $A$ と $\det A$ を求めよ。(3) $A$ を対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 定める。</b>$q(\boldsymbol x,\boldsymbol x)=(x_1+x_2+x_3)^2+x_1^2+x_2^2+x_3^2$(右辺を展開すると一致)。2乗の和なので $\ge0$。$=0$ なら $x_1=x_2=x_3=0$。よって正定値で、$q$ は対称双線形なので内積。</p>
+      <p><b>(2)</b> 対角は 2、$x_ix_j$ の係数 2 の半分 1 を非対角に:$A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$。$\det A=2(4-1)-1(2-1)+1(1-2)=6-1-1=4$。</p>
+      <p><b>(3)</b> 第2行・第3行を第1行に足すと、第1行は $(t-4)(1,1,1)$:
+      $$\varphi_A(t)=\begin{vmatrix}t-2&-1&-1\\-1&t-2&-1\\-1&-1&t-2\end{vmatrix}=(t-4)\begin{vmatrix}1&1&1\\-1&t-2&-1\\-1&-1&t-2\end{vmatrix}=(t-4)(t-1)^2.$$
+      (最後は、第1行を第2行・第3行に足すと、対角が $1,t-1,t-1$ の上三角。)</p>
+      <p>$\lambda=4$:$(4I-A)\boldsymbol x=\boldsymbol 0$ から $\boldsymbol x\parallel(1,1,1)$。$\lambda=1$:$(I-A)\boldsymbol x=\boldsymbol 0\iff x_1+x_2+x_3=0$、基底 $(1,-1,0),(1,0,-1)$。次元の和 $1+2=3$ なので対角化可能。</p>
+      <p><b>答え</b> $P=\begin{pmatrix}1&1&1\\1&-1&0\\1&0&-1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}4&0&0\\0&1&0\\0&0&1\end{pmatrix}$。</p>
+      <p>確かめ:固有値はすべて正($4,1,1$)で、(1) の「内積になる」と合っている。$\det A=4\cdot1\cdot1=4$ も一致。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r2-2"><div class="label">練習 [2]-2(過去問 [2] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r2-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:対角成分(2乗の項の係数)が全部正でも、内積とは限らない例。反例の探し方。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ が $q(\boldsymbol x,\boldsymbol x)=x_1^2+x_2^2+x_3^2+4x_1x_3$ を満たすとする。<br>
+      (1) $q$ は内積を定めるか。(2) 標準基底に関するグラム行列 $A$ と $\det A$ を求めよ。(3) $A$ を対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 定めない。</b>$\boldsymbol x=(1,0,-1)$ で $q(\boldsymbol x,\boldsymbol x)=1+0+1-4=-2\lt0$。<br>
+      (探し方:$x_1x_3$ の項を負にしたいので $x_1$ と $x_3$ を逆符号にし、$x_2=0$ にする。$x_1^2+x_3^2+4x_1x_3$ は、$x_1=-x_3$ のとき $2x_1^2-4x_1^2\lt0$。)</p>
+      <p><b>(2)</b> $A=\begin{pmatrix}1&0&2\\0&1&0\\2&0&1\end{pmatrix}$。第2行で展開して $\det A=1\cdot\begin{vmatrix}1&2\\2&1\end{vmatrix}=1-4=-3$。</p>
+      <p><b>(3)</b> 第2行で展開:$\varphi_A(t)=(t-1)\begin{vmatrix}t-1&-2\\-2&t-1\end{vmatrix}=(t-1)\bigl((t-1)^2-4\bigr)=(t-1)(t-3)(t+1)$。<br>
+      $\lambda=1$:$(0,1,0)$。$\lambda=3$:$(1,0,1)$。$\lambda=-1$:$(1,0,-1)$。固有値が3つとも異なるので対角化可能。</p>
+      <p><b>答え</b> $P=\begin{pmatrix}0&1&1\\1&0&0\\0&1&-1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&0&0\\0&3&0\\0&0&-1\end{pmatrix}$。</p>
+      <p>確かめ:(1) の反例 $(1,0,-1)$ は、負の固有値 $-1$ の固有ベクトル。$\det A=1\cdot3\cdot(-1)=-3$ も一致。</p>
+      </details>
+    </div><!--kakomon-->
     <div data-need="A" class="box kakomon" id="kk-p3"><div class="label">過去問:小テスト(2024年12月24日) [3] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p3" data-xref>→ 過去問の解説</a></div>
       <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:固有多項式と固有方程式(4.・5.)、固有空間の次元による判定(第7回 定理3.1.6)。</p>
       <p><b>問題</b> 次の行列を対角化可能か判定し、可能であれば対角化せよ(対角化を与える行列も明示せよ)。<br>
@@ -283,6 +312,27 @@
       第1式から $x_1=x_3$、第2式から $x_1=-x_3$。よって $x_1=x_3=0$、$x_2$ は自由。$W(2)=\langle(0,1,0)\rangle$、<b>$\dim W(2)=1\lt3$</b>。</p>
       <p><b>答え:対角化可能でない。</b></p>
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p3" data-xref>過去問の解説ページの [3]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r3-1"><div class="label">練習 [3]-1(過去問 [3] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r3-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:固有値が重複していても、固有空間の次元が足りれば対角化できる例(過去問 [3] との対比)。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&-1&0\\0&2&0\\-1&-1&2\end{pmatrix}$ が対角化可能か判定し、可能なら対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>第2行は $(0,\ t-2,\ 0)$ なので、第2行で展開:
+      $$\varphi_A(t)=(t-2)\begin{vmatrix}t-1&0\\1&t-2\end{vmatrix}=(t-1)(t-2)^2.$$</p>
+      <p>重複した固有値 2:$2I-A=\begin{pmatrix}1&1&0\\0&0&0\\1&1&0\end{pmatrix}$。式は $x_1+x_2=0$ の1本だけで、自由な変数は2つ。$W(2)=\langle(1,-1,0),\ (0,0,1)\rangle$、$\dim W(2)=2$。</p>
+      <p>固有値 1:$I-A=\begin{pmatrix}0&1&0\\0&-1&0\\1&1&-1\end{pmatrix}$ から $x_2=0$、$x_3=x_1$。$W(1)=\langle(1,0,1)\rangle$。</p>
+      <p>$1+2=3$ なので<b>対角化可能</b>。$P=\begin{pmatrix}1&1&0\\0&-1&0\\1&0&1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&0&0\\0&2&0\\0&0&2\end{pmatrix}$。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r3-2"><div class="label">練習 [3]-2(過去問 [3] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r3-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [3](2) と同じく「1つの列がほぼ 0」の形。固有空間が2次元でも、重複度 3 には足りない。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}3&0&1\\2&2&2\\-1&0&1\end{pmatrix}$ が対角化可能か判定し、可能なら対角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>第2列は $(0,\ t-2,\ 0)$ なので、第2列で展開:
+      $$\varphi_A(t)=(t-2)\begin{vmatrix}t-3&-1\\1&t-1\end{vmatrix}=(t-2)\bigl((t-3)(t-1)+1\bigr)=(t-2)(t^2-4t+4)=(t-2)^3.$$</p>
+      <p>$2I-A=\begin{pmatrix}-1&0&-1\\-2&0&-2\\1&0&1\end{pmatrix}$。3行とも $(1,0,1)$ の倍数なので、式は $x_1+x_3=0$ の1本。$\dim W(2)=2$。</p>
+      <p>$2\lt3$ なので<b>対角化可能でない</b>。(別解:固有値が2だけなので、対角化できれば $A=2I$ のはず。$A\ne2I$ なので不可能。)</p>
       </details>
     </div><!--kakomon-->
     <h2 id="s6" data-need="B">6. 固有多項式は基底によらない <span class="need need-b">必要</span> <span class="page-tag">板書 p.10–11(定理3.2.5)</span></h2>
@@ -421,6 +471,33 @@
       $$P^{-1}AP={}^tPAP=\begin{pmatrix}2&6\sqrt2&5\\0&-1&-4\sqrt2\\0&0&3\end{pmatrix}.$$
       ($P$ の列は正規直交なので、$P$ は直交行列。)</p>
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p4" data-xref>過去問の解説ページの [4]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-1"><div class="label">練習 [4]-1(過去問 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:まず 2×2 で、上三角化の仕組みをつかむ。固有ベクトル1本と、それに直交する1本だけ。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&2\\-1&4\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\varphi_A(t)=(t-1)(t-4)+2=t^2-5t+6=(t-2)(t-3)$。</p>
+      <p>$\lambda=2$:$A-2I=\begin{pmatrix}-1&2\\-1&2\end{pmatrix}$ から $x_1=2x_2$、$\boldsymbol u_1=\frac1{\sqrt5}(2,1)$。直交する単位ベクトル $\boldsymbol u_2=\frac1{\sqrt5}(-1,2)$。</p>
+      <p>$A\boldsymbol u_1=2\boldsymbol u_1$。$A\boldsymbol u_2=\frac1{\sqrt5}(3,9)$ で、$(A\boldsymbol u_2,\boldsymbol u_1)=\frac{6+9}5=3$、$(A\boldsymbol u_2,\boldsymbol u_2)=\frac{-3+18}5=3$。</p>
+      <p><b>答え</b> $P=\dfrac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}2&3\\0&3\end{pmatrix}$。(対角は固有値 $2,3$。)</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-2"><div class="label">練習 [4]-2(過去問 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [4] と同じ 3×3。固有値 1 の固有ベクトル → 固有値 −1 の固有ベクトルを直交化 → 残りの1本。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&-2&2\\-2&1&1\\-2&2&0\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。(固有値は $1,-1,2$ である。)</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>固有値 1。</b>$A-I=\begin{pmatrix}0&-2&2\\-2&0&1\\-2&2&-1\end{pmatrix}$ から $x_2=x_3$、$2x_1=x_3$。$\boldsymbol v_1=(1,2,2)$、$\|\boldsymbol v_1\|=3$、$\boldsymbol u_1=\frac13(1,2,2)$。</p>
+      <p><b>固有値 −1。</b>$A+I=\begin{pmatrix}2&-2&2\\-2&2&1\\-2&2&1\end{pmatrix}$ から $x_1-x_2+x_3=0$、$-2x_1+2x_2+x_3=0$、よって $x_3=0$、$x_1=x_2$。$\boldsymbol v_2=(1,1,0)$。<br>
+      シュミット:$(\boldsymbol v_2,\boldsymbol u_1)=\frac{1+2}3=1$、$\boldsymbol w=\boldsymbol v_2-\boldsymbol u_1=\frac13(2,1,-2)$(長さ 1)。$\boldsymbol u_2=\frac13(2,1,-2)$。</p>
+      <p><b>残り。</b>$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル $\boldsymbol u_3=\frac13(2,-2,1)$。</p>
+      <p><b>各列(座標は内積で取り出す)。</b></p>
+      <ul>
+        <li>$A\boldsymbol u_1=\boldsymbol u_1$ → 第1列 $(1,0,0)$。</li>
+        <li>$A\boldsymbol u_2=\frac13(-4,-5,-2)$。$(A\boldsymbol u_2,\boldsymbol u_1)=\frac{-4-10-4}9=-2$、$(A\boldsymbol u_2,\boldsymbol u_2)=\frac{-8-5+4}9=-1$、$(A\boldsymbol u_2,\boldsymbol u_3)=\frac{-8+10-2}9=0$ → 第2列 $(-2,-1,0)$。</li>
+        <li>$A\boldsymbol u_3=\frac13(8,-5,-8)$。同様に $\frac{8-10-16}9=-2$、$\frac{16-5+16}9=3$、$\frac{16+10-8}9=2$ → 第3列 $(-2,3,2)$。</li>
+      </ul>
+      <p><b>答え</b> $P=\dfrac13\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&-2&-2\\0&-1&3\\0&0&2\end{pmatrix}$。</p>
       </details>
     </div><!--kakomon-->
     <h2 id="s10" data-need="A">10. 具体例で練習(板書にない補足) <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>

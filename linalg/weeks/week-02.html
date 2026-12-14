@@ -325,6 +325,31 @@
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p1" data-xref>過去問の解説ページの [1]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r1-1"><div class="label">練習 [1]-1(過去問 [1] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r1-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [1] と同じ手順。係数が複素数(実部も虚部もある)になる場合。</p>
+      <p><b>問題</b> $\mathbb C^2$ の基底 $\boldsymbol v_1=\begin{pmatrix}1\\i\end{pmatrix},\ \boldsymbol v_2=\begin{pmatrix}1+2i\\1\end{pmatrix}$ を正規直交化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\|\boldsymbol v_1\|^2=1+1=2$ なので $\boldsymbol u_1=\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}$。</p>
+      <p>$(\boldsymbol v_2,\boldsymbol v_1)=(1+2i)\cdot\overline1+1\cdot\overline{i}=1+2i-i=1+i$ なので、係数は $\dfrac{1+i}{2}$。</p>
+      <p>$$\begin{aligned}\boldsymbol w&=\boldsymbol v_2-\frac{1+i}2\boldsymbol v_1=\begin{pmatrix}1+2i-\frac{1+i}2\\[2pt]1-\frac{(1+i)i}2\end{pmatrix}\\&=\begin{pmatrix}\frac{1+3i}2\\[2pt]\frac{3-i}2\end{pmatrix}=\frac12\begin{pmatrix}1+3i\\3-i\end{pmatrix}.\end{aligned}$$
+      ($(1+i)i=i+i^2=-1+i$ なので、第2成分は $1-\frac{-1+i}2=\frac{3-i}2$。)</p>
+      <p>$\|\boldsymbol w\|^2=\frac14\bigl(|1+3i|^2+|3-i|^2\bigr)=\frac14(10+10)=5$。</p>
+      <p><b>答え</b> $\boldsymbol u_1=\dfrac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix},\ \boldsymbol u_2=\dfrac1{2\sqrt5}\begin{pmatrix}1+3i\\3-i\end{pmatrix}$。</p>
+      <p>検算:$(1+3i)\cdot1+(3-i)\cdot\overline{i}=1+3i+(3-i)(-i)=1+3i-3i+i^2=0$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r1-2"><div class="label">練習 [1]-2(過去問 [1] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r1-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:空間が $\mathbb C^3$ になっても、手順はまったく同じ。</p>
+      <p><b>問題</b> $\mathbb C^3$ の2本のベクトル $\boldsymbol v_1=\begin{pmatrix}1\\0\\i\end{pmatrix},\ \boldsymbol v_2=\begin{pmatrix}1\\1\\1\end{pmatrix}$ を、この順に正規直交化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\|\boldsymbol v_1\|^2=1+0+1=2$、$\boldsymbol u_1=\frac1{\sqrt2}(1,0,i)^{\mathsf T}$。</p>
+      <p>$(\boldsymbol v_2,\boldsymbol v_1)=1\cdot1+1\cdot0+1\cdot\overline{i}=1-i$、係数 $\dfrac{1-i}2$。</p>
+      <p>$$\boldsymbol w=\begin{pmatrix}1\\1\\1\end{pmatrix}-\frac{1-i}2\begin{pmatrix}1\\0\\i\end{pmatrix}=\begin{pmatrix}\frac{1+i}2\\1\\\frac{1-i}2\end{pmatrix}$$
+      ($(1-i)i=i+1$ なので、第3成分は $1-\frac{1+i}2=\frac{1-i}2$。)</p>
+      <p>$\|\boldsymbol w\|^2=\frac24+1+\frac24=2$。</p>
+      <p><b>答え</b> $\boldsymbol u_1=\dfrac1{\sqrt2}\begin{pmatrix}1\\0\\i\end{pmatrix},\ \boldsymbol u_2=\dfrac1{2\sqrt2}\begin{pmatrix}1+i\\2\\1-i\end{pmatrix}$。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s9" data-need="A">9. 具体例で練習(板書にない補足) <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
     <div data-need="B" class="box ex"><div class="label">問題 A:グラム行列 <span class="need need-b">必要</span></div>
       <p>$\R^2$ の標準内積で、基底 $v_1=(1,1)$、$v_2=(1,-1)$ のグラム行列を求めよ。正規直交基底か。</p></div>
