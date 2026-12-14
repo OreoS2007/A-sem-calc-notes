@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>過去問の解説:線形代数学演習 小テスト(2024年12月24日) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>過去問の解説:線形代数学演習 小テスト(2024年12月24日)</h1>
+    <div class="meta">2024年12月24日(火)／担当:榎園／[1]〜[6](実質的な期末試験)</div>
+
+    <div class="box note-box">
+      <div class="label">このページの使い方</div>
+      <p>前年度の小テスト(実質的な期末試験)の全6問を、演習の解説と同じ形で解説します。各問は、① <b>問題</b> → ② <b>該当範囲</b>(授業のどの回・どの節の内容を使うか。リンクで飛べます)→ ③ <b>この問題で問われていること</b> → ④ <b>必要な概念</b>(紫色の枠)→ ⑤ <b>解答</b>(答案にそのまま書ける形)→ ⑥ <b>確かめ・つまずきやすい点</b> の順です。</p>
+      <p>各回のノートにも、その問題を解く道具がそろった位置に、赤い枠で問題と解答を抜粋しています(下の表の右の列)。ノートを読み進めながら、その場で解いてみてください。答えはすべて、数値計算で確かめてあります。</p>
+      <p>[4](直交行列による上三角化)は、第8回の時点では授業でまだ扱っていない内容です。使う道具はそろっているので、解き方を一から説明しています。</p>
+    </div>
+
+    <h2 id="scope">該当範囲の一覧</h2>
+    <div class="tscroll"><table class="cmp">
+      <thead><tr><th>問</th><th>内容</th><th>授業の該当範囲</th><th>ノートの中の抜粋</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#p1">[1]</a></td><td>$\mathbb C^2$ の基底の正規直交化</td><td><a href="../weeks/week-01.html#s7" data-xref>第1回 7. エルミート内積</a><br><a href="../weeks/week-02.html#s5" data-xref>第2回 5. 正規直交基底</a>、<a href="../weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><br><a href="../weeks/week-03.html#s3" data-xref>第3回 3. 例1<br><a href="ex-02.html#p1" data-xref>演習 第2回 [1]</a></td><td><a href="../weeks/week-02.html#kk-p1" data-xref>第2回の節 8. の最後</a></td></tr>
+        <tr><td><a href="#p2">[2]</a></td><td>対称双線形形式:内積かどうか・グラム行列・対角化</td><td><a href="../weeks/week-01.html#s3" data-xref>第1回 3. 内積の定義</a><br><a href="../weeks/week-01.html#s8" data-xref>第1回 8. グラム行列</a>、<a href="../weeks/week-02.html#s2" data-xref>第2回 2. グラム行列の定義</a>、<a href="../weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><br><a href="../weeks/week-04.html#s5" data-xref>第4回 5. 掃き出しによる計算</a>、<a href="../weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><br><a href="../weeks/week-07.html#s3" data-xref>第7回 3〜5. 対角化・固有値・固有空間</a>、<a href="../weeks/week-08.html#s4" data-xref>第8回 4〜5. 固有多項式と固有方程式</a><br><a href="ex-03.html#p3" data-xref>演習 第3回 [3]</a></td><td><a href="../weeks/week-02.html#kk-p2-1" data-xref>第2回の節 3. の最後((1))</a><br><a href="../weeks/week-04.html#kk-p2-2" data-xref>第4回の節 7. の最後((2))</a><br><a href="../weeks/week-08.html#kk-p2-3" data-xref>第8回の節 5. の最後((3))</a></td></tr>
+        <tr><td><a href="#p3">[3]</a></td><td>対角化可能かの判定</td><td><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a><br><a href="../weeks/week-08.html#s4" data-xref>第8回 4. 固有多項式</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a><br><a href="../weeks/week-08.html#s10" data-xref>第8回 10. 具体例で練習</a></td><td><a href="../weeks/week-08.html#kk-p3" data-xref>第8回の節 5. の最後</a></td></tr>
+        <tr><td><a href="#p4">[4]</a></td><td>直交行列による上三角化(授業ではまだ扱っていない内容)</td><td>授業ではまだ扱っていない(第8回の時点)<br>道具:シュミットの直交化、固有ベクトル</td><td><a href="../weeks/week-08.html#kk-p4" data-xref>第8回の節 9. の最後</a></td></tr>
+        <tr><td><a href="#p5">[5]</a></td><td>$A^3=-A$ を満たす行列の固有値</td><td><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a><br><a href="../weeks/week-08.html#s7" data-xref>第8回 7. 多項式に行列を代入する</a><br><a href="../weeks/week-08.html#s3" data-xref>第8回 3. 実数の基底で対角化できる条件</a></td><td><a href="../weeks/week-07.html#kk-p5" data-xref>第7回の節 4. の最後</a></td></tr>
+        <tr><td><a href="#p6">[6]</a></td><td>行列式の等式(ラプラス展開)</td><td><a href="../weeks/week-05.html#s7" data-xref>第5回 7. 行に関するラプラス展開</a>、<a href="../weeks/week-05.html#s8" data-xref>第5回 8. 列に関するラプラス展開</a><br><a href="../weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列の行列式</a><br><a href="../weeks/week-06.html#s7" data-xref>第6回 7. 例<br><a href="ex-03.html#p2" data-xref>演習 第3回 [2]</a></td><td><a href="../weeks/week-05.html#kk-p6" data-xref>第5回の節 9. の最後</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#scope">該当範囲の一覧</a></li>
+        <li><a href="#p1">[1] $\mathbb C^2$ の基底の正規直交化</a>
+          <div class="sub">エルミート内積/シュミットの直交化/共役の付け忘れに注意</div></li>
+        <li><a href="#p2">[2] 対称双線形形式:内積かどうか・グラム行列・対角化</a>
+          <div class="sub">(1) 正定値の判定/(2) グラム行列と行列式/(3) 固有値・固有ベクトルで対角化</div></li>
+        <li><a href="#p3">[3] 対角化可能かの判定</a>
+          <div class="sub">固有多項式/重複度と固有空間の次元/(1)(2) とも対角化できない</div></li>
+        <li><a href="#p4">[4] 直交行列による上三角化(授業ではまだ扱っていない内容)</a>
+          <div class="sub">固有ベクトル+シュミットの直交化で、入れ子の部分空間を作る</div></li>
+        <li><a href="#p5">[5] $A^3=-A$ を満たす行列の固有値</a>
+          <div class="sub">固有ベクトルに掛けると、行列の式が数の式になる/実例で「全部取りうる」を示す</div></li>
+        <li><a href="#p6">[6] 行列式の等式(ラプラス展開)</a>
+          <div class="sub">第1列で展開(小行列はブロック三角)/最後の行で展開して帰納法(ホーナー法)</div></li>
+        <li><a href="#sum">まとめ(試験に向けて)</a></li>
+        <li><a href="#memo">このページについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="p1">[1] $\mathbb C^2$ の基底の正規直交化</h2>
+    <div class="box ex">
+      <div class="label">問題 [1]</div>
+      <p>次の $\mathbb C^2$ の基底を正規直交化せよ。
+      $$\text{(1)}\ \begin{pmatrix}1\\2i\end{pmatrix},\ \begin{pmatrix}3\\-4i\end{pmatrix}\qquad\text{(2)}\ \begin{pmatrix}2\\3i\end{pmatrix},\ \begin{pmatrix}4+5i\\-1-7i\end{pmatrix}$$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><a href="../weeks/week-01.html#s7" data-xref>第1回 7. エルミート内積</a>:$\mathbb C^n$ の内積の定義と、長さ $\|\boldsymbol v\|$</li>
+        <li><a href="../weeks/week-02.html#s5" data-xref>第2回 5. 正規直交基底</a>、<a href="../weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a>:この問題の手順そのもの</li>
+        <li><a href="../weeks/week-03.html#s3" data-xref>第3回 3. 例1:$\R^3$ のシュミットの直交化</a>:実数での計算例</li>
+        <li><a href="ex-02.html#p1" data-xref>演習 第2回 [1]</a>:<b>ほぼ同じ型</b>(複素ベクトルの正規直交化)</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-02.html#kk-p1" data-xref>第2回の節 8. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>2本のベクトル $\boldsymbol v_1,\boldsymbol v_2$ から、<b>長さ 1 で互いに直交する</b> $\boldsymbol u_1,\boldsymbol u_2$ を、シュミットの方法で作ること。</li>
+      <li>$\mathbb C^2$ なので、内積は<b>エルミート内積</b> $(\boldsymbol v,\boldsymbol w)=v_1\overline{w_1}+v_2\overline{w_2}$。2つめの変数の成分に<b>共役</b>が付きます。ここを忘れると全部ずれます。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:エルミート内積と長さ <a class="xref-link" href="../weeks/week-01.html#s7" data-xref>→ 第1回 7.</a><a class="xref-link" href="../basics.html#complex" data-xref>→ 複素数</a></div>
+      <p>$\mathbb C^n$ の標準的な内積(エルミート内積)は
+      $$(\boldsymbol v,\boldsymbol w)=v_1\overline{w_1}+v_2\overline{w_2}+\cdots+v_n\overline{w_n}.$$
+      第1変数について線形、第2変数について共役線形($(\boldsymbol v,\alpha\boldsymbol w)=\bar\alpha(\boldsymbol v,\boldsymbol w)$)、そして $(\boldsymbol w,\boldsymbol v)=\overline{(\boldsymbol v,\boldsymbol w)}$。</p>
+      <p>長さは $\|\boldsymbol v\|=\sqrt{(\boldsymbol v,\boldsymbol v)}=\sqrt{|v_1|^2+\cdots+|v_n|^2}$。複素数 $z=a+bi$ の絶対値の2乗は $|z|^2=z\bar z=a^2+b^2$。</p>
+      <p>例:$\boldsymbol v=(1,\ 2i)$ なら $\|\boldsymbol v\|^2=|1|^2+|2i|^2=1+4=5$。<b>$(2i)^2=-4$ ではなく、$|2i|^2=2i\cdot\overline{2i}=2i\cdot(-2i)=4$</b>。</p>
+      <p><b>直感:</b> 共役を付けるのは、$(\boldsymbol v,\boldsymbol v)$ を「長さの2乗」として、いつも 0 以上の実数にするためです。共役なしで $1^2+(2i)^2=-3$ を長さの2乗と呼ぶわけにはいきません。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:シュミットの直交化(2本の場合) <a class="xref-link" href="../weeks/week-02.html#s8" data-xref>→ 第2回 8.</a></div>
+      <p>一次独立な $\boldsymbol v_1,\boldsymbol v_2$ から、次の順で作ります。</p>
+      <ol>
+        <li>$\boldsymbol u_1=\dfrac{\boldsymbol v_1}{\|\boldsymbol v_1\|}$(長さを 1 にそろえる)。</li>
+        <li>$\boldsymbol w=\boldsymbol v_2-(\boldsymbol v_2,\boldsymbol u_1)\,\boldsymbol u_1$($\boldsymbol v_2$ から、$\boldsymbol u_1$ 方向の成分=「影」を引く)。</li>
+        <li>$\boldsymbol u_2=\dfrac{\boldsymbol w}{\|\boldsymbol w\|}$。</li>
+      </ol>
+      <p>2. は、根号を避けて $\boldsymbol w=\boldsymbol v_2-\dfrac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}\boldsymbol v_1$ と書いても同じです($\boldsymbol u_1=\boldsymbol v_1/\|\boldsymbol v_1\|$ を代入すると一致)。計算はこちらが楽です。</p>
+      <p>なぜ直交するか:$(\boldsymbol w,\boldsymbol v_1)=(\boldsymbol v_2,\boldsymbol v_1)-\dfrac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}(\boldsymbol v_1,\boldsymbol v_1)=0$。<b>係数の分子は $(\boldsymbol v_2,\boldsymbol v_1)$ の順</b>(第1変数について線形なので、この順で係数がそのまま外に出る)。</p>
+      <p><b>直感:</b> $\boldsymbol v_2$ に $\boldsymbol v_1$ の方向から光を当てたときの「影」を引き算すると、$\boldsymbol v_1$ に垂直な部分だけが残ります(下の図は、実数の場合の絵)。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 580 250" width="580" role="img" aria-label="グラム・シュミットの直交化"><polygon points="40,210 330,210 420,150 130,150" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.6"/><text class="tt" x="44" y="236" style="fill:var(--accent)">W<tspan baseline-shift="-25%" font-size="75%">1</tspan> = ⟨v<tspan baseline-shift="-25%" font-size="75%">1</tspan>, …, v<tspan baseline-shift="-25%" font-size="75%">n</tspan>⟩(床)</text><line x1="190" y1="190" x2="251.6" y2="195.3" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="260,196 250.7,199.6 251.4,190.8" style="fill:var(--accent)"/><text class="t" x="220" y="214" style="fill:var(--accent)">v<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><line x1="190" y1="190" x2="147.9" y2="174.8" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="140,172 150,170.9 147,179.2" style="fill:var(--accent)"/><text class="t" x="124" y="172" style="fill:var(--accent)">v<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><line x1="190" y1="190" x2="275.2" y2="66.9" style="stroke:var(--text);stroke-width:2.6;fill:none"/><polygon points="280,60 278.5,69.9 271.3,64.9" style="fill:var(--text)"/><text class="t" x="212" y="110" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan></text><line x1="190" y1="190" x2="271.7" y2="179.1" style="stroke:var(--ex);stroke-width:2.4;fill:none;stroke-dasharray:6 4"/><polygon points="280,178 271.7,183.6 270.5,174.8" style="fill:var(--ex)"/><text class="tm" x="296" y="200" style="fill:var(--ex);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">影 = Σ⟨v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan>, v<tspan baseline-shift="-25%" font-size="75%">i</tspan>⟩v<tspan baseline-shift="-25%" font-size="75%">i</tspan></text><line x1="280" y1="178" x2="280" y2="68.4" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="280,60 284.4,69 275.6,69" style="fill:var(--thm)"/><text class="tt" x="290" y="112" style="fill:var(--thm)">v<tspan baseline-shift="40%" font-size="75%">′</tspan><tspan baseline-shift="-25%" font-size="75%">n+1</tspan> = v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan> − 影</text><polygon points="280,166 290,166 290,178" style="fill:none;stroke:var(--text);stroke-width:1.2"/><text class="tj" x="20" y="26">影(射影)を引くと、床 W₁ に垂直な成分が残る。</text><text class="tj" x="20" y="48">それを長さ 1 にしたものが v<tspan baseline-shift="40%" font-size="75%">″</tspan><tspan baseline-shift="-25%" font-size="75%">n+1</tspan>。</text></svg>
+      <figcaption>シュミットの直交化の1段階(実数の場合の絵)。$\boldsymbol v_2$ から、$\boldsymbol u_1$ 方向の影を引くと、$\boldsymbol u_1$ に垂直なベクトルが残る。複素数でも、式は同じ(内積がエルミート内積になるだけ)。</figcaption>
+    </figure>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① $\boldsymbol u_1$。</b>$\|\boldsymbol v_1\|^2=|1|^2+|2i|^2=1+4=5$ なので
+      $$\boldsymbol u_1=\frac1{\sqrt5}\begin{pmatrix}1\\2i\end{pmatrix}.$$</p>
+      <p><b>② 影の係数。</b>エルミート内積で(第2変数の成分に共役)
+      $$(\boldsymbol v_2,\boldsymbol v_1)=3\cdot\overline{1}+(-4i)\cdot\overline{2i}=3+(-4i)(-2i)=3+8i^2=3-8=-5.$$</p>
+      <p><b>③ 影を引く。</b>
+      $$\begin{aligned}\boldsymbol w&=\boldsymbol v_2-\frac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}\boldsymbol v_1=\begin{pmatrix}3\\-4i\end{pmatrix}-\frac{-5}{5}\begin{pmatrix}1\\2i\end{pmatrix}\\&=\begin{pmatrix}3\\-4i\end{pmatrix}+\begin{pmatrix}1\\2i\end{pmatrix}=\begin{pmatrix}4\\-2i\end{pmatrix}.\end{aligned}$$</p>
+      <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=16+4=20$、$\|\boldsymbol w\|=2\sqrt5$ なので
+      $$\boldsymbol u_2=\frac{1}{2\sqrt5}\begin{pmatrix}4\\-2i\end{pmatrix}=\frac1{\sqrt5}\begin{pmatrix}2\\-i\end{pmatrix}.$$</p>
+      <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt5}\begin{pmatrix}1\\2i\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt5}\begin{pmatrix}2\\-i\end{pmatrix}$。</p>
+      <p><b>検算</b>:$(\boldsymbol u_2,\boldsymbol u_1)=\frac15\bigl(2\cdot1+(-i)\cdot\overline{2i}\bigr)=\frac15\bigl(2+(-i)(-2i)\bigr)=\frac15(2-2)=0$、$\|\boldsymbol u_2\|^2=\frac15(4+1)=1$。</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① $\boldsymbol u_1$。</b>$\|\boldsymbol v_1\|^2=|2|^2+|3i|^2=4+9=13$ なので $\boldsymbol u_1=\dfrac1{\sqrt{13}}\begin{pmatrix}2\\3i\end{pmatrix}$。</p>
+      <p><b>② 影の係数。</b>
+      $$\begin{aligned}(\boldsymbol v_2,\boldsymbol v_1)&=(4+5i)\cdot\overline{2}+(-1-7i)\cdot\overline{3i}=(8+10i)+(-1-7i)(-3i)\\&=8+10i+3i+21i^2=8+13i-21=-13+13i.\end{aligned}$$
+      よって係数は $\dfrac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}=\dfrac{-13+13i}{13}=-1+i$。</p>
+      <p><b>③ 影を引く。</b>$-(-1+i)=1-i$ 倍の $\boldsymbol v_1$ を足すことになる:$(1-i)\boldsymbol v_1=\begin{pmatrix}2-2i\\3i-3i^2\end{pmatrix}=\begin{pmatrix}2-2i\\3+3i\end{pmatrix}$。
+      $$\boldsymbol w=\begin{pmatrix}4+5i\\-1-7i\end{pmatrix}+\begin{pmatrix}2-2i\\3+3i\end{pmatrix}=\begin{pmatrix}6+3i\\2-4i\end{pmatrix}.$$</p>
+      <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=|6+3i|^2+|2-4i|^2=(36+9)+(4+16)=65$ なので
+      $$\boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}6+3i\\2-4i\end{pmatrix}.$$</p>
+      <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt{13}}\begin{pmatrix}2\\3i\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}6+3i\\2-4i\end{pmatrix}$。</p>
+      <p><b>検算</b>:$(\boldsymbol w,\boldsymbol v_1)=(6+3i)\cdot2+(2-4i)\cdot\overline{3i}=12+6i+(2-4i)(-3i)=12+6i-6i+12i^2=0$。</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点</h3>
+    <div class="box ex"><div class="label">確かめ:もっと簡単な形に直せる</div>
+      <p>(2) の $\boldsymbol w$ は、$6+3i=3(2+i)$、$2-4i=-2i(2+i)$ と、共通の因数 $2+i$ でくくれます:$\boldsymbol w=(2+i)\begin{pmatrix}3\\-2i\end{pmatrix}$。$|2+i|=\sqrt5$ なので
+      $$\boldsymbol u_2=\frac{2+i}{\sqrt5}\cdot\frac1{\sqrt{13}}\begin{pmatrix}3\\-2i\end{pmatrix}.$$
+      前の $\frac{2+i}{\sqrt5}$ は<b>絶対値 1 の複素数</b>です。正規直交基底は、各ベクトルに絶対値 1 の数を掛けても正規直交基底のままなので、$\boldsymbol u_2=\frac1{\sqrt{13}}\begin{pmatrix}3\\-2i\end{pmatrix}$ と答えても正解です(シュミットの方法どおりの答えは上のもの)。</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:$\mathbb C^2$ で直交する相手は「ほぼ1つ」</div>
+      <p>$\mathbb C^2$ で $(a,b)$ に直交するベクトルは、$(-\bar b,\ \bar a)$ の何倍か、に限られます(確かめ:$\bigl((-\bar b,\ \bar a),\ (a,b)\bigr)=(-\bar b)\,\bar a+\bar a\,\bar b=0$)。だから答えは、絶対値 1 の数を掛ける自由度を除いて1つに決まります。</p>
+      <p>(2) では $(a,b)=(2,3i)$ なので、$(-\overline{3i},\ \overline{2})=(3i,\ 2)=i\,(3,\ -2i)$。上の簡単な形と、$i$ 倍(絶対値 1)の違いだけで一致します。検算に便利です。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>共役の付け忘れ。</b>(1) で共役を付けずに $3\cdot1+(-4i)(2i)=3+8=11$ とすると、まったく違う $\boldsymbol w$ になり、直交しません。<br>
+      ② <b>長さの2乗で $|2i|^2$ を $-4$ にしない。</b>$|2i|^2=4$。長さの2乗は必ず正の実数です。<br>
+      ③ <b>係数の順番。</b>影の係数は $(\boldsymbol v_2,\boldsymbol v_1)$。逆の $(\boldsymbol v_1,\boldsymbol v_2)=\overline{(\boldsymbol v_2,\boldsymbol v_1)}$ を使うと、(2) では $-1-i$ になり、直交しません。<br>
+      ④ 最後に検算 $(\boldsymbol u_2,\boldsymbol u_1)=0$ をする。1行でできて、①〜③の間違いを全部見つけられます。</p>
+    </div>
+
+    <h2 id="p2">[2] 対称双線形形式:内積かどうか・グラム行列・対角化</h2>
+    <div class="box ex">
+      <div class="label">問題 [2]</div>
+      <p>対称双線形形式 $q:\R^3\times\R^3\to\R$ は、$\boldsymbol x=(x_1,x_2,x_3)$ に対し
+      $$q(\boldsymbol x,\boldsymbol x)=3x_1^2+3x_3^2+4x_1x_2+8x_1x_3+4x_2x_3$$
+      を満たすとする。<br>
+      (1) $(\boldsymbol x,\boldsymbol y):=q(\boldsymbol x,\boldsymbol y)$ は内積を定めるか否か、理由をつけて答えよ。<br>
+      (2) $q$ の標準基底に関するグラム行列 $A$ を求め、その行列式を求めよ。<br>
+      (3) (2) の $A$ を対角化せよ(対角化を与える行列も明示せよ)。</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><a href="../weeks/week-01.html#s3" data-xref>第1回 3. 内積の定義</a>:(1) の判定に使う「正定値」</li>
+        <li><a href="../weeks/week-01.html#s8" data-xref>第1回 8. グラム行列</a>、<a href="../weeks/week-02.html#s2" data-xref>第2回 2. グラム行列の定義</a>、<a href="../weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a>:(2) のグラム行列</li>
+        <li><a href="../weeks/week-04.html#s5" data-xref>第4回 5. 掃き出しによる計算</a>、<a href="../weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a>:(2) の行列式</li>
+        <li><a href="../weeks/week-07.html#s3" data-xref>第7回 3〜5. 対角化・固有値・固有空間</a>、<a href="../weeks/week-08.html#s4" data-xref>第8回 4〜5. 固有多項式と固有方程式</a>:(3) の対角化</li>
+        <li><a href="ex-03.html#p3" data-xref>演習 第3回 [3]</a>:<b>同じ型</b>((1)(2) の部分。あちらは内積になる例)</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-02.html#kk-p2-1" data-xref>第2回の節 3. の最後((1))</a>、<a href="../weeks/week-04.html#kk-p2-2" data-xref>第4回の節 7. の最後((2))</a>、<a href="../weeks/week-08.html#kk-p2-3" data-xref>第8回の節 5. の最後((3))</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>(1):内積の3条件(双線形・対称・<b>正定値</b>)のうち、$q$ は双線形・対称と仮定されているので、問われているのは<b>正定値かどうか</b>だけ。成り立たないなら、<b>反例を1つ</b>示せば十分です。</li>
+      <li>(2):$q(\boldsymbol x,\boldsymbol x)$ の係数から、グラム行列 $A=(q(\boldsymbol e_i,\boldsymbol e_j))$ を読み取る。<b>$x_ix_j$ の係数は半分ずつ</b>に分けて $(i,j)$ 成分と $(j,i)$ 成分に入れる。</li>
+      <li>(3):$A$ の固有値・固有ベクトルを求め、$P^{-1}AP$ が対角行列になる $P$ を答える。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:内積の定義(正定値) <a class="xref-link" href="../weeks/week-01.html#s3" data-xref>→ 第1回 3.</a></div>
+      <p>実ベクトル空間の $(\cdot,\cdot)$ が内積であるとは、(BL)双線形、(S)対称、(P)<b>正定値</b>:すべての $\boldsymbol x$ で $(\boldsymbol x,\boldsymbol x)\ge0$、かつ $(\boldsymbol x,\boldsymbol x)=0$ なら $\boldsymbol x=\boldsymbol 0$。</p>
+      <p>内積で<b>ない</b>ことを示すには、(P) を破るベクトルを1つ見つければよい:「$\boldsymbol x\ne\boldsymbol 0$ なのに $q(\boldsymbol x,\boldsymbol x)\le0$」となる $\boldsymbol x$。</p>
+      <p><b>直感:</b> (P) は「0 でないベクトルには、必ず正の長さがある」こと。長さが 0 や負になる方向があったら、それは長さの測り方として失格です。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:グラム行列と、係数の読み取り方 <a class="xref-link" href="../weeks/week-02.html#s2" data-xref>→ 第2回 2.</a><a class="xref-link" href="../weeks/week-02.html#s3" data-xref>→ 第2回 3.</a></div>
+      <p>標準基底 $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_3$ に関するグラム行列は $A=(a_{ij})$、$a_{ij}=q(\boldsymbol e_i,\boldsymbol e_j)$。双線形性から $q(\boldsymbol x,\boldsymbol y)={}^t\boldsymbol x A\boldsymbol y=\sum_{i,j}a_{ij}x_iy_j$ で、特に
+      $$q(\boldsymbol x,\boldsymbol x)=\sum_{i}a_{ii}x_i^2+\sum_{i\lt j}(a_{ij}+a_{ji})x_ix_j=\sum_{i}a_{ii}x_i^2+\sum_{i\lt j}2a_{ij}\,x_ix_j\quad(\text{対称なので }a_{ij}=a_{ji}).$$</p>
+      <p>だから:<b>$x_i^2$ の係数 → 対角成分 $a_{ii}$</b>、<b>$x_ix_j$ の係数の半分 → $a_{ij}=a_{ji}$</b>。出てこない項の係数は 0。</p>
+      <p>例:$q(\boldsymbol x,\boldsymbol x)=3x_1^2+4x_1x_2+5x_2^2$ なら $A=\begin{pmatrix}3&2\\2&5\end{pmatrix}$。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 3:対角化の手順 <a class="xref-link" href="../weeks/week-07.html#s3" data-xref>→ 第7回 3.</a><a class="xref-link" href="../weeks/week-08.html#s5" data-xref>→ 第8回 5.</a></div>
+      <ol>
+        <li><b>固有多項式</b> $\varphi_A(t)=\det(tI-A)$ を計算し、<b>固有方程式</b> $\varphi_A(t)=0$ を解く → 固有値。</li>
+        <li>各固有値 $\lambda$ について、連立方程式 $(\lambda I-A)\boldsymbol x=\boldsymbol 0$ を解く → 固有空間 $W(\lambda)$ の基底。</li>
+        <li>$\sum_\lambda\dim W(\lambda)=n$ なら対角化できる(定理3.1.6)。集めた固有ベクトルを列に並べた行列を $P$ とすると、$P^{-1}AP$ は、対応する固有値を対角に並べた行列。</li>
+      </ol>
+      <p><b>直感:</b> 固有ベクトルの方向では、$A$ は「その方向に $\lambda$ 倍に伸ばすだけ」。固有ベクトルだけで基底が作れれば、その基底で見た $A$ は「各軸を伸ばすだけ」=対角行列です。</p>
+    </div>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>答え:内積を定めない。</b></p>
+      <p><b>理由。</b>$\boldsymbol x=\boldsymbol e_2=(0,1,0)$ を代入すると、どの項にも $x_1$ か $x_3$ が含まれるので
+      $$q(\boldsymbol e_2,\boldsymbol e_2)=0.$$
+      $\boldsymbol e_2\ne\boldsymbol 0$ なのに $q(\boldsymbol e_2,\boldsymbol e_2)=0$ なので、正定値の条件「$(\boldsymbol x,\boldsymbol x)=0$ なら $\boldsymbol x=\boldsymbol 0$」が成り立たない。よって内積ではない。</p>
+      <p>(負になる例もある:$\boldsymbol x=(1,0,-1)$ なら $q(\boldsymbol x,\boldsymbol x)=3+3+0-8+0=-2\lt0$。こちらを理由にしてもよい。)</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>グラム行列。</b>$x_i^2$ の係数を対角に、$x_ix_j$ の係数の半分を $(i,j)$ と $(j,i)$ に入れる:</p>
+      <ul>
+        <li>対角:$x_1^2$ の係数 3、$x_2^2$ の係数 0(項がない)、$x_3^2$ の係数 3。</li>
+        <li>$x_1x_2$ の係数 4 → $a_{12}=a_{21}=2$。$x_1x_3$ の係数 8 → $a_{13}=a_{31}=4$。$x_2x_3$ の係数 4 → $a_{23}=a_{32}=2$。</li>
+      </ul>
+      <p>$$A=\begin{pmatrix}3&2&4\\2&0&2\\4&2&3\end{pmatrix}.$$
+      (確かめ:${}^t\boldsymbol xA\boldsymbol x$ を展開すると $3x_1^2+0x_2^2+3x_3^2+2(2x_1x_2+4x_1x_3+2x_2x_3)$ で、もとの式に戻る。)</p>
+      <p><b>行列式。</b>第1行で展開する:
+      $$\begin{aligned}\det A&=3\begin{vmatrix}0&2\\2&3\end{vmatrix}-2\begin{vmatrix}2&2\\4&3\end{vmatrix}+4\begin{vmatrix}2&0\\4&2\end{vmatrix}\\&=3(0-4)-2(6-8)+4(4-0)=-12+4+16=8.\end{aligned}$$</p>
+      <p><b>答え</b> $A=\begin{pmatrix}3&2&4\\2&0&2\\4&2&3\end{pmatrix}$、$\det A=8$。</p>
+    </div>
+
+    <h3>(3) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① 固有多項式。</b>
+      $$\varphi_A(t)=\det(tI-A)=\begin{vmatrix}t-3&-2&-4\\-2&t&-2\\-4&-2&t-3\end{vmatrix}.$$
+      第1行から第3行を引くと、第1行が $(t+1,\ 0,\ -(t+1))$ になる(行の足し引きで行列式は変わらない)。$t+1$ をくくり出し、さらに第1列を第3列に足すと
+      $$\begin{aligned}\varphi_A(t)&=(t+1)\begin{vmatrix}1&0&-1\\-2&t&-2\\-4&-2&t-3\end{vmatrix}=(t+1)\begin{vmatrix}1&0&0\\-2&t&-4\\-4&-2&t-7\end{vmatrix}\\&=(t+1)\bigl(t(t-7)-8\bigr)=(t+1)(t^2-7t-8).\end{aligned}$$
+      $t^2-7t-8=(t-8)(t+1)$ なので $\varphi_A(t)=(t-8)(t+1)^2$。<b>固有値は $8$(重複度 1)と $-1$(重複度 2)</b>。</p>
+      <p><b>② $\lambda=8$ の固有ベクトル。</b>$(8I-A)\boldsymbol x=\boldsymbol 0$:
+      $$\begin{pmatrix}5&-2&-4\\-2&8&-2\\-4&-2&5\end{pmatrix}\boldsymbol x=\boldsymbol 0.$$
+      第2式から $x_1=4x_2-x_3$。第1式に代入して $5(4x_2-x_3)-2x_2-4x_3=18x_2-9x_3=0$、よって $x_3=2x_2$、$x_1=2x_2$。$W(8)=\langle(2,1,2)\rangle$(1次元)。</p>
+      <p><b>③ $\lambda=-1$ の固有ベクトル。</b>$(-I-A)\boldsymbol x=\boldsymbol 0$ は $(A+I)\boldsymbol x=\boldsymbol 0$ と同じ:
+      $$\begin{pmatrix}4&2&4\\2&1&2\\4&2&4\end{pmatrix}\boldsymbol x=\boldsymbol 0\iff 2x_1+x_2+2x_3=0.$$
+      (3行とも $(2,1,2)$ の倍数なので、式は実質1本。)自由に選べる変数が2つあるので $W(-1)$ は2次元で、基底はたとえば $(1,0,-1)$、$(1,-2,0)$。</p>
+      <p><b>④ 判定と答え。</b>$\dim W(8)+\dim W(-1)=1+2=3$ なので対角化できる。
+      $$P=\begin{pmatrix}2&1&1\\1&0&-2\\2&-1&0\end{pmatrix},\qquad P^{-1}AP=\begin{pmatrix}8&0&0\\0&-1&0\\0&0&-1\end{pmatrix}.$$
+      ($\det P=-9\ne0$ なので $P$ は可逆。)</p>
+      <p><b>検算</b>:$AP$ の各列が「固有値 × $P$ の列」になっているか:$A(2,1,2)^{\mathsf T}=(16,8,16)^{\mathsf T}=8(2,1,2)^{\mathsf T}$、$A(1,0,-1)^{\mathsf T}=(-1,0,1)^{\mathsf T}$、$A(1,-2,0)^{\mathsf T}=(-1,2,0)^{\mathsf T}$。</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 660 240" width="660" role="img" aria-label="二次形式の値。e2 方向で 0、(1,0,-1) 方向で負になる"><line x1="330" y1="20" x2="330" y2="178" style="stroke:var(--text);stroke-width:1.4"/><text class="tm" x="330" y="194" style="text-anchor:middle">0</text><text class="tm" x="20" y="53">x = (2, 1, 2)</text><rect x="330" y="36" width="230.4" height="24" rx="3" style="fill:var(--thm);fill-opacity:.45;stroke:none"/><text class="tm" x="552.4" y="53" style="text-anchor:end;fill:var(--thm)">q(x, x) = 72</text><text class="tm" x="20" y="105">x = (0, 1, 0) = e₂</text><circle cx="330" cy="100" r="6" style="fill:var(--muted)"/><text class="tm" x="356" y="105" style="fill:var(--muted)">q(x, x) = 0</text><text class="tm" x="20" y="157">x = (1, 0, −1)</text><rect x="320" y="140" width="10" height="24" rx="3" style="fill:#c0392b;fill-opacity:.45;stroke:none"/><text class="tm" x="356" y="157" style="fill:#c0392b">q(x, x) = −2</text><text class="tm" x="330" y="226" style="text-anchor:middle">内積なら、0 でないどの x でも q(x, x) &gt; 0 でなければならない</text></svg>
+      <figcaption>$q(\boldsymbol x,\boldsymbol x)$ の値。$\boldsymbol e_2$ 方向では 0、$(1,0,-1)$ 方向では負。内積なら、$\boldsymbol 0$ 以外のどの方向でも正のはず。</figcaption>
+    </figure>
+    <div class="box ex"><div class="label">確かめ:(1)(2)(3) はつながっている</div>
+      <p>・<b>行列式 = 固有値の積</b>:$8\cdot(-1)\cdot(-1)=8$ で、(2) の $\det A=8$ と一致します($\varphi_A(0)=\det(-A)=-\det A$ からも分かる)。<br>
+      ・<b>(1) の反例は、固有値 $-1$ の固有ベクトル</b>:$(1,0,-1)$ は③の $W(-1)$ の元です。固有ベクトル $\boldsymbol v$ では $q(\boldsymbol v,\boldsymbol v)={}^t\boldsymbol vA\boldsymbol v=\lambda\,{}^t\boldsymbol v\boldsymbol v=-\|\boldsymbol v\|^2=-2$。<b>負の固有値がある方向では、$q$ が負になる</b>のです。</p>
+      <p>参考(授業ではまだ):実対称行列について「${}^t\boldsymbol xA\boldsymbol x$ が正定値 ⇔ 固有値がすべて正」が成り立ちます。この $A$ は負の固有値 $-1$ を持つので、内積ではありません。(1) の答案では、上のように具体的なベクトルを示すのが確実です。</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:どこを見れば反例が見つかるか</div>
+      <p>$q(\boldsymbol x,\boldsymbol x)$ の式に、<b>2乗の項がない変数</b>($x_2^2$ がない)があったら、その基底ベクトル $\boldsymbol e_2$ を入れれば 0 になります。グラム行列でいえば、<b>対角成分に 0 以下のものがあれば、内積ではない</b>($a_{ii}=q(\boldsymbol e_i,\boldsymbol e_i)$ だから)。試験では、まず対角成分を見るのが近道です。</p>
+    </div>
+    <div class="box ex"><div class="label">別の $P$ も正解(参考:直交行列で対角化)</div>
+      <p>$W(-1)$ の基底の選び方は自由なので、$P$ は1通りではありません。たとえば $(1,0,-1)$ と $(1,-4,1)$ は $W(-1)$ の中で互いに直交し、$(2,1,2)$ とも直交します。長さで割って
+      $$Q=\begin{pmatrix}\frac23&\frac1{\sqrt2}&\frac1{3\sqrt2}\\ \frac13&0&-\frac4{3\sqrt2}\\ \frac23&-\frac1{\sqrt2}&\frac1{3\sqrt2}\end{pmatrix}$$
+      とすると、$Q$ の列は正規直交基底で、$Q^{-1}={}^tQ$、${}^tQAQ=\mathrm{diag}(8,-1,-1)$。対称行列は、このように<b>直交行列で</b>対角化できます(授業ではこれから扱う内容。この問題では、普通の $P$ で十分です)。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>グラム行列の非対角成分に、係数をそのまま入れない。</b>$x_1x_3$ の係数 8 は $a_{13}+a_{31}$ なので、各成分は 4。<br>
+      ② (1) で「係数がすべて正だから内積」としない。この問題のように、係数が全部 0 以上でも正定値とは限りません。<br>
+      ③ (3) で $\lambda=-1$ の固有ベクトルを1本しか取らないと、$P$ が $3\times2$ になり対角化になりません。固有空間の<b>次元の数だけ</b>、一次独立なベクトルを取ります。<br>
+      ④ $P^{-1}AP$ の対角成分の並び順は、$P$ の列の並び順と同じにします。</p>
+    </div>
+
+    <h2 id="p3">[3] 対角化可能かの判定</h2>
+    <div class="box ex">
+      <div class="label">問題 [3]</div>
+      <p>次の行列を対角化可能か判定し、可能であれば対角化せよ(対角化を与える行列も明示せよ)。
+      $$\text{(1)}\ \begin{pmatrix}1&2&2\\0&2&1\\-1&2&2\end{pmatrix}\qquad\text{(2)}\ \begin{pmatrix}6&0&-4\\1&2&1\\4&0&-2\end{pmatrix}$$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a>:定理3.1.6(対角化可能 ⇔ 固有空間の次元の和が $n$)</li>
+        <li><a href="../weeks/week-08.html#s4" data-xref>第8回 4. 固有多項式</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a>:固有値の求め方</li>
+        <li><a href="../weeks/week-08.html#s10" data-xref>第8回 10. 具体例で練習</a>:対角化できない例</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-08.html#kk-p3" data-xref>第8回の節 5. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>固有値を求め、各固有値の<b>固有空間の次元</b>を調べて、合計が 3 になるかどうかで判定すること(定理3.1.6)。</li>
+      <li>「可能であれば対角化」とあるので、可能なら $P$ と $P^{-1}AP$ を、不可能なら<b>不可能である理由</b>を書きます。この問題では、計算すると<b>(1)(2) とも対角化できません</b>。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:対角化可能の判定(定理3.1.6) <a class="xref-link" href="../weeks/week-07.html#s5" data-xref>→ 第7回 5.</a></div>
+      <p>$n$ 次正方行列 $A$ が対角化可能 $\iff$ 固有ベクトルだけで $\mathbb C^n$(または $\R^n$)の基底が作れる $\iff$ $\displaystyle\sum_{\lambda}\dim W(\lambda)=n$(和は相異なる固有値すべてにわたる)。</p>
+      <p>固有空間の次元は、$\dim W(\lambda)=n-\operatorname{rank}(\lambda I-A)$(次元定理:連立方程式 $(\lambda I-A)\boldsymbol x=\boldsymbol 0$ の自由に選べる変数の数)。</p>
+      <p>いつも $1\le\dim W(\lambda)\le$(固有方程式の根としての<b>重複度</b>)。だから、<b>重複度 1 の固有値は心配いらない</b>。調べるべきなのは、重複した固有値の固有空間の次元だけです。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:固有多項式は、0 の多い列で展開すると楽 <a class="xref-link" href="../weeks/week-08.html#s4" data-xref>→ 第8回 4.</a><a class="xref-link" href="../weeks/week-05.html#s8" data-xref>→ 第5回 8.</a></div>
+      <p>$\varphi_A(t)=\det(tI-A)$。3次なら、<b>0 を含む行や列でラプラス展開</b>すると、項が減って、因数分解された形で出やすくなります。展開した後は、無理に全部展開せず、共通因数をくくり出すのがコツです。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 266" width="660" role="img" aria-label="固有値の重複度と固有空間の次元の比較"><text class="tj" x="20" y="28">(1)  φ(t) = (t − 1)(t − 2)²</text><text class="tm" x="20" y="76">λ = 1</text><rect x="90" y="58" width="38" height="30" rx="4" style="fill:var(--thm);fill-opacity:.5;stroke:none"/><text class="tm" x="109" y="78" style="text-anchor:middle">v</text><text class="tm" x="90" y="106" style="font-size:12px;fill:var(--muted)">重複度 1 / 固有空間の次元 1</text><text class="tm" x="20" y="140">λ = 2</text><rect x="90" y="122" width="38" height="30" rx="4" style="fill:var(--thm);fill-opacity:.5;stroke:none"/><text class="tm" x="109" y="142" style="text-anchor:middle">v</text><rect x="136" y="122" width="38" height="30" rx="4" style="fill:none;stroke:#c0392b;stroke-width:1.6;stroke-dasharray:4 3"/><text class="tm" x="90" y="170" style="font-size:12px;fill:var(--muted)">重複度 2 / 固有空間の次元 1</text><text class="tj" x="20" y="200" style="fill:#c0392b">1 + 1 = 2 &lt; 3 → 対角化できない</text><text class="tj" x="350" y="28">(2)  φ(t) = (t − 2)³</text><text class="tm" x="350" y="76">λ = 2</text><rect x="420" y="58" width="38" height="30" rx="4" style="fill:var(--thm);fill-opacity:.5;stroke:none"/><text class="tm" x="439" y="78" style="text-anchor:middle">v</text><rect x="466" y="58" width="38" height="30" rx="4" style="fill:none;stroke:#c0392b;stroke-width:1.6;stroke-dasharray:4 3"/><rect x="512" y="58" width="38" height="30" rx="4" style="fill:none;stroke:#c0392b;stroke-width:1.6;stroke-dasharray:4 3"/><text class="tm" x="420" y="106" style="font-size:12px;fill:var(--muted)">重複度 3 / 固有空間の次元 1</text><text class="tj" x="350" y="136" style="fill:#c0392b">1 &lt; 3 → 対角化できない</text><text class="tm" x="20" y="252" style="font-size:12px">緑の箱 = 取れる一次独立な固有ベクトル。赤い点線 = 足りない分。箱が全部で 3 個埋まれば対角化できる</text></svg>
+      <figcaption>重複度(固有方程式の根として何重か)と、固有空間の次元(取れる一次独立な固有ベクトルの数)。どちらの行列も、重複した固有値 2 の固有ベクトルが足りず、3 本そろわない。</figcaption>
+    </figure>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① 固有多項式。</b>第1列($0$ を含む)で展開する:
+      $$\begin{aligned}\varphi_A(t)&=\begin{vmatrix}t-1&-2&-2\\0&t-2&-1\\1&-2&t-2\end{vmatrix}\\&=(t-1)\begin{vmatrix}t-2&-1\\-2&t-2\end{vmatrix}+1\cdot\begin{vmatrix}-2&-2\\t-2&-1\end{vmatrix}.\end{aligned}$$
+      ($(3,1)$ 成分の符号は $(-1)^{3+1}=+1$。)それぞれ
+      $$\begin{vmatrix}t-2&-1\\-2&t-2\end{vmatrix}=(t-2)^2-2=t^2-4t+2,$$
+      $$\begin{vmatrix}-2&-2\\t-2&-1\end{vmatrix}=2+2(t-2)=2(t-1).$$
+      よって $\varphi_A(t)=(t-1)(t^2-4t+2)+2(t-1)=(t-1)(t^2-4t+4)=(t-1)(t-2)^2$。<b>固有値は $1$(重複度 1)と $2$(重複度 2)</b>。</p>
+      <p><b>② 重複した固有値 $2$ の固有空間。</b>
+      $$2I-A=\begin{pmatrix}1&-2&-2\\0&0&-1\\1&-2&0\end{pmatrix}.$$
+      第2式から $x_3=0$、すると第1式・第3式はどちらも $x_1=2x_2$。自由に選べる変数は $x_2$ の1つだけなので $W(2)=\langle(2,1,0)\rangle$、<b>$\dim W(2)=1$</b>($\operatorname{rank}(2I-A)=2$)。</p>
+      <p><b>③ 判定。</b>$\lambda=1$ は重複度 1 なので $\dim W(1)=1$(実際 $W(1)=\langle(1,1,-1)\rangle$)。$\dim W(1)+\dim W(2)=1+1=2\lt3$。</p>
+      <p><b>答え:対角化可能でない。</b>(固有ベクトルは一次独立なものが 2 本しか取れず、$\R^3$ の基底にならない。)</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① 固有多項式。</b>第2列は $(0,\ t-2,\ 0)$ なので、第2列で展開すると1項だけ残る:
+      $$\begin{aligned}\varphi_A(t)&=\begin{vmatrix}t-6&0&4\\-1&t-2&-1\\-4&0&t+2\end{vmatrix}=(t-2)\begin{vmatrix}t-6&4\\-4&t+2\end{vmatrix}\\&=(t-2)\bigl((t-6)(t+2)+16\bigr)\\&=(t-2)(t^2-4t+4)=(t-2)^3.\end{aligned}$$
+      <b>固有値は $2$ だけ(重複度 3)</b>。</p>
+      <p><b>② 固有空間。</b>
+      $$2I-A=\begin{pmatrix}-4&0&4\\-1&0&-1\\-4&0&4\end{pmatrix}.$$
+      第1式から $x_1=x_3$、第2式から $x_1=-x_3$。よって $x_1=x_3=0$、$x_2$ は自由。$W(2)=\langle(0,1,0)\rangle$、<b>$\dim W(2)=1\lt3$</b>。</p>
+      <p><b>答え:対角化可能でない。</b></p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点</h3>
+    <div class="box proof"><div class="label">別解((2) は一瞬で分かる)</div>
+      <p>固有値が $2$ だけの行列が対角化できたとすると、$P^{-1}AP=\begin{pmatrix}2&0&0\\0&2&0\\0&0&2\end{pmatrix}=2I$。両辺に左から $P$、右から $P^{-1}$ を掛けると $A=P(2I)P^{-1}=2I$。しかし $A\ne2I$ なので矛盾。よって対角化できない。</p>
+      <p>一般に「<b>固有値が1種類だけで、スカラー行列 $\lambda I$ でない行列は、対角化できない</b>」。</p>
+    </div>
+    <div class="box ex"><div class="label">確かめ</div>
+      <p>・(1):$\operatorname{tr}A=1+2+2=5=1+2+2$(固有値の和)、$\det A=4=1\cdot2\cdot2$(固有値の積)。固有ベクトルの検算:$A(1,1,-1)^{\mathsf T}=(1,1,-1)^{\mathsf T}$、$A(2,1,0)^{\mathsf T}=(4,2,0)^{\mathsf T}=2(2,1,0)^{\mathsf T}$。<br>
+      ・(2):$\operatorname{tr}A=6=2+2+2$、$\det A=8=2^3$。$A(0,1,0)^{\mathsf T}=(0,2,0)^{\mathsf T}$。<br>
+      (どちらも数値計算で、$\operatorname{rank}(2I-A)=2$ を確認済み。「可能であれば」とあるので、両方とも不可能という結論で問題ありません。)</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:重複した固有値は「つぶれ」が起きやすい</div>
+      <p>重複度 2 の固有値は、「本来なら別々の2つの固有値が、たまたま重なった」もの。重なるときに2本の固有ベクトルの向きも重なって1本になってしまうことがあり、そうなると軸が足りず対角化できません。例:$\begin{pmatrix}2&1\\0&2\end{pmatrix}$ は固有値 2 が重複し、固有ベクトルは $(1,0)$ の方向だけ。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>「固有値が重複しているから対角化できない」は誤り。</b>[2] の $A$ は固有値 $-1$ が重複していますが、固有空間が2次元なので対角化できます。必ず<b>固有空間の次元</b>を計算します。<br>
+      ② 次元を調べるのは<b>重複した固有値だけ</b>で十分(重複度 1 なら次元は必ず 1)。<br>
+      ③ 答案には「$\dim W(1)+\dim W(2)=2\lt3$ なので、定理より対角化可能でない」と、<b>根拠になる数</b>を書きます。<br>
+      ④ 固有多項式を全部展開してから因数分解しようとすると大変。展開の途中で共通因数 $(t-1)$ や $(t-2)$ をくくり出します。</p>
+    </div>
+
+    <h2 id="p4">[4] 直交行列による上三角化(授業ではまだ扱っていない内容)</h2>
+    <div class="box ex">
+      <div class="label">問題 [4]</div>
+      <p>次の行列 $A$ を直交行列 $P$ を用いて上三角化せよ。
+      $$A=\begin{pmatrix}5&-3&6\\2&0&6\\-4&4&-1\end{pmatrix}$$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><b>授業では、まだ扱っていません</b>(第8回の時点)。今後の授業で「上三角化」を扱ったら、該当範囲を書き足します。</li>
+        <li>使う道具は、すべて扱い済み:<a href="../weeks/week-02.html#s5" data-xref>第2回 5. 正規直交基底</a>、<a href="../weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a>、<a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a></li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-08.html#kk-p4" data-xref>第8回の節 9. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li><b>直交行列</b> $P$(${}^tPP=I$、つまり列が正規直交基底)で、$P^{-1}AP={}^tPAP$ が<b>上三角行列</b>(対角より下が全部 0)になるものを見つけること。</li>
+      <li>$A$ の固有値は異なる3つの実数なので、実は普通の $P$ なら対角化もできます。でも直交行列に限ると、一般には対角化まではできず、上三角までになります。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:直交行列 <a class="xref-link" href="../weeks/week-02.html#s5" data-xref>→ 第2回 5.</a></div>
+      <p>実正方行列 $P$ が<b>直交行列</b>であるとは ${}^tPP=I$、つまり $P^{-1}={}^tP$ のこと。${}^tPP$ の $(i,j)$ 成分は「$P$ の第 $i$ 列と第 $j$ 列の内積」なので、<b>直交行列 ⇔ 列 $\boldsymbol u_1,\dots,\boldsymbol u_n$ が正規直交基底</b>。</p>
+      <p>このとき ${}^tPAP$ の $(i,j)$ 成分は $(A\boldsymbol u_j,\ \boldsymbol u_i)$、つまり「$A\boldsymbol u_j$ を正規直交基底 $\boldsymbol u_1,\dots,\boldsymbol u_n$ で書いたときの、$\boldsymbol u_i$ の係数」です(正規直交基底での座標は、内積で取り出せる)。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:上三角になる条件 <a class="xref-link" href="../weeks/week-07.html#s7" data-xref>→ 第7回 7.</a></div>
+      <p>${}^tPAP$ の第 $j$ 列の、対角より下($i\gt j$)が 0 ⇔ $A\boldsymbol u_j$ が $\boldsymbol u_1,\dots,\boldsymbol u_j$ の一次結合で書ける。つまり
+      $$A\boldsymbol u_1\in\langle\boldsymbol u_1\rangle,\quad A\boldsymbol u_2\in\langle\boldsymbol u_1,\boldsymbol u_2\rangle,\quad A\boldsymbol u_3\in\R^3(\text{これはいつも成り立つ}).$$
+      1つめは「$\boldsymbol u_1$ が固有ベクトル」ということ。2つめは「$\boldsymbol u_1,\boldsymbol u_2$ が張る平面が、$A$ で自分自身に移る」ということです。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 3:作り方(固有ベクトル+シュミット) <a class="xref-link" href="../weeks/week-02.html#s8" data-xref>→ 第2回 8.</a></div>
+      <p>固有ベクトル $\boldsymbol v_1,\boldsymbol v_2$(固有値 $\lambda_1,\lambda_2$)を取り、この順に<b>シュミットの直交化</b>をして $\boldsymbol u_1,\boldsymbol u_2$ を作る。$\langle\boldsymbol u_1,\boldsymbol u_2\rangle=\langle\boldsymbol v_1,\boldsymbol v_2\rangle$ で、$A$ は $\boldsymbol v_1,\boldsymbol v_2$ を定数倍するだけなので、この平面は $A$ で自分自身に移る。最後に、$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル $\boldsymbol u_3$ を足せば完成です。</p>
+      <p><b>直感:</b> 「直線 ⊂ 平面 ⊂ 空間」と、$A$ で動かない入れ子の部屋を作り、各部屋に1本ずつ直交する軸を足していく。対角化は「全部の軸が固有ベクトル」ですが、上三角化は「軸 $k$ 本までの部屋が、$A$ で閉じている」だけでよい、ゆるい条件です。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 760 250" width="760" role="img" aria-label="入れ子の部分空間。直線は平面に含まれ、平面は空間に含まれる"><polygon points="169,129.5 469,129.5 329,219.5 29,219.5" style="fill:var(--accent);fill-opacity:.12;stroke:none;stroke:var(--accent);stroke-width:1"/><line x1="106" y1="170" x2="406" y2="170" style="stroke:var(--thm);stroke-width:2.4"/><line x1="250" y1="170" x2="361.6" y2="170" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="370,170 361,174.4 361,165.6" style="fill:var(--thm)"/><line x1="250" y1="170" x2="187.1" y2="210.5" style="stroke:var(--accent);stroke-width:3;fill:none"/><polygon points="180,215 185.2,206.4 189.9,213.8" style="fill:var(--accent)"/><line x1="250" y1="170" x2="250" y2="68.4" style="stroke:var(--ex);stroke-width:3;fill:none"/><polygon points="250,60 254.4,69 245.6,69" style="fill:var(--ex)"/><text class="tm" x="376" y="188" style="fill:var(--thm)">u<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><text class="tm" x="154" y="221" style="fill:var(--accent)">u<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><text class="tm" x="258" y="64" style="fill:var(--ex)">u<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><text class="tm" x="470" y="40" style="fill:var(--thm)">W<tspan baseline-shift="-25%" font-size="75%">1</tspan> = ⟨u<tspan baseline-shift="-25%" font-size="75%">1</tspan>⟩(緑の直線)</text><text class="tm" x="470" y="62">  A を掛けても W<tspan baseline-shift="-25%" font-size="75%">1</tspan> の中</text><text class="tm" x="470" y="100" style="fill:var(--accent)">W<tspan baseline-shift="-25%" font-size="75%">2</tspan> = ⟨u<tspan baseline-shift="-25%" font-size="75%">1</tspan>, u<tspan baseline-shift="-25%" font-size="75%">2</tspan>⟩(青の平面)</text><text class="tm" x="470" y="122">  A を掛けても W<tspan baseline-shift="-25%" font-size="75%">2</tspan> の中</text><text class="tm" x="470" y="160" style="fill:var(--ex)">u<tspan baseline-shift="-25%" font-size="75%">3</tspan>:平面に垂直な単位ベクトル</text><text class="tm" x="470" y="200">Au₁ ∈ W₁, Au₂ ∈ W₂</text><text class="tj" x="470" y="222" style="fill:var(--thm)">→ PᵀAP の対角より下が 0</text></svg>
+      <figcaption>入れ子の部分空間 $\langle\boldsymbol u_1\rangle\subset\langle\boldsymbol u_1,\boldsymbol u_2\rangle\subset\R^3$。どれも $A$ を掛けても外に出ない。これが ${}^tPAP$ の「対角より下が 0」に当たる。</figcaption>
+    </figure>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>① 固有値。</b>$\varphi_A(t)=\det(tI-A)=t^3-(\operatorname{tr}A)t^2+c\,t-\det A$ で、$\operatorname{tr}A=4$、$c$(2次の主小行列式の和)$=(0+6)+(-5+24)+(0-24)=1$、$\det A=-6$。よって
+      $$\varphi_A(t)=t^3-4t^2+t+6=(t+1)(t-2)(t-3).$$
+      ($t=-1$ を代入すると 0 なので $t+1$ で割れる。)固有値は $2,\ -1,\ 3$(すべて実数)。</p>
+      <p><b>② $\lambda=2$ の固有ベクトル。</b>$(A-2I)\boldsymbol x=\boldsymbol 0$:$3x_1-3x_2+6x_3=0$、$2x_1-2x_2+6x_3=0$ から $x_3=0$、$x_1=x_2$。$\boldsymbol v_1=(1,1,0)$、$\boldsymbol u_1=\dfrac1{\sqrt2}(1,1,0)$。</p>
+      <p><b>③ $\lambda=-1$ の固有ベクトルを直交化。</b>$(A+I)\boldsymbol x=\boldsymbol 0$:第3式 $-4x_1+4x_2=0$ から $x_1=x_2$、第1式 $6x_1-3x_2+6x_3=0$ から $x_3=-\frac12x_1$。$\boldsymbol v_2=(2,2,-1)$。シュミット:$(\boldsymbol v_2,\boldsymbol u_1)=\frac{4}{\sqrt2}=2\sqrt2$ なので
+      $$\boldsymbol w=\boldsymbol v_2-2\sqrt2\,\boldsymbol u_1=(2,2,-1)-(2,2,0)=(0,0,-1).$$
+      長さは 1。向きは逆にしてもよいので $\boldsymbol u_2=(0,0,1)$ とする。</p>
+      <p><b>④ 残りの1本。</b>$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル:第3成分が 0 で $(1,1,0)$ に直交するものとして $\boldsymbol u_3=\dfrac1{\sqrt2}(1,-1,0)$。</p>
+      <p><b>⑤ ${}^tPAP$ を計算。</b>$P=(\boldsymbol u_1\ \boldsymbol u_2\ \boldsymbol u_3)$ の $(i,j)$ 成分は $(A\boldsymbol u_j,\boldsymbol u_i)$:</p>
+      <ul>
+        <li>$A\boldsymbol u_1=2\boldsymbol u_1$ → 第1列 $(2,0,0)$。</li>
+        <li>$A\boldsymbol u_2=A(0,0,1)^{\mathsf T}=(6,6,-1)^{\mathsf T}=6\sqrt2\,\boldsymbol u_1-\boldsymbol u_2$ → 第2列 $(6\sqrt2,\ -1,\ 0)$。</li>
+        <li>$A\boldsymbol u_3=\frac1{\sqrt2}(8,2,-8)^{\mathsf T}$。$(A\boldsymbol u_3,\boldsymbol u_1)=\frac{8+2}{2}=5$、$(A\boldsymbol u_3,\boldsymbol u_2)=-\frac{8}{\sqrt2}=-4\sqrt2$、$(A\boldsymbol u_3,\boldsymbol u_3)=\frac{8-2}{2}=3$ → 第3列 $(5,\ -4\sqrt2,\ 3)$。</li>
+      </ul>
+      <p><b>答え</b>
+      $$P=\begin{pmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\ \frac1{\sqrt2}&0&-\frac1{\sqrt2}\\ 0&1&0\end{pmatrix},$$
+      $$P^{-1}AP={}^tPAP=\begin{pmatrix}2&6\sqrt2&5\\0&-1&-4\sqrt2\\0&0&3\end{pmatrix}.$$
+      ($P$ の列は正規直交なので、$P$ は直交行列。)</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点</h3>
+    <div class="box ex"><div class="label">確かめ</div>
+      <p>・対角成分 $2,-1,3$ は固有値(上三角行列の固有値は対角成分で、相似な行列は固有値が同じ)。和 $4=\operatorname{tr}A$。<br>
+      ・数値計算で ${}^tPP=I$、${}^tPAP$ が上の行列になることを確認済み。<br>
+      ・答えは1通りではありません。固有ベクトルを使う順番を変えると、対角の並びも上の成分も変わります(たとえば $\lambda=-1$ から始めると、対角は $-1,2,3$ で、上の成分に $\frac{14\sqrt2}{3}$ のような数が出てくる)。上の順番は、数がきれいになる選び方です。</p>
+    </div>
+    <div class="box note-box"><div class="label">一般の場合(参考)</div>
+      <p>固有多項式の根がすべて実数なら、どんな実正方行列も直交行列で上三角化できます(シューアの定理の実数版)。一般の手順は「固有ベクトル $\boldsymbol u_1$ を1本取り、正規直交基底に広げる → ${}^tP_1AP_1=\begin{pmatrix}\lambda_1&\ast\\0&B\end{pmatrix}$ → 小さい行列 $B$ で同じことをくり返す」という帰納法です。3次で実固有値が2つ以上取れるなら、上の「固有ベクトル2本+シュミット」が一番速い方法です。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① 固有ベクトルを3本とも並べただけの $P$ は、<b>直交行列にならない</b>($(1,1,0)$ と $(2,2,-1)$ は直交しない)。直交行列という条件があるので、シュミットで直交化します。<br>
+      ② シュミットの順番が大事:<b>$\boldsymbol v_1$ を先に</b>そのまま使い、$\boldsymbol v_2$ から影を引く。この順なら $\boldsymbol u_1$ が固有ベクトルのまま残ります。<br>
+      ③ ${}^tPAP$ は、最後に必ず「対角より下が 0、対角が固有値」になっているか確認する。</p>
+    </div>
+
+    <h2 id="p5">[5] $A^3=-A$ を満たす行列の固有値</h2>
+    <div class="box ex">
+      <div class="label">問題 [5]</div>
+      <p>正方行列 $A$ が $A^3=-A$ を満たすとき、$A$ が取りうる固有値を全て求めよ。</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>:固有値の定義 $A\boldsymbol v=\lambda\boldsymbol v$($\boldsymbol v\ne\boldsymbol 0$)</li>
+        <li><a href="../weeks/week-08.html#s7" data-xref>第8回 7. 多項式に行列を代入する</a>:$A^3+A$ のような「行列の多項式」の考え方</li>
+        <li><a href="../weeks/week-08.html#s3" data-xref>第8回 3. 実数の基底で対角化できる条件</a>:実行列でも、固有値が複素数になりうること</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-07.html#kk-p5" data-xref>第7回の節 4. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>2つのことを示します:<b>(必要)</b> 固有値なら $\lambda\in\{0,i,-i\}$ であること、<b>(十分)</b> それぞれの値が、実際にある $A$ の固有値として現れること。「取りうる値を全て」と聞かれたら、後半も書くのが丁寧です。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:固有値の定義 <a class="xref-link" href="../weeks/week-07.html#s4" data-xref>→ 第7回 4.</a></div>
+      <p>$\lambda$ が $A$ の固有値 ⇔ $A\boldsymbol v=\lambda\boldsymbol v$ となる $\boldsymbol v\ne\boldsymbol 0$(固有ベクトル)がある。</p>
+      <p>固有ベクトルに $A$ を何回掛けても、$\lambda$ 倍がたまるだけ:$A^2\boldsymbol v=A(\lambda\boldsymbol v)=\lambda A\boldsymbol v=\lambda^2\boldsymbol v$、$A^3\boldsymbol v=\lambda^3\boldsymbol v$。一般に、多項式 $f$ について $f(A)\boldsymbol v=f(\lambda)\boldsymbol v$。</p>
+      <p><b>直感:</b> 固有ベクトルの方向では、行列 $A$ は「ただの数 $\lambda$」のようにふるまいます。だから、$A$ についての式 $A^3=-A$ は、その方向ではそのまま数の式 $\lambda^3=-\lambda$ になります。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:固有値は複素数でもよい <a class="xref-link" href="../weeks/week-08.html#s3" data-xref>→ 第8回 3.</a></div>
+      <p>実行列でも、固有方程式の根は複素数になりえます。たとえば $90^\circ$ 回転 $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ は $\varphi_R(t)=t^2+1$ で、固有値は $\pm i$(実数の固有ベクトルはない:どの向きのベクトルも回されて向きが変わるから)。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 250" width="640" role="img" aria-label="複素平面上の 0, i, -i"><line x1="40" y1="130" x2="300" y2="130" style="stroke:var(--muted);stroke-width:1.2"/><line x1="170" y1="20" x2="170" y2="240" style="stroke:var(--muted);stroke-width:1.2"/><circle cx="170" cy="130" r="80" style="fill:none;stroke:var(--muted);stroke-dasharray:4 4"/><text class="tm" x="296" y="148" style="text-anchor:end;font-size:12px">実軸</text><text class="tm" x="178" y="30" style="font-size:12px">虚軸</text><circle cx="170" cy="130" r="7" style="fill:var(--thm)"/><text class="tm" x="184" y="150" style="fill:var(--thm)">λ = 0</text><circle cx="170" cy="50" r="7" style="fill:var(--thm)"/><text class="tm" x="184" y="55" style="fill:var(--thm)">λ = i</text><circle cx="170" cy="210" r="7" style="fill:var(--thm)"/><text class="tm" x="184" y="215" style="fill:var(--thm)">λ = −i</text><text class="tj" x="340" y="60">λ³ = −λ</text><text class="tm" x="340" y="86">⇔ λ(λ² + 1) = 0</text><text class="tm" x="340" y="112" style="fill:var(--thm)">⇔ λ = 0, i, −i</text><text class="tm" x="340" y="160">i を掛ける = 90° 回す</text><text class="tm" x="340" y="184">3 回で 270° = −90°</text><text class="tm" x="340" y="208">= −i を掛ける(= −1 倍して 90°)</text></svg>
+      <figcaption>$\lambda^3=-\lambda$ の解 $0,\ i,\ -i$ を複素平面に描いたもの。$i$ を掛けるのは $90^\circ$ 回転で、3回掛けると $270^\circ=-90^\circ$ 回転、つまり $-i$ 倍 $=-(i$ 倍$)$。</figcaption>
+    </figure>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>(必要)</b>$\lambda$ を $A$ の固有値、$\boldsymbol v\ne\boldsymbol 0$ をその固有ベクトルとする。$A\boldsymbol v=\lambda\boldsymbol v$ をくり返し使うと
+      $$A^3\boldsymbol v=A^2(\lambda\boldsymbol v)=\lambda A(A\boldsymbol v)=\lambda^2A\boldsymbol v=\lambda^3\boldsymbol v.$$
+      一方 $A^3=-A$ なので $A^3\boldsymbol v=-A\boldsymbol v=-\lambda\boldsymbol v$。2つを比べて
+      $$(\lambda^3+\lambda)\boldsymbol v=\boldsymbol 0.$$
+      $\boldsymbol v\ne\boldsymbol 0$ なので $\lambda^3+\lambda=0$、つまり $\lambda(\lambda^2+1)=0$。よって $\lambda\in\{0,\ i,\ -i\}$。</p>
+      <p><b>(十分)</b>どの値も実際に現れる:</p>
+      <ul>
+        <li>$A=O$(零行列):$O^3=O=-O$ で、固有値は $0$。</li>
+        <li>$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$:$A^2=-I$ なので $A^3=A^2A=-A$。$\varphi_A(t)=t^2+1$ より、固有値は $i$ と $-i$。</li>
+      </ul>
+      <p><b>答え</b> 取りうる固有値は $0,\ i,\ -i$ の3つ(実数の範囲に限るなら $0$ だけ)。</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点</h3>
+    <div class="box ex"><div class="label">確かめ:3つが同時に現れる例</div>
+      <p>$A=\begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix}$(左上に $0$、右下に $90^\circ$ 回転)は $A^3=-A$ を満たし、固有値は $0,\ i,\ -i$ が全部そろいます。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>行列で割らない。</b>$A^3=-A$ から「$A^2=-I$」とするのは誤り($A$ が逆行列を持つとは限らない。$A=O$ が反例)。数 $\lambda$ の式にしてから、$\boldsymbol v\ne\boldsymbol 0$ を使って割るのが正しい順番です。<br>
+      ② 「$\boldsymbol v\ne\boldsymbol 0$ だから」の一言を書く。$(\lambda^3+\lambda)\boldsymbol v=\boldsymbol 0$ から $\lambda^3+\lambda=0$ を出すには、$\boldsymbol v$ が 0 でないことが必要です。<br>
+      ③ 「すべての $A$ が $0,\pm i$ を全部持つ」わけではない。「取りうる」=「どれかの $A$ で現れうる」の意味です。</p>
+    </div>
+
+    <h2 id="p6">[6] 行列式の等式(ラプラス展開)</h2>
+    <div class="box ex">
+      <div class="label">問題 [6]</div>
+      <p>次の等式を示せ。
+      $$\det\begin{pmatrix}a_0&-1&0&\cdots&0\\ a_1&x&-1&\ddots&\vdots\\ \vdots&&\ddots&\ddots&0\\ a_{n-1}&0&\cdots&x&-1\\ a_n&0&\cdots&0&x\end{pmatrix}=a_0x^n+a_1x^{n-1}+\cdots+a_n.$$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><a href="../weeks/week-05.html#s7" data-xref>第5回 7. 行に関するラプラス展開</a>、<a href="../weeks/week-05.html#s8" data-xref>第5回 8. 列に関するラプラス展開</a>:この問題の主な道具</li>
+        <li><a href="../weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列の行列式</a>:展開した後の小行列の計算</li>
+        <li><a href="../weeks/week-06.html#s7" data-xref>第6回 7. 例:多項式が出てくる行列式</a>:<b>同じ型</b>(文字の入った行列式を展開する)</li>
+        <li><a href="ex-03.html#p2" data-xref>演習 第3回 [2]</a>:展開して漸化式を立てる型</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-05.html#kk-p6" data-xref>第5回の節 9. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>$(n+1)\times(n+1)$ の行列式が、多項式 $a_0x^n+\cdots+a_n$ になることの証明。行列は「第1列に $a_0,\dots,a_n$、対角に $x$(左上だけ $a_0$)、そのすぐ右に $-1$、ほかは 0」という形です。</li>
+      <li>$n$ が一般なので、(A) ある列で展開して、小行列の行列式を一般の形で求めるか、(B) 帰納法を使います。どちらでも満点です。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic">
+      <div class="label">概念 1:ラプラス展開 <a class="xref-link" href="../weeks/week-05.html#s7" data-xref>→ 第5回 7.</a><a class="xref-link" href="../weeks/week-05.html#s8" data-xref>→ 第5回 8.</a></div>
+      <p>第 $j$ 列での展開:$\det A=\sum_{i}a_{ij}\,(-1)^{i+j}\det A_{ij}$($A_{ij}$ は第 $i$ 行・第 $j$ 列を除いた小行列)。行での展開も同じ形。符号 $(-1)^{i+j}$ は、左上を $+$ とする市松模様です。</p>
+      <p><b>直感:</b> 0 が多い行や列で展開すると、足し算の項が少なくてすみます。この問題の第1列は0がないが、<b>除いた後の小行列が三角に近い</b>ので計算できます。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 2:三角行列・ブロック三角行列の行列式 <a class="xref-link" href="../weeks/week-05.html#s9" data-xref>→ 第5回 9.</a><a class="xref-link" href="../basics.html#det" data-xref>→ 行列式のまとめ</a></div>
+      <p>三角行列の行列式は対角成分の積。ブロック三角行列 $\begin{pmatrix}B&O\\C&D\end{pmatrix}$ や $\begin{pmatrix}B&C\\O&D\end{pmatrix}$($B,D$ は正方)の行列式は $\det B\cdot\det D$。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">概念 3:数学的帰納法 <a class="xref-link" href="../basics.html#induction" data-xref>→ 数学的帰納法</a></div>
+      <p>「$n=0$(または 1)で成り立つ」と「$n-1$ で成り立てば $n$ でも成り立つ」を示せば、すべての $n$ で成り立つ。行列式では、展開すると1回り小さい同じ形の行列が出てくるときに使います。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 270" width="660" role="img" aria-label="第1列で展開したときの小行列はブロック三角行列"><rect x="30" y="34" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="45" y="55" style="text-anchor:middle;font-size:13px;fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">0</tspan></text><rect x="64" y="34" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.4;stroke:none"/><text class="tm" x="79" y="55" style="text-anchor:middle;font-size:13px">−1</text><rect x="98" y="34" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><text class="tm" x="113" y="55" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="132" y="34" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><text class="tm" x="147" y="55" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="166" y="34" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="181" y="55" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="200" y="34" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="215" y="55" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="30" y="68" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="45" y="89" style="text-anchor:middle;font-size:13px;fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><rect x="64" y="68" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><text class="tm" x="79" y="89" style="text-anchor:middle;font-size:13px">x</text><rect x="98" y="68" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.4;stroke:none"/><text class="tm" x="113" y="89" style="text-anchor:middle;font-size:13px">−1</text><rect x="132" y="68" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><text class="tm" x="147" y="89" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="166" y="68" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="181" y="89" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="200" y="68" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="215" y="89" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="30" y="102" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="45" y="123" style="text-anchor:middle;font-size:13px;fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><rect x="64" y="102" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><text class="tm" x="79" y="123" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="98" y="102" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.12;stroke:none"/><text class="tm" x="113" y="123" style="text-anchor:middle;font-size:13px">x</text><rect x="132" y="102" width="31" height="31" rx="3" style="fill:var(--accent);fill-opacity:.4;stroke:none"/><text class="tm" x="147" y="123" style="text-anchor:middle;font-size:13px">−1</text><rect x="166" y="102" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="181" y="123" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="200" y="102" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="215" y="123" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="30" y="136" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="45" y="157" style="text-anchor:middle;font-size:13px;fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">3</tspan></text><rect x="64" y="136" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="79" y="157" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="98" y="136" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="113" y="157" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="132" y="136" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="147" y="157" style="text-anchor:middle;font-size:13px;fill:var(--muted)">x</text><rect x="166" y="136" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="181" y="157" style="text-anchor:middle;font-size:13px;fill:var(--muted)">−1</text><rect x="200" y="136" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="215" y="157" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="30" y="170" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="45" y="191" style="text-anchor:middle;font-size:13px;fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">4</tspan></text><rect x="64" y="170" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="79" y="191" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="98" y="170" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="113" y="191" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="132" y="170" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="147" y="191" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="166" y="170" width="31" height="31" rx="3" style="fill:var(--thm);fill-opacity:.4;stroke:none"/><text class="tm" x="181" y="191" style="text-anchor:middle;font-size:13px">x</text><rect x="200" y="170" width="31" height="31" rx="3" style="fill:var(--thm);fill-opacity:.12;stroke:none"/><text class="tm" x="215" y="191" style="text-anchor:middle;font-size:13px">−1</text><rect x="30" y="204" width="31" height="31" rx="3" style="fill:var(--muted);fill-opacity:.12;stroke:none"/><text class="tm" x="45" y="225" style="text-anchor:middle;font-size:13px;fill:var(--muted)">a<tspan baseline-shift="-25%" font-size="75%">5</tspan></text><rect x="64" y="204" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="79" y="225" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="98" y="204" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="113" y="225" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="132" y="204" width="31" height="31" rx="3" style="fill:none;stroke:var(--muted);stroke-width:1.1"/><text class="tm" x="147" y="225" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="166" y="204" width="31" height="31" rx="3" style="fill:var(--thm);fill-opacity:.12;stroke:none"/><text class="tm" x="181" y="225" style="text-anchor:middle;font-size:13px;fill:var(--muted)">0</text><rect x="200" y="204" width="31" height="31" rx="3" style="fill:var(--thm);fill-opacity:.4;stroke:none"/><text class="tm" x="215" y="225" style="text-anchor:middle;font-size:13px">x</text><line x1="26" y1="151" x2="234" y2="151" style="stroke:#c0392b;stroke-width:2"/><line x1="45" y1="28" x2="45" y2="238" style="stroke:#c0392b;stroke-width:2"/><text class="tm" x="132" y="260" style="text-anchor:middle;font-size:12px">n = 5、a₃ の項(第4行・第1列を除く)</text><text class="tm" x="260" y="46">残る 5×5 の行列は、ブロック三角:</text><text class="tm" x="260" y="76" style="fill:var(--accent)">・左上(青):対角が −1 の下三角 → (−1)<tspan baseline-shift="40%" font-size="75%">k</tspan></text><text class="tm" x="260" y="102" style="fill:var(--thm)">・右下(緑):対角が x の上三角 → x<tspan baseline-shift="40%" font-size="75%">n−k</tspan></text><text class="tm" x="260" y="128">・右上は全部 0</text><text class="tj" x="260" y="166" style="fill:var(--thm)">a<tspan baseline-shift="-25%" font-size="75%">k</tspan> の項 = (−1)<tspan baseline-shift="40%" font-size="75%">k</tspan> · a<tspan baseline-shift="-25%" font-size="75%">k</tspan> · (−1)<tspan baseline-shift="40%" font-size="75%">k</tspan> x<tspan baseline-shift="40%" font-size="75%">n−k</tspan> = a<tspan baseline-shift="-25%" font-size="75%">k</tspan> x<tspan baseline-shift="40%" font-size="75%">n−k</tspan></text><text class="tm" x="260" y="192" style="font-size:12px;fill:var(--muted)">(符号 (−1)ᵏ は、余因子の符号)</text></svg>
+      <figcaption>第1列で展開したとき、$a_k$ に掛かる小行列($n=5$、$k=3$ の場合)。左上は対角が $-1$ の下三角、右下は対角が $x$ の上三角、右上は 0 のブロック三角行列になる。</figcaption>
+    </figure>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>左辺の行列を $M$($(n+1)$ 次)とし、行と列を $0,1,\dots,n$ で数える。$M$ の成分は:第0列が $a_0,\dots,a_n$。第 $i$ 行($i\ge1$)は第 $i$ 列が $x$、第 $i+1$ 列が $-1$。第0行は第1列が $-1$。ほかは 0。</p>
+      <p><b>解答(A):第0列で展開する。</b>$a_k$(第 $k$ 行・第0列)の項は $(-1)^{k+0}a_k\det M_k$。$M_k$ は第 $k$ 行と第0列を除いた $n$ 次の行列で、</p>
+      <ul>
+        <li>上の $k$ 行(元の第 $0,\dots,k-1$ 行)と左の $k$ 列(元の第 $1,\dots,k$ 列)の部分は、対角に $-1$、その左下に $x$ が並ぶ<b>下三角行列</b>。行列式は $(-1)^k$。</li>
+        <li>その右側(元の第 $k+1$ 列以降)は、上の $k$ 行では全部 0(第 $k-1$ 行の $-1$ は第 $k$ 列にあり、左のブロックに入る)。</li>
+        <li>下の $n-k$ 行(元の第 $k+1,\dots,n$ 行)と右の $n-k$ 列の部分は、対角に $x$、その右上に $-1$ が並ぶ<b>上三角行列</b>。行列式は $x^{n-k}$。</li>
+      </ul>
+      <p>よって $M_k$ はブロック三角行列で、$\det M_k=(-1)^k\cdot x^{n-k}$。したがって
+      $$\det M=\sum_{k=0}^{n}(-1)^ka_k\cdot(-1)^kx^{n-k}=\sum_{k=0}^{n}a_kx^{n-k}=a_0x^n+a_1x^{n-1}+\cdots+a_n.\qquad\square$$</p>
+      <p><b>解答(B):$n$ についての帰納法。</b>左辺を $D_n(a_0,\dots,a_n)$ と書く。<br>
+      $n=0$:$D_0=\det(a_0)=a_0$ で成り立つ。<br>
+      $n\ge1$ とし、$n-1$ で成り立つとする。<b>最後の行</b>(成分は $a_n,0,\dots,0,x$)で展開する。</p>
+      <ul>
+        <li>$x$(第 $n$ 行・第 $n$ 列、符号 $+$)の小行列は、最後の行と列を除いた左上の部分で、同じ形の $n$ 次の行列。帰納法の仮定より行列式は $a_0x^{n-1}+\cdots+a_{n-1}$。</li>
+        <li>$a_n$(第 $n$ 行・第0列、符号 $(-1)^{n}$)の小行列は、第 $0,\dots,n-1$ 行と第 $1,\dots,n$ 列で、対角が $-1$ の下三角行列。行列式は $(-1)^n$。</li>
+      </ul>
+      <p>よって
+      $$D_n=x\,(a_0x^{n-1}+\cdots+a_{n-1})+(-1)^na_n\cdot(-1)^n=a_0x^n+\cdots+a_{n-1}x+a_n.$$
+      帰納法により、すべての $n$ で成り立つ。 $\square$</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点</h3>
+    <div class="box ex"><div class="label">小さい $n$ で確かめる</div>
+      <p>$n=1$:$\begin{vmatrix}a_0&-1\\a_1&x\end{vmatrix}=a_0x+a_1$ ✓。<br>
+      $n=2$:第1行で展開して $\begin{vmatrix}a_0&-1&0\\a_1&x&-1\\a_2&0&x\end{vmatrix}=a_0\cdot x^2-(-1)\begin{vmatrix}a_1&-1\\a_2&x\end{vmatrix}=a_0x^2+a_1x+a_2$ ✓。<br>
+      (数値でも $n=1,2,3,4$ で一致を確認済み。)</p>
+    </div>
+    <div class="box intuit">
+      <div class="label">直感で理解する:ホーナー法</div>
+      <p>解答(B)の漸化式 $D_n=x\,D_{n-1}+a_n$ は、多項式の値を「$x$ を掛けて、次の係数を足す」をくり返して計算する方法(<b>ホーナー法</b>、組立除法と同じ)そのものです:
+      $$a_0\ \to\ a_0x+a_1\ \to\ (a_0x+a_1)x+a_2\ \to\ \cdots$$
+      行列の対角の $x$ が「$x$ を掛ける」、第1列の $a_k$ が「係数を足す」、$-1$ が「次の段に渡す」役を果たしています。</p>
+    </div>
+    <div class="box note-box"><div class="label">参考:どんな多項式も固有多項式になる</div>
+      <p>$a_0=1$ のとき、この行列は $xI-C$ の形に書けます($C$ は「コンパニオン行列」と呼ばれる行列)。つまり、最高次の係数が 1 のどんな多項式も、ある行列の固有多項式 $\varphi_C(x)$ になります(<a href="../weeks/week-08.html#s4" data-xref>第8回 4. 固有多項式</a>)。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>行列の大きさは $(n+1)\times(n+1)$</b>($a_0$ から $a_n$ まで $n+1$ 個)。$n\times n$ と思うと、符号の指数がずれます。<br>
+      ② 余因子の符号 $(-1)^{i+j}$ を忘れない。(A) では、符号 $(-1)^k$ と小行列の $(-1)^k$ が打ち消し合うのがポイントです。<br>
+      ③ 「…」を含む行列式は、$n=2,3$ で具体的に書いて形を確かめてから、一般の $n$ の議論を書くと間違えにくい。</p>
+    </div>
+
+    <h2 id="sum">まとめ(試験に向けて)</h2>
+    <ul>
+      <li><b>正規直交化([1]):</b>$\boldsymbol u_1=\boldsymbol v_1/\|\boldsymbol v_1\|$、$\boldsymbol w=\boldsymbol v_2-\frac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}\boldsymbol v_1$、$\boldsymbol u_2=\boldsymbol w/\|\boldsymbol w\|$。複素数では<b>第2変数の成分に共役</b>。最後に $(\boldsymbol u_2,\boldsymbol u_1)=0$ を検算。</li>
+      <li><b>内積かどうか([2](1)):</b>正定値を破るベクトルを1つ探す。まずグラム行列の<b>対角成分</b>(2乗の項の係数)を見る。</li>
+      <li><b>グラム行列([2](2)):</b>$x_i^2$ の係数が対角、$x_ix_j$ の係数の<b>半分</b>が $(i,j)$ 成分。</li>
+      <li><b>対角化([2](3)・[3]):</b>固有多項式 → 固有値 → 各固有空間の次元。<b>重複した固有値の固有空間の次元</b>が足りるかが勝負。足りなければ「対角化可能でない」と、次元の数を根拠に答える。</li>
+      <li><b>上三角化([4]):</b>固有ベクトル2本をこの順にシュミットで直交化し、直交する1本を足す。${}^tPAP$ の対角は固有値。</li>
+      <li><b>固有値の満たす式([5]):</b>固有ベクトルに掛けて $\lambda$ の式にする。行列で割らない。「取りうる」には実例を添える。</li>
+      <li><b>文字の入った行列式([6]):</b>0 の多い列(または小行列が三角になる列)で展開。帰納法なら最後の行で展開して $D_n=xD_{n-1}+a_n$。</li>
+    </ul>
+
+    <h2 id="memo">このページについてのメモ</h2>
+    <ul>
+      <li>問題用紙の写真には、前の持ち主による書き込み(式の変形、計算のメモ、[2] の式の一部に引かれた線)があります。印刷された問題文だけを問題とみなしました。[2] の $q(\boldsymbol x,\boldsymbol x)$ は、印刷どおり $4x_1x_2$ と $4x_2x_3$ を含む式として解いています。</li>
+      <li>[3] は (1)(2) とも「対角化可能でない」という結論です。問題文の「可能であれば」に合う結論で、$\operatorname{rank}(2I-A)=2$ を数値計算でも確かめました。</li>
+      <li>[5] の固有値は、授業(第7・8回)と同じく、複素数の範囲で考えています。実数の範囲に限る場合は $0$ だけです。</li>
+      <li>[4] の答え($P$ と上三角行列)は1通りではありません。ここでは、数がきれいになる順番を選びました。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="ex-03.html">← 演習 第3回</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次へ →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

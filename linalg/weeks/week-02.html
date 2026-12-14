@@ -166,6 +166,20 @@
       <p>複素の例:$\mathbb C^2$ の標準エルミート内積はグラム行列が単位行列 $I$ なので、$v^{\mathsf T}I\,\overline w=v_1\overline{w_1}+v_2\overline{w_2}$ で、第1回の式に戻ります。$v=(1,i)$、$w=(i,1)$ なら $\langle v,w\rangle=1\cdot\overline i+i\cdot\overline 1=-i+i=0$(この2本は直交)。</p></div>
 
     <!-- ===================== 4 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p2-1"><div class="label">過去問:小テスト(2024年12月24日) [2] (1) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p2" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:内積の定義の「正定値」(第1回 3.)と、$q(\boldsymbol x,\boldsymbol x)$ の式に具体的なベクトルを代入すること。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ は $q(\boldsymbol x,\boldsymbol x)=3x_1^2+3x_3^2+4x_1x_2+8x_1x_3+4x_2x_3$ を満たすとする。<br>
+      (1) $(\boldsymbol x,\boldsymbol y):=q(\boldsymbol x,\boldsymbol y)$ は内積を定めるか否か、理由をつけて答えよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b></p>
+      <p><b>答え:内積を定めない。</b></p>
+      <p><b>理由。</b>$\boldsymbol x=\boldsymbol e_2=(0,1,0)$ を代入すると、どの項にも $x_1$ か $x_3$ が含まれるので
+      $$q(\boldsymbol e_2,\boldsymbol e_2)=0.$$
+      $\boldsymbol e_2\ne\boldsymbol 0$ なのに $q(\boldsymbol e_2,\boldsymbol e_2)=0$ なので、正定値の条件「$(\boldsymbol x,\boldsymbol x)=0$ なら $\boldsymbol x=\boldsymbol 0$」が成り立たない。よって内積ではない。</p>
+      <p>(負になる例もある:$\boldsymbol x=(1,0,-1)$ なら $q(\boldsymbol x,\boldsymbol x)=3+3+0-8+0=-2\lt0$。こちらを理由にしてもよい。)</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p2" data-xref>過去問の解説ページの [2]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s4" data-need="B">4. 対称行列・エルミート行列 <span class="need need-b">必要</span> <span class="page-tag">板書 p.6–9(定義1.4.3〜定理1.4.5)</span></h2>
     <div data-need="B" class="box def">
       <div class="label">定義 1.4.3 <span class="need need-b">必要</span></div>
@@ -281,6 +295,36 @@
     <p data-need="X">(3次元のベクトルと、多項式の例は、次の第3回の板書 p.5–9 で計算されます。)</p>
 
     <!-- ===================== 9 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p1"><div class="label">過去問:小テスト(2024年12月24日) [1] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p1" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:エルミート内積(第1回 7.)と、この節のシュミットの直交化。</p>
+      <p><b>問題</b> $\boldsymbol v_1=\begin{pmatrix}1\\2i\end{pmatrix},\ \boldsymbol v_2=\begin{pmatrix}3\\-4i\end{pmatrix}$ を正規直交化せよ。<br>
+      $\boldsymbol v_1=\begin{pmatrix}2\\3i\end{pmatrix},\ \boldsymbol v_2=\begin{pmatrix}4+5i\\-1-7i\end{pmatrix}$ を正規直交化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b></p>
+      <p><b>① $\boldsymbol u_1$。</b>$\|\boldsymbol v_1\|^2=|1|^2+|2i|^2=1+4=5$ なので
+      $$\boldsymbol u_1=\frac1{\sqrt5}\begin{pmatrix}1\\2i\end{pmatrix}.$$</p>
+      <p><b>② 影の係数。</b>エルミート内積で(第2変数の成分に共役)
+      $$(\boldsymbol v_2,\boldsymbol v_1)=3\cdot\overline{1}+(-4i)\cdot\overline{2i}=3+(-4i)(-2i)=3+8i^2=3-8=-5.$$</p>
+      <p><b>③ 影を引く。</b>
+      $$\begin{aligned}\boldsymbol w&=\boldsymbol v_2-\frac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}\boldsymbol v_1=\begin{pmatrix}3\\-4i\end{pmatrix}-\frac{-5}{5}\begin{pmatrix}1\\2i\end{pmatrix}\\&=\begin{pmatrix}3\\-4i\end{pmatrix}+\begin{pmatrix}1\\2i\end{pmatrix}=\begin{pmatrix}4\\-2i\end{pmatrix}.\end{aligned}$$</p>
+      <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=16+4=20$、$\|\boldsymbol w\|=2\sqrt5$ なので
+      $$\boldsymbol u_2=\frac{1}{2\sqrt5}\begin{pmatrix}4\\-2i\end{pmatrix}=\frac1{\sqrt5}\begin{pmatrix}2\\-i\end{pmatrix}.$$</p>
+      <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt5}\begin{pmatrix}1\\2i\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt5}\begin{pmatrix}2\\-i\end{pmatrix}$。</p>
+      <p><b>検算</b>:$(\boldsymbol u_2,\boldsymbol u_1)=\frac15\bigl(2\cdot1+(-i)\cdot\overline{2i}\bigr)=\frac15\bigl(2+(-i)(-2i)\bigr)=\frac15(2-2)=0$、$\|\boldsymbol u_2\|^2=\frac15(4+1)=1$。</p>
+      <p><b>(2)</b></p>
+      <p><b>① $\boldsymbol u_1$。</b>$\|\boldsymbol v_1\|^2=|2|^2+|3i|^2=4+9=13$ なので $\boldsymbol u_1=\dfrac1{\sqrt{13}}\begin{pmatrix}2\\3i\end{pmatrix}$。</p>
+      <p><b>② 影の係数。</b>
+      $$\begin{aligned}(\boldsymbol v_2,\boldsymbol v_1)&=(4+5i)\cdot\overline{2}+(-1-7i)\cdot\overline{3i}=(8+10i)+(-1-7i)(-3i)\\&=8+10i+3i+21i^2=8+13i-21=-13+13i.\end{aligned}$$
+      よって係数は $\dfrac{(\boldsymbol v_2,\boldsymbol v_1)}{(\boldsymbol v_1,\boldsymbol v_1)}=\dfrac{-13+13i}{13}=-1+i$。</p>
+      <p><b>③ 影を引く。</b>$-(-1+i)=1-i$ 倍の $\boldsymbol v_1$ を足すことになる:$(1-i)\boldsymbol v_1=\begin{pmatrix}2-2i\\3i-3i^2\end{pmatrix}=\begin{pmatrix}2-2i\\3+3i\end{pmatrix}$。
+      $$\boldsymbol w=\begin{pmatrix}4+5i\\-1-7i\end{pmatrix}+\begin{pmatrix}2-2i\\3+3i\end{pmatrix}=\begin{pmatrix}6+3i\\2-4i\end{pmatrix}.$$</p>
+      <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=|6+3i|^2+|2-4i|^2=(36+9)+(4+16)=65$ なので
+      $$\boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}6+3i\\2-4i\end{pmatrix}.$$</p>
+      <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt{13}}\begin{pmatrix}2\\3i\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}6+3i\\2-4i\end{pmatrix}$。</p>
+      <p><b>検算</b>:$(\boldsymbol w,\boldsymbol v_1)=(6+3i)\cdot2+(2-4i)\cdot\overline{3i}=12+6i+(2-4i)(-3i)=12+6i-6i+12i^2=0$。</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p1" data-xref>過去問の解説ページの [1]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s9" data-need="A">9. 具体例で練習(板書にない補足) <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
     <div data-need="B" class="box ex"><div class="label">問題 A:グラム行列 <span class="need need-b">必要</span></div>
       <p>$\R^2$ の標準内積で、基底 $v_1=(1,1)$、$v_2=(1,-1)$ のグラム行列を求めよ。正規直交基底か。</p></div>

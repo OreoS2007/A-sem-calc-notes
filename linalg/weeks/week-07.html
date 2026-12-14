@@ -191,6 +191,24 @@
     <p data-need="X">(板書は「$V$ が $T$ の固有ベクトルで生成される」と書いています。生成するベクトルの中から一次独立なものを選べば基底がとれるので、同じことです。)</p>
 
     <!-- ===================== 5 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p5"><div class="label">過去問:小テスト(2024年12月24日) [5] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p5" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:固有値の定義 $A\boldsymbol v=\lambda\boldsymbol v$($\boldsymbol v\ne\boldsymbol 0$)だけ。</p>
+      <p><b>問題</b> 正方行列 $A$ が $A^3=-A$ を満たすとき、$A$ が取りうる固有値を全て求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(必要)</b>$\lambda$ を $A$ の固有値、$\boldsymbol v\ne\boldsymbol 0$ をその固有ベクトルとする。$A\boldsymbol v=\lambda\boldsymbol v$ をくり返し使うと
+      $$A^3\boldsymbol v=A^2(\lambda\boldsymbol v)=\lambda A(A\boldsymbol v)=\lambda^2A\boldsymbol v=\lambda^3\boldsymbol v.$$
+      一方 $A^3=-A$ なので $A^3\boldsymbol v=-A\boldsymbol v=-\lambda\boldsymbol v$。2つを比べて
+      $$(\lambda^3+\lambda)\boldsymbol v=\boldsymbol 0.$$
+      $\boldsymbol v\ne\boldsymbol 0$ なので $\lambda^3+\lambda=0$、つまり $\lambda(\lambda^2+1)=0$。よって $\lambda\in\{0,\ i,\ -i\}$。</p>
+      <p><b>(十分)</b>どの値も実際に現れる:</p>
+      <ul>
+        <li>$A=O$(零行列):$O^3=O=-O$ で、固有値は $0$。</li>
+        <li>$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$:$A^2=-I$ なので $A^3=A^2A=-A$。$\varphi_A(t)=t^2+1$ より、固有値は $i$ と $-i$。</li>
+      </ul>
+      <p><b>答え</b> 取りうる固有値は $0,\ i,\ -i$ の3つ(実数の範囲に限るなら $0$ だけ)。</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p5" data-xref>過去問の解説ページの [5]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s5" data-need="A">5. 固有空間 <span class="need need-a">必須</span> <span class="page-tag">板書 p.9(定義3.1.4・系3.1.5)</span></h2>
     <div data-need="A" class="box def">
       <div class="label">定義 3.1.4(固有空間) <span class="need need-a">必須</span></div>

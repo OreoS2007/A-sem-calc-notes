@@ -45,7 +45,7 @@
         <li><a href="#s6">固有多項式は基底によらない</a> <span class="need need-b">必要</span>(定理3.2.5、p.10–11)</li>
         <li><a href="#s7">多項式に行列を代入する</a> <span class="need need-b">必要</span>(定義3.2.6、p.12)</li>
         <li><a href="#s8">ケーリー・ハミルトンの定理</a> <span class="need need-y">範囲内・過去問なし</span>(定理3.2.7、p.13–15)</li>
-        <li><a href="#s9">固有ベクトルの一次独立性</a> <span class="need need-b">必要</span>(§3.3、補題3.3.1・定理3.3.2、p.16–18)</li>
+        <li><a href="#s9">固有ベクトルの一次独立性</a> <span class="need need-a">必須</span>(§3.3、補題3.3.1・定理3.3.2、p.16–18)</li>
         <li><a href="#s10">具体例で練習</a> <span class="need need-a">必須</span></li>
         <li><a href="#s11">まとめ(この回で覚えること)</a> <span class="need need-b">必要</span></li>
         <li><a href="#s12">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
@@ -232,6 +232,59 @@
     <p data-need="B"><b>注意:</b>代数学の基本定理より、$\varphi_A(t)=0$ は複素数の範囲で必ず解をもつので、<b>複素行列には必ず固有値がある</b>(少なくとも1つ、重複を数えて $n$ 個)。実数だけで考えると、上の90°回転のように固有値がないことがあります。この章で $\mathbb C$ を使う理由の1つです。</p>
 
     <!-- ===================== 6 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p2-3"><div class="label">過去問:小テスト(2024年12月24日) [2] (3) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p2" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:固有多項式と固有方程式(4.・5.)、対角化可能の判定(第7回 定理3.1.6)。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ は $q(\boldsymbol x,\boldsymbol x)=3x_1^2+3x_3^2+4x_1x_2+8x_1x_3+4x_2x_3$ を満たすとする。<br>
+      (3) (2) の $A=\begin{pmatrix}3&2&4\\2&0&2\\4&2&3\end{pmatrix}$ を対角化せよ(対角化を与える行列も明示せよ)。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(3)</b></p>
+      <p><b>① 固有多項式。</b>
+      $$\varphi_A(t)=\det(tI-A)=\begin{vmatrix}t-3&-2&-4\\-2&t&-2\\-4&-2&t-3\end{vmatrix}.$$
+      第1行から第3行を引くと、第1行が $(t+1,\ 0,\ -(t+1))$ になる(行の足し引きで行列式は変わらない)。$t+1$ をくくり出し、さらに第1列を第3列に足すと
+      $$\begin{aligned}\varphi_A(t)&=(t+1)\begin{vmatrix}1&0&-1\\-2&t&-2\\-4&-2&t-3\end{vmatrix}=(t+1)\begin{vmatrix}1&0&0\\-2&t&-4\\-4&-2&t-7\end{vmatrix}\\&=(t+1)\bigl(t(t-7)-8\bigr)=(t+1)(t^2-7t-8).\end{aligned}$$
+      $t^2-7t-8=(t-8)(t+1)$ なので $\varphi_A(t)=(t-8)(t+1)^2$。<b>固有値は $8$(重複度 1)と $-1$(重複度 2)</b>。</p>
+      <p><b>② $\lambda=8$ の固有ベクトル。</b>$(8I-A)\boldsymbol x=\boldsymbol 0$:
+      $$\begin{pmatrix}5&-2&-4\\-2&8&-2\\-4&-2&5\end{pmatrix}\boldsymbol x=\boldsymbol 0.$$
+      第2式から $x_1=4x_2-x_3$。第1式に代入して $5(4x_2-x_3)-2x_2-4x_3=18x_2-9x_3=0$、よって $x_3=2x_2$、$x_1=2x_2$。$W(8)=\langle(2,1,2)\rangle$(1次元)。</p>
+      <p><b>③ $\lambda=-1$ の固有ベクトル。</b>$(-I-A)\boldsymbol x=\boldsymbol 0$ は $(A+I)\boldsymbol x=\boldsymbol 0$ と同じ:
+      $$\begin{pmatrix}4&2&4\\2&1&2\\4&2&4\end{pmatrix}\boldsymbol x=\boldsymbol 0\iff 2x_1+x_2+2x_3=0.$$
+      (3行とも $(2,1,2)$ の倍数なので、式は実質1本。)自由に選べる変数が2つあるので $W(-1)$ は2次元で、基底はたとえば $(1,0,-1)$、$(1,-2,0)$。</p>
+      <p><b>④ 判定と答え。</b>$\dim W(8)+\dim W(-1)=1+2=3$ なので対角化できる。
+      $$P=\begin{pmatrix}2&1&1\\1&0&-2\\2&-1&0\end{pmatrix},\qquad P^{-1}AP=\begin{pmatrix}8&0&0\\0&-1&0\\0&0&-1\end{pmatrix}.$$
+      ($\det P=-9\ne0$ なので $P$ は可逆。)</p>
+      <p><b>検算</b>:$AP$ の各列が「固有値 × $P$ の列」になっているか:$A(2,1,2)^{\mathsf T}=(16,8,16)^{\mathsf T}=8(2,1,2)^{\mathsf T}$、$A(1,0,-1)^{\mathsf T}=(-1,0,1)^{\mathsf T}$、$A(1,-2,0)^{\mathsf T}=(-1,2,0)^{\mathsf T}$。</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p2" data-xref>過去問の解説ページの [2]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon" id="kk-p3"><div class="label">過去問:小テスト(2024年12月24日) [3] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p3" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:固有多項式と固有方程式(4.・5.)、固有空間の次元による判定(第7回 定理3.1.6)。</p>
+      <p><b>問題</b> 次の行列を対角化可能か判定し、可能であれば対角化せよ(対角化を与える行列も明示せよ)。<br>
+      (1) $A=\begin{pmatrix}1&2&2\\0&2&1\\-1&2&2\end{pmatrix}$<br>
+      (2) $A=\begin{pmatrix}6&0&-4\\1&2&1\\4&0&-2\end{pmatrix}$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b></p>
+      <p><b>① 固有多項式。</b>第1列($0$ を含む)で展開する:
+      $$\begin{aligned}\varphi_A(t)&=\begin{vmatrix}t-1&-2&-2\\0&t-2&-1\\1&-2&t-2\end{vmatrix}\\&=(t-1)\begin{vmatrix}t-2&-1\\-2&t-2\end{vmatrix}+1\cdot\begin{vmatrix}-2&-2\\t-2&-1\end{vmatrix}.\end{aligned}$$
+      ($(3,1)$ 成分の符号は $(-1)^{3+1}=+1$。)それぞれ
+      $$\begin{vmatrix}t-2&-1\\-2&t-2\end{vmatrix}=(t-2)^2-2=t^2-4t+2,$$
+      $$\begin{vmatrix}-2&-2\\t-2&-1\end{vmatrix}=2+2(t-2)=2(t-1).$$
+      よって $\varphi_A(t)=(t-1)(t^2-4t+2)+2(t-1)=(t-1)(t^2-4t+4)=(t-1)(t-2)^2$。<b>固有値は $1$(重複度 1)と $2$(重複度 2)</b>。</p>
+      <p><b>② 重複した固有値 $2$ の固有空間。</b>
+      $$2I-A=\begin{pmatrix}1&-2&-2\\0&0&-1\\1&-2&0\end{pmatrix}.$$
+      第2式から $x_3=0$、すると第1式・第3式はどちらも $x_1=2x_2$。自由に選べる変数は $x_2$ の1つだけなので $W(2)=\langle(2,1,0)\rangle$、<b>$\dim W(2)=1$</b>($\operatorname{rank}(2I-A)=2$)。</p>
+      <p><b>③ 判定。</b>$\lambda=1$ は重複度 1 なので $\dim W(1)=1$(実際 $W(1)=\langle(1,1,-1)\rangle$)。$\dim W(1)+\dim W(2)=1+1=2\lt3$。</p>
+      <p><b>答え:対角化可能でない。</b>(固有ベクトルは一次独立なものが 2 本しか取れず、$\R^3$ の基底にならない。)</p>
+      <p><b>(2)</b></p>
+      <p><b>① 固有多項式。</b>第2列は $(0,\ t-2,\ 0)$ なので、第2列で展開すると1項だけ残る:
+      $$\begin{aligned}\varphi_A(t)&=\begin{vmatrix}t-6&0&4\\-1&t-2&-1\\-4&0&t+2\end{vmatrix}=(t-2)\begin{vmatrix}t-6&4\\-4&t+2\end{vmatrix}\\&=(t-2)\bigl((t-6)(t+2)+16\bigr)\\&=(t-2)(t^2-4t+4)=(t-2)^3.\end{aligned}$$
+      <b>固有値は $2$ だけ(重複度 3)</b>。</p>
+      <p><b>② 固有空間。</b>
+      $$2I-A=\begin{pmatrix}-4&0&4\\-1&0&-1\\-4&0&4\end{pmatrix}.$$
+      第1式から $x_1=x_3$、第2式から $x_1=-x_3$。よって $x_1=x_3=0$、$x_2$ は自由。$W(2)=\langle(0,1,0)\rangle$、<b>$\dim W(2)=1\lt3$</b>。</p>
+      <p><b>答え:対角化可能でない。</b></p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p3" data-xref>過去問の解説ページの [3]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s6" data-need="B">6. 固有多項式は基底によらない <span class="need need-b">必要</span> <span class="page-tag">板書 p.10–11(定理3.2.5)</span></h2>
     <div data-need="B" class="box thm">
       <div class="label">定理 3.2.5 <span class="need need-b">必要</span></div>
@@ -312,7 +365,7 @@
       <p>$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ では $A^2-5A-2I=O$。これを $A(A-5I)=2I$ と書けば、$A^{-1}=\frac12(A-5I)=\begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}$(第6回の公式と一致)。また $A^2=5A+2I$ を何度も使えば、$A^3,A^4,\dots$ も $A$ と $I$ の1次結合で書けます。</p></div>
 
     <!-- ===================== 9 ===================== -->
-    <h2 id="s9" data-need="B">9. 固有ベクトルの一次独立性 <span class="need need-b">必要</span> <span class="page-tag">板書 p.16–18(§3.3)</span></h2>
+    <h2 id="s9" data-need="A">9. 固有ベクトルの一次独立性 <span class="need need-a">必須</span> <span class="page-tag">板書 p.16–18(§3.3)</span></h2>
     <div data-need="X" class="box thm">
       <div class="label">補題 3.3.1(板書 p.16) <span class="need need-x">不要</span></div>
       <p>$V$ を $\mathbb C$-ベクトル空間、$v_1,\dots,v_n\in V$、$A=(a_{ij})\in M_n(\mathbb C)$ とし、$\det A\ne0$ として $A^{-1}=(b_{ij})$ と書く。
@@ -345,6 +398,31 @@
     </div>
 
     <!-- ===================== 10 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p4"><div class="label">過去問:小テスト(2024年12月24日) [4] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p4" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>「上三角化」は授業ではまだ扱っていませんが、使う道具(シュミットの直交化、固有ベクトル)はそろいました。使うもの:固有ベクトル(5.)と、シュミットの直交化(第2回 8.)。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}5&-3&6\\2&0&6\\-4&4&-1\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>① 固有値。</b>$\varphi_A(t)=\det(tI-A)=t^3-(\operatorname{tr}A)t^2+c\,t-\det A$ で、$\operatorname{tr}A=4$、$c$(2次の主小行列式の和)$=(0+6)+(-5+24)+(0-24)=1$、$\det A=-6$。よって
+      $$\varphi_A(t)=t^3-4t^2+t+6=(t+1)(t-2)(t-3).$$
+      ($t=-1$ を代入すると 0 なので $t+1$ で割れる。)固有値は $2,\ -1,\ 3$(すべて実数)。</p>
+      <p><b>② $\lambda=2$ の固有ベクトル。</b>$(A-2I)\boldsymbol x=\boldsymbol 0$:$3x_1-3x_2+6x_3=0$、$2x_1-2x_2+6x_3=0$ から $x_3=0$、$x_1=x_2$。$\boldsymbol v_1=(1,1,0)$、$\boldsymbol u_1=\dfrac1{\sqrt2}(1,1,0)$。</p>
+      <p><b>③ $\lambda=-1$ の固有ベクトルを直交化。</b>$(A+I)\boldsymbol x=\boldsymbol 0$:第3式 $-4x_1+4x_2=0$ から $x_1=x_2$、第1式 $6x_1-3x_2+6x_3=0$ から $x_3=-\frac12x_1$。$\boldsymbol v_2=(2,2,-1)$。シュミット:$(\boldsymbol v_2,\boldsymbol u_1)=\frac{4}{\sqrt2}=2\sqrt2$ なので
+      $$\boldsymbol w=\boldsymbol v_2-2\sqrt2\,\boldsymbol u_1=(2,2,-1)-(2,2,0)=(0,0,-1).$$
+      長さは 1。向きは逆にしてもよいので $\boldsymbol u_2=(0,0,1)$ とする。</p>
+      <p><b>④ 残りの1本。</b>$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル:第3成分が 0 で $(1,1,0)$ に直交するものとして $\boldsymbol u_3=\dfrac1{\sqrt2}(1,-1,0)$。</p>
+      <p><b>⑤ ${}^tPAP$ を計算。</b>$P=(\boldsymbol u_1\ \boldsymbol u_2\ \boldsymbol u_3)$ の $(i,j)$ 成分は $(A\boldsymbol u_j,\boldsymbol u_i)$:</p>
+      <ul>
+        <li>$A\boldsymbol u_1=2\boldsymbol u_1$ → 第1列 $(2,0,0)$。</li>
+        <li>$A\boldsymbol u_2=A(0,0,1)^{\mathsf T}=(6,6,-1)^{\mathsf T}=6\sqrt2\,\boldsymbol u_1-\boldsymbol u_2$ → 第2列 $(6\sqrt2,\ -1,\ 0)$。</li>
+        <li>$A\boldsymbol u_3=\frac1{\sqrt2}(8,2,-8)^{\mathsf T}$。$(A\boldsymbol u_3,\boldsymbol u_1)=\frac{8+2}{2}=5$、$(A\boldsymbol u_3,\boldsymbol u_2)=-\frac{8}{\sqrt2}=-4\sqrt2$、$(A\boldsymbol u_3,\boldsymbol u_3)=\frac{8-2}{2}=3$ → 第3列 $(5,\ -4\sqrt2,\ 3)$。</li>
+      </ul>
+      <p><b>答え</b>
+      $$P=\begin{pmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\ \frac1{\sqrt2}&0&-\frac1{\sqrt2}\\ 0&1&0\end{pmatrix},$$
+      $$P^{-1}AP={}^tPAP=\begin{pmatrix}2&6\sqrt2&5\\0&-1&-4\sqrt2\\0&0&3\end{pmatrix}.$$
+      ($P$ の列は正規直交なので、$P$ は直交行列。)</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p4" data-xref>過去問の解説ページの [4]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s10" data-need="A">10. 具体例で練習(板書にない補足) <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
     <div data-need="A" class="box ex"><div class="label">問題 A:3×3 の固有多項式 <span class="need need-a">必須</span></div>
       <p>$A=\begin{pmatrix}1&2&0\\0&3&4\\1&0&2\end{pmatrix}$ の固有多項式を求め、定理3.2.2 と系3.2.2 を確かめよ。</p></div>

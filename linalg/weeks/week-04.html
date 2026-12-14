@@ -203,6 +203,25 @@
     <p data-need="C">(定義どおり 24 項を計算する代わりに、引き算を数回するだけで済みました。数値で確かめても $-1$ です。)</p>
 
     <!-- ===================== 8 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p2-2"><div class="label">過去問:小テスト(2024年12月24日) [2] (2) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p2" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:グラム行列の読み取り(第2回 3.:$x_ix_j$ の係数は半分ずつ)と、3次の行列式の計算(この回)。</p>
+      <p><b>問題</b> 対称双線形形式 $q:\R^3\times\R^3\to\R$ は $q(\boldsymbol x,\boldsymbol x)=3x_1^2+3x_3^2+4x_1x_2+8x_1x_3+4x_2x_3$ を満たすとする。<br>
+      (2) $q$ の標準基底に関するグラム行列 $A$ を求め、その行列式を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(2)</b></p>
+      <p><b>グラム行列。</b>$x_i^2$ の係数を対角に、$x_ix_j$ の係数の半分を $(i,j)$ と $(j,i)$ に入れる:</p>
+      <ul>
+        <li>対角:$x_1^2$ の係数 3、$x_2^2$ の係数 0(項がない)、$x_3^2$ の係数 3。</li>
+        <li>$x_1x_2$ の係数 4 → $a_{12}=a_{21}=2$。$x_1x_3$ の係数 8 → $a_{13}=a_{31}=4$。$x_2x_3$ の係数 4 → $a_{23}=a_{32}=2$。</li>
+      </ul>
+      <p>$$A=\begin{pmatrix}3&2&4\\2&0&2\\4&2&3\end{pmatrix}.$$
+      (確かめ:${}^t\boldsymbol xA\boldsymbol x$ を展開すると $3x_1^2+0x_2^2+3x_3^2+2(2x_1x_2+4x_1x_3+2x_2x_3)$ で、もとの式に戻る。)</p>
+      <p><b>行列式。</b>第1行で展開する:
+      $$\begin{aligned}\det A&=3\begin{vmatrix}0&2\\2&3\end{vmatrix}-2\begin{vmatrix}2&2\\4&3\end{vmatrix}+4\begin{vmatrix}2&0\\4&2\end{vmatrix}\\&=3(0-4)-2(6-8)+4(4-0)=-12+4+16=8.\end{aligned}$$</p>
+      <p><b>答え</b> $A=\begin{pmatrix}3&2&4\\2&0&2\\4&2&3\end{pmatrix}$、$\det A=8$。</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p2" data-xref>過去問の解説ページの [2]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s8" data-need="B">8. 積公式 $\det AB=\det A\det B$ <span class="need need-b">必要</span> <span class="page-tag">板書 p.18–20(§2.5)</span></h2>
     <div data-need="B" class="box thm">
       <div class="label">定理 2.5.1(行列式の積公式) <span class="need need-b">必要</span></div>

@@ -338,6 +338,32 @@
     <p data-need="A"><b>特別な場合:</b>各ブロックが $1\times1$ なら、<b>三角行列の行列式は対角成分の積</b>です:$\det\begin{pmatrix}a_1&&\ast\\&\ddots&\\0&&a_n\end{pmatrix}=a_1a_2\cdots a_n$。</p>
 
     <!-- ===================== 10 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p6"><div class="label">過去問:小テスト(2024年12月24日) [6] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p6" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:列に関するラプラス展開(8.)と、ブロック三角行列の行列式(この節)。</p>
+      <p><b>問題</b> 次の等式を示せ。$$\det\begin{pmatrix}a_0&-1&0&\cdots&0\\ a_1&x&-1&\ddots&\vdots\\ \vdots&&\ddots&\ddots&0\\ a_{n-1}&0&\cdots&x&-1\\ a_n&0&\cdots&0&x\end{pmatrix}=a_0x^n+a_1x^{n-1}+\cdots+a_n.$$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>左辺の行列を $M$($(n+1)$ 次)とし、行と列を $0,1,\dots,n$ で数える。$M$ の成分は:第0列が $a_0,\dots,a_n$。第 $i$ 行($i\ge1$)は第 $i$ 列が $x$、第 $i+1$ 列が $-1$。第0行は第1列が $-1$。ほかは 0。</p>
+      <p><b>解答(A):第0列で展開する。</b>$a_k$(第 $k$ 行・第0列)の項は $(-1)^{k+0}a_k\det M_k$。$M_k$ は第 $k$ 行と第0列を除いた $n$ 次の行列で、</p>
+      <ul>
+        <li>上の $k$ 行(元の第 $0,\dots,k-1$ 行)と左の $k$ 列(元の第 $1,\dots,k$ 列)の部分は、対角に $-1$、その左下に $x$ が並ぶ<b>下三角行列</b>。行列式は $(-1)^k$。</li>
+        <li>その右側(元の第 $k+1$ 列以降)は、上の $k$ 行では全部 0(第 $k-1$ 行の $-1$ は第 $k$ 列にあり、左のブロックに入る)。</li>
+        <li>下の $n-k$ 行(元の第 $k+1,\dots,n$ 行)と右の $n-k$ 列の部分は、対角に $x$、その右上に $-1$ が並ぶ<b>上三角行列</b>。行列式は $x^{n-k}$。</li>
+      </ul>
+      <p>よって $M_k$ はブロック三角行列で、$\det M_k=(-1)^k\cdot x^{n-k}$。したがって
+      $$\det M=\sum_{k=0}^{n}(-1)^ka_k\cdot(-1)^kx^{n-k}=\sum_{k=0}^{n}a_kx^{n-k}=a_0x^n+a_1x^{n-1}+\cdots+a_n.\qquad\square$$</p>
+      <p><b>解答(B):$n$ についての帰納法。</b>左辺を $D_n(a_0,\dots,a_n)$ と書く。<br>
+      $n=0$:$D_0=\det(a_0)=a_0$ で成り立つ。<br>
+      $n\ge1$ とし、$n-1$ で成り立つとする。<b>最後の行</b>(成分は $a_n,0,\dots,0,x$)で展開する。</p>
+      <ul>
+        <li>$x$(第 $n$ 行・第 $n$ 列、符号 $+$)の小行列は、最後の行と列を除いた左上の部分で、同じ形の $n$ 次の行列。帰納法の仮定より行列式は $a_0x^{n-1}+\cdots+a_{n-1}$。</li>
+        <li>$a_n$(第 $n$ 行・第0列、符号 $(-1)^{n}$)の小行列は、第 $0,\dots,n-1$ 行と第 $1,\dots,n$ 列で、対角が $-1$ の下三角行列。行列式は $(-1)^n$。</li>
+      </ul>
+      <p>よって
+      $$D_n=x\,(a_0x^{n-1}+\cdots+a_{n-1})+(-1)^na_n\cdot(-1)^n=a_0x^n+\cdots+a_{n-1}x+a_n.$$
+      帰納法により、すべての $n$ で成り立つ。 $\square$</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p6" data-xref>過去問の解説ページの [6]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
     <h2 id="s10" data-need="Y">10. 余因子行列と逆行列の公式 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.20–21(§2.7 クラメールの公式)</span></h2>
     <div data-need="Y" class="box def">
       <div class="label">定義 2.7.1(余因子行列) <span class="need need-y">範囲内・過去問なし</span></div>
