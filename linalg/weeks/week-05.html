@@ -342,6 +342,7 @@
     <div data-need="A" class="box kakomon" id="kk-p6"><div class="label">過去問:小テスト(2024年12月24日) [6] = 2025年度 [2] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p6" data-xref>→ 過去問の解説</a></div>
       <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:列に関するラプラス展開(8.)と、ブロック三角行列の行列式(この節)。</p>
       <p class="kk-tools"><b>この問題は、2025年度の小テスト [2] にも、まったく同じ形で出ました</b>(→ <a href="../exercises/kakomon-2025.html#p2" data-xref>2025年度の解説</a>)。</p>
+      <p class="kk-tools">演習で似た問題:<a href="../exercises/ex-01.html#p4" data-xref>演習 第1回 [4]</a>(ブロック行列の行列式):ブロック三角行列の行列式を使う。<a href="../exercises/ex-02.html#p3" data-xref>演習 第2回 [3]</a>(ヴァンデルモンドの行列式と巡回行列式):$n$ 次の行列式の等式を示す型。<a href="../exercises/ex-02.html#p4" data-xref>演習 第2回 [4]</a>(交代行列の行列式):一般の $n$ の行列式を、帰納法で扱う。<a href="../exercises/ex-03.html#p1" data-xref>演習 第3回 [1]</a>(余因子行列と逆行列):余因子(符号つきの小行列式)の計算。<a href="../exercises/ex-03.html#p2" data-xref>演習 第3回 [2]</a>(三重対角行列の行列式):文字の入った行列式を展開して、漸化式・帰納法にする。</p>
       <p><b>問題</b> 次の等式を示せ。$$\det\begin{pmatrix}a_0&-1&0&\cdots&0\\ a_1&x&-1&\ddots&\vdots\\ \vdots&&\ddots&\ddots&0\\ a_{n-1}&0&\cdots&x&-1\\ a_n&0&\cdots&0&x\end{pmatrix}=a_0x^n+a_1x^{n-1}+\cdots+a_n.$$</p>
       <details class="kk-ans"><summary>解答を見る</summary>
       <p>左辺の行列を $M$($(n+1)$ 次)とし、行と列を $0,1,\dots,n$ で数える。$M$ の成分は:第0列が $a_0,\dots,a_n$。第 $i$ 行($i\ge1$)は第 $i$ 列が $x$、第 $i+1$ 列が $-1$。第0行は第1列が $-1$。ほかは 0。</p>
