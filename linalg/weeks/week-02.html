@@ -326,7 +326,11 @@
       <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=16+4=20$、$\|\boldsymbol w\|=2\sqrt5$ なので
       $$\boldsymbol u_2=\frac{1}{2\sqrt5}\begin{pmatrix}4\\-2i\end{pmatrix}=\frac1{\sqrt5}\begin{pmatrix}2\\-i\end{pmatrix}.$$</p>
       <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt5}\begin{pmatrix}1\\2i\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt5}\begin{pmatrix}2\\-i\end{pmatrix}$。</p>
-      <p><b>検算</b>:$(\boldsymbol u_2,\boldsymbol u_1)=\frac15\bigl(2\cdot1+(-i)\cdot\overline{2i}\bigr)=\frac15\bigl(2+(-i)(-2i)\bigr)=\frac15(2-2)=0$、$\|\boldsymbol u_2\|^2=\frac15(4+1)=1$。</p>
+      <p><b>検算</b>(正規直交基底の2つの条件を、それぞれ確かめる):</p>
+      <ul>
+        <li><b>直交している(内積が 0):</b>$(\boldsymbol u_2,\boldsymbol u_1)=\frac15\bigl(2\cdot1+(-i)\cdot\overline{2i}\bigr)=\frac15\bigl(2+(-i)(-2i)\bigr)=\frac15(2-2)=0$。</li>
+        <li><b>長さが 1:</b>$\|\boldsymbol u_2\|^2=\frac15\bigl(|2|^2+|-i|^2\bigr)=\frac15(4+1)=1$。</li>
+      </ul>
       <p><b>(2)</b></p>
       <p><b>① $\boldsymbol u_1$。</b>$\|\boldsymbol v_1\|^2=|2|^2+|3i|^2=4+9=13$ なので $\boldsymbol u_1=\dfrac1{\sqrt{13}}\begin{pmatrix}2\\3i\end{pmatrix}$。</p>
       <p><b>② 影の係数。</b>
@@ -337,7 +341,7 @@
       <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=|6+3i|^2+|2-4i|^2=(36+9)+(4+16)=65$ なので
       $$\boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}6+3i\\2-4i\end{pmatrix}.$$</p>
       <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt{13}}\begin{pmatrix}2\\3i\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}6+3i\\2-4i\end{pmatrix}$。</p>
-      <p><b>検算</b>:$(\boldsymbol w,\boldsymbol v_1)=(6+3i)\cdot2+(2-4i)\cdot\overline{3i}=12+6i+(2-4i)(-3i)=12+6i-6i+12i^2=0$。</p>
+      <p><b>検算</b>(直交しているか、つまり内積が 0 か):$(\boldsymbol w,\boldsymbol v_1)=(6+3i)\cdot2+(2-4i)\cdot\overline{3i}=12+6i+(2-4i)(-3i)=12+6i-6i+12i^2=0$。</p>
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p1" data-xref>過去問の解説ページの [1]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
@@ -380,7 +384,7 @@
       <p><b>③ 影を引く。</b>$\boldsymbol w=\boldsymbol v_2-(-1)\boldsymbol v_1=\begin{pmatrix}3i\\4\end{pmatrix}+\begin{pmatrix}i\\-2\end{pmatrix}=\begin{pmatrix}4i\\2\end{pmatrix}$。</p>
       <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=16+4=20$ なので $\boldsymbol u_2=\dfrac1{2\sqrt5}\begin{pmatrix}4i\\2\end{pmatrix}=\dfrac1{\sqrt5}\begin{pmatrix}2i\\1\end{pmatrix}$。</p>
       <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt5}\begin{pmatrix}i\\-2\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt5}\begin{pmatrix}2i\\1\end{pmatrix}$。</p>
-      <p><b>検算</b>:$(\boldsymbol u_2,\boldsymbol u_1)=\frac15\bigl(2i\cdot\overline{i}+1\cdot\overline{(-2)}\bigr)=\frac15(2-2)=0$。</p>
+      <p><b>検算</b>(直交しているか、つまり内積が 0 か):$(\boldsymbol u_2,\boldsymbol u_1)=\frac15\bigl(2i\cdot\overline{i}+1\cdot\overline{(-2)}\bigr)=\frac15(2-2)=0$。</p>
       <p><b>(2)</b></p>
       <p><b>① $\boldsymbol u_1$。</b>$\|\boldsymbol v_1\|^2=4+9=13$、$\boldsymbol u_1=\dfrac1{\sqrt{13}}\begin{pmatrix}2i\\-3\end{pmatrix}$。</p>
       <p><b>② 影の係数。</b>
@@ -390,7 +394,7 @@
       $$\boldsymbol w=\begin{pmatrix}-5+4i\\7-i\end{pmatrix}+\begin{pmatrix}2+2i\\-3+3i\end{pmatrix}=\begin{pmatrix}-3+6i\\4+2i\end{pmatrix}.$$</p>
       <p><b>④ 長さを 1 に。</b>$\|\boldsymbol w\|^2=(9+36)+(16+4)=65$、$\boldsymbol u_2=\dfrac1{\sqrt{65}}\begin{pmatrix}-3+6i\\4+2i\end{pmatrix}$。</p>
       <p><b>答え</b> $\displaystyle \boldsymbol u_1=\frac1{\sqrt{13}}\begin{pmatrix}2i\\-3\end{pmatrix},\quad \boldsymbol u_2=\frac1{\sqrt{65}}\begin{pmatrix}-3+6i\\4+2i\end{pmatrix}$。</p>
-      <p><b>検算</b>:$(\boldsymbol w,\boldsymbol v_1)=(-3+6i)(-2i)+(4+2i)(-3)=6i+12-12-6i=0$。</p>
+      <p><b>検算</b>(直交しているか、つまり内積が 0 か):$(\boldsymbol w,\boldsymbol v_1)=(-3+6i)(-2i)+(4+2i)(-3)=6i+12-12-6i=0$。</p>
       <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2025.html#p1" data-xref>過去問の解説ページの [1]</a> にあります。</p>
       </details>
     </div><!--kakomon-->
