@@ -274,8 +274,88 @@
     <h2 id="s9" data-need="A">9. 具体例で練習(板書にない補足) <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
     <div data-need="A" class="box ex"><div class="label">問題 A:シュミットの直交化 <span class="need need-a">必須</span></div>
       <p>$\R^3$ の標準内積で、$(1,1,0),(1,0,1),(0,1,1)$ を直交化せよ。</p></div>
-    <div data-need="A" class="box proof"><div class="label">解答 <span class="need need-a">必須</span></div>
-      <p>$v_1'=\frac1{\sqrt2}(1,1,0)$。$(1,0,1)-\frac1{\sqrt2}\cdot\frac1{\sqrt2}(1,1,0)=(\frac12,-\frac12,1)$、長さ $\sqrt{\frac32}$、$v_2'=\frac1{\sqrt6}(1,-1,2)$。$(0,1,1)$ から:$\langle\cdot,v_1'\rangle=\frac1{\sqrt2}$、$\langle\cdot,v_2'\rangle=\frac1{\sqrt6}$。$(0,1,1)-\frac12(1,1,0)-\frac16(1,-1,2)=(-\frac23,\frac23,\frac23)$、長さ $\frac2{\sqrt3}$、$v_3'=\frac1{\sqrt3}(-1,1,1)$。確かめ:3つは直交 ✓。</p></div>
+    <div data-need="A" class="box basic"><div class="label">使う道具:シュミットの直交化の手順 <span class="need need-a">必須</span> <a class="xref-link" href="week-02.html#s8" data-xref>→ 第2回 8.</a></div>
+      <p>一次独立なベクトル $v_1,v_2,v_3$ から、<b>正規直交基底</b>(どの2本も直交し、どれも長さ 1)$v_1',v_2',v_3'$ を、1本ずつ作ります。「直交化せよ」は、ふつう長さを 1 にするところまで(正規直交化)を求めています。</p>
+      <ol>
+        <li><b>1本目:</b>$v_1$ の長さを 1 にするだけ。$v_1'=\dfrac{v_1}{\|v_1\|}$。</li>
+        <li><b>2本目:</b>$v_2$ から、$v_1'$ 方向の成分(影)を引く:$w_2=v_2-\langle v_2,v_1'\rangle v_1'$。それから長さを 1 に:$v_2'=\dfrac{w_2}{\|w_2\|}$。</li>
+        <li><b>3本目:</b>$v_3$ から、$v_1'$ 方向と $v_2'$ 方向の影を<b>両方</b>引く:$w_3=v_3-\langle v_3,v_1'\rangle v_1'-\langle v_3,v_2'\rangle v_2'$。それから $v_3'=\dfrac{w_3}{\|w_3\|}$。</li>
+      </ol>
+      <p>ここで $\langle a,b\rangle=a_1b_1+a_2b_2+a_3b_3$(標準内積)、$\|a\|=\sqrt{\langle a,a\rangle}$ です。</p>
+      <p><b>影の公式の意味:</b>$u$ が長さ 1 のとき、$\langle v,u\rangle$ は「$v$ のうち $u$ の向きに何個分あるか」で、$\langle v,u\rangle u$ が $v$ の $u$ 方向の成分(影)です。</p>
+    </div>
+    <div data-need="C" class="box intuit"><div class="label">直感で理解する:影を引くと、残りは直交する <span class="need need-c">参考</span></div>
+      <p>床に立てた棒に、真上から光を当てると、床に影ができます。棒から影を引いた残りは、床から真上に伸びる部分で、床に垂直です。シュミットの直交化は、これを繰り返す作業です。2本目は「1本目の直線」を床とみて影を引き、3本目は「1本目と2本目が張る平面」を床とみて影を引きます。</p>
+      <figure class="fig">
+        <svg viewBox="0 0 580 250" width="580" role="img" aria-label="グラム・シュミットの直交化"><polygon points="40,210 330,210 420,150 130,150" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.6"/><text class="tt" x="44" y="236" style="fill:var(--accent)">W<tspan baseline-shift="-25%" font-size="75%">1</tspan> = ⟨v<tspan baseline-shift="-25%" font-size="75%">1</tspan>, …, v<tspan baseline-shift="-25%" font-size="75%">n</tspan>⟩(床)</text><line x1="190" y1="190" x2="251.6" y2="195.3" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="260,196 250.7,199.6 251.4,190.8" style="fill:var(--accent)"/><text class="t" x="220" y="214" style="fill:var(--accent)">v<tspan baseline-shift="-25%" font-size="75%">1</tspan></text><line x1="190" y1="190" x2="147.9" y2="174.8" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="140,172 150,170.9 147,179.2" style="fill:var(--accent)"/><text class="t" x="124" y="172" style="fill:var(--accent)">v<tspan baseline-shift="-25%" font-size="75%">2</tspan></text><line x1="190" y1="190" x2="275.2" y2="66.9" style="stroke:var(--text);stroke-width:2.6;fill:none"/><polygon points="280,60 278.5,69.9 271.3,64.9" style="fill:var(--text)"/><text class="t" x="212" y="110" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan></text><line x1="190" y1="190" x2="271.7" y2="179.1" style="stroke:var(--ex);stroke-width:2.4;fill:none;stroke-dasharray:6 4"/><polygon points="280,178 271.7,183.6 270.5,174.8" style="fill:var(--ex)"/><text class="tm" x="296" y="200" style="fill:var(--ex);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">影 = Σ⟨v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan>, v<tspan baseline-shift="-25%" font-size="75%">i</tspan>⟩v<tspan baseline-shift="-25%" font-size="75%">i</tspan></text><line x1="280" y1="178" x2="280" y2="68.4" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="280,60 284.4,69 275.6,69" style="fill:var(--thm)"/><text class="tt" x="290" y="112" style="fill:var(--thm)">v<tspan baseline-shift="40%" font-size="75%">′</tspan><tspan baseline-shift="-25%" font-size="75%">n+1</tspan> = v<tspan baseline-shift="-25%" font-size="75%">n+1</tspan> − 影</text><polygon points="280,166 290,166 290,178" style="fill:none;stroke:var(--text);stroke-width:1.2"/><text class="tj" x="20" y="26">影(射影)を引くと、床 W₁ に垂直な成分が残る。</text><text class="tj" x="20" y="48">それを長さ 1 にしたものが v<tspan baseline-shift="40%" font-size="75%">″</tspan><tspan baseline-shift="-25%" font-size="75%">n+1</tspan>。</text></svg>
+        <figcaption>床(すでに作ったベクトルが張る部分)への影を引くと、床に垂直な成分が残る。この問題では、2本目のとき床は直線 $\R v_1'$、3本目のとき床は平面($v_1',v_2'$ が張る)。</figcaption>
+      </figure>
+      <p>式で確かめると、$\langle w_2,v_1'\rangle=\langle v_2,v_1'\rangle-\langle v_2,v_1'\rangle\underbrace{\langle v_1',v_1'\rangle}_{=1}=0$ です。影の係数をちょうど $\langle v_2,v_1'\rangle$ に選んだので、$v_1'$ 方向の成分がぴったり 0 になります。</p>
+    </div>
+    <div data-need="A" class="box proof"><div class="label">解答(1行ずつ理由をつけて) <span class="need need-a">必須</span></div>
+      <p>$v_1=(1,1,0)$、$v_2=(1,0,1)$、$v_3=(0,1,1)$ とおきます。</p>
+
+      <p><b>① 1本目 $v_1'$</b></p>
+      <p>$\|v_1\|^2=1^2+1^2+0^2=2$ なので $\|v_1\|=\sqrt2$。長さで割って、</p>
+      $$v_1'=\frac1{\sqrt2}(1,1,0).$$
+
+      <p><b>② 2本目:影の係数</b>($v_2$ と $v_1'$ の内積)</p>
+      $$\begin{aligned}\langle v_2,v_1'\rangle&=\frac1{\sqrt2}\,(1\cdot1+0\cdot1+1\cdot0)\\&=\frac1{\sqrt2}.\end{aligned}$$
+      <p><b>影を引く:</b>影は $\langle v_2,v_1'\rangle\,v_1'=\frac1{\sqrt2}\cdot\frac1{\sqrt2}(1,1,0)=\frac12(1,1,0)$。$\sqrt2$ どうしが掛かって $\frac12$ になるところに注意します。</p>
+      $$\begin{aligned}w_2&=(1,0,1)-\tfrac12(1,1,0)\\&=\bigl(\tfrac12,\ -\tfrac12,\ 1\bigr)=\tfrac12(1,-1,2).\end{aligned}$$
+      <p><b>途中の確かめ:</b>$\langle w_2,v_1\rangle=\frac12(1-1+0)=0$。ちゃんと $v_1$ と直交しています。</p>
+      <p><b>長さを 1 に:</b>$\|w_2\|^2=\frac14+\frac14+1=\frac32$ なので $\|w_2\|=\sqrt{\tfrac32}=\tfrac{\sqrt6}2$。</p>
+      $$\begin{aligned}v_2'&=\frac{w_2}{\|w_2\|}=\frac2{\sqrt6}\cdot\frac12(1,-1,2)\\&=\frac1{\sqrt6}(1,-1,2).\end{aligned}$$
+      <p>(向きだけが大事なので、$w_2$ の代わりに、分数を払った $(1,-1,2)$ を長さで割っても同じ $v_2'$ になります。$\|(1,-1,2)\|=\sqrt{1+1+4}=\sqrt6$。)</p>
+
+      <p><b>③ 3本目:影の係数を2つ</b></p>
+      $$\begin{aligned}\langle v_3,v_1'\rangle&=\frac1{\sqrt2}(0\cdot1+1\cdot1+1\cdot0)\\&=\frac1{\sqrt2},\\[4pt]
+        \langle v_3,v_2'\rangle&=\frac1{\sqrt6}\bigl(0\cdot1+1\cdot(-1)\\&\qquad\quad+1\cdot2\bigr)=\frac1{\sqrt6}.\end{aligned}$$
+      <p><b>2つの影:</b></p>
+      $$\begin{aligned}\langle v_3,v_1'\rangle v_1'&=\frac1{\sqrt2}\cdot\frac1{\sqrt2}(1,1,0)\\&=\frac12(1,1,0),\\[4pt]
+        \langle v_3,v_2'\rangle v_2'&=\frac1{\sqrt6}\cdot\frac1{\sqrt6}(1,-1,2)\\&=\frac16(1,-1,2).\end{aligned}$$
+      <p><b>影を引く</b>(成分ごとに計算します。分母は 6 にそろえる):</p>
+      $$\begin{aligned}
+        w_3&=(0,1,1)-\tfrac12(1,1,0)\\&\qquad-\tfrac16(1,-1,2)\\
+        &=\Bigl(0-\tfrac36-\tfrac16,\\&\qquad\ \tfrac66-\tfrac36+\tfrac16,\\&\qquad\ \tfrac66-0-\tfrac26\Bigr)\\
+        &=\Bigl(-\tfrac46,\ \tfrac46,\ \tfrac46\Bigr)\\&=\tfrac23(-1,1,1).
+      \end{aligned}$$
+      <p><b>途中の確かめ:</b>$\langle w_3,v_1\rangle=\frac23(-1+1+0)=0$、$\langle w_3,(1,-1,2)\rangle=\frac23(-1-1+2)=0$。$v_1'$ とも $v_2'$ とも直交しています。</p>
+      <p><b>長さを 1 に:</b>$\|w_3\|=\frac23\sqrt{1+1+1}=\frac{2\sqrt3}3=\frac2{\sqrt3}$。</p>
+      $$\begin{aligned}v_3'&=\frac{w_3}{\|w_3\|}=\frac{\sqrt3}2\cdot\frac23(-1,1,1)\\&=\frac1{\sqrt3}(-1,1,1).\end{aligned}$$
+
+      <p><b>答え</b></p>
+      $$\begin{aligned}v_1'&=\frac1{\sqrt2}(1,1,0),\\ v_2'&=\frac1{\sqrt6}(1,-1,2),\\ v_3'&=\frac1{\sqrt3}(-1,1,1).\end{aligned}$$
+
+      <p><b>検算</b>(正規直交の2つの条件を、それぞれ確かめる):</p>
+      <ul>
+        <li><b>直交している(内積が 0):</b>
+          $\langle v_1',v_2'\rangle=\frac1{\sqrt{12}}(1-1+0)=0$、
+          $\langle v_1',v_3'\rangle=\frac1{\sqrt6}(-1+1+0)=0$、
+          $\langle v_2',v_3'\rangle=\frac1{\sqrt{18}}(-1-1+2)=0$。</li>
+        <li><b>長さが 1:</b>
+          $\|v_1'\|^2=\frac{1+1+0}2=1$、
+          $\|v_2'\|^2=\frac{1+1+4}6=1$、
+          $\|v_3'\|^2=\frac{1+1+1}3=1$。</li>
+      </ul>
+    </div>
+    <div data-need="A" class="box warn"><div class="label">つまずきやすい点 <span class="need need-a">必須</span></div>
+      <ul>
+        <li><b>影は、作り終えた $v_1',v_2'$ に対して取る。</b>3本目で、元の $v_1,v_2$ の方向の影を引いても、$v_1$ と $v_2$ は直交していないので、正しく直交しません。</li>
+        <li><b>長さ 1 にしていないベクトルで影を取るなら、長さの2乗で割る。</b>$w_2$ のまま使うなら、影は $\dfrac{\langle v_3,w_2\rangle}{\langle w_2,w_2\rangle}w_2$ です。$\langle v_3,w_2\rangle w_2$ だけでは、長さの分だけずれます。</li>
+        <li><b>$\frac1{\sqrt2}$ は2回掛かる。</b>影 $\langle v,u\rangle u$ では、係数 $\langle v,u\rangle$ と $u$ 自身の両方に $\frac1{\sqrt2}$ が入るので、全体で $\frac12$ です。片方を忘れやすいところです。</li>
+        <li><b>順番を変えると、答えも変わる。</b>$(0,1,1)$ から始めれば、別の正規直交基底になります。問題に書かれた順に処理します。</li>
+      </ul>
+    </div>
+    <div data-need="B" class="box note-box"><div class="label">別解:分数を避ける計算 <span class="need need-b">必要</span></div>
+      <p>長さを 1 にするのは最後にまとめて行い、途中は直交化だけをします(影は $\dfrac{\langle v,w\rangle}{\langle w,w\rangle}w$ で取る)。</p>
+      <ul>
+        <li>$w_1=(1,1,0)$、$\langle w_1,w_1\rangle=2$。</li>
+        <li>$w_2=v_2-\frac{\langle v_2,w_1\rangle}{2}w_1=(1,0,1)-\frac12(1,1,0)=\frac12(1,-1,2)$。向きだけ使うので $w_2=(1,-1,2)$ に取りかえる($\langle w_2,w_2\rangle=6$)。</li>
+        <li>$w_3=v_3-\frac{\langle v_3,w_1\rangle}{2}w_1-\frac{\langle v_3,w_2\rangle}{6}w_2=(0,1,1)-\frac12(1,1,0)-\frac16(1,-1,2)=\frac23(-1,1,1)$ → $(-1,1,1)$ に取りかえる。</li>
+        <li>最後にそれぞれを長さ($\sqrt2,\sqrt6,\sqrt3$)で割ると、上と同じ答えになります。</li>
+      </ul>
+    </div>
     <div data-need="X" class="box ex"><div class="label">問題 B:置換の符号 <span class="need need-x">不要</span></div>
       <p>$\sigma\in\mathfrak S_4$ を $\sigma(1)=2,\ \sigma(2)=3,\ \sigma(3)=4,\ \sigma(4)=1$ とする。$\operatorname{sgn}\sigma$ を求めよ。</p></div>
     <div data-need="X" class="box proof"><div class="label">解答 <span class="need need-x">不要</span></div>
