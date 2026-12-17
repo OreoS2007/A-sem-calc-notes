@@ -23,51 +23,60 @@
     <h1>第2回:ラグランジュの未定乗数法(条件付き極値問題)</h1>
     <div class="meta">微分積分学②(東京大学 教養学部 秋学期)／<b>2026年10月13日(火)</b>／板書 p.1〜p.25</div>
 
+    <div class="box note-box need-legend">
+      <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
+      <p>微分積分学演習の小テスト(2024年12月17日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>過去問:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分(累次積分・極座標) ／ [4] 広義重積分 ／ [5] 曲面積。[3]〜[5] は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
+      <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
+      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
+      <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
+      <script>(function(){var r=document.documentElement,k='calc-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
+    </div>
     <nav class="toc">
       <div class="toc-title">目次</div>
       <ol start="0">
-        <li><a href="#s0">この回の全体像</a></li>
-        <li><a href="#s1">準備:これまでの内容の確認(基礎)</a>
+        <li><a href="#s0">この回の全体像</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s1">準備:これまでの内容の確認(基礎)</a> <span class="need need-b">必要</span>
           <div class="sub">極値と臨界点／等高線と等位面／勾配ベクトル／陰関数の定理／連鎖律／平行と線型独立／連立1次方程式と行列式／閉集合と最大・最小</div></li>
-        <li><a href="#s2">条件付き極値問題とは</a>(p.1–2)</li>
-        <li><a href="#s3">ラグランジュの未定乗数法(主張)</a>(p.2–3)</li>
-        <li><a href="#s4">証明(2変数)</a>(p.4–6)</li>
-        <li><a href="#s5">注意:必要条件であること、$\nabla g=\vec 0$ の点</a>(p.7)</li>
-        <li><a href="#s6">例:点と曲線の最短距離</a>(p.8–10)</li>
-        <li><a href="#s7">3変数・条件1つの場合</a>(p.11–15)</li>
-        <li><a href="#s8">3変数・条件2つの場合</a>(p.16–21)</li>
-        <li><a href="#s9">例題:単位円上の $xy$ の最大・最小</a>(p.21–23)</li>
-        <li><a href="#s10">最大・最小の存在:有界閉集合</a>(p.23–25)</li>
-        <li><a href="#s11">具体例で練習(板書にない補足)</a></li>
-        <li><a href="#s12">まとめ</a></li>
-        <li><a href="#s13">この回のノートについてのメモ(板書の読み取り)</a></li>
+        <li><a href="#s2">条件付き極値問題とは</a> <span class="need need-y">範囲内・過去問なし</span>(p.1–2)</li>
+        <li><a href="#s3">ラグランジュの未定乗数法(主張)</a> <span class="need need-y">範囲内・過去問なし</span>(p.2–3)</li>
+        <li><a href="#s4">証明(2変数)</a> <span class="need need-x">不要</span>(p.4–6)</li>
+        <li><a href="#s5">注意:必要条件であること、$\nabla g=\vec 0$ の点</a> <span class="need need-y">範囲内・過去問なし</span>(p.7)</li>
+        <li><a href="#s6">例:点と曲線の最短距離</a> <span class="need need-y">範囲内・過去問なし</span>(p.8–10)</li>
+        <li><a href="#s7">3変数・条件1つの場合</a> <span class="need need-y">範囲内・過去問なし</span>(p.11–15)</li>
+        <li><a href="#s8">3変数・条件2つの場合</a> <span class="need need-y">範囲内・過去問なし</span>(p.16–21)</li>
+        <li><a href="#s9">例題:単位円上の $xy$ の最大・最小</a> <span class="need need-y">範囲内・過去問なし</span>(p.21–23)</li>
+        <li><a href="#s10">最大・最小の存在:有界閉集合</a> <span class="need need-a">必須</span>(p.23–25)</li>
+        <li><a href="#s11">具体例で練習(板書にない補足)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s12">まとめ</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s13">この回のノートについてのメモ(板書の読み取り)</a> <span class="need need-x">不要</span></li>
       </ol>
     </nav>
 
     <!-- ===================== 0 ===================== -->
-    <h2 id="s0">0. この回の全体像 <span class="page-tag">板書 p.1</span></h2>
-    <p>授業計画(第1回のノート参照)の2つ目の項目、<b>ラグランジュの未定乗数法</b>(条件付き極大・極小問題)です。前回の<b>陰関数の定理</b>と、<b>勾配ベクトル</b>の知識が、そのまま使われます。</p>
+    <h2 id="s0" data-need="C">0. この回の全体像 <span class="need need-c">参考</span> <span class="page-tag">板書 p.1</span></h2>
+    <p data-need="C">授業計画(第1回のノート参照)の2つ目の項目、<b>ラグランジュの未定乗数法</b>(条件付き極大・極小問題)です。前回の<b>陰関数の定理</b>と、<b>勾配ベクトル</b>の知識が、そのまま使われます。</p>
 
-    <div class="box thm">
-      <div class="label">この回のゴール</div>
+    <div data-need="C" class="box thm">
+      <div class="label">この回のゴール <span class="need need-c">参考</span></div>
       <p>変数 $x,y$ が自由に動けず、<b>条件 $g(x,y)=0$ を満たす点だけ</b>を動けるとき、その中で $f(x,y)$ が最大・最小になる点(極値をとる点)は、次の条件を満たします:
       $$\nabla f(a,b)=\lambda\,\nabla g(a,b)\qquad(\lambda\ \text{はある定数})$$
       つまり、<b>$f$ の勾配と $g$ の勾配が平行</b>になります。これを使うと、「条件つきの最大・最小」の候補を、連立方程式を解いて見つけられます。</p>
     </div>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:山道の上の最高地点</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:山道の上の最高地点 <span class="need need-c">参考</span></div>
       <p>$f(x,y)$ を地図の標高、$g(x,y)=0$ を山の中の一本道とします。道の上だけを歩いて、<b>道の上でいちばん高い地点</b>を探します。その地点に着くと、道に沿ってそれ以上は登れません(前へ進んでも後ろへ進んでも下り)。つまり、そこで<b>道の向きが、標高の等高線の向きと一致します</b>(道が等高線に「接する」)。もし道が等高線を斜めに横切っていたら、そのまま進めば、まだ登れる(または下れる)からです。</p>
       <p>「道と等高線が接する」を、勾配で言い換えたものが $\nabla f=\lambda\nabla g$ です。どちらの勾配も、等高線・道の向きに直角なので、接していれば(同じ向きの接線をもてば)、2つの勾配も同じ直線の上に並ぶ(平行)からです。</p>
     </div>
 
     <!-- ===================== 1 ===================== -->
-    <h2 id="s1">1. 準備:これまでの内容の確認(基礎)</h2>
-    <p>この回で使う道具を、先に並べておきます。くわしい説明は、各枠の「→ 詳しい解説」から、春学期のまとめのページに飛べます(戻るときは、画面左下の「元の位置にもどる」を押してください)。</p>
+    <h2 id="s1" data-need="B">1. 準備:これまでの内容の確認(基礎) <span class="need need-b">必要</span></h2>
+    <p data-need="C">この回で使う道具を、先に並べておきます。くわしい説明は、各枠の「→ 詳しい解説」から、春学期のまとめのページに飛べます(戻るときは、画面左下の「元の位置にもどる」を押してください)。</p>
 
-    <h3 id="w-ext">1.1 極値と臨界点</h3>
-    <div class="box basic">
-      <div class="label">基礎:極値と臨界点 <a class="xref-link" href="../basics.html#extremum" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-ext" data-need="C">1.1 極値と臨界点 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:極値と臨界点 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#extremum" data-xref>→ 詳しい解説</a></div>
       <p>・<b>1変数:</b> $g(x)$ が $x=a$ で極大(または極小)をとり、$a$ で微分可能ならば、$g'(a)=0$。</p>
       <p>・<b>2変数:</b> $f(x,y)$ が $(a,b)$ で<b>極小</b>とは、ある $\varepsilon\gt0$ が存在して、$(a,b)$ の $\varepsilon$-近傍 $U_\varepsilon(a,b)$ の中の、$(a,b)$ 以外のすべての点 $(x,y)$ で $f(x,y)\gt f(a,b)$ となること。<b>極大</b>は不等号が逆($f(x,y)\lt f(a,b)$)。極大と極小をあわせて<b>極値</b>といいます。</p>
       <p>・$f$ が $(a,b)$ で極値をとり、偏微分可能ならば、$f_x(a,b)=f_y(a,b)=0$。$f_x=f_y=0$ となる点を<b>臨界点</b>といいます。逆は成り立ちません($f=x^2-y^2$ の原点は臨界点ですが、極大でも極小でもない<b>鞍点</b>です)。</p>
@@ -75,81 +84,81 @@
       <p><b>直感:</b> 山頂や谷底では、どの向きに進んでも「登りも下りもしない」平らな点です(傾きが $0$)。ただし、平らでも峠(鞍点)のように、山頂でも谷底でもない点があります。</p>
     </div>
 
-    <h3 id="w-level">1.2 等高線と等位面</h3>
-    <div class="box basic">
-      <div class="label">基礎:等高線と等位面 <a class="xref-link" href="../basics.html#level" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-level" data-need="C">1.2 等高線と等位面 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:等高線と等位面 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#level" data-xref>→ 詳しい解説</a></div>
       <p>$f(x,y)=C$($C$ は定数)をみたす点の集まりを、$f$ の<b>等高線</b>といいます(同じ高さの点を結んだ線)。$C$ を変えると、別の高さの等高線になります。3変数の $f(x,y,z)=d$ をみたす点の集まりは曲面になり、<b>等位面</b>といいます。</p>
       <p><b>直感:</b> 地図の等高線、天気図の等圧線のように、「値が同じ場所を結んだもの」です。等高線に沿って歩けば、値は変わりません。</p>
     </div>
 
-    <h3 id="w-grad">1.3 勾配ベクトル</h3>
-    <div class="box basic">
-      <div class="label">基礎:勾配ベクトル <a class="xref-link" href="../basics.html#grad" data-xref>→ 詳しい解説</a><a class="xref-link" href="week-01.html#w-grad" data-xref>→ 第1回 1.9</a></div>
+    <h3 id="w-grad" data-need="C">1.3 勾配ベクトル <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:勾配ベクトル <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#grad" data-xref>→ 詳しい解説</a><a class="xref-link" href="week-01.html#w-grad" data-xref>→ 第1回 1.9</a></div>
       <p>$\nabla f=(f_x,\,f_y)$(3変数なら $(f_x,f_y,f_z)$)を<b>勾配ベクトル</b>といい、$\operatorname{grad}f$ とも書きます。$\nabla f\ne\vec0$ のとき、<b>$\nabla f$ は、等高線(等位面)に直交</b>し、$f$ がいちばん急に増える向きを向きます(第1回で示したこと)。</p>
       <p><b>直感:</b> 等高線に沿って歩けば高さは変わらないので、いちばん急に登る向きは、等高線に沿う向きとは直角です。</p>
     </div>
 
-    <h3 id="w-impl">1.4 陰関数の定理</h3>
-    <div class="box basic">
-      <div class="label">基礎:陰関数の定理 <a class="xref-link" href="week-01.html#s4" data-xref>→ 第1回 4節</a><a class="xref-link" href="week-01.html#s10" data-xref>→ 第1回 10節(3変数)</a></div>
+    <h3 id="w-impl" data-need="C">1.4 陰関数の定理 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:陰関数の定理 <span class="need need-c">参考</span> <a class="xref-link" href="week-01.html#s4" data-xref>→ 第1回 4節</a><a class="xref-link" href="week-01.html#s10" data-xref>→ 第1回 10節(3変数)</a></div>
       <p>$g$ が $C^1$ 級、$g(a,b)=0$、$g_y(a,b)\ne0$ ならば、$x=a$ を含むある開区間で定義された関数 $y=\varphi(x)$ で、$\varphi(a)=b$、$g(x,\varphi(x))=0$ をみたすものが存在する。さらに $\varphi$ は微分可能で
       $$\varphi'(x)=-\frac{g_x(x,y)}{g_y(x,y)}\quad(y=\varphi(x)).$$
       3変数のときは、$g_z(a,b,c)\ne0$ ならば、$(a,b)$ を含むある開集合で $z=\varphi(x,y)$ が存在し、$\varphi_x=-g_x/g_z,\ \varphi_y=-g_y/g_z$。</p>
       <p><b>直感:</b> $g=0$ の曲線(海岸線)のある点のそばで、「$x$ を決めると $y$ が1つに決まる」ように見える(縦向きでない)なら、そこでは曲線を $y=\varphi(x)$ のグラフとして扱えます。</p>
     </div>
 
-    <h3 id="w-chain">1.5 連鎖律</h3>
-    <div class="box basic">
-      <div class="label">基礎:連鎖律 <a class="xref-link" href="../basics.html#chain" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-chain" data-need="C">1.5 連鎖律 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:連鎖律 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#chain" data-xref>→ 詳しい解説</a></div>
       <p>$f(x,y)$ が $C^1$ 級で、$y=\varphi(x)$ が微分可能のとき、
       $$\frac{d}{dx}f\bigl(x,\varphi(x)\bigr)=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial y}\,\varphi'(x).$$
       3変数で $z=\varphi(x,y)$ のときは、$x$ で偏微分して $\dfrac{\partial}{\partial x}f(x,y,\varphi(x,y))=f_x+f_z\,\varphi_x$($y$ で偏微分するなら $f_y+f_z\,\varphi_y$)。</p>
       <p><b>直感:</b> 曲線の上を歩く人が感じる標高の変化の速さは、「東向きの坂 × 東への速さ」+「北向きの坂 × 北への速さ」です。</p>
     </div>
 
-    <h3 id="w-lindep">1.6 平行と線型独立</h3>
-    <div class="box basic">
-      <div class="label">基礎:平行と線型独立 <a class="xref-link" href="../basics.html#lindep" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-lindep" data-need="C">1.6 平行と線型独立 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:平行と線型独立 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#lindep" data-xref>→ 詳しい解説</a></div>
       <p>・零でない2つのベクトル $\vec u,\vec v$ が<b>平行</b>であるとは、$\vec u=\lambda\vec v$ となる定数 $\lambda$ があること(一方が他方の定数倍)。</p>
       <p>・2つのベクトル $\vec u,\vec v$ が<b>線型独立</b>であるとは、$\alpha\vec u+\beta\vec v=\vec0$ ならば $\alpha=\beta=0$ であること。2つのベクトルが線型独立であることは、<b>平行でない</b>(どちらも相手の定数倍でない)ことと同じです。</p>
       <p><b>直感:</b> 線型独立なベクトルは、「別々の向きを向いている」ベクトルです(平行なら同じ直線上に並ぶので、独立ではありません)。</p>
     </div>
 
-    <h3 id="w-det">1.7 連立1次方程式・1次従属・行列式</h3>
-    <div class="box basic">
-      <div class="label">基礎:連立1次方程式と1次従属 <a class="xref-link" href="../basics.html#det" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-det" data-need="C">1.7 連立1次方程式・1次従属・行列式 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:連立1次方程式と1次従属 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#det" data-xref>→ 詳しい解説</a></div>
       <p>・3つのベクトル $\vec a,\vec b,\vec c$ が<b>1次従属</b>(線型従属)であるとは、$(\alpha,\beta,\gamma)\ne(0,0,0)$ で $\alpha\vec a+\beta\vec b+\gamma\vec c=\vec0$ となるものがあること。<b>1次独立</b>は、その否定($\alpha\vec a+\beta\vec b+\gamma\vec c=\vec0$ ならば $\alpha=\beta=\gamma=0$)。</p>
       <p>・正方行列 $M$ に対する連立1次方程式 $M\vec v=\vec0$ は、$\vec v=\vec0$(自明な解)を必ずもちます。<b>零でない解 $\vec v\ne\vec0$ をもつ</b>のは、$M$ の行(または列)のベクトルが1次従属のとき、すなわち<b>行列式が $0$</b> のときです。2×2 の行列式は $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$。</p>
       <p><b>直感:</b> 方程式の中に「他の方程式から出てくる、無駄なもの」があると、未知数に自由度が残り、零でない解ができます。3本のベクトルが1次従属とは、3本が同じ平面の上にある(平らにつぶれている)ことです。</p>
     </div>
 
-    <h3 id="w-closed">1.8 閉集合と最大・最小の存在</h3>
-    <div class="box basic">
-      <div class="label">基礎:閉集合と最大・最小 <a class="xref-link" href="../basics.html#closed" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-closed" data-need="B">1.8 閉集合と最大・最小の存在 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:閉集合と最大・最小 <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#closed" data-xref>→ 詳しい解説</a></div>
       <p>・$\R^2\supset V$ が<b>閉集合</b>であるとは、補集合 $\R^2\setminus V$ が開集合となること。たとえば、閉区間 $[a,b]$ や、単位円周 $\{x^2+y^2=1\}$ は閉集合です。</p>
       <p>・集合 $K$ が<b>有界</b>であるとは、ある大きな円板(区間)の中に収まること。</p>
       <p>・<b>定理:</b> $K$ が有界な閉集合ならば、$K$ 上の連続関数は、最大値と最小値をもつ。</p>
       <p><b>直感:</b> 有界で、縁を含む(閉じている)場所を歩けば、必ず最高地点と最低地点にたどり着けます。縁を含まない場所では「限りなく近づくが届かない」ことが、有界でない場所では「どこまでも登り続ける」ことが起こりえます。</p>
     </div>
     <!-- ===================== 2 ===================== -->
-    <h2 id="s2">2. 条件付き極値問題とは <span class="page-tag">板書 p.1–2</span></h2>
+    <h2 id="s2" data-need="Y">2. 条件付き極値問題とは <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.1–2</span></h2>
 
     <h3>2.1 問題の設定(板書 p.1 左)</h3>
-    <div class="box def">
-      <div class="label">条件付き極値問題</div>
+    <div data-need="Y" class="box def">
+      <div class="label">条件付き極値問題 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$g(x,y)=0$ の下で、$f(x,y)$ の極大・極小を求める。</p>
     </div>
-    <p>ふつうの極値問題では、$(x,y)$ は平面のどこにでも動けます。ここでは、$(x,y)$ は<b>曲線 $g(x,y)=0$ の上だけ</b>を動けます。たとえば「面積が決まっている長方形のうち、周の長さが最小のもの」「予算が決まっている中で、満足度を最大にする買い方」のように、<b>何かが固定されている中での最大・最小</b>の問題が、広く(板書 p.4 の言葉でいう「最適化問題」などに)現れます。</p>
+    <p data-need="Y">ふつうの極値問題では、$(x,y)$ は平面のどこにでも動けます。ここでは、$(x,y)$ は<b>曲線 $g(x,y)=0$ の上だけ</b>を動けます。たとえば「面積が決まっている長方形のうち、周の長さが最小のもの」「予算が決まっている中で、満足度を最大にする買い方」のように、<b>何かが固定されている中での最大・最小</b>の問題が、広く(板書 p.4 の言葉でいう「最適化問題」などに)現れます。</p>
 
     <h3>2.2 考え方:等高線が曲線に接するとき(板書 p.1 右)</h3>
-    <p>板書 p.1 の図は、次のことを表しています。$f(x,y)=C$ という等高線を、$C$ を変えながら動かしてみます。</p>
-    <ul>
+    <p data-need="Y">板書 p.1 の図は、次のことを表しています。$f(x,y)=C$ という等高線を、$C$ を変えながら動かしてみます。</p>
+    <ul data-need="Y">
       <li>等高線 $f=C$ が曲線 $g=0$ と<b>斜めに交わっている</b>とき、その交点のすぐ近くの曲線上には、$C$ より大きい値も、小さい値も、両方ある(交点で曲線が、等高線の両側へ出ていくので)。だから、そこは極値ではありません。</li>
       <li>$C$ を変えていくと、等高線が曲線に<b>ちょうど接する</b>ところがあります。そのとき、曲線は等高線の片側にとどまる(等高線を越えない)ので、その点が極値の候補になります。</li>
     </ul>
-    <p>そこで、板書の「<b>$f(x,y)=C$ と $g(x,y)=0$ が接線を共有する点を求める</b>」ことが、極値の点を見つける方法になります。</p>
+    <p data-need="Y">そこで、板書の「<b>$f(x,y)=C$ と $g(x,y)=0$ が接線を共有する点を求める</b>」ことが、極値の点を見つける方法になります。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 520 300" width="520" role="img" aria-label="等高線と条件の曲線">
         <ellipse class="cv" cx="230" cy="190" rx="120" ry="80"/>
         <path class="thin" d="M70 85.6 Q230 34.4 390 85.6" style="stroke-width:1.4"/>
@@ -169,14 +178,14 @@
     </figure>
 
     <h3>2.3 勾配ベクトルで言い換える(板書 p.2 左)</h3>
-    <p>接線を共有するとは、2つの曲線 $f=C$ と $g=0$ の、点 $(a,b)$ での接線が<b>同じ直線</b>になることです。勾配ベクトル $\nabla f(a,b)$ は等高線 $f=C$ の接線に直交し、$\nabla g(a,b)$ は曲線 $g=0$ の接線に直交します(1.3)。接線が同じなら、それに直交する向きも同じ。したがって、</p>
-    <div class="box ex">
-      <div class="label">言い換え(板書 p.2 左)</div>
+    <p data-need="Y">接線を共有するとは、2つの曲線 $f=C$ と $g=0$ の、点 $(a,b)$ での接線が<b>同じ直線</b>になることです。勾配ベクトル $\nabla f(a,b)$ は等高線 $f=C$ の接線に直交し、$\nabla g(a,b)$ は曲線 $g=0$ の接線に直交します(1.3)。接線が同じなら、それに直交する向きも同じ。したがって、</p>
+    <div data-need="Y" class="box ex">
+      <div class="label">言い換え(板書 p.2 左) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$\nabla f(a,b)$ と $\nabla g(a,b)$ が<b>平行になる</b> $(a,b)$ を求める。</p>
     </div>
-    <p>板書にはさらに、<b>仮定</b>として「$f(x,y),\ g(x,y)$ は $C^1$ 級とする」と書かれています($C^1$ 級でないと、勾配ベクトルや陰関数の定理が使えないからです)。</p>
+    <p data-need="Y">板書にはさらに、<b>仮定</b>として「$f(x,y),\ g(x,y)$ は $C^1$ 級とする」と書かれています($C^1$ 級でないと、勾配ベクトルや陰関数の定理が使えないからです)。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 420 250" width="420" role="img" aria-label="接線を共有し勾配が平行">
         <path class="cv" d="M80 205 Q210 105 340 205"/>
         <path class="cv2" d="M80 185 Q210 125 340 185"/>
@@ -196,24 +205,24 @@
     </figure>
 
     <!-- ===================== 3 ===================== -->
-    <h2 id="s3">3. ラグランジュの未定乗数法(主張) <span class="page-tag">板書 p.2–3</span></h2>
+    <h2 id="s3" data-need="Y">3. ラグランジュの未定乗数法(主張) <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.2–3</span></h2>
 
-    <div class="box thm">
-      <div class="label">定理(ラグランジュの未定乗数法)</div>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理(ラグランジュの未定乗数法) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$f(x,y),\ g(x,y)$ は $C^1$ 級とする。$g(x,y)=0$ の下で、$f(x,y)$ が $(a,b)$ で極値をとるとする(ただし $\bigl(g_x(a,b),\,g_y(a,b)\bigr)\ne(0,0)$、つまり $\nabla g(a,b)\ne\vec0$ とする)。このとき、ある定数 $\lambda$ が存在して
       $$\boxed{\ \begin{aligned}f_x(a,b)&=\lambda\,g_x(a,b)\\ f_y(a,b)&=\lambda\,g_y(a,b)\end{aligned}\ }\qquad(\ast)$$
       が成り立つ。すなわち
       $$\nabla f(a,b)=\lambda\,\nabla g(a,b)\qquad(\operatorname{grad}f(a,b)\ \text{とも書く}).$$</p>
     </div>
-    <p>板書 p.3 で、この結果が<b>ラグランジュの未定乗数法</b>(Lagrange)と名づけられました。定数 $\lambda$ は、最初は値が分からない(未定)ので「未定乗数」といいます。</p>
+    <p data-need="Y">板書 p.3 で、この結果が<b>ラグランジュの未定乗数法</b>(Lagrange)と名づけられました。定数 $\lambda$ は、最初は値が分からない(未定)ので「未定乗数」といいます。</p>
 
     <h3>3.1 どう使うか</h3>
-    <p>点 $(a,b)$ は、次の<b>3本の連立方程式</b>の解です:
+    <p data-need="Y">点 $(a,b)$ は、次の<b>3本の連立方程式</b>の解です:
     $$f_x(a,b)=\lambda g_x(a,b),\qquad f_y(a,b)=\lambda g_y(a,b),\qquad g(a,b)=0.$$
     最後の式は、「$(a,b)$ が条件の曲線の上にある」という条件で、$(\ast)$ とは別に必要です。未知数は $a,b,\lambda$ の3つなので、式の数と合っています。この連立方程式を解けば、極値をとる点の<b>候補</b>が見つかります(具体例は第9節)。</p>
 
-    <div class="box note-box">
-      <div class="label">使い方の手順(この回の内容を1つにまとめたもの)</div>
+    <div data-need="Y" class="box note-box">
+      <div class="label">使い方の手順(この回の内容を1つにまとめたもの) <span class="need need-y">範囲内・過去問なし</span></div>
       <ol class="step-list">
         <li><b>$f$ と $g$ を決める。</b> 最大・最小にしたいものが $f$、条件を「$g=0$」の形にしたものが $g$。</li>
         <li><b>偏微分を計算して、連立方程式を立てる。</b> $f_x=\lambda g_x,\ f_y=\lambda g_y,\ g=0$(未知数は $x,y,\lambda$ の3つ)。</li>
@@ -224,87 +233,87 @@
       <p>手順 3 で出てくるのは「候補」だけで、それだけでは最大・最小とは言えません。手順 4・5 を忘れないことが大切です。</p>
     </div>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:なぜ「平行」なのか</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:なぜ「平行」なのか <span class="need need-y">範囲内・過去問なし</span></div>
       <p>曲線 $g=0$ に沿って動ける方向は、曲線の接線の方向だけです。そこで $f$ が極値をとるなら、その接線の方向には、$f$ はもう変わりません(1変数の極値で、傾きが $0$ になるのと同じ)。つまり、$\nabla f$ は、接線の方向には何も成分をもちません(接線と直交)。一方、接線と直交する向きは、平面では1つの直線(法線)に決まっていて、$\nabla g$ もその上にあります。だから $\nabla f$ と $\nabla g$ は、同じ直線上にあります。</p>
     </div>
 
     <!-- ===================== 4 ===================== -->
-    <h2 id="s4">4. 証明(2変数) <span class="page-tag">板書 p.4–6</span></h2>
-    <p>板書 p.4 の左上に「「最適化問題」等に応用」とあり、そのあとに「$(\ast)$ の証明」が始まります。方針は、「<b>陰関数の定理を用いる</b>」です。</p>
+    <h2 id="s4" data-need="X">4. 証明(2変数) <span class="need need-x">不要</span> <span class="page-tag">板書 p.4–6</span></h2>
+    <p data-need="X">板書 p.4 の左上に「「最適化問題」等に応用」とあり、そのあとに「$(\ast)$ の証明」が始まります。方針は、「<b>陰関数の定理を用いる</b>」です。</p>
 
-    <div class="box note-box">
-      <div class="label">証明の方針</div>
+    <div data-need="X" class="box note-box">
+      <div class="label">証明の方針 <span class="need need-x">不要</span></div>
       <p>条件の曲線 $g=0$ を、陰関数の定理で $y=\varphi(x)$ という関数のグラフとして表す。すると、曲線の上の $f$ の値は、1変数の関数 $h(x)=f(x,\varphi(x))$ になる。この $h$ が $x=a$ で極値をとるので、$h'(a)=0$。この式を整理すると、$(\ast)$ になる。</p>
     </div>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:道を歩くと、標高は1変数の関数になる</div>
+    <div data-need="X" class="box intuit">
+      <div class="label">直感で理解する:道を歩くと、標高は1変数の関数になる <span class="need need-x">不要</span></div>
       <p>道($g=0$)の上の位置を、1つの数(東西の位置 $x$)で表すと、道に沿った標高は $h(x)$ という1変数の関数になります。この関数が山頂(谷底)にあるなら、そこで傾き $h'(a)$ は $0$ です。1変数のおなじみの話に、条件付き問題を持ち込むのが、陰関数の定理の役割です。</p>
     </div>
 
     <h3>Step 0:$g_y(a,b)\ne0$ としてよい(板書 p.4 右)</h3>
-    <p>$\nabla g(a,b)=(g_x,g_y)\ne(0,0)$ とするので、$g_x$ か $g_y$ の少なくとも一方は $0$ ではありません。そこで、<b>$g_y(a,b)\ne0$ と仮定</b>します($g_x\ne0$ のときは、$x$ と $y$ の役割を入れ替えて、次の Step 1 以降をまねすればよい。板書 p.6 右)。</p>
+    <p data-need="X">$\nabla g(a,b)=(g_x,g_y)\ne(0,0)$ とするので、$g_x$ か $g_y$ の少なくとも一方は $0$ ではありません。そこで、<b>$g_y(a,b)\ne0$ と仮定</b>します($g_x\ne0$ のときは、$x$ と $y$ の役割を入れ替えて、次の Step 1 以降をまねすればよい。板書 p.6 右)。</p>
 
     <h3>Step 1:陰関数 $y=\varphi(x)$ をとる(板書 p.4 右)</h3>
-    <p>陰関数の定理(1.4、第1回)より、$a$ を含むある開区間で、陰関数 $y=\varphi(x)$ が存在し、
+    <p data-need="X">陰関数の定理(1.4、第1回)より、$a$ を含むある開区間で、陰関数 $y=\varphi(x)$ が存在し、
     $$b=\varphi(a),\qquad g(x,\varphi(x))=0.$$
     $a$ の近くでは、条件の曲線 $g=0$ の上の点は、すべて $(x,\varphi(x))$ の形に書けます。</p>
 
     <h3>Step 2:$f$ を曲線の上で見る(板書 p.5 左)</h3>
-    <p>曲線の上では $y=\varphi(x)$ なので、$f(x,y)=f(x,\varphi(x))$。この1変数関数 $h(x)=f(x,\varphi(x))$ は、$f$ が $(a,b)$ で(条件付きの)極値をとることから、$x=a$ で極値をとります。したがって(1.1)、
+    <p data-need="X">曲線の上では $y=\varphi(x)$ なので、$f(x,y)=f(x,\varphi(x))$。この1変数関数 $h(x)=f(x,\varphi(x))$ は、$f$ が $(a,b)$ で(条件付きの)極値をとることから、$x=a$ で極値をとります。したがって(1.1)、
     $$\frac{d}{dx}f(x,\varphi(x))\Bigr|_{x=a}=0.$$
     連鎖律(1.5)で左辺を計算すると
     $$f_x(a,b)+f_y(a,b)\,\varphi'(a)=0\qquad(b=\varphi(a)).$$
     これが、極値になるための条件です(板書 p.5 左)。</p>
 
     <h3>Step 3:$\varphi'(a)$ を代入する(板書 p.5 右)</h3>
-    <p>陰関数の定理より $\varphi'(a)=-\dfrac{g_x(a,b)}{g_y(a,b)}$。これを上の式に代入すると、
+    <p data-need="X">陰関数の定理より $\varphi'(a)=-\dfrac{g_x(a,b)}{g_y(a,b)}$。これを上の式に代入すると、
     $$f_x(a,b)-f_y(a,b)\,\frac{g_x(a,b)}{g_y(a,b)}=0\qquad(\dagger)$$
     が得られます。(板書では、この式にも丸付きの星印がついています。p.3 の $(\ast)$ と区別するため、このノートでは $(\dagger)$ と書きます。)</p>
 
     <h3>Step 4:$\lambda$ をおく(板書 p.6)</h3>
-    <p>$\lambda=\dfrac{f_y(a,b)}{g_y(a,b)}$ とおきます($g_y(a,b)\ne0$ だから定義できる)。すると、</p>
-    <ul>
+    <p data-need="X">$\lambda=\dfrac{f_y(a,b)}{g_y(a,b)}$ とおきます($g_y(a,b)\ne0$ だから定義できる)。すると、</p>
+    <ul data-need="X">
       <li>$(\dagger)$ より、$f_x(a,b)-\lambda\,g_x(a,b)=0$。($f_y/g_y$ が $\lambda$ だから)</li>
       <li>$\lambda$ の定義から、$f_y(a,b)-\lambda\,g_y(a,b)=0$。</li>
     </ul>
-    <p>つまり $(\ast)$ の2本の式が成り立ち、$\nabla f(a,b)=\lambda\nabla g(a,b)$ が示されました。$\blacksquare$</p>
+    <p data-need="X">つまり $(\ast)$ の2本の式が成り立ち、$\nabla f(a,b)=\lambda\nabla g(a,b)$ が示されました。$\blacksquare$</p>
 
-    <details><summary>板書の p.4–6 の対応(メモ)</summary>
+    <details data-need="X"><summary>板書の p.4–6 の対応(メモ) <span class="need need-x">不要</span></summary>
       <p>p.4 左:「$(\ast)$ の証明 / 陰関数定理を用いる」。p.4 右:$g_y\ne0$ と仮定、陰関数 $\varphi$。p.5 左:$\dfrac{d}{dx}f(x,\varphi(x))=f_x+f_y\varphi'$、極値になる条件 $f_x+f_y\varphi'=0$。p.5 右:$\varphi'(a)=-g_x/g_y$ を代入して $(\dagger)$。p.6 左:$\lambda=f_y/g_y$ とおく。p.6 右:「つまり $\nabla f=\lambda\nabla g$」、$g_x\ne0$ のときは $y=b$ のまわりの陰関数 $x=\psi(y)$ で同様に示す。</p>
     </details>
 
     <!-- ===================== 5 ===================== -->
-    <h2 id="s5">5. 注意:必要条件であること、$\nabla g=\vec0$ の点 <span class="page-tag">板書 p.7</span></h2>
+    <h2 id="s5" data-need="Y">5. 注意:必要条件であること、$\nabla g=\vec0$ の点 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.7</span></h2>
 
     <h3>5.1 必要条件であって、十分条件ではない(板書 p.7 左)</h3>
-    <div class="box warn">
-      <div class="label">注意(板書 p.7 左)</div>
+    <div data-need="Y" class="box warn">
+      <div class="label">注意(板書 p.7 左) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$\nabla f(a,b)=\lambda\nabla g(a,b)$ は、極値をとるための<b>必要条件</b>。実際に $(a,b)$ で極値をとるかどうかは、<b>個別に調べる</b>。</p>
     </div>
-    <p>「極値をとるなら、この式が成り立つ」とは言えても、「この式が成り立つなら、極値をとる」とは言えません。この式をみたす点は、あくまで<b>候補</b>で、そこが本当に最大・最小・極値かは、別に確かめる必要があります。</p>
+    <p data-need="Y">「極値をとるなら、この式が成り立つ」とは言えても、「この式が成り立つなら、極値をとる」とは言えません。この式をみたす点は、あくまで<b>候補</b>で、そこが本当に最大・最小・極値かは、別に確かめる必要があります。</p>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:接していれば山頂とは限らない</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:接していれば山頂とは限らない <span class="need need-y">範囲内・過去問なし</span></div>
       <p>道が等高線に接する点は、道の上の「最高地点」か「最低地点」のほかに、「峠のように、一方からは登り、他方へは下る」点でも起こります(道が等高線に接していても、そこを越えると、値は増え続ける、または減り続けることがある)。山頂と谷底の見分けは、等高線に接しただけでは分かりません。</p>
     </div>
-    <div class="box supp">
-      <div class="label">板書にない補足:必要条件だけの例</div>
+    <div data-need="Y" class="box supp">
+      <div class="label">板書にない補足:必要条件だけの例 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$g(x,y)=y$(条件は $y=0$、つまり $x$ 軸)、$f(x,y)=x^3$ とします。$\nabla g=(0,1)\ne\vec 0$。$\nabla f=(3x^2,0)=\lambda(0,1)$ をみたすのは $x=0,\ \lambda=0$ で、候補は原点です。ところが、$x$ 軸の上で $f=x^3$ は原点を越えて増え続けるので、原点は極値ではありません(候補であって、極値とは限りません)。</p>
     </div>
 
     <h3>5.2 $\nabla g(a,b)=\vec0$ となる点(板書 p.7 右)</h3>
-    <div class="box warn">
-      <div class="label">注意(板書 p.7 右)</div>
+    <div data-need="Y" class="box warn">
+      <div class="label">注意(板書 p.7 右) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$\nabla g(a,b)=\vec0$ となる $(a,b)$ については、<b>別に求める必要がある</b>。</p>
     </div>
-    <p>定理の仮定に「$\nabla g(a,b)\ne\vec0$」がありました。この仮定が成り立たない点(条件の曲線上で $g_x=g_y=0$ となる点)では、定理が使えないので、ラグランジュの条件では<b>見つかりません</b>。そのような点は、別に調べる必要があります。</p>
+    <p data-need="Y">定理の仮定に「$\nabla g(a,b)\ne\vec0$」がありました。この仮定が成り立たない点(条件の曲線上で $g_x=g_y=0$ となる点)では、定理が使えないので、ラグランジュの条件では<b>見つかりません</b>。そのような点は、別に調べる必要があります。</p>
 
     <h3>例(板書 p.7 右):$g(x,y)=x^3-y^2$</h3>
-    <p>$g_x=3x^2,\ g_y=-2y$。したがって $\nabla g(0,0)=(0,0)$。条件の曲線 $x^3-y^2=0$(すなわち $y^2=x^3$)は、原点でとがった形(<b>カスプ</b>、板書の図)をしています。</p>
+    <p data-need="Y">$g_x=3x^2,\ g_y=-2y$。したがって $\nabla g(0,0)=(0,0)$。条件の曲線 $x^3-y^2=0$(すなわち $y^2=x^3$)は、原点でとがった形(<b>カスプ</b>、板書の図)をしています。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 440 250" width="440" role="img" aria-label="カスプの例">
         <line class="ax" x1="40" y1="125" x2="420" y2="125"/><line class="ax" x1="100" y1="236" x2="100" y2="14"/>
         <text class="t" x="408" y="143">x</text><text class="t" x="108" y="24">y</text>
@@ -323,26 +332,26 @@
       <figcaption>曲線 $y^2=x^3$ は、原点で、左へは出ない(とがった先端)形をしています。原点では $\nabla g=\vec0$ で、「接線の方向」が1つに決まりません。</figcaption>
     </figure>
 
-    <div class="box supp">
-      <div class="label">板書にない補足:ラグランジュの条件で見つからない最小点</div>
+    <div data-need="Y" class="box supp">
+      <div class="label">板書にない補足:ラグランジュの条件で見つからない最小点 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$f(x,y)=x$ を、条件 $g(x,y)=x^3-y^2=0$ の下で最小にしてみます。曲線上では $x^3=y^2\ge0$ なので $x\ge0$。したがって、最小値は $x=0$ のとき、最小点は<b>原点</b>です。ところが、$\nabla f=(1,0)$ で、$\nabla g(0,0)=(0,0)$ なので、$(1,0)=\lambda(0,0)$ となる $\lambda$ は存在しません。つまり、<b>本当の最小点が、ラグランジュの条件では見つからない</b>のです。だから、$\nabla g=\vec0$ となる点は別に調べる必要があります。</p>
     </div>
-    <div class="box intuit">
-      <div class="label">直感で理解する:なぜ、とがった点は別扱いなのか</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:なぜ、とがった点は別扱いなのか <span class="need need-y">範囲内・過去問なし</span></div>
       <p>「道と等高線が接する」という考え方は、道に<b>接線</b>があること(なめらかな道)を前提にしています。道の途中に尖った点(カスプ)や折れ曲がりがあると、そこでは接線が1つに決まらず、「接する」ことを論じられません。そういう点では、等高線は、尖った先端にそっと触れるだけでも、最小点や最大点になりえます。</p>
     </div>
 
     <!-- ===================== 6 ===================== -->
-    <h2 id="s6">6. 例:点と曲線の最短距離 <span class="page-tag">板書 p.8–10</span></h2>
+    <h2 id="s6" data-need="Y">6. 例:点と曲線の最短距離 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.8–10</span></h2>
 
     <h3>6.1 問題(板書 p.8)</h3>
-    <div class="box ex">
-      <div class="label">例</div>
+    <div data-need="Y" class="box ex">
+      <div class="label">例 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>曲線 $g(x,y)=0$ の上にない点 $P(p,q)$ をとる。曲線上の点 $Q(x,y)$ で、<b>$PQ$ の長さが最小</b>になるものを求める。</p>
     </div>
 
     <h3>6.2 ラグランジュの未定乗数法を使う(板書 p.9)</h3>
-    <p>$PQ$ の長さが最小 ⟺ $PQ$ の長さの2乗が最小。そこで、
+    <p data-need="Y">$PQ$ の長さが最小 ⟺ $PQ$ の長さの2乗が最小。そこで、
     $$f(x,y)=(x-p)^2+(y-q)^2$$
     とおき、$g(x,y)=0$ の下で $f$ を最小にします(長さの2乗にすると、ルートが消えて計算が楽になります)。$\nabla g(a,b)\ne\vec0$ として、$f$ が $(a,b)$ で極値をとるなら、ラグランジュの未定乗数法より、$\lambda$ が存在して
     $$f_x(a,b)=\lambda g_x(a,b),\qquad f_y(a,b)=\lambda g_y(a,b).$$
@@ -350,46 +359,46 @@
     $$2(a-p)=\lambda\,g_x(a,b),\qquad 2(b-q)=\lambda\,g_y(a,b).$$</p>
 
     <h3>6.3 幾何学的な意味(板書 p.10)</h3>
-    <p>この2式は、まとめると $\bigl(a-p,\ b-q\bigr)=\dfrac\lambda2\,\nabla g(a,b)$。したがって:</p>
-    <div class="box thm">
-      <div class="label">結論(板書 p.10)</div>
+    <p data-need="Y">この2式は、まとめると $\bigl(a-p,\ b-q\bigr)=\dfrac\lambda2\,\nabla g(a,b)$。したがって:</p>
+    <div data-need="Y" class="box thm">
+      <div class="label">結論(板書 p.10) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>ベクトル $(a-p,\ b-q)$ は $\nabla g(a,b)$ と<b>平行</b>。つまり、$(a-p,\,b-q)$ は、曲線 $g(x,y)=0$ の $(a,b)$ における<b>接線方向に直交</b>する。</p>
     </div>
-    <p>言い換えると、<b>点 $P$ から曲線への最短距離を与える線分 $PQ$ は、曲線に直角に当たる</b>(垂線になる)、ということです。</p>
+    <p data-need="Y">言い換えると、<b>点 $P$ から曲線への最短距離を与える線分 $PQ$ は、曲線に直角に当たる</b>(垂線になる)、ということです。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 640 300" width="640" role="img" aria-label="最短距離は垂線"><polyline points="290,200 289.9,197.7 289.8,195.5 289.5,193.2 289.1,191 288.5,188.7 287.9,186.5 287.1,184.3 286.2,182.1 285.2,179.9 284.1,177.8 282.9,175.6 281.6,173.5 280.1,171.4 278.6,169.3 276.9,167.3 275.2,165.3 273.3,163.3 271.3,161.4 269.2,159.5 267.1,157.7 264.8,155.9 262.5,154.1 260,152.4 257.5,150.7 254.9,149.1 252.1,147.5 249.4,146 246.5,144.5 243.5,143.1 240.5,141.8 237.5,140.5 234.3,139.2 231.1,138 227.8,136.9 224.5,135.8 221.1,134.9 217.7,133.9 214.2,133.1 210.6,132.3 207.1,131.5 203.5,130.9 199.8,130.3 196.2,129.7 192.5,129.3 188.8,128.9 185,128.6 181.3,128.3 177.5,128.1 173.8,128 170,128 166.2,128 162.5,128.1 158.7,128.3 155,128.6 151.2,128.9 147.5,129.3 143.8,129.7 140.2,130.3 136.5,130.9 132.9,131.5 129.4,132.3 125.8,133.1 122.3,133.9 118.9,134.9 115.5,135.8 112.2,136.9 108.9,138 105.7,139.2 102.5,140.5 99.5,141.8 96.5,143.1 93.5,144.5 90.6,146 87.9,147.5 85.1,149.1 82.5,150.7 80,152.4 77.5,154.1 75.2,155.9 72.9,157.7 70.8,159.5 68.7,161.4 66.7,163.3 64.8,165.3 63.1,167.3 61.4,169.3 59.9,171.4 58.4,173.5 57.1,175.6 55.9,177.8 54.8,179.9 53.8,182.1 52.9,184.3 52.1,186.5 51.5,188.7 50.9,191 50.5,193.2 50.2,195.5 50.1,197.7 50,200 50.1,202.3 50.2,204.5 50.5,206.8 50.9,209 51.5,211.3 52.1,213.5 52.9,215.7 53.8,217.9 54.8,220.1 55.9,222.2 57.1,224.4 58.4,226.5 59.9,228.6 61.4,230.7 63.1,232.7 64.8,234.7 66.7,236.7 68.7,238.6 70.8,240.5 72.9,242.3 75.2,244.1 77.5,245.9 80,247.6 82.5,249.3 85.1,250.9 87.9,252.5 90.6,254 93.5,255.5 96.5,256.9 99.5,258.2 102.5,259.5 105.7,260.8 108.9,262 112.2,263.1 115.5,264.2 118.9,265.1 122.3,266.1 125.8,266.9 129.4,267.7 132.9,268.5 136.5,269.1 140.2,269.7 143.8,270.3 147.5,270.7 151.2,271.1 155,271.4 158.7,271.7 162.5,271.9 166.2,272 170,272 173.8,272 177.5,271.9 181.3,271.7 185,271.4 188.8,271.1 192.5,270.7 196.2,270.3 199.8,269.7 203.5,269.1 207.1,268.5 210.6,267.7 214.2,266.9 217.7,266.1 221.1,265.1 224.5,264.2 227.8,263.1 231.1,262 234.3,260.8 237.5,259.5 240.5,258.2 243.5,256.9 246.5,255.5 249.4,254 252.1,252.5 254.9,250.9 257.5,249.3 260,247.6 262.5,245.9 264.8,244.1 267.1,242.3 269.2,240.5 271.3,238.6 273.3,236.7 275.2,234.7 276.9,232.7 278.6,230.7 280.1,228.6 281.6,226.5 282.9,224.4 284.1,222.2 285.2,220.1 286.2,217.9 287.1,215.7 287.9,213.5 288.5,211.3 289.1,209 289.5,206.8 289.8,204.5 289.9,202.3 290,200" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><circle cx="290" cy="80" r="77.4" style="fill:none;stroke:var(--thm);stroke-width:1.6;stroke-dasharray:6 5"/><line x1="309.6" y1="179.8" x2="194.5" y2="115.1" style="stroke:var(--ex);stroke-width:1.8;stroke-dasharray:6 4"/><line x1="290" y1="80" x2="252.1" y2="147.5" style="stroke:var(--thm);stroke-width:2.4"/><polyline points="245.3,143.6 249.1,136.8 255.9,140.7" style="fill:none;stroke:var(--text);stroke-width:1.2"/><circle cx="290" cy="80" r="5" style="fill:var(--thm)"/><circle cx="252.1" cy="147.5" r="5" style="fill:var(--accent)"/><text class="t" x="299" y="74" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">P(p, q)</text><text class="t" x="240.1" y="167.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">Q = (a, b)</text><text class="ta" x="134" y="298" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">g(x, y) = 0</text><text class="tm" x="400" y="50">橙の点線:P を中心とする円</text><text class="tm" x="400" y="68">(半径を 0 から大きくしていく)</text><text class="tt" x="400" y="100" style="fill:var(--thm)">はじめて曲線に触れた点が Q</text><text class="tt" x="400" y="120" style="fill:var(--thm)">= P にいちばん近い点</text><text class="tm" x="400" y="154" style="fill:var(--ex)">緑の点線:Q での接線</text><text class="tj" x="400" y="180">円と曲線が接するので、</text><text class="tj" x="400" y="200">PQ は接線と直角</text></svg>
       <figcaption>$P$ を中心とする円(オレンジの点線)の半径を $0$ から大きくしていくと、はじめて曲線に触れるのが、最短距離の点 $Q$ です。円は曲線に接するので、円の半径 $PQ$ は、接線(緑)と直角になります(板書 p.10 の図)。</figcaption>
     </figure>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:風船をふくらませる</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:風船をふくらませる <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$P$ の位置で、風船(円)を少しずつふくらませます。曲線に最初に触れた点が、$P$ から最も近い点 $Q$ です。その瞬間、風船は曲線に<b>接している</b>ので、風船の半径($PQ$)は接線と直角です。これは、第2節の「等高線 $f=C$(いまの場合は、$P$ を中心とする円)が、曲線 $g=0$ に接する点が極値」という考え方そのものです。</p>
     </div>
-    <p>なお、板書 p.10 の左側の図には、曲線の上の点 $(a,b)$、勾配ベクトル $\nabla g(a,b)$、点 $(p,q)$ が描かれていて、「ベクトル $(a-p,b-q)$ は $\nabla g(a,b)$ と平行」であることを表しています。</p>
+    <p data-need="Y">なお、板書 p.10 の左側の図には、曲線の上の点 $(a,b)$、勾配ベクトル $\nabla g(a,b)$、点 $(p,q)$ が描かれていて、「ベクトル $(a-p,b-q)$ は $\nabla g(a,b)$ と平行」であることを表しています。</p>
 
     <!-- ===================== 7 ===================== -->
-    <h2 id="s7">7. 3変数・条件1つの場合 <span class="page-tag">板書 p.11–15</span></h2>
+    <h2 id="s7" data-need="Y">7. 3変数・条件1つの場合 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.11–15</span></h2>
 
     <h3>7.1 主張(板書 p.11)</h3>
-    <div class="box thm">
-      <div class="label">定理(3変数・条件1つ)</div>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理(3変数・条件1つ) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$f(x,y,z),\ g(x,y,z)$ は $C^1$ 級とする。$g(x,y,z)=0$ の下で、$f(x,y,z)$ が $(a,b,c)$ で極値をとるとする。ただし $\nabla g(a,b,c)\ne\vec0$ とする。このとき、ある定数 $\lambda$ が存在して
       $$\nabla f(a,b,c)=\lambda\,\nabla g(a,b,c)$$
       が成り立つ。</p>
     </div>
-    <p>2変数のときと同じ形です。変数が3つになっただけで、条件 $g=0$ は、平面の曲線ではなく、<b>空間の曲面</b>になります。</p>
+    <p data-need="Y">2変数のときと同じ形です。変数が3つになっただけで、条件 $g=0$ は、平面の曲線ではなく、<b>空間の曲面</b>になります。</p>
 
     <h3>7.2 幾何学的な意味(板書 p.12)</h3>
-    <p>板書 p.12 の図は、次のことを表しています。</p>
-    <ul>
+    <p data-need="Y">板書 p.12 の図は、次のことを表しています。</p>
+    <ul data-need="Y">
       <li>$g(x,y,z)=0$ は、空間の中の<b>曲面</b>(図のドームのような形)。</li>
       <li>$f(x,y,z)=d$ は、$d$ ごとに決まる曲面で、$f$ の<b>等位面</b>(1.2)。$d$ を変えると、別の等位面になる(図では、重なった薄い曲面)。</li>
       <li>$f$ が $(a,b,c)$ で極値をとる点では、<b>2つの曲面 $g=0$ と $f=d$ が、$(a,b,c)$ で接平面を共有</b>します。</li>
     </ul>
-    <p>接平面の法線ベクトルが、それぞれ $\nabla g(a,b,c)$ と $\nabla f(a,b,c)$ です(第1回 10.4)。同じ接平面なら、法線ベクトルも同じ向きなので、$\nabla f=\lambda\nabla g$ です。</p>
+    <p data-need="Y">接平面の法線ベクトルが、それぞれ $\nabla g(a,b,c)$ と $\nabla f(a,b,c)$ です(第1回 10.4)。同じ接平面なら、法線ベクトルも同じ向きなので、$\nabla f=\lambda\nabla g$ です。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 480 300" width="480" role="img" aria-label="2つの曲面が接平面を共有">
         <path class="cv" d="M90 260 C100 90 360 90 370 260" style="stroke-width:2.8"/>
         <path d="M110 55 Q230 191 350 55" fill="none" stroke="var(--thm)" stroke-width="2.4" stroke-dasharray="7 5"/>
@@ -405,79 +414,79 @@
       <figcaption>ドーム(青、$g=0$)の頂上付近に、おわん形の等位面(オレンジの点線、$f=d$)が、上から1点でそっと接しています。2つの曲面は、点 $(a,b,c)$ で同じ平らな板(緑)に接していて、その板に垂直な向き($\nabla f$ と $\nabla g$)は同じです(板書 p.12 の図)。</figcaption>
     </figure>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:風船をふくらませる(3次元)</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:風船をふくらませる(3次元) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>第6節と同じ話が、3次元でも成り立ちます。$f(x,y,z)$ の等位面 $f=d$ を、$d$ を大きくしながら動かすと、ドームの表面($g=0$)に、はじめて触れるところがあります。そこで $f$ は、ドーム上の最小(または最大)になります。触れた瞬間、2つの面は接していて、接平面を共有します。</p>
     </div>
 
     <h3>7.3 証明(板書 p.13–15)</h3>
-    <p>方針は2変数のときと同じで、<b>陰関数の定理</b>を使います(板書 p.13 の左:「$g_z(a,b,c)\ne0$ と仮定して、陰関数定理を用いる」)。</p>
+    <p data-need="Y">方針は2変数のときと同じで、<b>陰関数の定理</b>を使います(板書 p.13 の左:「$g_z(a,b,c)\ne0$ と仮定して、陰関数定理を用いる」)。</p>
 
     <h4>Step 0:$g_z(a,b,c)\ne0$ としてよい</h4>
-    <p>$\nabla g(a,b,c)\ne\vec0$ なので、$g_x,g_y,g_z$ のどれかは $0$ ではありません。$g_z\ne0$ と仮定します(他の場合は、変数の役割を入れ替えるだけです)。</p>
+    <p data-need="Y">$\nabla g(a,b,c)\ne\vec0$ なので、$g_x,g_y,g_z$ のどれかは $0$ ではありません。$g_z\ne0$ と仮定します(他の場合は、変数の役割を入れ替えるだけです)。</p>
 
     <h4>Step 1:陰関数 $z=\varphi(x,y)$ をとる(板書 p.13)</h4>
-    <p>陰関数の定理(1.4、3変数)より、$(a,b)$ を含むある開集合で、陰関数 $z=\varphi(x,y)$ が存在し、
+    <p data-need="Y">陰関数の定理(1.4、3変数)より、$(a,b)$ を含むある開集合で、陰関数 $z=\varphi(x,y)$ が存在し、
     $$c=\varphi(a,b),\qquad g\bigl(x,y,\varphi(x,y)\bigr)=0.$$
     この恒等式を $x$ と $y$ で偏微分すると(板書 p.13 右):
     $$g_x+g_z\,\frac{\partial\varphi}{\partial x}=0,\qquad g_y+g_z\,\frac{\partial\varphi}{\partial y}=0.$$
     $g_z\ne0$ なので、$\dfrac{\partial\varphi}{\partial x}=-\dfrac{g_x}{g_z},\ \dfrac{\partial\varphi}{\partial y}=-\dfrac{g_y}{g_z}$ と書けます。</p>
 
     <h4>Step 2:$f$ を曲面の上で見る(板書 p.14 左)</h4>
-    <p>曲面の上では $z=\varphi(x,y)$ なので、$f$ の値は、2変数の関数
+    <p data-need="Y">曲面の上では $z=\varphi(x,y)$ なので、$f$ の値は、2変数の関数
     $$F(x,y)=f\bigl(x,y,\varphi(x,y)\bigr)$$
     になります。$f$ が $(a,b,c)$ で(条件付きの)極値をとるので、$F$ は $(a,b)$ で極値をとります。したがって(1.1)、$F_x(a,b)=F_y(a,b)=0$。連鎖律(1.5)で計算すると(板書 p.14 左):
     $$F_x=\frac{\partial}{\partial x}f(x,y,\varphi(x,y))=f_x+f_z\frac{\partial\varphi}{\partial x},\qquad F_y=f_y+f_z\frac{\partial\varphi}{\partial y}.$$</p>
 
     <h4>Step 3:$\varphi_x,\varphi_y$ を代入する(板書 p.14 右)</h4>
-    <p>$F_x=0,\ F_y=0$ に $\varphi_x=-g_x/g_z,\ \varphi_y=-g_y/g_z$ を代入して、
+    <p data-need="Y">$F_x=0,\ F_y=0$ に $\varphi_x=-g_x/g_z,\ \varphi_y=-g_y/g_z$ を代入して、
     $$f_x(a,b,c)-f_z(a,b,c)\frac{g_x(a,b,c)}{g_z(a,b,c)}=0,\qquad f_y(a,b,c)-f_z(a,b,c)\frac{g_y(a,b,c)}{g_z(a,b,c)}=0.$$</p>
 
     <h4>Step 4:$\lambda$ をおく(板書 p.15)</h4>
-    <p>$\lambda=\dfrac{f_z(a,b,c)}{g_z(a,b,c)}$ とおきます。すると、Step 3 の2式は
+    <p data-need="Y">$\lambda=\dfrac{f_z(a,b,c)}{g_z(a,b,c)}$ とおきます。すると、Step 3 の2式は
     $$f_x(a,b,c)-\lambda\,g_x(a,b,c)=0,\qquad f_y(a,b,c)-\lambda\,g_y(a,b,c)=0,$$
     $\lambda$ の定義から
     $$f_z(a,b,c)-\lambda\,g_z(a,b,c)=0.$$
     3本まとめて、$\nabla f(a,b,c)=\lambda\nabla g(a,b,c)$。$\blacksquare$</p>
 
-    <div class="box note-box">
-      <div class="label">2変数のときとの対応</div>
+    <div data-need="Y" class="box note-box">
+      <div class="label">2変数のときとの対応 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>2変数では「$g_y\ne0$ を仮定し、$y=\varphi(x)$ をとり、$f(x,\varphi(x))$ の微分が $0$」でした。3変数では「$g_z\ne0$ を仮定し、$z=\varphi(x,y)$ をとり、$f(x,y,\varphi(x,y))$ の<b>2つの偏微分が $0$</b>」です。偏微分の式が1本から2本になるぶん、結論の式も2本から3本になります($\lambda=f_z/g_z$ が、残りの1本を作る)。</p>
     </div>
 
     <!-- ===================== 8 ===================== -->
-    <h2 id="s8">8. 3変数・条件2つの場合 <span class="page-tag">板書 p.16–21</span></h2>
+    <h2 id="s8" data-need="Y">8. 3変数・条件2つの場合 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.16–21</span></h2>
 
     <h3>8.1 設定(板書 p.16)</h3>
-    <div class="box def">
-      <div class="label">設定</div>
+    <div data-need="Y" class="box def">
+      <div class="label">設定 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$f(x,y,z),\ g(x,y,z),\ h(x,y,z)$ は $C^1$ 級とする。$g(x,y,z)=0,\ h(x,y,z)=0$ のとき、$f(x,y,z)$ が $(a,b,c)$ で極値をとるとする。ただし、<b>$\nabla g(a,b,c)$ と $\nabla h(a,b,c)$ は線型独立</b>とする。</p>
     </div>
-    <p>条件が2つあると、動ける範囲は、2枚の曲面 $g=0$ と $h=0$ の<b>交わり</b>、つまり<b>空間の曲線(交線)</b>になります(板書 p.17 の左の図)。この曲線の上で、$f$ の極値を考える問題です。</p>
+    <p data-need="Y">条件が2つあると、動ける範囲は、2枚の曲面 $g=0$ と $h=0$ の<b>交わり</b>、つまり<b>空間の曲線(交線)</b>になります(板書 p.17 の左の図)。この曲線の上で、$f$ の極値を考える問題です。</p>
 
-    <div class="box note-box">
-      <div class="label">板書の読み取りについて</div>
+    <div data-need="Y" class="box note-box">
+      <div class="label">板書の読み取りについて <span class="need need-y">範囲内・過去問なし</span></div>
       <p>板書 p.16 の右上では、線型独立の仮定が「$\nabla f(a,b,c)$ と $\nabla g(a,b,c)$ は線型独立」と読める書き方になっていました。しかし、p.20 の証明で「$\alpha=0$ とすると $\nabla g,\nabla h$ が1次従属で、仮定に反する」と書かれているので、仮定は<b>$\nabla g$ と $\nabla h$ の線型独立</b>だと確認できました。このノートでは、そう読んでいます。(線型独立は、この授業では「1次独立」とも書かれます。)</p>
     </div>
 
     <h3>8.2 線型独立の意味</h3>
-    <p>$\nabla g$ と $\nabla h$ が線型独立(平行でない)であることは、2つの曲面 $g=0$ と $h=0$ が、点 $(a,b,c)$ で<b>斜めに交わっている</b>(接していない)ことを意味します。斜めに交わるので、交わりはきれいな1本の曲線になります。もし $\nabla g\parallel\nabla h$ なら、2つの曲面は、そこで接してしまい、交わりが曲線にならない(つぶれたり、複雑な形になったりする)ことがあります。</p>
+    <p data-need="Y">$\nabla g$ と $\nabla h$ が線型独立(平行でない)であることは、2つの曲面 $g=0$ と $h=0$ が、点 $(a,b,c)$ で<b>斜めに交わっている</b>(接していない)ことを意味します。斜めに交わるので、交わりはきれいな1本の曲線になります。もし $\nabla g\parallel\nabla h$ なら、2つの曲面は、そこで接してしまい、交わりが曲線にならない(つぶれたり、複雑な形になったりする)ことがあります。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 600 256" width="600" role="img" aria-label="線型独立と平行"><polyline points="40,133 41.1,132.9 42.3,132.8 43.4,132.7 44.5,132.6 45.6,132.5 46.8,132.3 47.9,132.2 49,132.1 50.1,132 51.3,131.8 52.4,131.7 53.5,131.6 54.6,131.4 55.8,131.3 56.9,131.1 58,131 59.1,130.8 60.3,130.7 61.4,130.5 62.5,130.4 63.6,130.2 64.8,130 65.9,129.9 67,129.7 68.1,129.5 69.3,129.3 70.4,129.2 71.5,129 72.6,128.8 73.8,128.6 74.9,128.4 76,128.2 77.1,128 78.3,127.8 79.4,127.6 80.5,127.4 81.6,127.2 82.8,126.9 83.9,126.7 85,126.5 86.1,126.3 87.3,126 88.4,125.8 89.5,125.6 90.6,125.3 91.8,125.1 92.9,124.8 94,124.6 95.1,124.3 96.3,124.1 97.4,123.8 98.5,123.6 99.6,123.3 100.8,123 101.9,122.8 103,122.5 104.1,122.2 105.3,121.9 106.4,121.7 107.5,121.4 108.6,121.1 109.8,120.8 110.9,120.5 112,120.2 113.1,119.9 114.3,119.6 115.4,119.3 116.5,119 117.6,118.7 118.8,118.3 119.9,118 121,117.7 122.1,117.4 123.3,117 124.4,116.7 125.5,116.4 126.6,116 127.8,115.7 128.9,115.3 130,115 131.1,114.6 132.3,114.3 133.4,113.9 134.5,113.6 135.6,113.2 136.8,112.8 137.9,112.5 139,112.1 140.1,111.7 141.3,111.3 142.4,111 143.5,110.6 144.6,110.2 145.8,109.8 146.9,109.4 148,109 149.1,108.6 150.3,108.2 151.4,107.8 152.5,107.4 153.6,107 154.8,106.5 155.9,106.1 157,105.7 158.1,105.3 159.3,104.8 160.4,104.4 161.5,104 162.6,103.5 163.8,103.1 164.9,102.6 166,102.2 167.1,101.7 168.3,101.3 169.4,100.8 170.5,100.4 171.6,99.9 172.8,99.4 173.9,99 175,98.5 176.1,98 177.3,97.5 178.4,97.1 179.5,96.6 180.6,96.1 181.8,95.6 182.9,95.1 184,94.6 185.1,94.1 186.3,93.6 187.4,93.1 188.5,92.6 189.6,92.1 190.8,91.5 191.9,91 193,90.5 194.1,90 195.3,89.4 196.4,88.9 197.5,88.4 198.6,87.8 199.8,87.3 200.9,86.7 202,86.2 203.1,85.6 204.3,85.1 205.4,84.5 206.5,84 207.6,83.4 208.8,82.8 209.9,82.3 211,81.7 212.1,81.1 213.3,80.5 214.4,80 215.5,79.4 216.6,78.8 217.8,78.2 218.9,77.6 220,77" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><polyline points="60,47 60.9,47.9 61.8,48.9 62.6,49.8 63.5,50.8 64.4,51.7 65.3,52.7 66.1,53.6 67,54.5 67.9,55.4 68.8,56.4 69.6,57.3 70.5,58.2 71.4,59.1 72.3,60.1 73.1,61 74,61.9 74.9,62.8 75.8,63.7 76.6,64.6 77.5,65.5 78.4,66.4 79.3,67.3 80.1,68.2 81,69.1 81.9,70 82.8,70.9 83.6,71.7 84.5,72.6 85.4,73.5 86.3,74.4 87.1,75.2 88,76.1 88.9,77 89.8,77.9 90.6,78.7 91.5,79.6 92.4,80.4 93.3,81.3 94.1,82.1 95,83 95.9,83.8 96.8,84.7 97.6,85.5 98.5,86.4 99.4,87.2 100.3,88.1 101.1,88.9 102,89.7 102.9,90.5 103.8,91.4 104.6,92.2 105.5,93 106.4,93.8 107.3,94.7 108.1,95.5 109,96.3 109.9,97.1 110.8,97.9 111.6,98.7 112.5,99.5 113.4,100.3 114.3,101.1 115.1,101.9 116,102.7 116.9,103.5 117.8,104.3 118.6,105 119.5,105.8 120.4,106.6 121.3,107.4 122.1,108.1 123,108.9 123.9,109.7 124.8,110.5 125.6,111.2 126.5,112 127.4,112.7 128.3,113.5 129.1,114.2 130,115 130.9,115.7 131.8,116.5 132.6,117.2 133.5,118 134.4,118.7 135.3,119.5 136.1,120.2 137,120.9 137.9,121.6 138.8,122.4 139.6,123.1 140.5,123.8 141.4,124.5 142.3,125.3 143.1,126 144,126.7 144.9,127.4 145.8,128.1 146.6,128.8 147.5,129.5 148.4,130.2 149.3,130.9 150.1,131.6 151,132.3 151.9,133 152.8,133.7 153.6,134.3 154.5,135 155.4,135.7 156.3,136.4 157.1,137 158,137.7 158.9,138.4 159.8,139.1 160.6,139.7 161.5,140.4 162.4,141 163.3,141.7 164.1,142.3 165,143 165.9,143.6 166.8,144.3 167.6,144.9 168.5,145.6 169.4,146.2 170.3,146.9 171.1,147.5 172,148.1 172.9,148.7 173.8,149.4 174.6,150 175.5,150.6 176.4,151.2 177.3,151.9 178.1,152.5 179,153.1 179.9,153.7 180.8,154.3 181.6,154.9 182.5,155.5 183.4,156.1 184.3,156.7 185.1,157.3 186,157.9 186.9,158.5 187.8,159.1 188.6,159.6 189.5,160.2 190.4,160.8 191.3,161.4 192.1,161.9 193,162.5 193.9,163.1 194.8,163.7 195.6,164.2 196.5,164.8 197.4,165.3 198.3,165.9 199.1,166.4 200,167" style="fill:none;stroke:var(--thm);stroke-width:2.6"/><line x1="130" y1="115" x2="116.2" y2="70.5" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="113.7,62.5 120.5,69.8 112.1,72.4" style="fill:var(--accent)"/><line x1="130" y1="115" x2="160.3" y2="79.6" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="165.8,73.2 163.3,82.9 156.6,77.2" style="fill:var(--thm)"/><text class="ta" x="87.7" y="64.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">∇g</text><text class="tt" x="169.8" y="75.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">∇h</text><circle cx="130" cy="115" r="5" style="fill:var(--text)"/><polyline points="340,145 341.1,144.3 342.3,143.5 343.4,142.8 344.5,142.1 345.6,141.4 346.8,140.7 347.9,140 349,139.3 350.1,138.6 351.3,138 352.4,137.3 353.5,136.7 354.6,136 355.8,135.4 356.9,134.8 358,134.2 359.1,133.6 360.3,133 361.4,132.4 362.5,131.9 363.6,131.3 364.8,130.8 365.9,130.2 367,129.7 368.1,129.2 369.3,128.7 370.4,128.2 371.5,127.7 372.6,127.2 373.8,126.7 374.9,126.3 376,125.8 377.1,125.4 378.3,124.9 379.4,124.5 380.5,124.1 381.6,123.7 382.8,123.3 383.9,122.9 385,122.5 386.1,122.1 387.3,121.8 388.4,121.4 389.5,121.1 390.6,120.7 391.8,120.4 392.9,120.1 394,119.8 395.1,119.5 396.3,119.2 397.4,118.9 398.5,118.7 399.6,118.4 400.8,118.2 401.9,117.9 403,117.7 404.1,117.5 405.3,117.3 406.4,117.1 407.5,116.9 408.6,116.7 409.8,116.5 410.9,116.4 412,116.2 413.1,116.1 414.3,115.9 415.4,115.8 416.5,115.7 417.6,115.6 418.8,115.5 419.9,115.4 421,115.3 422.1,115.2 423.3,115.2 424.4,115.1 425.5,115.1 426.6,115 427.8,115 428.9,115 430,115 431.1,115 432.3,115 433.4,115 434.5,115.1 435.6,115.1 436.8,115.2 437.9,115.2 439,115.3 440.1,115.4 441.3,115.5 442.4,115.6 443.5,115.7 444.6,115.8 445.8,115.9 446.9,116.1 448,116.2 449.1,116.4 450.3,116.5 451.4,116.7 452.5,116.9 453.6,117.1 454.8,117.3 455.9,117.5 457,117.7 458.1,117.9 459.3,118.2 460.4,118.4 461.5,118.7 462.6,118.9 463.8,119.2 464.9,119.5 466,119.8 467.1,120.1 468.3,120.4 469.4,120.7 470.5,121.1 471.6,121.4 472.8,121.8 473.9,122.1 475,122.5 476.1,122.9 477.3,123.3 478.4,123.7 479.5,124.1 480.6,124.5 481.8,124.9 482.9,125.4 484,125.8 485.1,126.3 486.3,126.7 487.4,127.2 488.5,127.7 489.6,128.2 490.8,128.7 491.9,129.2 493,129.7 494.1,130.2 495.3,130.8 496.4,131.3 497.5,131.9 498.6,132.4 499.8,133 500.9,133.6 502,134.2 503.1,134.8 504.3,135.4 505.4,136 506.5,136.7 507.6,137.3 508.8,138 509.9,138.6 511,139.3 512.1,140 513.3,140.7 514.4,141.4 515.5,142.1 516.6,142.8 517.8,143.5 518.9,144.3 520,145" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><polyline points="340,93 341.1,93.5 342.3,94.1 343.4,94.6 344.5,95.1 345.6,95.7 346.8,96.2 347.9,96.7 349,97.2 350.1,97.7 351.3,98.2 352.4,98.6 353.5,99.1 354.6,99.6 355.8,100 356.9,100.5 358,100.9 359.1,101.4 360.3,101.8 361.4,102.2 362.5,102.6 363.6,103 364.8,103.4 365.9,103.8 367,104.2 368.1,104.6 369.3,105 370.4,105.3 371.5,105.7 372.6,106.1 373.8,106.4 374.9,106.7 376,107.1 377.1,107.4 378.3,107.7 379.4,108 380.5,108.3 381.6,108.6 382.8,108.9 383.9,109.2 385,109.5 386.1,109.8 387.3,110 388.4,110.3 389.5,110.5 390.6,110.8 391.8,111 392.9,111.3 394,111.5 395.1,111.7 396.3,111.9 397.4,112.1 398.5,112.3 399.6,112.5 400.8,112.7 401.9,112.9 403,113 404.1,113.2 405.3,113.3 406.4,113.5 407.5,113.6 408.6,113.8 409.8,113.9 410.9,114 412,114.1 413.1,114.2 414.3,114.3 415.4,114.4 416.5,114.5 417.6,114.6 418.8,114.7 419.9,114.7 421,114.8 422.1,114.8 423.3,114.9 424.4,114.9 425.5,114.9 426.6,115 427.8,115 428.9,115 430,115 431.1,115 432.3,115 433.4,115 434.5,114.9 435.6,114.9 436.8,114.9 437.9,114.8 439,114.8 440.1,114.7 441.3,114.7 442.4,114.6 443.5,114.5 444.6,114.4 445.8,114.3 446.9,114.2 448,114.1 449.1,114 450.3,113.9 451.4,113.8 452.5,113.6 453.6,113.5 454.8,113.3 455.9,113.2 457,113 458.1,112.9 459.3,112.7 460.4,112.5 461.5,112.3 462.6,112.1 463.8,111.9 464.9,111.7 466,111.5 467.1,111.3 468.3,111 469.4,110.8 470.5,110.5 471.6,110.3 472.8,110 473.9,109.8 475,109.5 476.1,109.2 477.3,108.9 478.4,108.6 479.5,108.3 480.6,108 481.8,107.7 482.9,107.4 484,107.1 485.1,106.7 486.3,106.4 487.4,106.1 488.5,105.7 489.6,105.3 490.8,105 491.9,104.6 493,104.2 494.1,103.8 495.3,103.4 496.4,103 497.5,102.6 498.6,102.2 499.8,101.8 500.9,101.4 502,100.9 503.1,100.5 504.3,100 505.4,99.6 506.5,99.1 507.6,98.6 508.8,98.2 509.9,97.7 511,97.2 512.1,96.7 513.3,96.2 514.4,95.7 515.5,95.1 516.6,94.6 517.8,94.1 518.9,93.5 520,93" style="fill:none;stroke:var(--thm);stroke-width:2.6"/><line x1="430" y1="115" x2="430" y2="65.4" style="stroke:var(--accent);stroke-width:2.4;fill:none"/><polygon points="430,57 434.4,66 425.6,66" style="fill:var(--accent)"/><line x1="434" y1="115" x2="434" y2="83.4" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="434,75 438.4,84 429.6,84" style="fill:var(--thm)"/><text class="ta" x="400" y="69" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">∇g</text><text class="tt" x="440" y="85" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">∇h</text><circle cx="430" cy="115" r="5" style="fill:var(--text)"/><text class="ta" x="130" y="26" style="text-anchor:middle">線型独立(別々の向き)</text><text class="ta" x="430" y="26" style="text-anchor:middle">平行(同じ向き)</text><text class="tm" x="130" y="196" style="text-anchor:middle">2つの曲面が斜めに交わる</text><text class="tm" x="130" y="214" style="text-anchor:middle">→ 交わりは、きれいな1本の曲線</text><text class="tm" x="430" y="196" style="text-anchor:middle">2つの曲面が接する</text><text class="tm" x="430" y="214" style="text-anchor:middle">→ 交わりが曲線にならないことも</text><text class="tm" x="300" y="244" style="text-anchor:middle">青:g = 0、橙:h = 0 を、交線の方向から(断面で)見た図。黒い点が交線。</text></svg>
       <figcaption>$\nabla g$ と $\nabla h$ が別の向きなら、2つの曲面は斜めに交わります。同じ向き(平行)なら、そこで接しています。</figcaption>
     </figure>
 
     <h3>8.3 主張(板書 p.17)</h3>
-    <div class="box thm">
-      <div class="label">定理(3変数・条件2つ)</div>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理(3変数・条件2つ) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>上の設定のもとで、定数 $\lambda,\mu$ が存在して
       $$\nabla f(a,b,c)=\lambda\,\nabla g(a,b,c)+\mu\,\nabla h(a,b,c)$$
       が成り立つ。</p>
     </div>
-    <p>板書 p.17 では、「<b>交線上で $f(x,y,z)$ の極値を求める</b>」と書かれ、2枚の曲面 $g(x,y,z)=0$ と $h(x,y,z)=0$ が交わる図が描かれています。乗数が、$\lambda$ と $\mu$ の<b>2つ</b>になります(条件が1つ増えるごとに、乗数も1つ増えます)。連立方程式は、$\nabla f=\lambda\nabla g+\mu\nabla h$ の3本の式に、$g=0,\ h=0$ の2本を合わせた<b>5本</b>で、未知数は $a,b,c,\lambda,\mu$ の5つです。</p>
+    <p data-need="Y">板書 p.17 では、「<b>交線上で $f(x,y,z)$ の極値を求める</b>」と書かれ、2枚の曲面 $g(x,y,z)=0$ と $h(x,y,z)=0$ が交わる図が描かれています。乗数が、$\lambda$ と $\mu$ の<b>2つ</b>になります(条件が1つ増えるごとに、乗数も1つ増えます)。連立方程式は、$\nabla f=\lambda\nabla g+\mu\nabla h$ の3本の式に、$g=0,\ h=0$ の2本を合わせた<b>5本</b>で、未知数は $a,b,c,\lambda,\mu$ の5つです。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 440 280" width="440" role="img" aria-label="2つの曲面と交線">
         <polygon points="40,170 250,100 380,160 180,235" fill="var(--accent)" opacity=".14" stroke="var(--accent)" stroke-width="2"/>
         <polygon points="140,60 300,40 340,170 170,215" fill="var(--thm)" opacity=".12" stroke="var(--thm)" stroke-width="2"/>
@@ -492,13 +501,13 @@
       <figcaption>2枚の曲面 $g=0$(青)と $h=0$(オレンジ)が、斜めに交わって、1本の曲線(緑)をつくります。この曲線の上を動く点だけを考えて、$f$ の極値を探します。</figcaption>
     </figure>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:なぜ $\nabla g$ と $\nabla h$ の1次結合になるのか</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:なぜ $\nabla g$ と $\nabla h$ の1次結合になるのか <span class="need need-y">範囲内・過去問なし</span></div>
       <p>交線の上を動くとき、動ける方向は、交線の<b>接線の方向</b> $\vec v$ だけです。$f$ がその上で極値をとるなら、$f$ は $\vec v$ の方向には変化しません。つまり $\nabla f\perp\vec v$。また、交線は $g=0$ の上にも $h=0$ の上にもあるので、$\nabla g\perp\vec v$、$\nabla h\perp\vec v$ です。</p>
       <p>3次元空間で、$\vec v$ に直交するベクトルは、<b>1枚の平面</b>(2次元)をつくります。$\nabla g,\nabla h,\nabla f$ の3本は、すべてこの平面の上にあります。2次元の平面の上には、線型独立なベクトルは2本までしかとれないので、$\nabla g,\nabla h$ が独立なら、$\nabla f$ は、この2本を伸ばし縮めて足したもの($\lambda\nabla g+\mu\nabla h$)になります。</p>
     </div>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 420 240" width="420" role="img" aria-label="平面の上の3つのベクトル">
         <polygon points="50,222 300,190 390,75 140,105" fill="var(--accent)" opacity=".08" stroke="var(--muted)" stroke-width="1.2"/>
         <line class="dash" x1="197" y1="179" x2="237" y2="103"/><line class="dash" x1="160" y1="124" x2="237" y2="103"/>
@@ -514,139 +523,139 @@
     </figure>
 
     <h3>8.4 証明のアウトライン(板書 p.18–21)</h3>
-    <p>板書 p.18 の左に「証明のアウトライン」とあり、大まかな道筋が書かれています。方針は、「<b>陰関数を2つ使って、交線を $x$ の関数として表す</b>」です。</p>
+    <p data-need="Y">板書 p.18 の左に「証明のアウトライン」とあり、大まかな道筋が書かれています。方針は、「<b>陰関数を2つ使って、交線を $x$ の関数として表す</b>」です。</p>
 
     <h4>Step 0:陰関数 $y=\varphi(x),\ z=\psi(x)$ をとる(板書 p.18 左)</h4>
-    <p>$g=0,\ h=0$ の2式から、$y$ と $z$ を $x$ の関数として解きます。板書では、
+    <p data-need="Y">$g=0,\ h=0$ の2式から、$y$ と $z$ を $x$ の関数として解きます。板書では、
     $$y=\varphi(x),\quad z=\psi(x)\ \text{(陰関数)},\qquad \varphi(a)=b,\quad\psi(a)=c$$
     と書かれています。交線の上の点は、$(x,\varphi(x),\psi(x))$ と表せます。</p>
-    <div class="box supp">
-      <div class="label">板書にない補足:なぜこの陰関数がとれるのか</div>
+    <div data-need="Y" class="box supp">
+      <div class="label">板書にない補足:なぜこの陰関数がとれるのか <span class="need need-y">範囲内・過去問なし</span></div>
       <p>これは、「陰関数の定理」の、<b>方程式が2本・未知関数が2つ</b>の版です。方程式 $g=0,\ h=0$ から $y,z$ を $x$ の関数として解けるのは、$y,z$ に関する係数の行列式
       $$\begin{vmatrix}g_y&g_z\\h_y&h_z\end{vmatrix}\ne0$$
       のときです。$\nabla g,\nabla h$ が線型独立なら、$2\times3$ の行列 $\begin{pmatrix}g_x&g_y&g_z\\h_x&h_y&h_z\end{pmatrix}$ の、3つの $2\times2$ の部分(2列を選んだもの)のうち、少なくとも1つは行列式が $0$ でありません。変数の名前を入れ替えれば、それが $y,z$ の部分だと仮定してよいので、陰関数がとれます。(板書では、この点は詳しく述べられていません。)</p>
     </div>
 
     <h4>Step 1:恒等式を $x$ で微分する(板書 p.18 右)</h4>
-    <p>交線の上では、
+    <p data-need="Y">交線の上では、
     $$g(x,\varphi(x),\psi(x))=0,\qquad h(x,\varphi(x),\psi(x))=0$$
     がすべての $x$ で成り立つので、両辺を $x$ で微分します(連鎖律):
     $$g_x+g_y\varphi'(x)+g_z\psi'(x)=0,\qquad h_x+h_y\varphi'(x)+h_z\psi'(x)=0.$$</p>
 
     <h4>Step 2:$f$ を交線の上で見る(板書 p.19 左)</h4>
-    <p>交線の上の $f$ の値は、1変数の関数 $F(x)=f(x,\varphi(x),\psi(x))$ です。$f$ が $(a,b,c)$ で(条件付きの)極値をとるので、$F$ は $x=a$ で極値をとり、$F'(a)=0$(1.1)。連鎖律で計算すると、
+    <p data-need="Y">交線の上の $f$ の値は、1変数の関数 $F(x)=f(x,\varphi(x),\psi(x))$ です。$f$ が $(a,b,c)$ で(条件付きの)極値をとるので、$F$ は $x=a$ で極値をとり、$F'(a)=0$(1.1)。連鎖律で計算すると、
     $$\frac{d}{dx}f(x,\varphi(x),\psi(x))=f_x+f_y\varphi'(x)+f_z\psi'(x)=0\quad(x=a).$$
     (板書 p.19 の左では、「$=0$ となる条件」として書かれています。)</p>
 
     <h4>Step 3:3本の式を並べる(板書 p.19 右)</h4>
-    <p>$x=a$ での、$f,g,h$ についての3本の式を並べると:
+    <p data-need="Y">$x=a$ での、$f,g,h$ についての3本の式を並べると:
     $$\begin{cases}
     f_x(a,b,c)+f_y(a,b,c)\varphi'(a)+f_z(a,b,c)\psi'(a)=0\\
     g_x(a,b,c)+g_y(a,b,c)\varphi'(a)+g_z(a,b,c)\psi'(a)=0\\
     h_x(a,b,c)+h_y(a,b,c)\varphi'(a)+h_z(a,b,c)\psi'(a)=0
     \end{cases}$$
     これは、3つの未知数の連立1次方程式で、<b>解 $\begin{pmatrix}1\\\varphi'(a)\\\psi'(a)\end{pmatrix}$ をもちます</b>(板書 p.19 の右下)。この解は、第1成分が $1$ なので、<b>零ベクトルではありません</b>(自明でない解)。</p>
-    <p>(板書 p.19 の3行目は、$\psi'(a)$ の係数が $g_z$ と書かれていましたが、$h_z$ の書き間違いと読みました。)</p>
+    <p data-need="Y">(板書 p.19 の3行目は、$\psi'(a)$ の係数が $g_z$ と書かれていましたが、$h_z$ の書き間違いと読みました。)</p>
 
     <h4>Step 4:3つのベクトルは1次従属(板書 p.20)</h4>
-    <p>この連立方程式の、係数の行列は、<b>各行が $\nabla f,\nabla g,\nabla h$ の成分</b>です。零でない解をもつ連立1次方程式の係数の行列は、行(または列)のベクトルが1次従属です(1.7)。したがって(板書 p.20 の左)、
+    <p data-need="Y">この連立方程式の、係数の行列は、<b>各行が $\nabla f,\nabla g,\nabla h$ の成分</b>です。零でない解をもつ連立1次方程式の係数の行列は、行(または列)のベクトルが1次従属です(1.7)。したがって(板書 p.20 の左)、
     $$\nabla f(a,b,c),\ \nabla g(a,b,c),\ \nabla h(a,b,c)\ \text{は1次従属}.$$
     つまり、$(\alpha,\beta,\gamma)\ne(0,0,0)$ で、
     $$\alpha\nabla f(a,b,c)+\beta\nabla g(a,b,c)+\gamma\nabla h(a,b,c)=\vec0$$
     をみたすものがあります(板書 p.20 の右)。</p>
-    <p>ここで、<b>$\alpha\ne0$</b> を示します。もし $\alpha=0$ なら、$\beta\nabla g+\gamma\nabla h=\vec0$ で、$(\beta,\gamma)\ne(0,0)$(全部が $0$ ではなかったから)。これは「$\nabla g,\nabla h$ が1次従属」ということで、仮定(線型独立)に反します。したがって $\alpha\ne0$ です。</p>
+    <p data-need="Y">ここで、<b>$\alpha\ne0$</b> を示します。もし $\alpha=0$ なら、$\beta\nabla g+\gamma\nabla h=\vec0$ で、$(\beta,\gamma)\ne(0,0)$(全部が $0$ ではなかったから)。これは「$\nabla g,\nabla h$ が1次従属」ということで、仮定(線型独立)に反します。したがって $\alpha\ne0$ です。</p>
 
     <h4>Step 5:$\lambda,\mu$ を定める(板書 p.21 左)</h4>
-    <p>$\alpha\ne0$ なので、上の式を $\alpha$ で割って $\nabla f$ について解くと、
+    <p data-need="Y">$\alpha\ne0$ なので、上の式を $\alpha$ で割って $\nabla f$ について解くと、
     $$\nabla f(a,b,c)=\lambda\,\nabla g(a,b,c)+\mu\,\nabla h(a,b,c),\qquad\lambda=-\frac\beta\alpha,\quad\mu=-\frac\gamma\alpha$$
     と表されます。$\blacksquare$</p>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:Step 3 の意味</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:Step 3 の意味 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$\vec v=(1,\varphi'(a),\psi'(a))$ は、交線 $(x,\varphi(x),\psi(x))$ の、$x=a$ での<b>接線の方向のベクトル</b>です(位置の変化の速さ)。Step 3 の3本の式は、「$\nabla f\cdot\vec v=0,\ \nabla g\cdot\vec v=0,\ \nabla h\cdot\vec v=0$」、つまり<b>3つの勾配ベクトルが、すべて接線 $\vec v$ に直交する</b>と言っています。零でないベクトル $\vec v$ に、3本のベクトルがすべて直交しているなら、3本とも同じ平面(2次元)の上にあるので、3本は1次従属になります。これが Step 4 です。</p>
     </div>
 
     <!-- ===================== 9 ===================== -->
-    <h2 id="s9">9. 例題:単位円上の $xy$ の最大・最小 <span class="page-tag">板書 p.21–23</span></h2>
+    <h2 id="s9" data-need="Y">9. 例題:単位円上の $xy$ の最大・最小 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.21–23</span></h2>
 
     <h3>9.1 問題(板書 p.21 右)</h3>
-    <div class="box ex">
-      <div class="label">例題</div>
+    <div data-need="Y" class="box ex">
+      <div class="label">例題 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$x^2+y^2=1$ のとき、$f(x,y)=xy$ の最大・最小を求める。</p>
     </div>
-    <p>板書 p.21 の図には、単位円と、$f(x,y)=c$ の等高線(双曲線 $xy=c$)が描かれています。双曲線が、円に<b>接する</b>ところが、極値の候補です。</p>
+    <p data-need="Y">板書 p.21 の図には、単位円と、$f(x,y)=c$ の等高線(双曲線 $xy=c$)が描かれています。双曲線が、円に<b>接する</b>ところが、極値の候補です。</p>
 
-    <figure class="fig">
+    <figure data-need="Y" class="fig">
       <svg viewBox="0 0 640 300" width="640" role="img" aria-label="円と双曲線"><line x1="35" y1="150" x2="365" y2="150" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="200" y1="10" x2="200" y2="290" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="360" y="168">x</text><text class="t" x="208" y="22">y</text><polyline points="261.3,12 262,13.4 262.6,14.7 263.2,16.1 263.8,17.4 264.4,18.7 265.1,19.9 265.7,21.2 266.3,22.4 266.9,23.6 267.6,24.7 268.2,25.9 268.8,27 269.4,28.1 270.1,29.2 270.7,30.2 271.3,31.3 271.9,32.3 272.5,33.3 273.2,34.3 273.8,35.3 274.4,36.3 275,37.2 275.7,38.1 276.3,39 276.9,39.9 277.5,40.8 278.2,41.7 278.8,42.6 279.4,43.4 280,44.2 280.6,45 281.3,45.8 281.9,46.6 282.5,47.4 283.1,48.2 283.8,48.9 284.4,49.7 285,50.4 285.6,51.2 286.3,51.9 286.9,52.6 287.5,53.3 288.1,53.9 288.7,54.6 289.4,55.3 290,55.9 290.6,56.6 291.2,57.2 291.9,57.9 292.5,58.5 293.1,59.1 293.7,59.7 294.3,60.3 295,60.9 295.6,61.5 296.2,62 296.8,62.6 297.5,63.2 298.1,63.7 298.7,64.3 299.3,64.8 300,65.3 300.6,65.8 301.2,66.4 301.8,66.9 302.4,67.4 303.1,67.9 303.7,68.4 304.3,68.9 304.9,69.3 305.6,69.8 306.2,70.3 306.8,70.8 307.4,71.2 308.1,71.7 308.7,72.1 309.3,72.6 309.9,73 310.5,73.4 311.2,73.9 311.8,74.3 312.4,74.7 313,75.1 313.7,75.5 314.3,75.9 314.9,76.3 315.5,76.7 316.2,77.1 316.8,77.5 317.4,77.9 318,78.3 318.6,78.7 319.3,79 319.9,79.4 320.5,79.8 321.1,80.1 321.8,80.5 322.4,80.8 323,81.2 323.6,81.5 324.2,81.9 324.9,82.2 325.5,82.6 326.1,82.9 326.7,83.2 327.4,83.5 328,83.9 328.6,84.2 329.2,84.5 329.9,84.8 330.5,85.1 331.1,85.4 331.7,85.7 332.3,86 333,86.3 333.6,86.6 334.2,86.9 334.8,87.2 335.5,87.5 336.1,87.8 336.7,88.1 337.3,88.4 338,88.6 338.6,88.9 339.2,89.2 339.8,89.5 340.4,89.7 341.1,90 341.7,90.3 342.3,90.5 342.9,90.8 343.6,91 344.2,91.3 344.8,91.5 345.4,91.8 346,92 346.7,92.3 347.3,92.5 347.9,92.8 348.5,93 349.2,93.3 349.8,93.5 350.4,93.7 351,94 351.7,94.2 352.3,94.4 352.9,94.6 353.5,94.9 354.1,95.1 354.8,95.3 355.4,95.5 356,95.7 356.6,96 357.3,96.2 357.9,96.4 358.5,96.6 359.1,96.8 359.8,97 360.4,97.2 361,97.4" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4"/><polyline points="138.7,288 138,286.6 137.4,285.3 136.8,283.9 136.2,282.6 135.6,281.3 134.9,280.1 134.3,278.8 133.7,277.6 133.1,276.4 132.4,275.3 131.8,274.1 131.2,273 130.6,271.9 129.9,270.8 129.3,269.8 128.7,268.7 128.1,267.7 127.5,266.7 126.8,265.7 126.2,264.7 125.6,263.7 125,262.8 124.3,261.9 123.7,261 123.1,260.1 122.5,259.2 121.8,258.3 121.2,257.4 120.6,256.6 120,255.8 119.4,255 118.7,254.2 118.1,253.4 117.5,252.6 116.9,251.8 116.2,251.1 115.6,250.3 115,249.6 114.4,248.8 113.8,248.1 113.1,247.4 112.5,246.7 111.9,246.1 111.3,245.4 110.6,244.7 110,244.1 109.4,243.4 108.8,242.8 108.1,242.1 107.5,241.5 106.9,240.9 106.3,240.3 105.7,239.7 105,239.1 104.4,238.5 103.8,238 103.2,237.4 102.5,236.8 101.9,236.3 101.3,235.7 100.7,235.2 100,234.7 99.4,234.2 98.8,233.6 98.2,233.1 97.6,232.6 96.9,232.1 96.3,231.6 95.7,231.1 95.1,230.7 94.4,230.2 93.8,229.7 93.2,229.2 92.6,228.8 91.9,228.3 91.3,227.9 90.7,227.4 90.1,227 89.5,226.6 88.8,226.1 88.2,225.7 87.6,225.3 87,224.9 86.3,224.5 85.7,224.1 85.1,223.7 84.5,223.3 83.8,222.9 83.2,222.5 82.6,222.1 82,221.7 81.4,221.3 80.7,221 80.1,220.6 79.5,220.2 78.9,219.9 78.2,219.5 77.6,219.2 77,218.8 76.4,218.5 75.8,218.1 75.1,217.8 74.5,217.4 73.9,217.1 73.3,216.8 72.6,216.5 72,216.1 71.4,215.8 70.8,215.5 70.1,215.2 69.5,214.9 68.9,214.6 68.3,214.3 67.7,214 67,213.7 66.4,213.4 65.8,213.1 65.2,212.8 64.5,212.5 63.9,212.2 63.3,211.9 62.7,211.6 62,211.4 61.4,211.1 60.8,210.8 60.2,210.5 59.6,210.3 58.9,210 58.3,209.7 57.7,209.5 57.1,209.2 56.4,209 55.8,208.7 55.2,208.5 54.6,208.2 54,208 53.3,207.7 52.7,207.5 52.1,207.2 51.5,207 50.8,206.7 50.2,206.5 49.6,206.3 49,206 48.3,205.8 47.7,205.6 47.1,205.4 46.5,205.1 45.9,204.9 45.2,204.7 44.6,204.5 44,204.3 43.4,204 42.7,203.8 42.1,203.6 41.5,203.4 40.9,203.2 40.2,203 39.6,202.8 39,202.6" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 4"/><polyline points="230.7,12 231.5,15.6 232.3,19 233.1,22.2 233.9,25.3 234.7,28.2 235.6,31 236.4,33.6 237.2,36.2 238,38.6 238.8,41 239.6,43.2 240.4,45.4 241.3,47.4 242.1,49.4 242.9,51.3 243.7,53.2 244.5,54.9 245.3,56.6 246.1,58.3 247,59.9 247.8,61.4 248.6,62.9 249.4,64.3 250.2,65.7 251,67.1 251.8,68.4 252.7,69.6 253.5,70.9 254.3,72 255.1,73.2 255.9,74.3 256.7,75.4 257.5,76.5 258.4,77.5 259.2,78.5 260,79.5 260.8,80.4 261.6,81.3 262.4,82.2 263.3,83.1 264.1,83.9 264.9,84.8 265.7,85.6 266.5,86.4 267.3,87.1 268.1,87.9 269,88.6 269.8,89.3 270.6,90 271.4,90.7 272.2,91.4 273,92 273.8,92.7 274.7,93.3 275.5,93.9 276.3,94.5 277.1,95.1 277.9,95.7 278.7,96.2 279.5,96.8 280.4,97.3 281.2,97.9 282,98.4 282.8,98.9 283.6,99.4 284.4,99.9 285.2,100.4 286.1,100.8 286.9,101.3 287.7,101.7 288.5,102.2 289.3,102.6 290.1,103 290.9,103.5 291.8,103.9 292.6,104.3 293.4,104.7 294.2,105.1 295,105.5 295.8,105.8 296.6,106.2 297.5,106.6 298.3,106.9 299.1,107.3 299.9,107.6 300.7,108 301.5,108.3 302.4,108.7 303.2,109 304,109.3 304.8,109.6 305.6,109.9 306.4,110.2 307.2,110.5 308.1,110.8 308.9,111.1 309.7,111.4 310.5,111.7 311.3,112 312.1,112.3 312.9,112.5 313.8,112.8 314.6,113.1 315.4,113.3 316.2,113.6 317,113.8 317.8,114.1 318.6,114.3 319.5,114.6 320.3,114.8 321.1,115 321.9,115.3 322.7,115.5 323.5,115.7 324.3,116 325.2,116.2 326,116.4 326.8,116.6 327.6,116.8 328.4,117 329.2,117.3 330,117.5 330.9,117.7 331.7,117.9 332.5,118.1 333.3,118.3 334.1,118.4 334.9,118.6 335.7,118.8 336.6,119 337.4,119.2 338.2,119.4 339,119.6 339.8,119.7 340.6,119.9 341.5,120.1 342.3,120.3 343.1,120.4 343.9,120.6 344.7,120.8 345.5,120.9 346.3,121.1 347.2,121.2 348,121.4 348.8,121.6 349.6,121.7 350.4,121.9 351.2,122 352,122.2 352.9,122.3 353.7,122.5 354.5,122.6 355.3,122.7 356.1,122.9 356.9,123 357.7,123.2 358.6,123.3 359.4,123.4 360.2,123.6 361,123.7" style="fill:none;stroke:var(--thm);stroke-width:2.6"/><polyline points="169.3,288 168.5,284.4 167.7,281 166.9,277.8 166.1,274.7 165.3,271.8 164.4,269 163.6,266.4 162.8,263.8 162,261.4 161.2,259 160.4,256.8 159.6,254.6 158.7,252.6 157.9,250.6 157.1,248.7 156.3,246.8 155.5,245.1 154.7,243.4 153.9,241.7 153,240.1 152.2,238.6 151.4,237.1 150.6,235.7 149.8,234.3 149,232.9 148.2,231.6 147.3,230.4 146.5,229.1 145.7,228 144.9,226.8 144.1,225.7 143.3,224.6 142.5,223.5 141.6,222.5 140.8,221.5 140,220.5 139.2,219.6 138.4,218.7 137.6,217.8 136.8,216.9 135.9,216.1 135.1,215.2 134.3,214.4 133.5,213.6 132.7,212.9 131.9,212.1 131,211.4 130.2,210.7 129.4,210 128.6,209.3 127.8,208.6 127,208 126.2,207.3 125.3,206.7 124.5,206.1 123.7,205.5 122.9,204.9 122.1,204.3 121.3,203.8 120.5,203.2 119.6,202.7 118.8,202.1 118,201.6 117.2,201.1 116.4,200.6 115.6,200.1 114.8,199.6 113.9,199.2 113.1,198.7 112.3,198.3 111.5,197.8 110.7,197.4 109.9,197 109.1,196.5 108.2,196.1 107.4,195.7 106.6,195.3 105.8,194.9 105,194.5 104.2,194.2 103.4,193.8 102.5,193.4 101.7,193.1 100.9,192.7 100.1,192.4 99.3,192 98.5,191.7 97.6,191.3 96.8,191 96,190.7 95.2,190.4 94.4,190.1 93.6,189.8 92.8,189.5 91.9,189.2 91.1,188.9 90.3,188.6 89.5,188.3 88.7,188 87.9,187.7 87.1,187.5 86.2,187.2 85.4,186.9 84.6,186.7 83.8,186.4 83,186.2 82.2,185.9 81.4,185.7 80.5,185.4 79.7,185.2 78.9,185 78.1,184.7 77.3,184.5 76.5,184.3 75.7,184 74.8,183.8 74,183.6 73.2,183.4 72.4,183.2 71.6,183 70.8,182.7 70,182.5 69.1,182.3 68.3,182.1 67.5,181.9 66.7,181.7 65.9,181.6 65.1,181.4 64.3,181.2 63.4,181 62.6,180.8 61.8,180.6 61,180.4 60.2,180.3 59.4,180.1 58.5,179.9 57.7,179.7 56.9,179.6 56.1,179.4 55.3,179.2 54.5,179.1 53.7,178.9 52.8,178.8 52,178.6 51.2,178.4 50.4,178.3 49.6,178.1 48.8,178 48,177.8 47.1,177.7 46.3,177.5 45.5,177.4 44.7,177.3 43.9,177.1 43.1,177 42.3,176.8 41.4,176.7 40.6,176.6 39.8,176.4 39,176.3" style="fill:none;stroke:var(--thm);stroke-width:2.6"/><polyline points="230.7,288 231.5,284.4 232.3,281 233.1,277.8 233.9,274.7 234.7,271.8 235.6,269 236.4,266.4 237.2,263.8 238,261.4 238.8,259 239.6,256.8 240.4,254.6 241.3,252.6 242.1,250.6 242.9,248.7 243.7,246.8 244.5,245.1 245.3,243.4 246.1,241.7 247,240.1 247.8,238.6 248.6,237.1 249.4,235.7 250.2,234.3 251,232.9 251.8,231.6 252.7,230.4 253.5,229.1 254.3,228 255.1,226.8 255.9,225.7 256.7,224.6 257.5,223.5 258.4,222.5 259.2,221.5 260,220.5 260.8,219.6 261.6,218.7 262.4,217.8 263.3,216.9 264.1,216.1 264.9,215.2 265.7,214.4 266.5,213.6 267.3,212.9 268.1,212.1 269,211.4 269.8,210.7 270.6,210 271.4,209.3 272.2,208.6 273,208 273.8,207.3 274.7,206.7 275.5,206.1 276.3,205.5 277.1,204.9 277.9,204.3 278.7,203.8 279.5,203.2 280.4,202.7 281.2,202.1 282,201.6 282.8,201.1 283.6,200.6 284.4,200.1 285.2,199.6 286.1,199.2 286.9,198.7 287.7,198.3 288.5,197.8 289.3,197.4 290.1,197 290.9,196.5 291.8,196.1 292.6,195.7 293.4,195.3 294.2,194.9 295,194.5 295.8,194.2 296.6,193.8 297.5,193.4 298.3,193.1 299.1,192.7 299.9,192.4 300.7,192 301.5,191.7 302.4,191.3 303.2,191 304,190.7 304.8,190.4 305.6,190.1 306.4,189.8 307.2,189.5 308.1,189.2 308.9,188.9 309.7,188.6 310.5,188.3 311.3,188 312.1,187.7 312.9,187.5 313.8,187.2 314.6,186.9 315.4,186.7 316.2,186.4 317,186.2 317.8,185.9 318.6,185.7 319.5,185.4 320.3,185.2 321.1,185 321.9,184.7 322.7,184.5 323.5,184.3 324.3,184 325.2,183.8 326,183.6 326.8,183.4 327.6,183.2 328.4,183 329.2,182.7 330,182.5 330.9,182.3 331.7,182.1 332.5,181.9 333.3,181.7 334.1,181.6 334.9,181.4 335.7,181.2 336.6,181 337.4,180.8 338.2,180.6 339,180.4 339.8,180.3 340.6,180.1 341.5,179.9 342.3,179.7 343.1,179.6 343.9,179.4 344.7,179.2 345.5,179.1 346.3,178.9 347.2,178.8 348,178.6 348.8,178.4 349.6,178.3 350.4,178.1 351.2,178 352,177.8 352.9,177.7 353.7,177.5 354.5,177.4 355.3,177.3 356.1,177.1 356.9,177 357.7,176.8 358.6,176.7 359.4,176.6 360.2,176.4 361,176.3" style="fill:none;stroke:var(--ex);stroke-width:2.6"/><polyline points="169.3,12 168.5,15.6 167.7,19 166.9,22.2 166.1,25.3 165.3,28.2 164.4,31 163.6,33.6 162.8,36.2 162,38.6 161.2,41 160.4,43.2 159.6,45.4 158.7,47.4 157.9,49.4 157.1,51.3 156.3,53.2 155.5,54.9 154.7,56.6 153.9,58.3 153,59.9 152.2,61.4 151.4,62.9 150.6,64.3 149.8,65.7 149,67.1 148.2,68.4 147.3,69.6 146.5,70.9 145.7,72 144.9,73.2 144.1,74.3 143.3,75.4 142.5,76.5 141.6,77.5 140.8,78.5 140,79.5 139.2,80.4 138.4,81.3 137.6,82.2 136.8,83.1 135.9,83.9 135.1,84.8 134.3,85.6 133.5,86.4 132.7,87.1 131.9,87.9 131,88.6 130.2,89.3 129.4,90 128.6,90.7 127.8,91.4 127,92 126.2,92.7 125.3,93.3 124.5,93.9 123.7,94.5 122.9,95.1 122.1,95.7 121.3,96.2 120.5,96.8 119.6,97.3 118.8,97.9 118,98.4 117.2,98.9 116.4,99.4 115.6,99.9 114.8,100.4 113.9,100.8 113.1,101.3 112.3,101.7 111.5,102.2 110.7,102.6 109.9,103 109.1,103.5 108.2,103.9 107.4,104.3 106.6,104.7 105.8,105.1 105,105.5 104.2,105.8 103.4,106.2 102.5,106.6 101.7,106.9 100.9,107.3 100.1,107.6 99.3,108 98.5,108.3 97.6,108.7 96.8,109 96,109.3 95.2,109.6 94.4,109.9 93.6,110.2 92.8,110.5 91.9,110.8 91.1,111.1 90.3,111.4 89.5,111.7 88.7,112 87.9,112.3 87.1,112.5 86.2,112.8 85.4,113.1 84.6,113.3 83.8,113.6 83,113.8 82.2,114.1 81.4,114.3 80.5,114.6 79.7,114.8 78.9,115 78.1,115.3 77.3,115.5 76.5,115.7 75.7,116 74.8,116.2 74,116.4 73.2,116.6 72.4,116.8 71.6,117 70.8,117.3 70,117.5 69.1,117.7 68.3,117.9 67.5,118.1 66.7,118.3 65.9,118.4 65.1,118.6 64.3,118.8 63.4,119 62.6,119.2 61.8,119.4 61,119.6 60.2,119.7 59.4,119.9 58.5,120.1 57.7,120.3 56.9,120.4 56.1,120.6 55.3,120.8 54.5,120.9 53.7,121.1 52.8,121.2 52,121.4 51.2,121.6 50.4,121.7 49.6,121.9 48.8,122 48,122.2 47.1,122.3 46.3,122.5 45.5,122.6 44.7,122.7 43.9,122.9 43.1,123 42.3,123.2 41.4,123.3 40.6,123.4 39.8,123.6 39,123.7" style="fill:none;stroke:var(--ex);stroke-width:2.6"/><circle cx="200" cy="150" r="92" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><circle cx="265.1" cy="84.9" r="5.5" style="fill:var(--thm)"/><circle cx="134.9" cy="215.1" r="5.5" style="fill:var(--thm)"/><circle cx="265.1" cy="215.1" r="5.5" style="fill:var(--ex)"/><circle cx="134.9" cy="84.9" r="5.5" style="fill:var(--ex)"/><text class="ta" x="400" y="52">青:円 x² + y² = 1</text><text class="tt" x="400" y="82" style="fill:var(--thm)">橙:xy = 1/2(第1・3象限)</text><text class="tt" x="400" y="104" style="fill:var(--ex)">緑:xy = −1/2(第2・4象限)</text><text class="tm" x="400" y="126">→ どちらも円に接する(点)</text><text class="tm" x="400" y="160">灰の点線:xy = 1</text><text class="tm" x="400" y="178">→ 円に届かない</text><text class="tj" x="400" y="212">最大 1/2、最小 −1/2</text></svg>
       <figcaption>円 $x^2+y^2=1$(青)に、双曲線 $xy=\tfrac12$(オレンジ、第1・3象限)と $xy=-\tfrac12$(緑、第2・4象限)が、4点で接しています。$xy=1$ のような、もっと大きな値の双曲線は、円に届きません(板書 p.21 の図)。</figcaption>
     </figure>
-    <div class="box intuit">
-      <div class="label">直感で理解する:双曲線を円に近づける</div>
+    <div data-need="Y" class="box intuit">
+      <div class="label">直感で理解する:双曲線を円に近づける <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$c$ を $0$ から大きくしていくと、双曲線 $xy=c$ は、原点から離れていきます。円の上で $xy$ が最大になるのは、双曲線が円に<b>はじめて触れる</b>瞬間(接する点)です。それより大きい $c$ では、双曲線は円に届かず、$xy=c$ となる点が円の上に1つもありません。最小は、$c$ が負の側で、同じことが起こります。</p>
     </div>
 
     <h3>9.2 方法1:円をパラメータで表す(板書 p.21 右)</h3>
-    <p>板書 p.21 の右下には、「$x=\cos\theta,\ y=\sin\theta$ とおく」とあります。円上の点を角度 $\theta$ で表す方法です。すると、
+    <p data-need="Y">板書 p.21 の右下には、「$x=\cos\theta,\ y=\sin\theta$ とおく」とあります。円上の点を角度 $\theta$ で表す方法です。すると、
     $$f=xy=\cos\theta\sin\theta=\tfrac12\sin2\theta.$$
     (ここから先は、板書にはない補足です。)$\sin2\theta$ の最大値は $1$、最小値は $-1$ なので、$f$ の最大値は $\tfrac12$($\theta=\tfrac\pi4,\tfrac{5\pi}4$)、最小値は $-\tfrac12$($\theta=\tfrac{3\pi}4,\tfrac{7\pi}4$)です。</p>
 
     <h3>9.3 方法2:ラグランジュの未定乗数法(板書 p.22–23)</h3>
-    <p>板書 p.22 の左上に「ラグランジュの未定乗数法で解く」とあります。</p>
-    <p><b>準備(板書 p.22 左):</b> $g(x,y)=x^2+y^2-1$、$f_x=y,\ f_y=x$、$g_x=2x,\ g_y=2y$。円の上では $(g_x,g_y)=(2x,2y)\ne(0,0)$ なので、定理の仮定($\nabla g\ne\vec0$)が成り立ちます。</p>
-    <p><b>ラグランジュの条件(板書 p.22 右):</b> $f_x=\lambda g_x,\ f_y=\lambda g_y$ より、
+    <p data-need="Y">板書 p.22 の左上に「ラグランジュの未定乗数法で解く」とあります。</p>
+    <p data-need="Y"><b>準備(板書 p.22 左):</b> $g(x,y)=x^2+y^2-1$、$f_x=y,\ f_y=x$、$g_x=2x,\ g_y=2y$。円の上では $(g_x,g_y)=(2x,2y)\ne(0,0)$ なので、定理の仮定($\nabla g\ne\vec0$)が成り立ちます。</p>
+    <p data-need="Y"><b>ラグランジュの条件(板書 p.22 右):</b> $f_x=\lambda g_x,\ f_y=\lambda g_y$ より、
     $$\begin{cases}y-2\lambda x=0\\ x-2\lambda y=0\end{cases}\qquad(\ast\ast)$$
     を、$x^2+y^2=1$ の下で解きます(板書では、この式にも丸付きの星印がついています)。</p>
-    <p><b>方針:</b> 円の上では $(x,y)=(0,0)$ ではないので、$(\ast\ast)$ は、<b>零でない解 $(x,y)$ をもつ</b>はずです(板書 p.22 右下)。$(\ast\ast)$ を、$x,y$ に関する連立1次方程式
+    <p data-need="Y"><b>方針:</b> 円の上では $(x,y)=(0,0)$ ではないので、$(\ast\ast)$ は、<b>零でない解 $(x,y)$ をもつ</b>はずです(板書 p.22 右下)。$(\ast\ast)$ を、$x,y$ に関する連立1次方程式
     $$\begin{pmatrix}-2\lambda&1\\1&-2\lambda\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}$$
     と見ます。これが零でない解をもつのは、<b>係数の行列の行列式が $0$</b> のときです(1.7)。</p>
-    <p><b>行列式(板書 p.23 左):</b>
+    <p data-need="Y"><b>行列式(板書 p.23 左):</b>
     $$\begin{vmatrix}-2\lambda&1\\1&-2\lambda\end{vmatrix}=4\lambda^2-1=0\ \Longrightarrow\ \lambda=\pm\frac12.$$</p>
-    <ul>
+    <ul data-need="Y">
       <li>$\lambda=\tfrac12$ のとき:$(\ast\ast)$ は $y=x$($y-x=0$ の2式)。円 $x^2+y^2=1$ と合わせて、$(x,y)=\dfrac1{\sqrt2}(1,1),\ \dfrac1{\sqrt2}(-1,-1)$。$f=\tfrac12$。</li>
       <li>$\lambda=-\tfrac12$ のとき:$y=-x$。$(x,y)=\dfrac1{\sqrt2}(1,-1),\ \dfrac1{\sqrt2}(-1,1)$。$f=-\tfrac12$。</li>
     </ul>
-    <p>板書 p.23 の左下に、この4点が書かれています。</p>
+    <p data-need="Y">板書 p.23 の左下に、この4点が書かれています。</p>
 
-    <div class="box note-box">
-      <div class="label">別の解き方:消去</div>
+    <div data-need="Y" class="box note-box">
+      <div class="label">別の解き方:消去 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>行列式を使わずに、$y=2\lambda x$ を第2式に入れて $x-4\lambda^2x=0$、すなわち $x(1-4\lambda^2)=0$ としても、同じ結果になります。$x=0$ だと $y=0$($(x,y)=(0,0)$)となって円の上にないので、$1-4\lambda^2=0$ です。</p>
     </div>
 
     <h3>9.4 最大・最小の決定(板書 p.23 右)</h3>
-    <p>この4点は、あくまで<b>候補</b>(第5節)です。この中で、最大値・最小値をとる点を決めるのに、板書 p.23 の右に、次のことが書かれています。</p>
-    <div class="box note-box">
-      <div class="label">板書 p.23 右</div>
+    <p data-need="Y">この4点は、あくまで<b>候補</b>(第5節)です。この中で、最大値・最小値をとる点を決めるのに、板書 p.23 の右に、次のことが書かれています。</p>
+    <div data-need="Y" class="box note-box">
+      <div class="label">板書 p.23 右 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>「単位円上の連続関数は、最大・最小をもつことが知られている」</p>
     </div>
-    <p>最大値・最小値が<b>存在する</b>ことが分かっていれば、それをとる点は(極値でもあるので)ラグランジュの条件をみたす4点のどれかです。4点での値は $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$ なので、<b>最大値は $\tfrac12$、最小値は $-\tfrac12$</b> です。次の第10節で、この「最大・最小をもつ」という事実を、一般的な形で述べます。</p>
+    <p data-need="Y">最大値・最小値が<b>存在する</b>ことが分かっていれば、それをとる点は(極値でもあるので)ラグランジュの条件をみたす4点のどれかです。4点での値は $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$ なので、<b>最大値は $\tfrac12$、最小値は $-\tfrac12$</b> です。次の第10節で、この「最大・最小をもつ」という事実を、一般的な形で述べます。</p>
 
     <!-- ===================== 10 ===================== -->
-    <h2 id="s10">10. 最大・最小の存在:有界閉集合 <span class="page-tag">板書 p.23–25</span></h2>
+    <h2 id="s10" data-need="A">10. 最大・最小の存在:有界閉集合 <span class="need need-a">必須</span> <span class="page-tag">板書 p.23–25</span></h2>
 
     <h3>10.1 定理(板書 p.24 左)</h3>
-    <div class="box thm">
-      <div class="label">定理(最大・最小の存在)</div>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理(最大・最小の存在) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$K$ を $\R^2$(または $\R$)の<b>有界な閉集合</b>とする。このとき、$K$ 上の連続関数は、最大値と最小値をもつ。</p>
     </div>
-    <p>この定理が必要な理由:ラグランジュの未定乗数法で見つかるのは、極値の<b>候補</b>だけでした。最大値・最小値が<b>存在する</b>ことが先に分かっていれば、候補の中で、値がいちばん大きいものが最大、いちばん小さいものが最小、と言い切れます。この定理は、そのための道具です。</p>
+    <p data-need="C">この定理が必要な理由:ラグランジュの未定乗数法で見つかるのは、極値の<b>候補</b>だけでした。最大値・最小値が<b>存在する</b>ことが先に分かっていれば、候補の中で、値がいちばん大きいものが最大、いちばん小さいものが最小、と言い切れます。この定理は、そのための道具です。</p>
 
-    <h3 id="w-opendef">10.2 閉集合の定義(板書 p.24 右)</h3>
-    <div class="box def">
-      <div class="label">定義(閉集合)</div>
+    <h3 id="w-opendef" data-need="A">10.2 閉集合の定義(板書 p.24 右) <span class="need need-a">必須</span></h3>
+    <div data-need="A" class="box def">
+      <div class="label">定義(閉集合) <span class="need need-a">必須</span></div>
       <p>$\R^2\supset V$ が<b>閉集合</b>であるとは、補集合 $\R^2\setminus V$ が $\R^2$ の<b>開集合</b>となること。</p>
     </div>
-    <p>(開集合とは、「どの点にも、その点を中心とする小さな円板 $U_\varepsilon$ がまるごと含まれる」集合のことです。くわしくは <a href="../basics.html#eps" data-xref>春学期のまとめ「開区間・近傍・開集合」</a>。)</p>
-    <p>直感的には、<b>開集合は縁(境界)を含まない集合</b>、<b>閉集合は縁を含む集合</b>です。</p>
+    <p data-need="A">(開集合とは、「どの点にも、その点を中心とする小さな円板 $U_\varepsilon$ がまるごと含まれる」集合のことです。くわしくは <a href="../basics.html#eps" data-xref>春学期のまとめ「開区間・近傍・開集合」</a>。)</p>
+    <p data-need="B">直感的には、<b>開集合は縁(境界)を含まない集合</b>、<b>閉集合は縁を含む集合</b>です。</p>
 
     <h3>10.3 例(板書 p.25)</h3>
-    <ul>
+    <ul data-need="B">
       <li>$\R$ の閉区間 $[a,b]$ は閉集合。(補集合 $(-\infty,a)\cup(b,\infty)$ は開集合だから。)</li>
       <li>$\R^2$ の $S=\{(x,y)\mid x^2+y^2=1\}$(単位円周)は閉集合。(補集合は、円の内側 $x^2+y^2\lt1$ と、外側 $x^2+y^2\gt1$ の和で、どちらも開集合だから。)</li>
     </ul>
-    <p>単位円周 $S$ は、<b>有界</b>(ある大きな円板の中に収まる)な閉集合なので、定理により、円周の上の連続関数(たとえば $f=xy$)は、最大値と最小値をもちます。第9節の「単位円上の連続関数は最大・最小をもつことが知られている」は、この定理の特別な場合です。</p>
+    <p data-need="Y">単位円周 $S$ は、<b>有界</b>(ある大きな円板の中に収まる)な閉集合なので、定理により、円周の上の連続関数(たとえば $f=xy$)は、最大値と最小値をもちます。第9節の「単位円上の連続関数は最大・最小をもつことが知られている」は、この定理の特別な場合です。</p>
 
-    <div class="box intuit">
-      <div class="label">直感で理解する:必ず頂上に着ける</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:必ず頂上に着ける <span class="need need-c">参考</span></div>
       <p>有界閉集合は、「どこまでも行ける(有界でない)ことも、端の手前で止まる(縁を含まない)こともない」場所です。そこを歩く人は、必ず最高地点と最低地点に<b>たどり着けます</b>。<br>
       ・有界でないと、どこまでも登り続けられます($\R$ 上の $f=x$ に最大はない)。<br>
       ・縁を含まないと、限りなく近づいても届きません($(0,1)$ 上の $f=x$ は、$1$ に近づくだけで、最大値がない)。<br>
@@ -654,23 +663,23 @@
     </div>
 
     <!-- ===================== 11 ===================== -->
-    <h2 id="s11">11. 具体例で練習(板書にない補足)</h2>
-    <p>公式の使い方を、もう1つの例で確かめます(円の上の $xy$ は、第9節で板書に出てきました)。</p>
+    <h2 id="s11" data-need="Y">11. 具体例で練習(板書にない補足) <span class="need need-y">範囲内・過去問なし</span></h2>
+    <p data-need="Y">公式の使い方を、もう1つの例で確かめます(円の上の $xy$ は、第9節で板書に出てきました)。</p>
 
     <h3>例:球面の上での $x+y+z$ の最大・最小</h3>
-    <p>$g=x^2+y^2+z^2-1=0$ の下で、$f=x+y+z$ を調べます。$\nabla f=(1,1,1)$、$\nabla g=(2x,2y,2z)$(球面の上では $\vec0$ でない)。$(1,1,1)=\lambda(2x,2y,2z)$ より $x=y=z=\dfrac1{2\lambda}$。$x^2+y^2+z^2=1$ に代入すると $3x^2=1$ で、$x=y=z=\pm\dfrac1{\sqrt3}$。$f=\pm\sqrt3$ です。球面は有界な閉集合なので(第10節)、最大値・最小値は存在し、最大値 $\sqrt3$、最小値 $-\sqrt3$ です。</p>
-    <p>(幾何学的には、「球面に接する平面 $x+y+z=\text{一定}$ のうち、いちばん外側のもの」を探していることになります。$\nabla f=(1,1,1)$ は、等位面(平面)の法線です。)</p>
+    <p data-need="Y">$g=x^2+y^2+z^2-1=0$ の下で、$f=x+y+z$ を調べます。$\nabla f=(1,1,1)$、$\nabla g=(2x,2y,2z)$(球面の上では $\vec0$ でない)。$(1,1,1)=\lambda(2x,2y,2z)$ より $x=y=z=\dfrac1{2\lambda}$。$x^2+y^2+z^2=1$ に代入すると $3x^2=1$ で、$x=y=z=\pm\dfrac1{\sqrt3}$。$f=\pm\sqrt3$ です。球面は有界な閉集合なので(第10節)、最大値・最小値は存在し、最大値 $\sqrt3$、最小値 $-\sqrt3$ です。</p>
+    <p data-need="Y">(幾何学的には、「球面に接する平面 $x+y+z=\text{一定}$ のうち、いちばん外側のもの」を探していることになります。$\nabla f=(1,1,1)$ は、等位面(平面)の法線です。)</p>
 
-    <div class="box supp">
-      <div class="label">板書にない補足:$\lambda$ の意味</div>
+    <div data-need="Y" class="box supp">
+      <div class="label">板書にない補足:$\lambda$ の意味 <span class="need need-y">範囲内・過去問なし</span></div>
       <p>条件を $g(x,y)=c$($c$ は定数)とし、その条件の下での最大値(または最小値)を $M(c)$ とします。ラグランジュの条件 $\nabla f=\lambda\nabla g$ を満たす点を、条件を $c$ から $c+\Delta c$ に変えたときに、少し動かすと(動かすベクトル $\vec v$)、条件の変化は $\nabla g\cdot\vec v=\Delta c$、$f$ の変化は $\nabla f\cdot\vec v=\lambda\nabla g\cdot\vec v=\lambda\,\Delta c$ です。したがって
       $$\frac{dM}{dc}=\lambda.$$
       つまり、<b>$\lambda$ は、条件を少し緩めたときに、最大値(最小値)がどれだけ変わるかの割合</b>です。「予算を 1 円増やすと、満足度の最大値が $\lambda$ だけ増える」というように、経済学などで「ラグランジュ乗数は、条件の価値を表す」と解釈されます。</p>
     </div>
 
     <!-- ===================== 12 ===================== -->
-    <h2 id="s12">12. まとめ(この回で覚えること)</h2>
-    <ol>
+    <h2 id="s12" data-need="Y">12. まとめ(この回で覚えること) <span class="need need-y">範囲内・過去問なし</span></h2>
+    <ol data-need="Y">
       <li><b>条件付き極値問題</b>:$g(x,y)=0$ の下で、$f(x,y)$ の極大・極小を求める。</li>
       <li><b>ラグランジュの未定乗数法</b>:$f,g$ が $C^1$ 級、$\nabla g(a,b)\ne\vec0$ で、$(a,b)$ で極値をとるなら、ある $\lambda$ が存在して $\nabla f(a,b)=\lambda\nabla g(a,b)$。連立方程式 $f_x=\lambda g_x,\ f_y=\lambda g_y,\ g=0$ を解いて、候補を見つける。</li>
       <li><b>幾何学的な意味</b>:等高線 $f=C$ が条件の曲線 $g=0$ に接する点。勾配ベクトルが平行。</li>
@@ -684,9 +693,9 @@
     </ol>
 
     <!-- ===================== 13 ===================== -->
-    <h2 id="s13">13. この回のノートについてのメモ(板書の読み取り)</h2>
-    <p>板書の写真は人が写っているため、公開しないことにしています(ノートの図は、描き直したものです)。次のように読み取りました。もし違うところがあれば、教えてください。</p>
-    <ul>
+    <h2 id="s13" data-need="X">13. この回のノートについてのメモ(板書の読み取り) <span class="need need-x">不要</span></h2>
+    <p data-need="X">板書の写真は人が写っているため、公開しないことにしています(ノートの図は、描き直したものです)。次のように読み取りました。もし違うところがあれば、教えてください。</p>
+    <ul data-need="X">
       <li><b>ページ番号</b>:写真は2ページずつ(上下の黒板)で、上と下で番号の順が前後している写真が多かった(たとえば上が p.4、下が p.3)ので、黒板の右上の番号の順にまとめました。p.1〜p.25 までのすべてがそろっています。p.19 の番号は、写真では一部が隠れていて読めませんでしたが、p.18 と p.20 の間の内容なので、p.19 と判断しました。</li>
       <li><b>丸付きの星印</b>:板書では、p.3 の $(\ast)$ と、p.5 の「$\varphi'(a)$ を代入した式」、p.22 の連立方程式の3か所に、丸付きの星印がついています。別の式なので、それぞれ $(\ast)$、$(\dagger)$、$(\ast\ast)$ と書き分けました。</li>
       <li><b>p.16 の線型独立の仮定</b>:「$\nabla f$ と $\nabla g$」と読める書き方でしたが、p.20 の証明(「$\alpha=0$ とすると $\nabla g,\nabla h$ が1次従属で仮定に反する」)から、「$\nabla g$ と $\nabla h$」と読みました(第8節)。</li>

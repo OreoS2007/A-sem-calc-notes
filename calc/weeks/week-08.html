@@ -24,36 +24,45 @@
     <h1>第8回:初等関数の体系化と広義積分</h1>
     <div class="meta">微分積分学②(東京大学 教養学部 秋学期)／2026年12月8日(火)／ノート p.1〜p.4(ページ番号がないため、PDF の順に数えています)</div>
 
+    <div class="box note-box need-legend">
+      <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
+      <p>微分積分学演習の小テスト(2024年12月17日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>過去問:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分(累次積分・極座標) ／ [4] 広義重積分 ／ [5] 曲面積。[3]〜[5] は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
+      <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
+      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
+      <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
+      <script>(function(){var r=document.documentElement,k='calc-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
+    </div>
     <nav class="toc">
       <div class="toc-title">目次</div>
       <ol start="0">
-        <li><a href="#s0">この回の全体像</a></li>
-        <li><a href="#s1">準備:この回で使う基礎</a>
+        <li><a href="#s0">この回の全体像</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s1">準備:この回で使う基礎</a> <span class="need need-a">必須</span>
           <div class="sub">置換積分と部分積分／逆三角関数／べき級数とテイラー展開／複素数／単調で有界なら収束／$x\log x\to0$</div></li>
-        <li><a href="#s2">前回の続き:$\sin x,\cos x$ の有理式(p.1)</a></li>
-        <li><a href="#s3">初等関数の体系化(p.1)</a></li>
+        <li><a href="#s2">前回の続き:$\sin x,\cos x$ の有理式(p.1)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s3">初等関数の体系化(p.1)</a> <span class="need need-c">参考</span></li>
         <li><a href="#s4">三角関数のとらえ方:弧の長さで定義する(p.1〜p.2)</a></li>
-        <li><a href="#s5">初等関数の統合:オイラーの公式(p.2)</a></li>
-        <li><a href="#s6">広義積分 (1):無限区間(p.2)</a></li>
-        <li><a href="#s7">広義積分 (2):端で有界でない関数(p.2)</a></li>
-        <li><a href="#s8">収束の判定:比較と絶対収束(p.3)</a></li>
-        <li><a href="#s9">比べる相手:$\frac1{x^\lambda}$(p.4)</a></li>
-        <li><a href="#s10">収束の判定法と例題(p.4)</a></li>
-        <li><a href="#s11">ガンマ関数(p.4)</a></li>
-        <li><a href="#s12">具体例で練習</a></li>
-        <li><a href="#s13">まとめ</a></li>
-        <li><a href="#s14">この回のノートについてのメモ</a></li>
+        <li><a href="#s5">初等関数の統合:オイラーの公式(p.2)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s6">広義積分 (1):無限区間(p.2)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s7">広義積分 (2):端で有界でない関数(p.2)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s8">収束の判定:比較と絶対収束(p.3)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s9">比べる相手:$\frac1{x^\lambda}$(p.4)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s10">収束の判定法と例題(p.4)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s11">ガンマ関数(p.4)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s12">具体例で練習</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s13">まとめ</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s14">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
       </ol>
     </nav>
 
     <!-- ===================== 0 ===================== -->
-    <h2 id="s0">0. この回の全体像 <span class="page-tag">ノート p.1〜p.4</span></h2>
-    <p>前回(第7回)は、有理関数や、置換で有理関数に直せる関数の不定積分を計算しました。この回は、その結果を振り返って「積分すると、どんな関数が出てくるか」を整理し(<b>初等関数の体系化</b>)、そのあと、積分の範囲を広げます(<b>広義積分</b>)。</p>
-    <p>第5回で定義したリーマン積分は、「<b>有界な閉区間</b> $[a,b]$ の上の、<b>有界な</b>関数」が対象でした。けれども、実際には
+    <h2 id="s0" data-need="C">0. この回の全体像 <span class="need need-c">参考</span> <span class="page-tag">ノート p.1〜p.4</span></h2>
+    <p data-need="C">前回(第7回)は、有理関数や、置換で有理関数に直せる関数の不定積分を計算しました。この回は、その結果を振り返って「積分すると、どんな関数が出てくるか」を整理し(<b>初等関数の体系化</b>)、そのあと、積分の範囲を広げます(<b>広義積分</b>)。</p>
+    <p data-need="C">第5回で定義したリーマン積分は、「<b>有界な閉区間</b> $[a,b]$ の上の、<b>有界な</b>関数」が対象でした。けれども、実際には
     $$\int_1^\infty\frac{dx}{x^2},\qquad\int_0^1\frac{dx}{\sqrt x}$$
     のように、区間が無限に続くものや、端で関数の値が無限に大きくなるものも計算したくなります。これらを「極限」として定義するのが広義積分です。</p>
-    <div class="box thm">
-      <div class="label">この回のゴール</div>
+    <div data-need="C" class="box thm">
+      <div class="label">この回のゴール <span class="need need-c">参考</span></div>
       <p>① 有理関数とその置換で出てくる関数は、<b>有理関数・$e^x$・$\log x$・三角関数とその逆関数</b>(初等関数)で書ける。三角関数は、円の<b>弧の長さの積分</b>から定義でき、指数関数とは<b>オイラーの公式</b> $e^{i\theta}=\cos\theta+i\sin\theta$ でつながる。</p>
       <p>② <b>広義積分</b>:$\displaystyle\int_a^\infty f\,dx=\lim_{R\to\infty}\int_a^Rf\,dx$、$\displaystyle\int_a^bf\,dx=\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^bf\,dx$ と、極限で定義する。</p>
       <p>③ 収束するかどうかは、<b>知っている関数と比べて</b>判定する。$|f|\le g$ で $\int g$ が収束すれば、$\int f$ も収束する。比べる相手は $\frac1{x^\lambda}$:$\int_1^\infty$ は $\lambda\gt1$、$\int_0^1$ は $\lambda\lt1$ で収束する。</p>
@@ -61,29 +70,29 @@
     </div>
 
     <!-- ===================== 1 ===================== -->
-    <h2 id="s1">1. 準備:この回で使う基礎</h2>
-    <p>この回で使う道具を、先に並べておきます。くわしい説明は「→ 詳しい解説」から、春学期のまとめのページに飛べます。</p>
+    <h2 id="s1" data-need="A">1. 準備:この回で使う基礎 <span class="need need-a">必須</span></h2>
+    <p data-need="C">この回で使う道具を、先に並べておきます。くわしい説明は「→ 詳しい解説」から、春学期のまとめのページに飛べます。</p>
 
-    <h3 id="w-subst8">1.1 置換積分と部分積分</h3>
-    <div class="box basic">
-      <div class="label">基礎:置換積分・部分積分 <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-subst8" data-need="A">1.1 置換積分と部分積分 <span class="need need-a">必須</span></h3>
+    <div data-need="A" class="box basic">
+      <div class="label">基礎:置換積分・部分積分 <span class="need need-a">必須</span> <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
       <p><b>置換積分:</b>$x=\varphi(t)$ とおくと $dx=\varphi'(t)\,dt$ で、$\displaystyle\int f(x)\,dx=\int f(\varphi(t))\,\varphi'(t)\,dt$。定積分では、端も一緒に取りかえる:$\displaystyle\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx=\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt$。</p>
       <p><b>部分積分:</b>$\displaystyle\int_a^bf'(x)g(x)\,dx=\Bigl[f(x)g(x)\Bigr]_a^b-\int_a^bf(x)g'(x)\,dx$。例:$\int\log x\,dx=x\log x-x$、$\int xe^{-x}\,dx=-xe^{-x}-e^{-x}$。</p>
       <p><b>直感:</b> 置換は「物差しの取りかえ」(目盛りの伸び縮み $\varphi'(t)$ をかけて補正する)、部分積分は「積の微分 $(fg)'=f'g+fg'$ を、片方ずつ引き受ける」ことです。</p>
     </div>
 
-    <h3 id="w-arc8">1.2 逆三角関数と逆関数の微分</h3>
-    <div class="box basic">
-      <div class="label">基礎:$\arcsin,\arctan$ と逆関数の微分 <a class="xref-link" href="../basics.html#arcfunc" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-arc8" data-need="C">1.2 逆三角関数と逆関数の微分 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:$\arcsin,\arctan$ と逆関数の微分 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#arcfunc" data-xref>→ 詳しい解説</a></div>
       <p>$\arcsin x$ は「$\sin\theta=x$ となる $\theta$($-\frac\pi2\le\theta\le\frac\pi2$)」、$\arctan x$ は「$\tan\theta=x$ となる $\theta$($-\frac\pi2\lt\theta\lt\frac\pi2$)」。</p>
       <p><b>逆関数の微分:</b>$y=g(x)$ の逆関数 $x=g^{-1}(y)$ について、$\dfrac{dx}{dy}=\dfrac1{\ dy/dx\ }$(傾きの逆数)。これから
       $$(\arcsin x)'=\frac1{\sqrt{1-x^2}},\qquad(\arctan x)'=\frac1{1+x^2},\qquad\lim_{x\to\infty}\arctan x=\frac\pi2.$$</p>
       <p><b>直感:</b> 逆関数のグラフは、もとのグラフを直線 $y=x$ で折り返したものです。折り返すと縦と横が入れかわるので、傾きは逆数になります。</p>
     </div>
 
-    <h3 id="w-series">1.3 べき級数とテイラー展開($e^x,\sin x,\cos x$)</h3>
-    <div class="box basic">
-      <div class="label">基礎:無限級数・べき級数・テイラー展開 <a class="xref-link" href="../basics.html#series" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-series" data-need="C">1.3 べき級数とテイラー展開($e^x,\sin x,\cos x$) <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:無限級数・べき級数・テイラー展開 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#series" data-xref>→ 詳しい解説</a></div>
       <p><b>無限級数</b> $\sum_{k=0}^\infty a_k$ が<b>収束する</b>とは、部分和 $S_n=\sum_{k=0}^na_k$ が、$n\to\infty$ で有限の値に収束すること。その値を級数の和という。</p>
       <p><b>テイラー展開:</b>テイラーの定理の剰余項が $n\to\infty$ で $0$ になると、関数は無限級数(<b>べき級数</b> $\sum a_nx^n$)で書ける。すべての実数 $x$ で
       $$e^x=\sum_{n=0}^\infty\frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\cdots,\quad\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\quad\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots.$$
@@ -92,42 +101,42 @@
       <p><b>直感:</b> テイラー展開は「多項式でまねる」ことです。項を増やすほど、まねできる範囲が広がり、無限に足すと完全に一致します。</p>
     </div>
 
-    <h3 id="w-complex8">1.4 複素数</h3>
-    <div class="box basic">
-      <div class="label">基礎:複素数と複素平面 <a class="xref-link" href="../basics.html#poly" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-complex8" data-need="C">1.4 複素数 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:複素数と複素平面 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#poly" data-xref>→ 詳しい解説</a></div>
       <p>複素数 $z=p+qi$($p,q$ は実数、$i^2=-1$)は、平面の点 $(p,q)$ と同じものとみなせる(<b>複素平面</b>)。$|z|=\sqrt{p^2+q^2}$ は原点からの距離。$i$ のべきは $i,\ -1,\ -i,\ 1$ をくり返す:$i^1=i$、$i^2=-1$、$i^3=-i$、$i^4=1$。</p>
       <p><b>直感:</b> $i$ をかけることは、複素平面で「$90^\circ$ 回す」ことです($1\to i\to-1\to-i\to1$)。</p>
     </div>
 
-    <h3 id="w-mono8">1.5 単調で有界なら収束する</h3>
-    <div class="box basic">
-      <div class="label">基礎:単調で有界な数列は収束する(実数の連続性) <a class="xref-link" href="../basics.html#seq" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-mono8" data-need="B">1.5 単調で有界なら収束する <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:単調で有界な数列は収束する(実数の連続性) <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#seq" data-xref>→ 詳しい解説</a></div>
       <p>実数の数列 $\{x_n\}$ が<b>単調増加</b>($x_1\le x_2\le\cdots$)で<b>上に有界</b>($x_n\le M$)なら、収束する。極限 $\alpha$ は $\{x_n\}$ の上限で、すべての $n$ で $x_n\le\alpha$。</p>
       <p>関数でも同じ:$F(R)$ が $R$ について単調増加で上に有界なら、$\lim_{R\to\infty}F(R)$ が存在する(第8節で証明する)。</p>
       <p><b>直感:</b> ずっと増え続けるのに天井を超えられないなら、どこかの高さに「たまる」しかない。これは、数直線にすき間がないこと(実数の連続性)のおかげです。</p>
     </div>
 
-    <h3 id="w-xlogx8">1.6 $x\log x\to0$</h3>
-    <div class="box basic">
-      <div class="label">基礎:$\lim_{x\to+0}x\log x=0$ <a class="xref-link" href="../basics.html#xlogx" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-xlogx8" data-need="C">1.6 $x\log x\to0$ <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:$\lim_{x\to+0}x\log x=0$ <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#xlogx" data-xref>→ 詳しい解説</a></div>
       <p>$x\to+0$ で $\log x\to-\infty$ だが、$x$ が $0$ に近づく速さのほうが勝って、$x\log x\to0$。(ロピタルの定理で $\lim\frac{\log x}{1/x}=\lim\frac{1/x}{-1/x^2}=\lim(-x)=0$。)同じく、$\lim_{x\to\infty}x^se^{-x}=0$(どんなべき $x^s$ も、指数関数 $e^x$ には勝てない)。</p>
       <p><b>直感:</b> $\log$ はとてもゆっくり、指数関数はとても速く変化します。「べき」はその中間なので、$\log$ には勝ち、指数には負けます。</p>
     </div>
 
     <!-- ===================== 2 ===================== -->
-    <h2 id="s2">2. 前回の続き:$\sin x,\cos x$ の有理式 <span class="page-tag">ノート p.1 左</span></h2>
-    <p>ノートの最初は、前回の最後(<a href="week-07.html#s10">第7回 10</a>)の書き写しです。要点だけ再掲します。</p>
-    <div class="box thm">
-      <div class="label">置換 $t=\tan\frac x2$</div>
+    <h2 id="s2" data-need="C">2. 前回の続き:$\sin x,\cos x$ の有理式 <span class="need need-c">参考</span> <span class="page-tag">ノート p.1 左</span></h2>
+    <p data-need="C">ノートの最初は、前回の最後(<a href="week-07.html#s10">第7回 10</a>)の書き写しです。要点だけ再掲します。</p>
+    <div data-need="C" class="box thm">
+      <div class="label">置換 $t=\tan\frac x2$ <span class="need need-c">参考</span></div>
       <p>$$\sin x=\frac{2t}{1+t^2},\quad\cos x=\frac{1-t^2}{1+t^2},\quad dx=\frac{2\,dt}{1+t^2},\qquad\int F(\cos x,\sin x)\,dx=\int F\Bigl(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\Bigr)\frac{2\,dt}{1+t^2}.$$
       右辺は有理関数の積分なので、前回の方法(部分分数分解)で必ず計算できる。</p>
     </div>
-    <p>$t$ は、点 $(-1,0)$ を通る傾き $t$ の直線 $y=t(x+1)$ と円 $x^2+y^2=1$ の、もう1つの交点の「名前」でした。$t$ に有理数を入れると、座標が有理数の点が円周上に無限に取れて、$a^2+b^2=c^2$ の整数解(ピタゴラス数)が無限に作れます(ノートの ☆)。</p>
+    <p data-need="C">$t$ は、点 $(-1,0)$ を通る傾き $t$ の直線 $y=t(x+1)$ と円 $x^2+y^2=1$ の、もう1つの交点の「名前」でした。$t$ に有理数を入れると、座標が有理数の点が円周上に無限に取れて、$a^2+b^2=c^2$ の整数解(ピタゴラス数)が無限に作れます(ノートの ☆)。</p>
 
     <!-- ===================== 3 ===================== -->
-    <h2 id="s3">3. 初等関数の体系化 <span class="page-tag">ノート p.1 右</span></h2>
-    <p>前回までの計算を振り返ると、積分の結果として出てきた関数は、ごく少ない種類でした(ノート)。</p>
-    <div class="tscroll" style="position:relative"><table class="cmp">
+    <h2 id="s3" data-need="C">3. 初等関数の体系化 <span class="need need-c">参考</span> <span class="page-tag">ノート p.1 右</span></h2>
+    <p data-need="C">前回までの計算を振り返ると、積分の結果として出てきた関数は、ごく少ない種類でした(ノート)。</p>
+    <div data-need="C" class="tscroll" style="position:relative"><table class="cmp">
       <tr><th>積分したもの</th><th>結果</th><th>出てきた関数</th></tr>
       <tr><td>$\displaystyle\int\frac{dx}x$</td><td>$\log|x|$</td><td>$\log$</td></tr>
       <tr><td>$\displaystyle\int\frac{dx}{1+x^2}$</td><td>$\arctan x$</td><td>三角関数の逆関数</td></tr>
@@ -135,74 +144,74 @@
       <tr><td>$\displaystyle\int\frac{dx}{\sqrt{1+x^2}}$</td><td>$\log\bigl(x+\sqrt{1+x^2}\bigr)=\operatorname{arsinh}x$</td><td>$\log$(と根号)</td></tr>
       <tr><td>$\displaystyle\int\frac{dx}{\sqrt{x^2-1}}$</td><td>$\log\bigl|x+\sqrt{x^2-1}\bigr|$</td><td>$\log$(と根号)</td></tr>
     </table></div>
-    <div class="box def">
-      <div class="label">初等関数(ノート p.1 右の囲み)</div>
+    <div data-need="C" class="box def">
+      <div class="label">初等関数(ノート p.1 右の囲み) <span class="need need-c">参考</span></div>
       <p><b>有理関数</b>、<b>指数関数 $e^x$</b>、<b>対数関数 $\log x$</b>、<b>三角関数とその逆関数</b>、およびそれらを四則演算・合成・根号でくみ合わせてできる関数を、<b>初等関数</b>という。</p>
     </div>
-    <p>ここで、2つの疑問がわきます。</p>
-    <ol>
+    <p data-need="C">ここで、2つの疑問がわきます。</p>
+    <ol data-need="C">
       <li>高校では、三角関数を「図形の角度」で定義しました。角度とは何か、を積分の言葉できちんと言えないか? → 第4節(弧の長さ)</li>
       <li>指数関数と三角関数は、まったく別の関数に見える。けれども、$\sinh,\cosh$($e^x$ からつくる)と $\sin,\cos$ は、公式がそっくりだった(第7回 9)。何か関係があるのでは? → 第5節(オイラーの公式)</li>
     </ol>
 
     <!-- ===================== 4 ===================== -->
     <h2 id="s4">4. 三角関数のとらえ方:弧の長さで定義する <span class="page-tag">ノート p.1 右〜p.2 左</span></h2>
-    <h3 id="w-arclen">4.1 曲線の長さ(弧長関数)</h3>
-    <p>$f(x)$ を $C^1$ 級の関数とします。グラフ $y=f(x)$ の、$x=0$ から $x$ までの部分の<b>長さ</b>は
+    <h3 id="w-arclen" data-need="C">4.1 曲線の長さ(弧長関数) <span class="need need-c">参考</span></h3>
+    <p data-need="C">$f(x)$ を $C^1$ 級の関数とします。グラフ $y=f(x)$ の、$x=0$ から $x$ までの部分の<b>長さ</b>は
     $$l(x)=\int_0^x\sqrt{1+\{f'(t)\}^2}\,dt$$
     で与えられます(ノート。この $l(x)$ を<b>弧長関数</b>とよぶ)。</p>
-    <div class="box intuit">
-      <div class="label">直感で理解する:小さな直角三角形の斜辺を足す</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:小さな直角三角形の斜辺を足す <span class="need need-c">参考</span></div>
       <p>曲線をごく短い部分に切ると、各部分はほぼ線分です。横に $\Delta t$ 進むと、縦には約 $f'(t)\Delta t$ 進むので、その線分の長さは三平方の定理で
       $$\sqrt{(\Delta t)^2+(f'(t)\Delta t)^2}=\sqrt{1+f'(t)^2}\;\Delta t.$$
       これを全部足して、切り方を細かくした極限が、上の積分です(リーマン和の極限、第5回)。</p>
     </div>
 
-    <h3 id="w-arcsin">4.2 $\arcsin x$ を弧長で定義する</h3>
-    <figure class="fig">
+    <h3 id="w-arcsin" data-need="C">4.2 $\arcsin x$ を弧長で定義する <span class="need need-c">参考</span></h3>
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 720 310" width="720" role="img" aria-label="弧長で角度を測る"><line x1="30" y1="170" x2="330" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="180" y1="310" x2="180" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><circle cx="180" cy="170" r="120" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><polyline points="180,50 181.9,50 183.7,50.1 185.6,50.1 187.4,50.2 189.3,50.4 191.1,50.5 193,50.7 194.8,50.9 196.6,51.2 198.5,51.4 200.3,51.7 202.1,52.1 203.9,52.4 205.8,52.8 207.6,53.2 209.4,53.7 211.2,54.1 213,54.6 214.7,55.1 216.5,55.7 218.3,56.3 220,56.9 221.8,57.5 223.5,58.2 225.2,58.8 226.9,59.6 228.6,60.3 230.3,61.1 232,61.9 233.7,62.7 235.3,63.5 237,64.4 238.6,65.3 240.2,66.2 241.8,67.1 243.4,68.1 244.9,69.1 246.5,70.1 248,71.1 249.5,72.2 251.1,73.3 252.5,74.4 254,75.5 255.5,76.7 256.9,77.9 258.3,79.1 259.7,80.3 261.1,81.5 262.4,82.8 263.8,84.1 265.1,85.4 266.4,86.7 267.7,88.1 268.9,89.4 270.2,90.8 271.4,92.2 272.6,93.6 273.7,95.1 274.9,96.5 276,98" style="fill:none;stroke:var(--thm);stroke-width:5;opacity:.85"/><line x1="180" y1="170" x2="276" y2="98" style="stroke:var(--ex);stroke-width:1.6"/><line x1="276" y1="98" x2="276" y2="170" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><polyline points="180,140 180.9,140 181.9,140.1 182.8,140.1 183.7,140.2 184.6,140.4 185.5,140.5 186.4,140.7 187.3,140.9 188.2,141.2 189.1,141.4 190,141.7 190.9,142 191.7,142.4 192.6,142.8 193.4,143.2 194.2,143.6 195,144 195.8,144.5 196.6,145 197.4,145.6 198.1,146.1 198.9,146.7 199.6,147.3 200.3,147.9 200.9,148.5 201.6,149.2 202.2,149.9 202.8,150.6 203.4,151.3 204,152" style="fill:none;stroke:var(--text);stroke-width:1.2"/><text class="t" x="193" y="134">θ</text><circle cx="276" cy="98" r="5" style="fill:var(--thm)"/><circle cx="180" cy="50" r="4" style="fill:var(--text)"/><text class="tt" x="284" y="94" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">(x, √(1 − x²))</text><text class="tm" x="172" y="42" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">(0, 1)</text><text class="t" x="276" y="188" style="text-anchor:middle">x</text><text class="t" x="172" y="188" style="text-anchor:end">0</text><text class="t" x="304" y="188">1</text><text class="tt" x="240" y="39.6" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle;fill:var(--thm)">弧の長さ θ</text><text class="tt" x="450" y="54" style="fill:var(--thm)">橙の弧の長さ:</text><text class="tj" x="450" y="76">θ = l(x) = ∫₀ˣ dt / √(1 − t²)</text><text class="tm" x="450" y="110">これを arcsin x の定義にする</text><text class="tm" x="450" y="140">逆に、θ から x を決める関数が</text><text class="tm" x="450" y="160">sin θ(x = sin θ)</text><text class="tm" x="450" y="194">図形の「角度」を使わずに、</text><text class="tm" x="450" y="212">積分(弧長)だけで定義できる</text></svg>
       <figcaption>単位円の上で、$(0,1)$ から $(x,\sqrt{1-x^2})$ までの弧の長さ $\theta$(ノートの図)。この $\theta$ を $y$ 軸から測った「角度」とみなす。</figcaption>
     </figure>
-    <p>単位円の上半分は $f(t)=\sqrt{1-t^2}$ のグラフです。$f'(t)=\dfrac{-t}{\sqrt{1-t^2}}$ なので
+    <p data-need="C">単位円の上半分は $f(t)=\sqrt{1-t^2}$ のグラフです。$f'(t)=\dfrac{-t}{\sqrt{1-t^2}}$ なので
     $$1+\{f'(t)\}^2=1+\frac{t^2}{1-t^2}=\frac1{1-t^2},\qquad l(x)=\int_0^x\frac{dt}{\sqrt{1-t^2}}\quad(-1\lt x\lt1).$$
     これは、$(0,1)$ から $(x,\sqrt{1-x^2})$ までの<b>弧の長さ</b>です。弧の長さは、ラジアンで測った角度そのもの(半径 $1$ なので)。そこで、ノートでは次のように定義します。</p>
-    <div class="box def">
-      <div class="label">定義(ノート p.2 左、赤の印)</div>
+    <div data-need="C" class="box def">
+      <div class="label">定義(ノート p.2 左、赤の印) <span class="need need-c">参考</span></div>
       <p>① $\arcsin x$ を、弧長 $\displaystyle l(x)=\int_0^x\frac{dt}{\sqrt{1-t^2}}$ で定義する。</p>
       <p>② $\sin x$ を、$l(x)$ の<b>逆関数</b>として定義する。つまり $\theta=l(x)\iff x=\sin\theta$。</p>
     </div>
-    <div class="box supp">
-      <div class="label">板書にない補足:逆関数がとれる理由と、$\pi$</div>
+    <div data-need="C" class="box supp">
+      <div class="label">板書にない補足:逆関数がとれる理由と、$\pi$ <span class="need need-c">参考</span></div>
       <p>$l'(x)=\dfrac1{\sqrt{1-x^2}}\gt0$(微分積分学の基本定理、第6回)なので、$l$ は $(-1,1)$ で狭義単調増加です。だから逆関数がとれます。$x\to\pm1$ で $l(x)$ は広義積分(第7節)になり、その値を $\pm\frac\pi2$ とおくのが $\pi$ の定義だと考えられます($\pi$ = 半円の長さ)。$\cos\theta$ は $-\frac\pi2\le\theta\le\frac\pi2$ で $\cos\theta=\sqrt{1-\sin^2\theta}$ と定め、その外へは周期などの性質で延ばします。</p>
     </div>
 
-    <h3 id="w-sinderiv">4.3 $\sin$ の微分が $\cos$ になること</h3>
-    <p>この定義だけから、$(\sin\theta)'=\cos\theta$ が出ます(ノート p.2 左)。</p>
-    <div class="box proof">
-      <div class="label">計算(ノート p.2 左)</div>
+    <h3 id="w-sinderiv" data-need="C">4.3 $\sin$ の微分が $\cos$ になること <span class="need need-c">参考</span></h3>
+    <p data-need="C">この定義だけから、$(\sin\theta)'=\cos\theta$ が出ます(ノート p.2 左)。</p>
+    <div data-need="X" class="box proof">
+      <div class="label">計算(ノート p.2 左) <span class="need need-x">不要</span></div>
       <p>$\theta=l(x)$ を $x$ で微分すると、微分積分学の基本定理(第6回)より
       $$\frac{d\theta}{dx}=l'(x)=\frac1{\sqrt{1-x^2}}.$$
       逆関数の微分(1.2)で、傾きの逆数をとると
       $$\frac{dx}{d\theta}=\sqrt{1-x^2}=\sqrt{1-\sin^2\theta}=\cos\theta\qquad(x=\sin\theta).$$
       $x=\sin\theta$ なので、これは $(\sin\theta)'=\cos\theta$ のことです。</p>
     </div>
-    <div class="box intuit">
-      <div class="label">直感で理解する:なぜ、わざわざ弧長で定義するのか</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:なぜ、わざわざ弧長で定義するのか <span class="need need-c">参考</span></div>
       <p>高校では $(\sin x)'=\cos x$ を、$\displaystyle\lim_{x\to0}\frac{\sin x}x=1$ から導きました。けれども、その極限の証明は「扇形の面積」や「弧の長さ」を図で比べるものでした(ノートの注意:「$\lim\frac{\sin x}x=1$ の証明には弧長、面積を用いている」)。では、弧の長さとは何か、と問われると、図だけでは答えられません。</p>
       <p>そこで、弧の長さを<b>積分で定義</b>し(4.1)、それを使って $\sin$ を定義すれば、「角度」という図形の言葉を使わずに、三角関数が作れます。$(\sin\theta)'=\cos\theta$ も、上のように基本定理と逆関数の微分だけで出ます。「当たり前に見えることを、積分という確かな土台の上に乗せ直す」のが、この節のねらいです。</p>
     </div>
 
     <!-- ===================== 5 ===================== -->
-    <h2 id="s5">5. 初等関数の統合:オイラーの公式 <span class="page-tag">ノート p.2 左</span></h2>
-    <p>指数関数と三角関数は、<b>複素数</b>に広げると1つにつながります。</p>
-    <div class="box thm">
-      <div class="label">オイラーの公式(ノート p.2 左、四角の囲み)</div>
+    <h2 id="s5" data-need="C">5. 初等関数の統合:オイラーの公式 <span class="need need-c">参考</span> <span class="page-tag">ノート p.2 左</span></h2>
+    <p data-need="C">指数関数と三角関数は、<b>複素数</b>に広げると1つにつながります。</p>
+    <div data-need="C" class="box thm">
+      <div class="label">オイラーの公式(ノート p.2 左、四角の囲み) <span class="need need-c">参考</span></div>
       <p>$$e^{i\theta}=\cos\theta+i\sin\theta.$$</p>
     </div>
-    <p>ここで $e^{i\theta}$ の意味が問題です。$e$ の「$i\theta$ 乗」は、かけ算のくり返しでは意味がつきません。そこで、<b>テイラー展開の変数を複素数に広げて</b>、これを定義にします(ノート):
+    <p data-need="C">ここで $e^{i\theta}$ の意味が問題です。$e$ の「$i\theta$ 乗」は、かけ算のくり返しでは意味がつきません。そこで、<b>テイラー展開の変数を複素数に広げて</b>、これを定義にします(ノート):
     $$e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\quad\leadsto\quad e^{i\theta}=\sum_{n=0}^\infty\frac{(i\theta)^n}{n!}.$$</p>
-    <div class="box proof">
-      <div class="label">確かめ(ノート p.2 左、途中を補った)</div>
+    <div data-need="C" class="box proof">
+      <div class="label">確かめ(ノート p.2 左、途中を補った) <span class="need need-c">参考</span></div>
       <p>$i^n$ は $1,i,-1,-i$ をくり返すので(1.4)、項を書き並べると
       $$e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}+i\frac{\theta^5}{5!}-\cdots.$$
       $i$ のつかない項(偶数番目)と、$i$ のつく項(奇数番目)に分けると
@@ -210,95 +219,95 @@
       (かっこの中は、1.3 の $\cos\theta,\sin\theta$ のテイラー展開そのもの。)</p>
       <p>(板書にない補足:項の並べかえが許されるのは、各項の絶対値の和 $\sum\frac{|\theta|^n}{n!}=e^{|\theta|}$ が収束する(<b>絶対収束</b>)からです。絶対収束する級数は、並べかえても和が変わりません。数値でも、$\theta=1.2$ で部分和が $\cos1.2+i\sin1.2=0.36236+0.93204\,i$ に一致することを確かめました。)</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 720 300" width="720" role="img" aria-label="オイラーの公式と単位円"><line x1="25" y1="160" x2="320" y2="160" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="170" y1="300" x2="170" y2="15" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="310" y="178" style="text-anchor:middle">実軸</text><text class="tm" x="162" y="28" style="text-anchor:end">虚軸</text><circle cx="170" cy="160" r="115" style="fill:none;stroke:var(--accent);stroke-width:2.2"/><line x1="170" y1="160" x2="236.9" y2="66.5" style="stroke:var(--thm);stroke-width:2"/><line x1="236.9" y1="66.5" x2="236.9" y2="160" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="236.9" y1="66.5" x2="170" y2="66.5" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><polyline points="202,160 202,159 201.9,158 201.9,157 201.7,156 201.6,155 201.4,154 201.2,153 201,152 200.7,151 200.4,150 200.1,149.1 199.7,148.1 199.3,147.2 198.9,146.3 198.5,145.4 198,144.5 197.5,143.6 196.9,142.7 196.4,141.9 195.8,141.1 195.2,140.3 194.5,139.5 193.9,138.7 193.2,138 192.5,137.2 191.8,136.5 191,135.9 190.2,135.2 189.4,134.6 188.6,134" style="fill:none;stroke:var(--text);stroke-width:1.2"/><text class="t" x="208" y="148">θ</text><circle cx="236.9" cy="66.5" r="5" style="fill:var(--thm)"/><text class="tt" x="244.9" y="58.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">e^(iθ) = cos θ + i sin θ</text><text class="tm" x="236.9" y="178" style="text-anchor:middle">cos θ</text><text class="tm" x="164" y="70.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">sin θ</text><text class="t" x="291" y="154">1</text><text class="t" x="176" y="41">i</text><circle cx="55" cy="160" r="4" style="fill:var(--ex)"/><text class="tm" x="61" y="152" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--ex)">e^(iπ) = −1</text><text class="ta" x="450" y="90">青:単位円(絶対値 1 の複素数)</text><text class="tm" x="450" y="120">e^(iθ) は、角 θ の位置の点</text><text class="tm" x="450" y="150">θ が増えると、円の上を回る</text><text class="tj" x="450" y="184">指数関数(e^x)と三角関数が</text><text class="tj" x="450" y="204">1つの関数の2つの顔になる</text></svg>
       <figcaption>複素平面で、$e^{i\theta}$ は単位円の上の、角 $\theta$ の点 $(\cos\theta,\sin\theta)$。$\theta=\pi$ とすると $e^{i\pi}=-1$。</figcaption>
     </figure>
-    <p>$\theta$ を $-\theta$ にかえると $e^{-i\theta}=\cos\theta-i\sin\theta$。2つの式を足したり引いたりすると(ノート)
+    <p data-need="C">$\theta$ を $-\theta$ にかえると $e^{-i\theta}=\cos\theta-i\sin\theta$。2つの式を足したり引いたりすると(ノート)
     $$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.$$</p>
-    <div class="box intuit">
-      <div class="label">直感で理解する:$\cosh,\sinh$ とそっくりな理由</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:$\cosh,\sinh$ とそっくりな理由 <span class="need need-c">参考</span></div>
       <p>双曲線関数は $\cosh x=\dfrac{e^x+e^{-x}}2$、$\sinh x=\dfrac{e^x-e^{-x}}2$ でした。上の式と並べると、$\cos\theta=\cosh(i\theta)$ です。円の関数 $\cos,\sin$ と、双曲線の関数 $\cosh,\sinh$ は、<b>同じ指数関数を、実数の方向に動かすか、虚数の方向に動かすか</b>の違いだったのです。公式がそっくりなのは、このためです。</p>
       <p>もう1つの見方:$e^{i\theta}$ を $\theta$ で微分すると $ie^{i\theta}$。$i$ をかけるのは $90^\circ$ 回すこと(1.4)なので、「速度がいつも位置に垂直」な動き、つまり<b>円運動</b>になります。だから $e^{i\theta}$ は単位円の上を回り、その影(実部と虚部)が $\cos\theta$ と $\sin\theta$ です。</p>
     </div>
 
     <!-- ===================== 6 ===================== -->
-    <h2 id="s6">6. 広義積分 (1):無限区間 <span class="page-tag">ノート p.2 右</span></h2>
-    <div class="box def">
-      <div class="label">定義(無限区間 $[a,\infty)$ 上の積分、ノート p.2 右)</div>
+    <h2 id="s6" data-need="B">6. 広義積分 (1):無限区間 <span class="need need-b">必要</span> <span class="page-tag">ノート p.2 右</span></h2>
+    <div data-need="B" class="box def">
+      <div class="label">定義(無限区間 $[a,\infty)$ 上の積分、ノート p.2 右) <span class="need need-b">必要</span></div>
       <p>$f(x)$ は、すべての $R\gt a$ について $[a,R]$ でリーマン積分可能とする。極限
       $$\lim_{R\to\infty}\int_a^Rf(x)\,dx$$
       が(有限の値に)収束するとき、<b>広義積分 $\displaystyle\int_a^\infty f(x)\,dx$ は収束する</b>といい、その極限値を $\displaystyle\int_a^\infty f(x)\,dx$ と書く。</p>
     </div>
-    <p>「無限の長さの区間の積分」は、リーマン和では定義できません(区間を有限個に分けられない)。そこで、有限の区間 $[a,R]$ で積分してから、右端 $R$ を遠くへ動かす、という2段階で定義します。</p>
-    <div class="box ex">
-      <div class="label">例 1(ノート)</div>
+    <p data-need="B">「無限の長さの区間の積分」は、リーマン和では定義できません(区間を有限個に分けられない)。そこで、有限の区間 $[a,R]$ で積分してから、右端 $R$ を遠くへ動かす、という2段階で定義します。</p>
+    <div data-need="B" class="box ex">
+      <div class="label">例 1(ノート) <span class="need need-b">必要</span></div>
       <p>$$\int_1^\infty\frac{dx}{x^2}=\lim_{R\to\infty}\Bigl[-\frac1x\Bigr]_1^R=\lim_{R\to\infty}\Bigl(1-\frac1R\Bigr)=1.$$</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 660 214" width="660" role="img" aria-label="無限区間の広義積分"><line x1="40" y1="190" x2="440" y2="190" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="190" x2="40" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="90,190 90,48.3 92.2,60 94.4,70.2 96.6,79.3 98.8,87.4 100.9,94.6 103.1,101.1 105.3,107 107.5,112.3 109.7,117.1 111.9,121.4 114.1,125.4 116.3,129.1 118.4,132.4 120.6,135.5 122.8,138.4 125,141 127.2,143.4 129.4,145.7 131.6,147.8 133.8,149.7 135.9,151.5 138.1,153.2 140.3,154.8 142.5,156.3 144.7,157.7 146.9,159 149.1,160.2 151.3,161.4 153.4,162.5 155.6,163.5 157.8,164.5 160,165.4 162.2,166.3 164.4,167.1 166.6,167.9 168.8,168.6 170.9,169.3 173.1,170 175.3,170.7 177.5,171.3 179.7,171.8 181.9,172.4 184.1,172.9 186.3,173.4 188.4,173.9 190.6,174.4 192.8,174.8 195,175.3 197.2,175.7 199.4,176.1 201.6,176.4 203.8,176.8 205.9,177.1 208.1,177.5 210.3,177.8 212.5,178.1 214.7,178.4 216.9,178.7 219.1,179 221.3,179.2 223.4,179.5 225.6,179.7 227.8,180 230,180.2 232.2,180.4 234.4,180.6 236.6,180.8 238.8,181 240.9,181.2 243.1,181.4 245.3,181.6 247.5,181.8 249.7,181.9 251.9,182.1 254.1,182.3 256.3,182.4 258.4,182.6 260.6,182.7 262.8,182.9 265,183 265,190" style="fill:var(--accent);opacity:.25;stroke:none"/><polygon points="265,190 265,183 267.9,183.2 270.8,183.4 273.8,183.5 276.7,183.7 279.6,183.8 282.5,184 285.4,184.1 288.3,184.3 291.3,184.4 294.2,184.5 297.1,184.6 300,184.8 302.9,184.9 305.8,185 308.8,185.1 311.7,185.2 314.6,185.3 317.5,185.4 320.4,185.5 323.3,185.6 326.3,185.7 329.2,185.8 332.1,185.8 335,185.9 337.9,186 340.8,186.1 343.8,186.2 346.7,186.2 349.6,186.3 352.5,186.4 355.4,186.4 358.3,186.5 361.3,186.6 364.2,186.6 367.1,186.7 370,186.7 372.9,186.8 375.8,186.9 378.8,186.9 381.7,187 384.6,187 387.5,187.1 390.4,187.1 393.3,187.2 396.3,187.2 399.2,187.3 402.1,187.3 405,187.3 407.9,187.4 410.8,187.4 413.8,187.5 416.7,187.5 419.6,187.5 422.5,187.6 425.4,187.6 428.3,187.7 431.3,187.7 434.2,187.7 437.1,187.8 440,187.8 440,190" style="fill:var(--thm);opacity:.35;stroke:none"/><polyline points="86,22.6 87.8,34.8 89.5,45.7 91.3,55.5 93.1,64.3 94.9,72.3 96.6,79.5 98.4,86.1 100.2,92.1 101.9,97.7 103.7,102.7 105.5,107.4 107.2,111.7 109,115.6 110.8,119.3 112.6,122.7 114.3,125.9 116.1,128.8 117.9,131.6 119.6,134.1 121.4,136.5 123.2,138.8 124.9,140.9 126.7,142.9 128.5,144.8 130.3,146.5 132,148.2 133.8,149.7 135.6,151.2 137.3,152.6 139.1,153.9 140.9,155.2 142.6,156.4 144.4,157.5 146.2,158.6 148,159.6 149.7,160.6 151.5,161.5 153.3,162.4 155,163.2 156.8,164 158.6,164.8 160.3,165.5 162.1,166.2 163.9,166.9 165.7,167.6 167.4,168.2 169.2,168.8 171,169.3 172.7,169.9 174.5,170.4 176.3,170.9 178,171.4 179.8,171.9 181.6,172.3 183.4,172.8 185.1,173.2 186.9,173.6 188.7,174 190.4,174.3 192.2,174.7 194,175.1 195.7,175.4 197.5,175.7 199.3,176 201.1,176.3 202.8,176.6 204.6,176.9 206.4,177.2 208.1,177.5 209.9,177.7 211.7,178 213.4,178.2 215.2,178.5 217,178.7 218.8,178.9 220.5,179.1 222.3,179.3 224.1,179.5 225.8,179.7 227.6,179.9 229.4,180.1 231.1,180.3 232.9,180.5 234.7,180.7 236.5,180.8 238.2,181 240,181.1 241.8,181.3 243.5,181.5 245.3,181.6 247.1,181.7 248.8,181.9 250.6,182 252.4,182.1 254.2,182.3 255.9,182.4 257.7,182.5 259.5,182.6 261.2,182.8 263,182.9 264.8,183 266.5,183.1 268.3,183.2 270.1,183.3 271.9,183.4 273.6,183.5 275.4,183.6 277.2,183.7 278.9,183.8 280.7,183.9 282.5,184 284.2,184.1 286,184.1 287.8,184.2 289.6,184.3 291.3,184.4 293.1,184.5 294.9,184.5 296.6,184.6 298.4,184.7 300.2,184.8 301.9,184.8 303.7,184.9 305.5,185 307.3,185 309,185.1 310.8,185.2 312.6,185.2 314.3,185.3 316.1,185.4 317.9,185.4 319.6,185.5 321.4,185.5 323.2,185.6 325,185.6 326.7,185.7 328.5,185.7 330.3,185.8 332,185.8 333.8,185.9 335.6,185.9 337.3,186 339.1,186 340.9,186.1 342.7,186.1 344.4,186.2 346.2,186.2 348,186.3 349.7,186.3 351.5,186.4 353.3,186.4 355,186.4 356.8,186.5 358.6,186.5 360.4,186.5 362.1,186.6 363.9,186.6 365.7,186.7 367.4,186.7 369.2,186.7 371,186.8 372.7,186.8 374.5,186.8 376.3,186.9 378.1,186.9 379.8,186.9 381.6,187 383.4,187 385.1,187 386.9,187.1 388.7,187.1 390.4,187.1 392.2,187.1 394,187.2 395.8,187.2 397.5,187.2 399.3,187.3 401.1,187.3 402.8,187.3 404.6,187.3 406.4,187.4 408.1,187.4 409.9,187.4 411.7,187.4 413.5,187.5 415.2,187.5 417,187.5 418.8,187.5 420.5,187.6 422.3,187.6 424.1,187.6 425.8,187.6 427.6,187.6 429.4,187.7 431.2,187.7 432.9,187.7 434.7,187.7 436.5,187.7 438.2,187.8 440,187.8" style="fill:none;stroke:var(--text);stroke-width:2.2"/><line x1="265" y1="190" x2="265" y2="177" style="stroke:var(--thm);stroke-width:1.6"/><text class="t" x="90" y="208" style="text-anchor:middle">1</text><text class="t" x="265" y="208" style="text-anchor:middle">R</text><text class="t" x="34" y="52.3" style="text-anchor:end">1</text><text class="t" x="436" y="208">x</text><text class="ta" x="135" y="173" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">1 − 1/R</text><text class="t" x="460" y="56">y = 1/x²</text><text class="ta" x="460" y="86">青:1 から R までの面積</text><text class="ta" x="460" y="104">= 1 − 1/R</text><text class="tt" x="460" y="134" style="fill:var(--thm)">橙:R より先の残り = 1/R</text><text class="tj" x="460" y="164">R → ∞ で残りは 0 に</text><text class="tj" x="460" y="184">→ 広義積分の値は 1</text></svg>
       <figcaption>$y=\frac1{x^2}$ の下の面積。区間は無限に続くが、$R$ より先の残りの面積は $\frac1R$ で、$R\to\infty$ で $0$ になる。</figcaption>
     </figure>
-    <div class="box ex">
-      <div class="label">例 2(ノート)</div>
+    <div data-need="B" class="box ex">
+      <div class="label">例 2(ノート) <span class="need need-b">必要</span></div>
       <p>$$\int_0^\infty\frac{dx}{x^2+1}=\lim_{R\to\infty}\Bigl[\arctan x\Bigr]_0^R=\lim_{R\to\infty}\arctan R=\frac\pi2.$$</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 660 196" width="660" role="img" aria-label="arctan R の極限"><line x1="40" y1="170" x2="440" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="170" x2="40" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="35.4" x2="440" y2="35.4" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="34" y="39.4" style="text-anchor:end">π/2</text><polyline points="40,170 42.5,163.6 45,157.2 47.5,151 50,145 52.5,139.2 55,133.8 57.5,128.6 60,123.7 62.5,119.1 65,114.8 67.5,110.9 70,107.2 72.5,103.8 75,100.6 77.5,97.6 80,94.9 82.5,92.4 85,90 87.5,87.8 90,85.8 92.5,83.8 95,82.1 97.5,80.4 100,78.8 102.5,77.4 105,76 107.5,74.7 110,73.5 112.5,72.3 115,71.2 117.5,70.2 120,69.2 122.5,68.3 125,67.4 127.5,66.6 130,65.8 132.5,65 135,64.3 137.5,63.6 140,62.9 142.5,62.3 145,61.7 147.5,61.1 150,60.6 152.5,60.1 155,59.5 157.5,59.1 160,58.6 162.5,58.1 165,57.7 167.5,57.3 170,56.9 172.5,56.5 175,56.1 177.5,55.7 180,55.4 182.5,55.1 185,54.7 187.5,54.4 190,54.1 192.5,53.8 195,53.5 197.5,53.2 200,53 202.5,52.7 205,52.4 207.5,52.2 210,52 212.5,51.7 215,51.5 217.5,51.3 220,51.1 222.5,50.8 225,50.6 227.5,50.4 230,50.2 232.5,50.1 235,49.9 237.5,49.7 240,49.5 242.5,49.3 245,49.2 247.5,49 250,48.9 252.5,48.7 255,48.5 257.5,48.4 260,48.2 262.5,48.1 265,48 267.5,47.8 270,47.7 272.5,47.6 275,47.4 277.5,47.3 280,47.2 282.5,47.1 285,47 287.5,46.8 290,46.7 292.5,46.6 295,46.5 297.5,46.4 300,46.3 302.5,46.2 305,46.1 307.5,46 310,45.9 312.5,45.8 315,45.7 317.5,45.6 320,45.5 322.5,45.4 325,45.3 327.5,45.3 330,45.2 332.5,45.1 335,45 337.5,44.9 340,44.8 342.5,44.8 345,44.7 347.5,44.6 350,44.5 352.5,44.5 355,44.4 357.5,44.3 360,44.3 362.5,44.2 365,44.1 367.5,44.1 370,44 372.5,43.9 375,43.9 377.5,43.8 380,43.7 382.5,43.7 385,43.6 387.5,43.6 390,43.5 392.5,43.4 395,43.4 397.5,43.3 400,43.3 402.5,43.2 405,43.2 407.5,43.1 410,43.1 412.5,43 415,43 417.5,42.9 420,42.9 422.5,42.8 425,42.8 427.5,42.7 430,42.7 432.5,42.6 435,42.6 437.5,42.5 440,42.5" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><text class="t" x="436" y="188">R</text><text class="t" x="40" y="188" style="text-anchor:middle">0</text><text class="ta" x="460" y="60">青:arctan R</text><text class="ta" x="460" y="80">= ∫₀ᴿ dx/(x² + 1)</text><text class="tm" x="460" y="114">R → ∞ で、天井 π/2 に</text><text class="tm" x="460" y="132">いくらでも近づく</text><text class="tj" x="460" y="166">→ ∫₀^∞ dx/(x² + 1) = π/2</text></svg>
       <figcaption>$\arctan R$ は、$R\to\infty$ で $\frac\pi2$ に近づく(ノートの青い図)。</figcaption>
     </figure>
-    <div class="box intuit">
-      <div class="label">直感で理解する:無限に長いのに、面積が有限</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:無限に長いのに、面積が有限 <span class="need need-c">参考</span></div>
       <p>無限に続く帯でも、高さが十分速く $0$ に近づけば、面積は有限になります。「$1+\frac12+\frac14+\frac18+\cdots=2$」と同じで、足すものがどんどん小さくなれば、無限に足しても有限で止まることがあるのです。どのくらい速ければよいかは、第9節で調べます。</p>
     </div>
 
     <!-- ===================== 7 ===================== -->
-    <h2 id="s7">7. 広義積分 (2):端で有界でない関数 <span class="page-tag">ノート p.2 右</span></h2>
-    <div class="box def">
-      <div class="label">定義(ノート p.2 右)</div>
+    <h2 id="s7" data-need="B">7. 広義積分 (2):端で有界でない関数 <span class="need need-b">必要</span> <span class="page-tag">ノート p.2 右</span></h2>
+    <div data-need="B" class="box def">
+      <div class="label">定義(ノート p.2 右) <span class="need need-b">必要</span></div>
       <p>$f(x)$ は、任意の $\varepsilon\gt0$ について $[a+\varepsilon,b]$ で有界で、リーマン積分可能とする($x=a$ の近くでは有界でなくてよい)。極限
       $$\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^bf(x)\,dx$$
       が収束するとき、<b>広義積分 $\displaystyle\int_a^bf(x)\,dx$ は収束する</b>といい、その極限値を $\displaystyle\int_a^bf(x)\,dx$ と書く。</p>
     </div>
-    <p>右端 $b$ で有界でない場合も同じで、$\displaystyle\lim_{\varepsilon\to+0}\int_a^{b-\varepsilon}f(x)\,dx$ で定義します。両端で有界でない場合や、$\int_0^\infty$ のように両方の問題があるときは、途中の点で区間を分けて、それぞれが収束するときに収束といいます。</p>
-    <div class="box ex">
-      <div class="label">例 3(ノート)</div>
+    <p data-need="B">右端 $b$ で有界でない場合も同じで、$\displaystyle\lim_{\varepsilon\to+0}\int_a^{b-\varepsilon}f(x)\,dx$ で定義します。両端で有界でない場合や、$\int_0^\infty$ のように両方の問題があるときは、途中の点で区間を分けて、それぞれが収束するときに収束といいます。</p>
+    <div data-need="B" class="box ex">
+      <div class="label">例 3(ノート) <span class="need need-b">必要</span></div>
       <p>$$\int_0^1\frac{dx}{\sqrt x}=\lim_{\varepsilon\to+0}\Bigl[2\sqrt x\Bigr]_\varepsilon^1=\lim_{\varepsilon\to+0}(2-2\sqrt\varepsilon)=2.$$</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 680 252" width="680" role="img" aria-label="端で有界でない関数の広義積分"><line x1="50" y1="220" x2="400" y2="220" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="220" x2="50" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="83.6,220 83.6,104.5 86.7,109.5 89.8,113.9 92.8,117.7 95.9,121.2 99,124.4 102.1,127.3 105.2,129.9 108.2,132.3 111.3,134.5 114.4,136.6 117.5,138.5 120.6,140.3 123.6,142 126.7,143.6 129.8,145.1 132.9,146.5 136,147.8 139,149.1 142.1,150.3 145.2,151.4 148.3,152.5 151.4,153.5 154.4,154.5 157.5,155.5 160.6,156.4 163.7,157.2 166.8,158.1 169.8,158.9 172.9,159.6 176,160.4 179.1,161.1 182.2,161.8 185.2,162.4 188.3,163.1 191.4,163.7 194.5,164.3 197.6,164.9 200.6,165.5 203.7,166 206.8,166.5 209.9,167.1 213,167.6 216,168.1 219.1,168.5 222.2,169 225.3,169.4 228.4,169.9 231.4,170.3 234.5,170.7 237.6,171.1 240.7,171.5 243.8,171.9 246.8,172.3 249.9,172.7 253,173 256.1,173.4 259.2,173.7 262.2,174.1 265.3,174.4 268.4,174.7 271.5,175 274.6,175.3 277.6,175.6 280.7,175.9 283.8,176.2 286.9,176.5 290,176.8 293,177.1 296.1,177.3 299.2,177.6 302.3,177.9 305.4,178.1 308.4,178.4 311.5,178.6 314.6,178.9 317.7,179.1 320.8,179.3 323.8,179.6 326.9,179.8 330,180 330,220" style="fill:var(--accent);opacity:.25;stroke:none"/><polygon points="61.2,220 61.2,20 61.8,24.8 62.3,29.3 62.9,33.5 63.4,37.4 64,41.1 64.6,44.6 65.1,47.9 65.7,51 66.2,53.9 66.8,56.7 67.4,59.4 67.9,61.9 68.5,64.3 69,66.6 69.6,68.8 70.2,70.9 70.7,73 71.3,74.9 71.8,76.8 72.4,78.6 73,80.3 73.5,82 74.1,83.6 74.6,85.2 75.2,86.7 75.8,88.1 76.3,89.5 76.9,90.9 77.4,92.2 78,93.5 78.6,94.8 79.1,96 79.7,97.1 80.2,98.3 80.8,99.4 81.4,100.5 81.9,101.5 82.5,102.6 83,103.6 83.6,104.5 83.6,220" style="fill:var(--thm);opacity:.35;stroke:none"/><polyline points="61.2,20 62.8,33.1 64.4,43.9 66.1,53 67.7,60.9 69.3,67.7 70.9,73.7 72.6,79.1 74.2,83.9 75.8,88.3 77.4,92.2 79.1,95.8 80.7,99.2 82.3,102.3 83.9,105.1 85.6,107.8 87.2,110.2 88.8,112.6 90.4,114.7 92.1,116.8 93.7,118.7 95.3,120.6 96.9,122.3 98.6,123.9 100.2,125.5 101.8,127 103.4,128.4 105,129.8 106.7,131.1 108.3,132.3 109.9,133.5 111.5,134.7 113.2,135.8 114.8,136.8 116.4,137.9 118,138.9 119.7,139.8 121.3,140.7 122.9,141.6 124.5,142.5 126.2,143.3 127.8,144.1 129.4,144.9 131,145.6 132.7,146.4 134.3,147.1 135.9,147.8 137.5,148.5 139.2,149.1 140.8,149.7 142.4,150.4 144,151 145.6,151.6 147.3,152.1 148.9,152.7 150.5,153.2 152.1,153.8 153.8,154.3 155.4,154.8 157,155.3 158.6,155.8 160.3,156.3 161.9,156.7 163.5,157.2 165.1,157.6 166.8,158.1 168.4,158.5 170,158.9 171.6,159.3 173.3,159.7 174.9,160.1 176.5,160.5 178.1,160.9 179.8,161.2 181.4,161.6 183,162 184.6,162.3 186.2,162.7 187.9,163 189.5,163.3 191.1,163.7 192.7,164 194.4,164.3 196,164.6 197.6,164.9 199.2,165.2 200.9,165.5 202.5,165.8 204.1,166.1 205.7,166.4 207.4,166.6 209,166.9 210.6,167.2 212.2,167.5 213.9,167.7 215.5,168 217.1,168.2 218.7,168.5 220.4,168.7 222,169 223.6,169.2 225.2,169.4 226.8,169.7 228.5,169.9 230.1,170.1 231.7,170.3 233.3,170.6 235,170.8 236.6,171 238.2,171.2 239.8,171.4 241.5,171.6 243.1,171.8 244.7,172 246.3,172.2 248,172.4 249.6,172.6 251.2,172.8 252.8,173 254.5,173.2 256.1,173.4 257.7,173.6 259.3,173.7 261,173.9 262.6,174.1 264.2,174.3 265.8,174.4 267.4,174.6 269.1,174.8 270.7,174.9 272.3,175.1 273.9,175.3 275.6,175.4 277.2,175.6 278.8,175.8 280.4,175.9 282.1,176.1 283.7,176.2 285.3,176.4 286.9,176.5 288.6,176.7 290.2,176.8 291.8,177 293.4,177.1 295.1,177.2 296.7,177.4 298.3,177.5 299.9,177.7 301.6,177.8 303.2,177.9 304.8,178.1 306.4,178.2 308,178.3 309.7,178.5 311.3,178.6 312.9,178.7 314.5,178.8 316.2,179 317.8,179.1 319.4,179.2 321,179.3 322.7,179.5 324.3,179.6 325.9,179.7 327.5,179.8 329.2,179.9 330.8,180.1 332.4,180.2 334,180.3 335.7,180.4 337.3,180.5 338.9,180.6 340.5,180.7 342.2,180.8 343.8,180.9 345.4,181.1 347,181.2 348.6,181.3 350.3,181.4 351.9,181.5 353.5,181.6 355.1,181.7 356.8,181.8 358.4,181.9 360,182 361.6,182.1 363.3,182.2 364.9,182.3 366.5,182.4 368.1,182.5 369.8,182.6 371.4,182.7 373,182.8 374.6,182.9 376.3,182.9 377.9,183 379.5,183.1 381.1,183.2 382.8,183.3 384.4,183.4 386,183.5" style="fill:none;stroke:var(--text);stroke-width:2.2"/><line x1="83.6" y1="220" x2="83.6" y2="104.5" style="stroke:var(--thm);stroke-width:1.6"/><text class="t" x="83.6" y="238" style="text-anchor:middle">ε</text><text class="t" x="330" y="238" style="text-anchor:middle">1</text><text class="t" x="50" y="238" style="text-anchor:middle">0</text><text class="ta" x="204" y="202" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">2 − 2√ε</text><text class="t" x="420" y="56">y = 1/√x(0 の近くで果てしなく高い)</text><text class="ta" x="420" y="90">青:ε から 1 までの面積 = 2 − 2√ε</text><text class="tt" x="420" y="120" style="fill:var(--thm)">橙:0 から ε までの細い部分</text><text class="tm" x="420" y="140">高さは無限でも、幅が細くなるので</text><text class="tm" x="420" y="158">面積は 2√ε → 0</text><text class="tj" x="420" y="190">→ ∫₀¹ dx/√x = 2</text></svg>
       <figcaption>$y=\frac1{\sqrt x}$ は $x\to+0$ で無限に高くなるが、$0$ から $\varepsilon$ までの細い部分の面積は $2\sqrt\varepsilon$ で、$\varepsilon\to+0$ で $0$ になる。</figcaption>
     </figure>
-    <div class="box ex">
-      <div class="label">例 4(ノート)</div>
+    <div data-need="B" class="box ex">
+      <div class="label">例 4(ノート) <span class="need need-b">必要</span></div>
       <p>$$\int_0^1\log x\,dx=\lim_{\varepsilon\to+0}\Bigl[x\log x-x\Bigr]_\varepsilon^1=\lim_{\varepsilon\to+0}\bigl(-1-\varepsilon\log\varepsilon+\varepsilon\bigr)=-1.$$
       ($x\log x-x$ は $\log x$ の原始関数(1.1)。最後は $\lim_{\varepsilon\to+0}\varepsilon\log\varepsilon=0$ を使った(1.6)。)</p>
       <p>値が負なのは、$0\lt x\lt1$ で $\log x\lt0$(グラフが $x$ 軸の下)だからです。</p>
     </div>
 
     <!-- ===================== 8 ===================== -->
-    <h2 id="s8">8. 収束の判定:比較と絶対収束 <span class="page-tag">ノート p.3</span></h2>
-    <p>例 1〜4 は、原始関数が分かったので、直接計算できました。けれども、原始関数が初等関数で書けないときも、<b>収束するかどうかだけ</b>なら判定できます。道具は「知っている関数との比較」です。</p>
-    <div class="box def">
-      <div class="label">定義(絶対収束、ノート p.3 左)</div>
+    <h2 id="s8" data-need="B">8. 収束の判定:比較と絶対収束 <span class="need need-b">必要</span> <span class="page-tag">ノート p.3</span></h2>
+    <p data-need="C">例 1〜4 は、原始関数が分かったので、直接計算できました。けれども、原始関数が初等関数で書けないときも、<b>収束するかどうかだけ</b>なら判定できます。道具は「知っている関数との比較」です。</p>
+    <div data-need="B" class="box def">
+      <div class="label">定義(絶対収束、ノート p.3 左) <span class="need need-b">必要</span></div>
       <p>$\displaystyle\lim_{R\to\infty}\int_a^R|f(x)|\,dx$ が収束するとき、$\displaystyle\int_a^\infty f(x)\,dx$ は<b>絶対収束する</b>という。</p>
     </div>
-    <div class="box thm">
-      <div class="label">命題(比較判定法、ノート p.3 左)</div>
+    <div data-need="B" class="box thm">
+      <div class="label">命題(比較判定法、ノート p.3 左) <span class="need need-b">必要</span></div>
       <p>$f,g$ はすべての $R$ について $[a,R]$ で積分可能で、$|f(x)|\le g(x)$ とする。</p>
       <p>(i) $\displaystyle\int_a^\infty g(x)\,dx$ が収束するならば、$\displaystyle\int_a^\infty|f(x)|\,dx$ は収束する(絶対収束)。</p>
       <p>(ii) $\displaystyle\int_a^\infty|f(x)|\,dx$ が収束すれば、$\displaystyle\int_a^\infty f(x)\,dx$ も収束する(<b>絶対収束 ⟹ 収束</b>)。</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 680 232" width="680" role="img" aria-label="比較判定法"><line x1="40" y1="124.5" x2="440" y2="124.5" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="210" x2="40" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="84.4,29.5 88,43.1 91.6,53.9 95.1,62.7 98.7,70 102.2,76 105.8,81.1 109.3,85.5 112.9,89.2 116.4,92.4 120,95.2 123.6,97.6 127.1,99.8 130.7,101.7 134.2,103.4 137.8,104.9 141.3,106.2 144.9,107.4 148.4,108.5 152,109.5 155.6,110.4 159.1,111.3 162.7,112 166.2,112.7 169.8,113.4 173.3,113.9 176.9,114.5 180.4,115 184,115.5 187.6,115.9 191.1,116.3 194.7,116.7 198.2,117 201.8,117.3 205.3,117.6 208.9,117.9 212.4,118.2 216,118.4 219.6,118.7 223.1,118.9 226.7,119.1 230.2,119.3 233.8,119.5 237.3,119.7 240.9,119.9 244.4,120 248,120.2 251.6,120.3 255.1,120.4 258.7,120.6 262.2,120.7 265.8,120.8 269.3,120.9 272.9,121 276.4,121.1 280,121.2 283.6,121.3 287.1,121.4 290.7,121.5 294.2,121.6 297.8,121.7 301.3,121.8 304.9,121.8 308.4,121.9 312,122 315.6,122 319.1,122.1 322.7,122.2 326.2,122.2 329.8,122.3 333.3,122.3 336.9,122.4 340.4,122.4 344,122.5 347.6,122.5 351.1,122.6 354.7,122.6 358.2,122.6 361.8,122.7 365.3,122.7 368.9,122.8 372.4,122.8 376,122.8 379.6,122.9 383.1,122.9 386.7,122.9 390.2,123 393.8,123 397.3,123 400.9,123.1 404.4,123.1 408,123.1 411.6,123.1 415.1,123.2 418.7,123.2 422.2,123.2 425.8,123.2 429.3,123.3 432.9,123.3 436.4,123.3 440,123.3 440,125.7 436.4,125.7 432.9,125.7 429.3,125.7 425.8,125.8 422.2,125.8 418.7,125.8 415.1,125.8 411.6,125.9 408,125.9 404.4,125.9 400.9,125.9 397.3,126 393.8,126 390.2,126 386.7,126.1 383.1,126.1 379.6,126.1 376,126.2 372.4,126.2 368.9,126.2 365.3,126.3 361.8,126.3 358.2,126.4 354.7,126.4 351.1,126.4 347.6,126.5 344,126.5 340.4,126.6 336.9,126.6 333.3,126.7 329.8,126.7 326.2,126.8 322.7,126.8 319.1,126.9 315.6,127 312,127 308.4,127.1 304.9,127.2 301.3,127.2 297.8,127.3 294.2,127.4 290.7,127.5 287.1,127.6 283.6,127.7 280,127.8 276.4,127.9 272.9,128 269.3,128.1 265.8,128.2 262.2,128.3 258.7,128.4 255.1,128.6 251.6,128.7 248,128.8 244.4,129 240.9,129.1 237.3,129.3 233.8,129.5 230.2,129.7 226.7,129.9 223.1,130.1 219.6,130.3 216,130.6 212.4,130.8 208.9,131.1 205.3,131.4 201.8,131.7 198.2,132 194.7,132.3 191.1,132.7 187.6,133.1 184,133.5 180.4,134 176.9,134.5 173.3,135.1 169.8,135.6 166.2,136.3 162.7,137 159.1,137.7 155.6,138.6 152,139.5 148.4,140.5 144.9,141.6 141.3,142.8 137.8,144.1 134.2,145.6 130.7,147.3 127.1,149.2 123.6,151.4 120,153.8 116.4,156.6 112.9,159.8 109.3,163.5 105.8,167.9 102.2,173 98.7,179 95.1,186.3 91.6,195.1 88,205.9 84.4,219.5" style="fill:var(--thm);opacity:.13;stroke:none"/><polyline points="84.4,29.5 86.7,38.3 88.9,46 91.1,52.7 93.3,58.5 95.6,63.7 97.8,68.3 100,72.4 102.2,76 104.4,79.3 106.7,82.3 108.9,85 111.1,87.4 113.3,89.6 115.6,91.6 117.8,93.5 120,95.2 122.2,96.7 124.4,98.2 126.7,99.5 128.9,100.8 131.1,101.9 133.3,103 135.6,103.9 137.8,104.9 140,105.7 142.2,106.5 144.4,107.3 146.7,108 148.9,108.7 151.1,109.3 153.3,109.9 155.6,110.4 157.8,111 160,111.5 162.2,111.9 164.4,112.4 166.7,112.8 168.9,113.2 171.1,113.6 173.3,113.9 175.6,114.3 177.8,114.6 180,114.9 182.2,115.2 184.4,115.5 186.7,115.8 188.9,116 191.1,116.3 193.3,116.5 195.6,116.7 197.8,117 200,117.2 202.2,117.4 204.4,117.6 206.7,117.7 208.9,117.9 211.1,118.1 213.3,118.3 215.6,118.4 217.8,118.6 220,118.7 222.2,118.8 224.4,119 226.7,119.1 228.9,119.2 231.1,119.4 233.3,119.5 235.6,119.6 237.8,119.7 240,119.8 242.2,119.9 244.4,120 246.7,120.1 248.9,120.2 251.1,120.3 253.3,120.4 255.6,120.5 257.8,120.5 260,120.6 262.2,120.7 264.4,120.8 266.7,120.8 268.9,120.9 271.1,121 273.3,121.1 275.6,121.1 277.8,121.2 280,121.2 282.2,121.3 284.4,121.4 286.7,121.4 288.9,121.5 291.1,121.5 293.3,121.6 295.6,121.6 297.8,121.7 300,121.7 302.2,121.8 304.4,121.8 306.7,121.9 308.9,121.9 311.1,121.9 313.3,122 315.6,122 317.8,122.1 320,122.1 322.2,122.1 324.4,122.2 326.7,122.2 328.9,122.3 331.1,122.3 333.3,122.3 335.6,122.4 337.8,122.4 340,122.4 342.2,122.4 344.4,122.5 346.7,122.5 348.9,122.5 351.1,122.6 353.3,122.6 355.6,122.6 357.8,122.6 360,122.7 362.2,122.7 364.4,122.7 366.7,122.7 368.9,122.8 371.1,122.8 373.3,122.8 375.6,122.8 377.8,122.9 380,122.9 382.2,122.9 384.4,122.9 386.7,122.9 388.9,123 391.1,123 393.3,123 395.6,123 397.8,123 400,123.1 402.2,123.1 404.4,123.1 406.7,123.1 408.9,123.1 411.1,123.1 413.3,123.2 415.6,123.2 417.8,123.2 420,123.2 422.2,123.2 424.4,123.2 426.7,123.2 428.9,123.3 431.1,123.3 433.3,123.3 435.6,123.3 437.8,123.3 440,123.3" style="fill:none;stroke:var(--thm);stroke-width:2"/><polyline points="84.4,219.5 86.7,210.7 88.9,203 91.1,196.3 93.3,190.5 95.6,185.3 97.8,180.7 100,176.6 102.2,173 104.4,169.7 106.7,166.7 108.9,164 111.1,161.6 113.3,159.4 115.6,157.4 117.8,155.5 120,153.8 122.2,152.3 124.4,150.8 126.7,149.5 128.9,148.3 131.1,147.1 133.3,146 135.6,145.1 137.8,144.1 140,143.3 142.2,142.5 144.4,141.7 146.7,141 148.9,140.3 151.1,139.7 153.3,139.1 155.6,138.6 157.8,138 160,137.5 162.2,137.1 164.4,136.6 166.7,136.2 168.9,135.8 171.1,135.4 173.3,135.1 175.6,134.7 177.8,134.4 180,134.1 182.2,133.8 184.4,133.5 186.7,133.2 188.9,133 191.1,132.7 193.3,132.5 195.6,132.3 197.8,132 200,131.8 202.2,131.6 204.4,131.4 206.7,131.3 208.9,131.1 211.1,130.9 213.3,130.7 215.6,130.6 217.8,130.4 220,130.3 222.2,130.2 224.4,130 226.7,129.9 228.9,129.8 231.1,129.6 233.3,129.5 235.6,129.4 237.8,129.3 240,129.2 242.2,129.1 244.4,129 246.7,128.9 248.9,128.8 251.1,128.7 253.3,128.6 255.6,128.5 257.8,128.5 260,128.4 262.2,128.3 264.4,128.2 266.7,128.2 268.9,128.1 271.1,128 273.3,127.9 275.6,127.9 277.8,127.8 280,127.8 282.2,127.7 284.4,127.6 286.7,127.6 288.9,127.5 291.1,127.5 293.3,127.4 295.6,127.4 297.8,127.3 300,127.3 302.2,127.2 304.4,127.2 306.7,127.1 308.9,127.1 311.1,127.1 313.3,127 315.6,127 317.8,126.9 320,126.9 322.2,126.9 324.4,126.8 326.7,126.8 328.9,126.7 331.1,126.7 333.3,126.7 335.6,126.6 337.8,126.6 340,126.6 342.2,126.6 344.4,126.5 346.7,126.5 348.9,126.5 351.1,126.4 353.3,126.4 355.6,126.4 357.8,126.4 360,126.3 362.2,126.3 364.4,126.3 366.7,126.3 368.9,126.2 371.1,126.2 373.3,126.2 375.6,126.2 377.8,126.1 380,126.1 382.2,126.1 384.4,126.1 386.7,126.1 388.9,126 391.1,126 393.3,126 395.6,126 397.8,126 400,125.9 402.2,125.9 404.4,125.9 406.7,125.9 408.9,125.9 411.1,125.9 413.3,125.8 415.6,125.8 417.8,125.8 420,125.8 422.2,125.8 424.4,125.8 426.7,125.8 428.9,125.7 431.1,125.7 433.3,125.7 435.6,125.7 437.8,125.7 440,125.7" style="fill:none;stroke:var(--thm);stroke-width:2;stroke-dasharray:6 4"/><polyline points="84.4,113.1 85.6,119.8 86.8,125.8 88,131.3 89.2,136.2 90.4,140.6 91.6,144.4 92.7,147.8 93.9,150.7 95.1,153.2 96.3,155.3 97.5,157 98.7,158.3 99.9,159.3 101,160 102.2,160.4 103.4,160.5 104.6,160.4 105.8,160 107,159.4 108.1,158.6 109.3,157.7 110.5,156.5 111.7,155.3 112.9,153.9 114.1,152.4 115.3,150.8 116.4,149.1 117.6,147.4 118.8,145.6 120,143.8 121.2,141.9 122.4,140.1 123.6,138.2 124.7,136.4 125.9,134.5 127.1,132.7 128.3,131 129.5,129.3 130.7,127.7 131.9,126.1 133,124.6 134.2,123.1 135.4,121.8 136.6,120.5 137.8,119.3 139,118.2 140.1,117.2 141.3,116.3 142.5,115.5 143.7,114.8 144.9,114.1 146.1,113.6 147.3,113.2 148.4,112.8 149.6,112.6 150.8,112.4 152,112.3 153.2,112.3 154.4,112.4 155.6,112.6 156.7,112.8 157.9,113.1 159.1,113.5 160.3,113.9 161.5,114.3 162.7,114.8 163.9,115.4 165,116 166.2,116.6 167.4,117.3 168.6,118 169.8,118.7 171,119.4 172.1,120.1 173.3,120.8 174.5,121.5 175.7,122.2 176.9,122.9 178.1,123.6 179.3,124.3 180.4,124.9 181.6,125.6 182.8,126.2 184,126.7 185.2,127.3 186.4,127.8 187.6,128.2 188.7,128.7 189.9,129 191.1,129.4 192.3,129.7 193.5,129.9 194.7,130.2 195.9,130.3 197,130.5 198.2,130.6 199.4,130.6 200.6,130.6 201.8,130.6 203,130.5 204.1,130.4 205.3,130.3 206.5,130.1 207.7,129.9 208.9,129.6 210.1,129.4 211.3,129.1 212.4,128.8 213.6,128.5 214.8,128.1 216,127.8 217.2,127.4 218.4,127 219.6,126.6 220.7,126.2 221.9,125.9 223.1,125.5 224.3,125.1 225.5,124.7 226.7,124.3 227.9,124 229,123.6 230.2,123.3 231.4,123 232.6,122.7 233.8,122.4 235,122.2 236.1,121.9 237.3,121.7 238.5,121.5 239.7,121.3 240.9,121.2 242.1,121.1 243.3,121 244.4,120.9 245.6,120.9 246.8,120.8 248,120.8 249.2,120.9 250.4,120.9 251.6,121 252.7,121.1 253.9,121.2 255.1,121.3 256.3,121.4 257.5,121.6 258.7,121.8 259.9,122 261,122.2 262.2,122.4 263.4,122.6 264.6,122.9 265.8,123.1 267,123.3 268.1,123.6 269.3,123.8 270.5,124.1 271.7,124.3 272.9,124.5 274.1,124.8 275.3,125 276.4,125.2 277.6,125.4 278.8,125.6 280,125.8 281.2,126 282.4,126.1 283.6,126.3 284.7,126.4 285.9,126.6 287.1,126.7 288.3,126.7 289.5,126.8 290.7,126.9 291.9,126.9 293,126.9 294.2,127 295.4,126.9 296.6,126.9 297.8,126.9 299,126.8 300.1,126.8 301.3,126.7 302.5,126.6 303.7,126.5 304.9,126.4 306.1,126.3 307.3,126.1 308.4,126 309.6,125.8 310.8,125.7 312,125.5 313.2,125.4 314.4,125.2 315.6,125 316.7,124.9 317.9,124.7 319.1,124.5 320.3,124.4 321.5,124.2 322.7,124 323.9,123.9 325,123.8 326.2,123.6 327.4,123.5 328.6,123.4 329.8,123.3 331,123.2 332.1,123.1 333.3,123 334.5,122.9 335.7,122.9 336.9,122.8 338.1,122.8 339.3,122.8 340.4,122.8 341.6,122.7 342.8,122.8 344,122.8 345.2,122.8 346.4,122.9 347.6,122.9 348.7,123 349.9,123 351.1,123.1 352.3,123.2 353.5,123.3 354.7,123.4 355.9,123.5 357,123.6 358.2,123.7 359.4,123.8 360.6,124 361.8,124.1 363,124.2 364.1,124.3 365.3,124.5 366.5,124.6 367.7,124.7 368.9,124.8 370.1,124.9 371.3,125 372.4,125.1 373.6,125.2 374.8,125.3 376,125.4 377.2,125.5 378.4,125.5 379.6,125.6 380.7,125.7 381.9,125.7 383.1,125.7 384.3,125.8 385.5,125.8 386.7,125.8 387.9,125.8 389,125.8 390.2,125.8 391.4,125.8 392.6,125.7 393.8,125.7 395,125.7 396.1,125.6 397.3,125.6 398.5,125.5 399.7,125.4 400.9,125.4 402.1,125.3 403.3,125.2 404.4,125.1 405.6,125 406.8,124.9 408,124.8 409.2,124.7 410.4,124.7 411.6,124.6 412.7,124.5 413.9,124.4 415.1,124.3 416.3,124.2 417.5,124.1 418.7,124 419.9,124 421,123.9 422.2,123.8 423.4,123.8 424.6,123.7 425.8,123.7 427,123.6 428.1,123.6 429.3,123.5 430.5,123.5 431.7,123.5 432.9,123.5 434.1,123.5 435.3,123.5 436.4,123.5 437.6,123.5 438.8,123.5 440,123.5" style="fill:none;stroke:var(--accent);stroke-width:2.2"/><line x1="84.4" y1="210" x2="84.4" y2="20" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="84.4" y="224" style="text-anchor:middle">a</text><text class="tt" x="460" y="56" style="fill:var(--thm)">橙:g(x)(と −g(x))</text><text class="ta" x="460" y="80">青:f(x)(正にも負にもなる)</text><text class="tm" x="460" y="112">|f(x)| ≤ g(x) なので、f は</text><text class="tm" x="460" y="130">橙の帯の中に閉じこめられる</text><text class="tj" x="460" y="162">帯の面積が有限 ⟹</text><text class="tj" x="460" y="182">∫|f| も有限(絶対収束)</text></svg>
       <figcaption>$|f|\le g$ なら、$f$ のグラフは $g$ と $-g$ の帯の中にある。帯の面積が有限なら、$|f|$ の面積も有限。</figcaption>
     </figure>
-    <div class="box supp">
-      <div class="label">板書にない補足:$|f|$ も積分可能であること</div>
+    <div data-need="C" class="box supp">
+      <div class="label">板書にない補足:$|f|$ も積分可能であること <span class="need need-c">参考</span></div>
       <p>(i) では $\int_a^R|f|\,dx$ を考えるので、$f$ が積分可能なら $|f|$ も積分可能であることが必要です。これは、各小区間で「$|f|$ の上限 − 下限」が「$f$ の上限 − 下限」以下であること(三角不等式 $\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|$)から、$S(|f|,\Delta)-s(|f|,\Delta)\le S(f,\Delta)-s(f,\Delta)$ となり、第6回の判定法で分かります。</p>
     </div>
-    <div class="box proof">
-      <div class="label">(i) の証明(ノート p.3、途中を補った)</div>
+    <div data-need="X" class="box proof">
+      <div class="label">(i) の証明(ノート p.3、途中を補った) <span class="need need-x">不要</span></div>
       <p><b>ステップ 1:単調増加で上に有界。</b>$F(R)=\displaystyle\int_a^R|f(x)|\,dx$ とおく。$|f|\ge0$ なので、$R$ を大きくすると積分する範囲が増えるだけで、$F(R)$ は $R$ について単調増加。また $|f|\le g$ より
       $$F(R)\le\int_a^Rg(x)\,dx\le\int_a^\infty g(x)\,dx=:G$$
       (2つ目の不等号は、$g\ge|f|\ge0$ なので $\int_a^Rg$ も $R$ について単調増加で、その極限 $G$ 以下だから)。よって $F(R)$ は上に有界。</p>
@@ -308,12 +317,12 @@
       <br>・$a_n\to\infty$ なので $a_n\gt R$ となる $n$ があり、$F(R)\le F(a_n)\le\alpha$。
       <br>よって $R\gt M\Rightarrow\alpha-\varepsilon\lt F(R)\le\alpha$。つまり $\displaystyle\lim_{R\to\infty}F(R)=\alpha$ で、$\int_a^\infty|f|\,dx$ は収束する。$\square$</p>
     </div>
-    <div class="box intuit">
-      <div class="label">直感で理解する:天井のある、増える一方の量</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:天井のある、増える一方の量 <span class="need need-c">参考</span></div>
       <p>$F(R)$ は「$a$ から $R$ までに、たまった面積」です。$|f|\ge0$ なので、面積は増える一方です。そのうえ、$g$ の面積という天井を超えられません。増える一方で天井がある量は、どこかの値に落ち着くしかない(1.5)。これが証明の中身です。</p>
     </div>
-    <div class="box proof">
-      <div class="label">(ii) 絶対収束 ⟹ 収束 の証明(ノート p.3 右)</div>
+    <div data-need="X" class="box proof">
+      <div class="label">(ii) 絶対収束 ⟹ 収束 の証明(ノート p.3 右) <span class="need need-x">不要</span></div>
       <p>$f$ を、正の部分と負の部分に分ける:
       $$f_+(x)=\max\{f(x),0\},\qquad f_-(x)=\max\{-f(x),0\}.$$
       すると $f=f_+-f_-$、$|f|=f_++f_-$ で、$0\le f_\pm\le|f|$。</p>
@@ -321,26 +330,26 @@
       $$\int_a^Rf\,dx=\int_a^Rf_+\,dx-\int_a^Rf_-\,dx$$
       の右辺は $R\to\infty$ で収束し、$\int_a^\infty f\,dx$ は収束する。$\square$</p>
     </div>
-    <div class="box intuit">
-      <div class="label">直感で理解する:なぜ「絶対値で収束」が強いのか</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:なぜ「絶対値で収束」が強いのか <span class="need need-c">参考</span></div>
       <p>$f$ が正と負を行き来するとき、$\int f$ は「プラスの面積 − マイナスの面積」です。プラスとマイナスの面積がそれぞれ有限なら、差ももちろん有限です。逆は成り立たないことがあります(プラスとマイナスがどちらも無限大で、打ち消し合ってたまたま有限になる例がある)。だから、絶対収束は「安心な収束」なのです。</p>
     </div>
-    <div class="box thm">
-      <div class="label">発散の判定(ノート p.3 右「注」)</div>
+    <div data-need="B" class="box thm">
+      <div class="label">発散の判定(ノート p.3 右「注」) <span class="need need-b">必要</span></div>
       <p>$f(x)\ge g(x)$ で、$\displaystyle\int_a^\infty g(x)\,dx$ が $\infty$ に発散するならば、$\displaystyle\int_a^\infty f(x)\,dx$ も $\infty$ に発散する。</p>
       <p>(理由:$\int_a^Rf\,dx\ge\int_a^Rg\,dx\to\infty$。ノートでは $f\gt g$ と書かれていますが、等号つきでも同じです。)</p>
     </div>
-    <p><b>端で有界でない場合も同じ</b>です(ノート p.3 右):$|f(x)|\le g(x)$ で $\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^bg\,dx$ が収束すれば、$\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^b|f|\,dx$ も収束し、$\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^bf\,dx$ も収束する。$f\ge g$ で $g$ の積分が $\infty$ に発散すれば、$f$ の積分も $\infty$ に発散する。(証明は、$R\to\infty$ を $\varepsilon\to+0$ に読みかえるだけ。)</p>
+    <p data-need="C"><b>端で有界でない場合も同じ</b>です(ノート p.3 右):$|f(x)|\le g(x)$ で $\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^bg\,dx$ が収束すれば、$\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^b|f|\,dx$ も収束し、$\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^bf\,dx$ も収束する。$f\ge g$ で $g$ の積分が $\infty$ に発散すれば、$f$ の積分も $\infty$ に発散する。(証明は、$R\to\infty$ を $\varepsilon\to+0$ に読みかえるだけ。)</p>
 
     <!-- ===================== 9 ===================== -->
-    <h2 id="s9">9. 比べる相手:$\frac1{x^\lambda}$ <span class="page-tag">ノート p.4 左</span></h2>
-    <p>比較判定法を使うには、収束・発散が分かっている「比べる相手 $g$」が必要です。いちばん基本的なのは $\frac1{x^\lambda}$ です(ノート「基本的な $g(x)$ のとり方」)。</p>
-    <div class="box thm">
-      <div class="label">命題(ノート p.4 左)</div>
+    <h2 id="s9" data-need="A">9. 比べる相手:$\frac1{x^\lambda}$ <span class="need need-a">必須</span> <span class="page-tag">ノート p.4 左</span></h2>
+    <p data-need="C">比較判定法を使うには、収束・発散が分かっている「比べる相手 $g$」が必要です。いちばん基本的なのは $\frac1{x^\lambda}$ です(ノート「基本的な $g(x)$ のとり方」)。</p>
+    <div data-need="A" class="box thm">
+      <div class="label">命題(ノート p.4 左) <span class="need need-a">必須</span></div>
       <p>$$\int_1^\infty\frac{dx}{x^\lambda}\ \text{は}\ \begin{cases}\lambda\gt1\ \text{なら収束}\ \Bigl(\text{値は}\ \dfrac1{\lambda-1}\Bigr)\\[2pt]\lambda\le1\ \text{なら}\ \infty\ \text{に発散}\end{cases}\qquad\int_0^1\frac{dx}{x^\lambda}\ \text{は}\ \begin{cases}\lambda\lt1\ \text{なら収束}\ \Bigl(\text{値は}\ \dfrac1{1-\lambda}\Bigr)\\[2pt]\lambda\ge1\ \text{なら}\ \infty\ \text{に発散}\end{cases}$$</p>
     </div>
-    <div class="box proof">
-      <div class="label">証明(ノート p.4 左)</div>
+    <div data-need="B" class="box proof">
+      <div class="label">証明(ノート p.4 左) <span class="need need-b">必要</span></div>
       <p><b>$\int_1^\infty$ の場合。</b>$\lambda\ne1$ なら
       $$\int_1^R\frac{dx}{x^\lambda}=\Bigl[\frac{x^{1-\lambda}}{1-\lambda}\Bigr]_1^R=\frac{R^{1-\lambda}-1}{1-\lambda}.$$
       $\lambda\gt1$ なら $1-\lambda\lt0$ なので $R^{1-\lambda}\to0$ で、極限は $\dfrac{-1}{1-\lambda}=\dfrac1{\lambda-1}$。$\lambda\lt1$ なら $R^{1-\lambda}\to\infty$ で発散。$\lambda=1$ なら $\int_1^R\frac{dx}x=\log R\to\infty$ で発散。</p>
@@ -348,12 +357,12 @@
       $$\int_\varepsilon^1\frac{dx}{x^\lambda}=\frac{1-\varepsilon^{1-\lambda}}{1-\lambda}.$$
       $\lambda\lt1$ なら $\varepsilon^{1-\lambda}\to0$ で、極限は $\dfrac1{1-\lambda}$。$\lambda\gt1$ なら $\varepsilon^{1-\lambda}\to\infty$ で発散。$\lambda=1$ なら $\int_\varepsilon^1\frac{dx}x=-\log\varepsilon\to\infty$ で発散。$\square$</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 620 322" width="620" role="img" aria-label="x の −λ 乗の広義積分"><line x1="30" y1="200" x2="270" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="30" y1="200" x2="30" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="44.4,18.5 45.5,25.3 46.7,31.3 47.8,36.7 48.9,41.6 50.1,46.2 51.2,50.3 52.3,54.1 53.4,57.7 54.6,61 55.7,64.1 56.8,67 58,69.7 59.1,72.2 60.2,74.7 61.3,76.9 62.5,79.1 63.6,81.1 64.7,83.1 65.8,84.9 67,86.7 68.1,88.4 69.2,90 70.4,91.6 71.5,93 72.6,94.5 73.7,95.8 74.9,97.2 76,98.4 77.1,99.6 78.3,100.8 79.4,102 80.5,103.1 81.6,104.1 82.8,105.2 83.9,106.2 85,107.1 86.1,108.1 87.3,109 88.4,109.9 89.5,110.7 90.7,111.5 91.8,112.4 92.9,113.1 94,113.9 95.2,114.7 96.3,115.4 97.4,116.1 98.6,116.8 99.7,117.5 100.8,118.1 101.9,118.8 103.1,119.4 104.2,120 105.3,120.6 106.5,121.2 107.6,121.8 108.7,122.3 109.8,122.9 111,123.4 112.1,124 113.2,124.5 114.3,125 115.5,125.5 116.6,126 117.7,126.4 118.9,126.9 120,127.4 121.1,127.8 122.2,128.3 123.4,128.7 124.5,129.1 125.6,129.5 126.8,130 127.9,130.4 129,130.8 130.1,131.2 131.3,131.5 132.4,131.9 133.5,132.3 134.6,132.7 135.8,133 136.9,133.4 138,133.7 139.2,134.1 140.3,134.4 141.4,134.7 142.5,135.1 143.7,135.4 144.8,135.7 145.9,136 147.1,136.3 148.2,136.6 149.3,136.9 150.4,137.2 151.6,137.5 152.7,137.8 153.8,138.1 155,138.4 156.1,138.6 157.2,138.9 158.3,139.2 159.5,139.5 160.6,139.7 161.7,140 162.8,140.2 164,140.5 165.1,140.7 166.2,141 167.4,141.2 168.5,141.5 169.6,141.7 170.7,141.9 171.9,142.2 173,142.4 174.1,142.6 175.3,142.8 176.4,143.1 177.5,143.3 178.6,143.5 179.8,143.7 180.9,143.9 182,144.1 183.1,144.3 184.3,144.5 185.4,144.7 186.5,144.9 187.7,145.1 188.8,145.3 189.9,145.5 191,145.7 192.2,145.9 193.3,146.1 194.4,146.3 195.6,146.5 196.7,146.6 197.8,146.8 198.9,147 200.1,147.2 201.2,147.3 202.3,147.5 203.5,147.7 204.6,147.9 205.7,148 206.8,148.2 208,148.4 209.1,148.5 210.2,148.7 211.3,148.8 212.5,149 213.6,149.2 214.7,149.3 215.9,149.5 217,149.6 218.1,149.8 219.2,149.9 220.4,150.1 221.5,150.2 222.6,150.4 223.8,150.5 224.9,150.7 226,150.8 227.1,150.9 228.3,151.1 229.4,151.2 230.5,151.3 231.7,151.5 232.8,151.6 233.9,151.8 235,151.9 236.2,152 237.3,152.2 238.4,152.3 239.5,152.4 240.7,152.5 241.8,152.7 242.9,152.8 244.1,152.9 245.2,153 246.3,153.2 247.4,153.3 248.6,153.4 249.7,153.5 250.8,153.6 252,153.8 253.1,153.9 254.2,154 255.3,154.1 256.5,154.2 257.6,154.3 258.7,154.4 259.8,154.6 261,154.7 262.1,154.8 263.2,154.9 264.4,155 265.5,155.1 266.6,155.2 267.7,155.3 268.9,155.4 270,155.5" style="fill:none;stroke:var(--ex);stroke-width:2.3"/><polyline points="77.1,21 78.3,25.1 79.4,29.1 80.5,32.9 81.6,36.6 82.8,40.1 83.9,43.4 85,46.6 86.1,49.7 87.3,52.7 88.4,55.5 89.5,58.3 90.7,60.9 91.8,63.4 92.9,65.9 94,68.3 95.2,70.5 96.3,72.7 97.4,74.9 98.6,76.9 99.7,78.9 100.8,80.8 101.9,82.7 103.1,84.5 104.2,86.3 105.3,88 106.5,89.6 107.6,91.2 108.7,92.8 109.8,94.3 111,95.8 112.1,97.2 113.2,98.6 114.3,100 115.5,101.3 116.6,102.6 117.7,103.8 118.9,105 120,106.2 121.1,107.4 122.2,108.5 123.4,109.6 124.5,110.7 125.6,111.8 126.8,112.8 127.9,113.8 129,114.8 130.1,115.7 131.3,116.7 132.4,117.6 133.5,118.5 134.6,119.4 135.8,120.2 136.9,121.1 138,121.9 139.2,122.7 140.3,123.5 141.4,124.3 142.5,125 143.7,125.8 144.8,126.5 145.9,127.2 147.1,127.9 148.2,128.6 149.3,129.3 150.4,129.9 151.6,130.6 152.7,131.2 153.8,131.9 155,132.5 156.1,133.1 157.2,133.7 158.3,134.3 159.5,134.8 160.6,135.4 161.7,135.9 162.8,136.5 164,137 165.1,137.5 166.2,138.1 167.4,138.6 168.5,139.1 169.6,139.6 170.7,140.1 171.9,140.5 173,141 174.1,141.5 175.3,141.9 176.4,142.4 177.5,142.8 178.6,143.2 179.8,143.7 180.9,144.1 182,144.5 183.1,144.9 184.3,145.3 185.4,145.7 186.5,146.1 187.7,146.5 188.8,146.9 189.9,147.2 191,147.6 192.2,148 193.3,148.3 194.4,148.7 195.6,149 196.7,149.4 197.8,149.7 198.9,150.1 200.1,150.4 201.2,150.7 202.3,151 203.5,151.4 204.6,151.7 205.7,152 206.8,152.3 208,152.6 209.1,152.9 210.2,153.2 211.3,153.5 212.5,153.8 213.6,154 214.7,154.3 215.9,154.6 217,154.9 218.1,155.1 219.2,155.4 220.4,155.7 221.5,155.9 222.6,156.2 223.8,156.5 224.9,156.7 226,157 227.1,157.2 228.3,157.4 229.4,157.7 230.5,157.9 231.7,158.2 232.8,158.4 233.9,158.6 235,158.8 236.2,159.1 237.3,159.3 238.4,159.5 239.5,159.7 240.7,159.9 241.8,160.2 242.9,160.4 244.1,160.6 245.2,160.8 246.3,161 247.4,161.2 248.6,161.4 249.7,161.6 250.8,161.8 252,162 253.1,162.2 254.2,162.4 255.3,162.6 256.5,162.7 257.6,162.9 258.7,163.1 259.8,163.3 261,163.5 262.1,163.6 263.2,163.8 264.4,164 265.5,164.2 266.6,164.3 267.7,164.5 268.9,164.7 270,164.8" style="fill:none;stroke:#c0392b;stroke-width:2.3"/><polyline points="114.3,22.1 115.5,26.8 116.6,31.2 117.7,35.6 118.9,39.7 120,43.7 121.1,47.5 122.2,51.3 123.4,54.8 124.5,58.3 125.6,61.6 126.8,64.8 127.9,67.9 129,70.9 130.1,73.8 131.3,76.6 132.4,79.3 133.5,81.9 134.6,84.4 135.8,86.9 136.9,89.3 138,91.6 139.2,93.8 140.3,95.9 141.4,98 142.5,100.1 143.7,102.1 144.8,104 145.9,105.8 147.1,107.6 148.2,109.4 149.3,111.1 150.4,112.8 151.6,114.4 152.7,115.9 153.8,117.5 155,118.9 156.1,120.4 157.2,121.8 158.3,123.2 159.5,124.5 160.6,125.8 161.7,127.1 162.8,128.3 164,129.5 165.1,130.7 166.2,131.8 167.4,132.9 168.5,134 169.6,135.1 170.7,136.1 171.9,137.1 173,138.1 174.1,139.1 175.3,140 176.4,140.9 177.5,141.8 178.6,142.7 179.8,143.6 180.9,144.4 182,145.2 183.1,146 184.3,146.8 185.4,147.6 186.5,148.3 187.7,149.1 188.8,149.8 189.9,150.5 191,151.2 192.2,151.9 193.3,152.5 194.4,153.2 195.6,153.8 196.7,154.4 197.8,155.1 198.9,155.7 200.1,156.2 201.2,156.8 202.3,157.4 203.5,157.9 204.6,158.5 205.7,159 206.8,159.5 208,160 209.1,160.5 210.2,161 211.3,161.5 212.5,162 213.6,162.5 214.7,162.9 215.9,163.4 217,163.8 218.1,164.2 219.2,164.7 220.4,165.1 221.5,165.5 222.6,165.9 223.8,166.3 224.9,166.7 226,167.1 227.1,167.4 228.3,167.8 229.4,168.2 230.5,168.5 231.7,168.9 232.8,169.2 233.9,169.6 235,169.9 236.2,170.2 237.3,170.5 238.4,170.9 239.5,171.2 240.7,171.5 241.8,171.8 242.9,172.1 244.1,172.4 245.2,172.7 246.3,173 247.4,173.2 248.6,173.5 249.7,173.8 250.8,174 252,174.3 253.1,174.6 254.2,174.8 255.3,175.1 256.5,175.3 257.6,175.6 258.7,175.8 259.8,176 261,176.3 262.1,176.5 263.2,176.7 264.4,177 265.5,177.2 266.6,177.4 267.7,177.6 268.9,177.8 270,178" style="fill:none;stroke:var(--accent);stroke-width:2.3"/><line x1="180" y1="200" x2="180" y2="20" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="180" y="218" style="text-anchor:middle">1</text><text class="t" x="30" y="218" style="text-anchor:middle">0</text><text class="tj" x="150" y="240" style="text-anchor:middle">0 の近く(∫₀¹)</text><text class="tm" x="150" y="260" style="text-anchor:middle">低いほうがよい:λ &lt; 1 で収束</text><line x1="340" y1="200" x2="580" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="340" y1="200" x2="340" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="340,120.5 341.2,122.6 342.4,124.5 343.6,126.3 344.8,128 346,129.5 347.2,131 348.4,132.4 349.6,133.7 350.8,134.9 352,136.1 353.2,137.2 354.4,138.3 355.6,139.3 356.8,140.2 358,141.1 359.2,142 360.4,142.8 361.6,143.6 362.8,144.4 364,145.1 365.2,145.8 366.4,146.5 367.6,147.1 368.8,147.8 370,148.4 371.2,149 372.4,149.5 373.6,150.1 374.8,150.6 376,151.1 377.2,151.6 378.4,152.1 379.6,152.6 380.8,153 382,153.5 383.2,153.9 384.4,154.3 385.6,154.7 386.8,155.1 388,155.5 389.2,155.9 390.4,156.3 391.6,156.6 392.8,157 394,157.3 395.2,157.7 396.4,158 397.6,158.3 398.8,158.6 400,158.9 401.2,159.2 402.4,159.5 403.6,159.8 404.8,160.1 406,160.3 407.2,160.6 408.4,160.9 409.6,161.1 410.8,161.4 412,161.6 413.2,161.9 414.4,162.1 415.6,162.4 416.8,162.6 418,162.8 419.2,163 420.4,163.2 421.6,163.5 422.8,163.7 424,163.9 425.2,164.1 426.4,164.3 427.6,164.5 428.8,164.7 430,164.9 431.2,165 432.4,165.2 433.6,165.4 434.8,165.6 436,165.8 437.2,165.9 438.4,166.1 439.6,166.3 440.8,166.4 442,166.6 443.2,166.8 444.4,166.9 445.6,167.1 446.8,167.2 448,167.4 449.2,167.5 450.4,167.7 451.6,167.8 452.8,168 454,168.1 455.2,168.3 456.4,168.4 457.6,168.5 458.8,168.7 460,168.8 461.2,168.9 462.4,169.1 463.6,169.2 464.8,169.3 466,169.4 467.2,169.6 468.4,169.7 469.6,169.8 470.8,169.9 472,170 473.2,170.2 474.4,170.3 475.6,170.4 476.8,170.5 478,170.6 479.2,170.7 480.4,170.8 481.6,170.9 482.8,171 484,171.1 485.2,171.2 486.4,171.4 487.6,171.5 488.8,171.6 490,171.7 491.2,171.8 492.4,171.8 493.6,171.9 494.8,172 496,172.1 497.2,172.2 498.4,172.3 499.6,172.4 500.8,172.5 502,172.6 503.2,172.7 504.4,172.8 505.6,172.9 506.8,172.9 508,173 509.2,173.1 510.4,173.2 511.6,173.3 512.8,173.4 514,173.4 515.2,173.5 516.4,173.6 517.6,173.7 518.8,173.8 520,173.8 521.2,173.9 522.4,174 523.6,174.1 524.8,174.1 526,174.2 527.2,174.3 528.4,174.4 529.6,174.4 530.8,174.5 532,174.6 533.2,174.7 534.4,174.7 535.6,174.8 536.8,174.9 538,174.9 539.2,175 540.4,175.1 541.6,175.1 542.8,175.2 544,175.3 545.2,175.3 546.4,175.4 547.6,175.5 548.8,175.5 550,175.6 551.2,175.7 552.4,175.7 553.6,175.8 554.8,175.8 556,175.9 557.2,176 558.4,176 559.6,176.1 560.8,176.1 562,176.2 563.2,176.3 564.4,176.3 565.6,176.4 566.8,176.4 568,176.5 569.2,176.5 570.4,176.6 571.6,176.7 572.8,176.7 574,176.8 575.2,176.8 576.4,176.9 577.6,176.9 578.8,177 580,177" style="fill:none;stroke:var(--ex);stroke-width:2.3"/><polyline points="340,87.5 341.2,93.4 342.4,98.6 343.6,103.4 344.8,107.8 346,111.8 347.2,115.4 348.4,118.8 349.6,121.9 350.8,124.7 352,127.4 353.2,129.9 354.4,132.2 355.6,134.4 356.8,136.4 358,138.4 359.2,140.2 360.4,141.9 361.6,143.5 362.8,145 364,146.4 365.2,147.8 366.4,149.1 367.6,150.3 368.8,151.5 370,152.6 371.2,153.7 372.4,154.7 373.6,155.7 374.8,156.6 376,157.5 377.2,158.4 378.4,159.2 379.6,160 380.8,160.8 382,161.5 383.2,162.2 384.4,162.9 385.6,163.6 386.8,164.2 388,164.8 389.2,165.4 390.4,166 391.6,166.6 392.8,167.1 394,167.6 395.2,168.1 396.4,168.6 397.6,169.1 398.8,169.6 400,170 401.2,170.4 402.4,170.9 403.6,171.3 404.8,171.7 406,172 407.2,172.4 408.4,172.8 409.6,173.2 410.8,173.5 412,173.8 413.2,174.2 414.4,174.5 415.6,174.8 416.8,175.1 418,175.4 419.2,175.7 420.4,176 421.6,176.3 422.8,176.5 424,176.8 425.2,177.1 426.4,177.3 427.6,177.6 428.8,177.8 430,178 431.2,178.3 432.4,178.5 433.6,178.7 434.8,179 436,179.2 437.2,179.4 438.4,179.6 439.6,179.8 440.8,180 442,180.2 443.2,180.4 444.4,180.6 445.6,180.7 446.8,180.9 448,181.1 449.2,181.3 450.4,181.4 451.6,181.6 452.8,181.8 454,181.9 455.2,182.1 456.4,182.2 457.6,182.4 458.8,182.5 460,182.7 461.2,182.8 462.4,183 463.6,183.1 464.8,183.3 466,183.4 467.2,183.5 468.4,183.7 469.6,183.8 470.8,183.9 472,184 473.2,184.2 474.4,184.3 475.6,184.4 476.8,184.5 478,184.6 479.2,184.8 480.4,184.9 481.6,185 482.8,185.1 484,185.2 485.2,185.3 486.4,185.4 487.6,185.5 488.8,185.6 490,185.7 491.2,185.8 492.4,185.9 493.6,186 494.8,186.1 496,186.2 497.2,186.3 498.4,186.4 499.6,186.5 500.8,186.6 502,186.6 503.2,186.7 504.4,186.8 505.6,186.9 506.8,187 508,187.1 509.2,187.2 510.4,187.2 511.6,187.3 512.8,187.4 514,187.5 515.2,187.5 516.4,187.6 517.6,187.7 518.8,187.8 520,187.8 521.2,187.9 522.4,188 523.6,188.1 524.8,188.1 526,188.2 527.2,188.3 528.4,188.3 529.6,188.4 530.8,188.5 532,188.5 533.2,188.6 534.4,188.6 535.6,188.7 536.8,188.8 538,188.8 539.2,188.9 540.4,189 541.6,189 542.8,189.1 544,189.1 545.2,189.2 546.4,189.2 547.6,189.3 548.8,189.4 550,189.4 551.2,189.5 552.4,189.5 553.6,189.6 554.8,189.6 556,189.7 557.2,189.7 558.4,189.8 559.6,189.8 560.8,189.9 562,189.9 563.2,190 564.4,190 565.6,190.1 566.8,190.1 568,190.2 569.2,190.2 570.4,190.3 571.6,190.3 572.8,190.4 574,190.4 575.2,190.4 576.4,190.5 577.6,190.5 578.8,190.6 580,190.6" style="fill:none;stroke:#c0392b;stroke-width:2.3"/><polyline points="343.6,34.2 344.8,48.8 346,61.6 347.2,72.8 348.4,82.7 349.6,91.5 350.8,99.3 352,106.3 353.2,112.7 354.4,118.3 355.6,123.5 356.8,128.2 358,132.4 359.2,136.3 360.4,139.9 361.6,143.2 362.8,146.2 364,149 365.2,151.6 366.4,153.9 367.6,156.1 368.8,158.2 370,160.1 371.2,161.9 372.4,163.6 373.6,165.1 374.8,166.6 376,168 377.2,169.2 378.4,170.5 379.6,171.6 380.8,172.7 382,173.7 383.2,174.7 384.4,175.6 385.6,176.4 386.8,177.3 388,178 389.2,178.8 390.4,179.5 391.6,180.1 392.8,180.8 394,181.4 395.2,181.9 396.4,182.5 397.6,183 398.8,183.5 400,184 401.2,184.5 402.4,184.9 403.6,185.3 404.8,185.7 406,186.1 407.2,186.5 408.4,186.8 409.6,187.2 410.8,187.5 412,187.8 413.2,188.1 414.4,188.4 415.6,188.7 416.8,189 418,189.3 419.2,189.5 420.4,189.7 421.6,190 422.8,190.2 424,190.4 425.2,190.6 426.4,190.9 427.6,191.1 428.8,191.2 430,191.4 431.2,191.6 432.4,191.8 433.6,192 434.8,192.1 436,192.3 437.2,192.4 438.4,192.6 439.6,192.7 440.8,192.9 442,193 443.2,193.1 444.4,193.3 445.6,193.4 446.8,193.5 448,193.6 449.2,193.8 450.4,193.9 451.6,194 452.8,194.1 454,194.2 455.2,194.3 456.4,194.4 457.6,194.5 458.8,194.6 460,194.7 461.2,194.8 462.4,194.9 463.6,194.9 464.8,195 466,195.1 467.2,195.2 468.4,195.3 469.6,195.3 470.8,195.4 472,195.5 473.2,195.5 474.4,195.6 475.6,195.7 476.8,195.7 478,195.8 479.2,195.9 480.4,195.9 481.6,196 482.8,196 484,196.1 485.2,196.2 486.4,196.2 487.6,196.3 488.8,196.3 490,196.4 491.2,196.4 492.4,196.5 493.6,196.5 494.8,196.6 496,196.6 497.2,196.7 498.4,196.7 499.6,196.7 500.8,196.8 502,196.8 503.2,196.9 504.4,196.9 505.6,197 506.8,197 508,197 509.2,197.1 510.4,197.1 511.6,197.1 512.8,197.2 514,197.2 515.2,197.2 516.4,197.3 517.6,197.3 518.8,197.3 520,197.4 521.2,197.4 522.4,197.4 523.6,197.5 524.8,197.5 526,197.5 527.2,197.5 528.4,197.6 529.6,197.6 530.8,197.6 532,197.7 533.2,197.7 534.4,197.7 535.6,197.7 536.8,197.8 538,197.8 539.2,197.8 540.4,197.8 541.6,197.9 542.8,197.9 544,197.9 545.2,197.9 546.4,197.9 547.6,198 548.8,198 550,198 551.2,198 552.4,198 553.6,198.1 554.8,198.1 556,198.1 557.2,198.1 558.4,198.1 559.6,198.2 560.8,198.2 562,198.2 563.2,198.2 564.4,198.2 565.6,198.3 566.8,198.3 568,198.3 569.2,198.3 570.4,198.3 571.6,198.3 572.8,198.3 574,198.4 575.2,198.4 576.4,198.4 577.6,198.4 578.8,198.4 580,198.4" style="fill:none;stroke:var(--accent);stroke-width:2.3"/><line x1="361.8" y1="200" x2="361.8" y2="20" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="361.8" y="218" style="text-anchor:middle">1</text><text class="t" x="340" y="218" style="text-anchor:middle"></text><text class="tj" x="460" y="240" style="text-anchor:middle">∞ の側(∫₁^∞)</text><text class="tm" x="460" y="260" style="text-anchor:middle">早く 0 になるほうがよい:λ &gt; 1 で収束</text><rect x="160" y="280" width="22" height="4" rx="0" style="fill:var(--ex)"/><text class="tm" x="188" y="286" style="fill:var(--ex)">λ = 1/2</text><rect x="270" y="280" width="22" height="4" rx="0" style="fill:#c0392b"/><text class="tm" x="298" y="286" style="fill:#c0392b">λ = 1</text><rect x="380" y="280" width="22" height="4" rx="0" style="fill:var(--accent)"/><text class="tm" x="408" y="286" style="fill:var(--accent)">λ = 2</text><text class="tm" x="310" y="312" style="text-anchor:middle">境目はいつも λ = 1(y = 1/x は、どちらの側でも面積が無限)</text></svg>
       <figcaption>$y=\frac1{x^\lambda}$($\lambda=\frac12,1,2$)。左:$0$ の近くでは、$\lambda$ が小さい(低い)ほうが面積が有限になりやすい。右:$\infty$ の側では、$\lambda$ が大きい(早く $0$ になる)ほうが有限になりやすい。</figcaption>
     </figure>
-    <div class="box intuit">
-      <div class="label">直感で理解する:境目は $\frac1x$</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:境目は $\frac1x$ <span class="need need-c">参考</span></div>
       <p>$y=\frac1x$ は、$\infty$ の側でも $0$ の側でも、ぎりぎり面積が無限になる「境目」の関数です。</p>
       <p>・<b>$\infty$ の側</b>では、$\frac1x$ よりも<b>速く</b> $0$ に近づけば($\lambda\gt1$)収束。$\frac1x$ 以下の速さでは、どこまでも面積がたまり続けます。</p>
       <p>・<b>$0$ の側</b>では、$\frac1x$ よりも<b>ゆっくり</b>大きくなれば($\lambda\lt1$)収束。$\frac1{\sqrt x}$ は大丈夫(例 3)、$\frac1{x^2}$ はだめです。</p>
@@ -361,10 +370,10 @@
     </div>
 
     <!-- ===================== 10 ===================== -->
-    <h2 id="s10">10. 収束の判定法と例題 <span class="page-tag">ノート p.4 右</span></h2>
-    <p>比較判定法(第8節)で、比べる相手を $g(x)=\frac C{x^\lambda}$ にすると、次の判定法が得られます。</p>
-    <div class="box thm">
-      <div class="label">広義積分の収束の判定法(ノート p.4 右)</div>
+    <h2 id="s10" data-need="A">10. 収束の判定法と例題 <span class="need need-a">必須</span> <span class="page-tag">ノート p.4 右</span></h2>
+    <p data-need="C">比較判定法(第8節)で、比べる相手を $g(x)=\frac C{x^\lambda}$ にすると、次の判定法が得られます。</p>
+    <div data-need="B" class="box thm">
+      <div class="label">広義積分の収束の判定法(ノート p.4 右) <span class="need need-b">必要</span></div>
       <p><b>(1) 無限区間。</b>$a\gt0$ とし、$f(x)$ はすべての $R$ について $[a,R]$ で積分可能とする。</p>
       <p>・ある定数 $\lambda\gt1$ と $C\gt0$ があって、(十分大きい $x$ で)$|f(x)|\le\dfrac C{x^\lambda}$ ならば、$\displaystyle\int_a^\infty f(x)\,dx$ は<b>絶対収束</b>する。</p>
       <p>・ある定数 $\lambda\le1$ と $C\gt0$ があって、(十分大きい $x$ で)$f(x)\ge\dfrac C{x^\lambda}$ ならば、$\displaystyle\int_a^\infty f(x)\,dx$ は<b>発散</b>する。</p>
@@ -372,9 +381,9 @@
       <p>・ある $\lambda\lt1$ と $C\gt0$ があって、($a$ の近くで)$|f(x)|\le\dfrac C{(x-a)^\lambda}$ ならば、$\displaystyle\lim_{\varepsilon\to+0}\int_{a+\varepsilon}^b|f(x)|\,dx$ は収束する(絶対収束)。</p>
       <p>・ある $\lambda\ge1$ と $C\gt0$ があって、($a$ の近くで)$f(x)\ge\dfrac C{(x-a)^\lambda}$ ならば、$\displaystyle\int_a^bf(x)\,dx$ は発散する。</p>
     </div>
-    <p>(2) で $\frac1{(x-a)^\lambda}$ を使うのは、$t=x-a$ と平行移動すれば、第9節の $\int_0\frac{dt}{t^\lambda}$ になるからです。右端 $b$ で有界でないときは、$\frac1{(b-x)^\lambda}$ と比べます。「十分大きい $x$ で」としてよいのは、有限の区間 $[a,x_0]$ の部分は普通のリーマン積分で、収束に影響しないからです。</p>
-    <div class="box ex">
-      <div class="label">例題(ノート p.4 右):$\displaystyle\int_0^1\frac{\sin x}{\sqrt{1-x}}\,dx$ の収束の判定</div>
+    <p data-need="C">(2) で $\frac1{(x-a)^\lambda}$ を使うのは、$t=x-a$ と平行移動すれば、第9節の $\int_0\frac{dt}{t^\lambda}$ になるからです。右端 $b$ で有界でないときは、$\frac1{(b-x)^\lambda}$ と比べます。「十分大きい $x$ で」としてよいのは、有限の区間 $[a,x_0]$ の部分は普通のリーマン積分で、収束に影響しないからです。</p>
+    <div data-need="B" class="box ex">
+      <div class="label">例題(ノート p.4 右):$\displaystyle\int_0^1\frac{\sin x}{\sqrt{1-x}}\,dx$ の収束の判定 <span class="need need-b">必要</span></div>
       <p>被積分関数は、右端 $x=1$ の近くで有界ではありません(分母が $0$ に近づく)。$0\le x\lt1$ で $|\sin x|\le1$ なので
       $$\left|\frac{\sin x}{\sqrt{1-x}}\right|\le\frac1{(1-x)^{1/2}}.$$
       右辺は右端で $\lambda=\frac12\lt1$ の形なので、判定法 (2)(右端版)により、この広義積分は<b>収束する</b>。</p>
@@ -382,16 +391,56 @@
     </div>
 
     <!-- ===================== 11 ===================== -->
-    <h2 id="s11">11. ガンマ関数 <span class="page-tag">ノート p.4 右</span></h2>
-    <div class="box def">
-      <div class="label">定義(ノート p.4 右)</div>
+    <div data-need="A" class="box kakomon" id="kk-p4"><div class="label">過去問:小テスト(2024年12月17日) [4] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p4" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b><b>重積分と変数変換は未習ですが、最後に残る1変数の広義積分と、その収束($a\gt3$)は、この回の内容です。</b>授業で重積分を扱ったら、この抜粋をその回に移します。使うもの:無限区間の広義積分(6.)、$\int_1^\infty\frac{dt}{t^\lambda}$ の収束(9.)。重積分の変数変換 $dxdy=\frac12dudv$ は、解説ページで一から説明しています。</p>
+      <p><b>問題</b> <b><b>【未習】</b> 広義重積分・変数変換は、第8回の時点で授業でまだ扱っていません。最後に出てくる1変数の広義積分は、第8回の内容です。</b><br>
+      $a\gt3$ とする。次の広義重積分を計算せよ。
+      $$\iint_{\{(x,y)\mid x\ge0,\ y\ge0\}}\frac{|x-y|}{(1+x+y)^a}\,dxdy$$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>① 変数変換。</b>$u=x+y$、$v=x-y$ とおくと、$x=\frac{u+v}2$、$y=\frac{u-v}2$。ヤコビアンは
+      $$\det\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}=\det\begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix}=-\frac12$$
+      なので $dxdy=\frac12\,dudv$。$x\ge0,\ y\ge0$ は $u+v\ge0,\ u-v\ge0$、すなわち $|v|\le u$。</p>
+      <p><b>② 有界な領域で計算。</b>$D_R=\{x,y\ge0,\ x+y\le R\}$ は $\{0\le u\le R,\ |v|\le u\}$ に対応するので、
+      $$\iint_{D_R}\frac{|x-y|}{(1+x+y)^a}\,dxdy=\int_0^R\frac1{(1+u)^a}\Bigl(\int_{-u}^u|v|\,dv\Bigr)\frac12\,du=\frac12\int_0^R\frac{u^2}{(1+u)^a}\,du.$$
+      ($\int_{-u}^u|v|\,dv=2\int_0^uv\,dv=u^2$。)</p>
+      <p><b>③ $R\to\infty$(1変数の広義積分)。</b>$t=1+u$ とおくと $u^2=(t-1)^2=t^2-2t+1$ なので
+      $$\frac12\int_0^\infty\frac{u^2}{(1+u)^a}\,du=\frac12\int_1^\infty\bigl(t^{2-a}-2t^{1-a}+t^{-a}\bigr)\,dt.$$
+      $a\gt3$ より $a-2,\ a-1,\ a$ はすべて $1$ より大きいので、3つの広義積分はどれも収束し(第8回 9.)、
+      $$=\frac12\Bigl(\frac1{a-3}-\frac2{a-2}+\frac1{a-1}\Bigr).$$</p>
+      <p><b>④ 通分。</b>分子は $(a-1)(a-2)-2(a-1)(a-3)+(a-2)(a-3)=(a^2-3a+2)-2(a^2-4a+3)+(a^2-5a+6)=2$。よって
+      $$\iint_{x,y\ge0}\frac{|x-y|}{(1+x+y)^a}\,dxdy=\frac12\cdot\frac2{(a-1)(a-2)(a-3)}=\frac1{(a-1)(a-2)(a-3)}.$$</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2024.html#p4" data-xref>過去問の解説ページの [4]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-1"><div class="label">練習 [4]-1(過去問 2024年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [4] から絶対値を外した、いちばん簡単な形。同じ変数変換で、収束の条件がどう変わるか。</p>
+      <p><b>問題</b> $a\gt2$ とする。$\displaystyle\iint_{x\ge0,\ y\ge0}\frac{dxdy}{(1+x+y)^a}$ を求めよ。また、$a\le2$ では発散する理由を述べよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$u=x+y$、$v=x-y$($dxdy=\frac12dudv$、第1象限 ⟺ $|v|\le u$)で
+      $$\int_0^\infty\frac1{(1+u)^a}\Bigl(\int_{-u}^u\frac12\,dv\Bigr)du=\int_0^\infty\frac u{(1+u)^a}\,du.$$
+      $t=1+u$ とおくと $\displaystyle\int_1^\infty(t^{1-a}-t^{-a})\,dt=\frac1{a-2}-\frac1{a-1}=\frac1{(a-1)(a-2)}$。</p>
+      <p>被積分関数は遠くで $\frac u{u^a}=\frac1{u^{a-1}}$ のように減るので、収束には $a-1\gt1$、すなわち $a\gt2$ が必要(第8回 9.)。過去問 [4] は分子に $|x-y|$(大きさ $u$ 程度)があるので、条件が1つ厳しくなって $a\gt3$ でした。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-2"><div class="label">練習 [4]-2(過去問 2024年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:同じ変数変換で、最後に<b>ガンマ関数</b>(第8回 11.)が出てくる形。</p>
+      <p><b>問題</b> $\displaystyle\iint_{x\ge0,\ y\ge0}e^{-(x+y)}\,|x-y|\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$u=x+y$、$v=x-y$ で、過去問 [4] と同じく $\int_{-u}^u|v|\,dv=u^2$ なので
+      $$\frac12\int_0^\infty u^2e^{-u}\,du=\frac12\,\Gamma(3)=\frac12\cdot2!=1.$$
+      ($\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$、$\Gamma(n+1)=n!$。)$e^{-u}$ はどんな $u^n$ よりも速く減るので、収束の条件はいりません。</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s11" data-need="Y">11. ガンマ関数 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.4 右</span></h2>
+    <div data-need="Y" class="box def">
+      <div class="label">定義(ノート p.4 右) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$s\gt0$ について
       $$\Gamma(s)=\int_0^\infty e^{-x}x^{s-1}\,dx$$
       を<b>ガンマ関数</b>という。</p>
     </div>
-    <p>この積分は、2つの意味で広義積分です。① 区間が $\infty$ まで続く。② $0\lt s\lt1$ のとき $x^{s-1}=\frac1{x^{1-s}}$ が $x\to+0$ で有界でない。そこで、$[0,1]$ と $[1,\infty)$ に分けて、それぞれ判定法を使います。$f(x)=e^{-x}x^{s-1}$ とおきます。</p>
-    <div class="box proof">
-      <div class="label">収束すること(ノート p.4 右、途中を補った)</div>
+    <p data-need="Y">この積分は、2つの意味で広義積分です。① 区間が $\infty$ まで続く。② $0\lt s\lt1$ のとき $x^{s-1}=\frac1{x^{1-s}}$ が $x\to+0$ で有界でない。そこで、$[0,1]$ と $[1,\infty)$ に分けて、それぞれ判定法を使います。$f(x)=e^{-x}x^{s-1}$ とおきます。</p>
+    <div data-need="X" class="box proof">
+      <div class="label">収束すること(ノート p.4 右、途中を補った) <span class="need need-x">不要</span></div>
       <p><b>$x\to+0$ の側($\int_0^1$)。</b>$x^{1-s}f(x)=e^{-x}\to1$($x\to+0$)。とくに $0\lt x\le1$ で $e^{-x}\le1$ なので
       $$0\lt f(x)=\frac{e^{-x}}{x^{1-s}}\le\frac1{x^{1-s}}.$$
       $s\gt0$ より $\lambda=1-s\lt1$ なので、判定法 (2) により $\int_0^1f\,dx$ は収束する。</p>
@@ -402,54 +451,54 @@
       したがって $x\gt n!$ なら $e^x\gt x^{s+1}$。よって、十分大きい $x$ で $f(x)\lt\frac1{x^2}$ となり、判定法 (1) により $\int_1^\infty f\,dx$ は収束する。</p>
       <p>ノートでは「$x^{s+1}\lt e^x$ はテイラー展開より明らか」とあります。上はその中身です(すべての $x$ で成り立つのではなく、<b>十分大きい $x$ で</b>成り立つ。たとえば $s=3$ で $x=8$ なら $x^4=4096\gt e^8\approx2981$ だが、$x=10$ なら $x^4=10000\lt e^{10}\approx22026$)。</p>
     </div>
-    <div class="box thm">
-      <div class="label">性質(ノート p.4 右)</div>
+    <div data-need="Y" class="box thm">
+      <div class="label">性質(ノート p.4 右) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$$\Gamma(s+1)=s\,\Gamma(s)\quad(s\gt0),\qquad\Gamma(1)=1,\qquad\Gamma(n+1)=n!\quad(n=0,1,2,\dots).$$</p>
     </div>
-    <div class="box proof">
-      <div class="label">証明(ノート p.4 右、部分積分)</div>
+    <div data-need="X" class="box proof">
+      <div class="label">証明(ノート p.4 右、部分積分) <span class="need need-x">不要</span></div>
       <p>$e^{-x}=(-e^{-x})'$ と見て部分積分(1.1)すると、$0\lt\varepsilon\lt R$ で
       $$\int_\varepsilon^Re^{-x}x^s\,dx=\Bigl[-e^{-x}x^s\Bigr]_\varepsilon^R+\int_\varepsilon^Re^{-x}\,s\,x^{s-1}\,dx.$$
       $\varepsilon\to+0$、$R\to\infty$ とすると、境界の項は $-e^{-R}R^s+e^{-\varepsilon}\varepsilon^s\to0+0=0$($R^se^{-R}\to0$ は 1.6、$\varepsilon^s\to0$ は $s\gt0$ から)。よって
       $$\Gamma(s+1)=s\int_0^\infty e^{-x}x^{s-1}\,dx=s\,\Gamma(s).$$
       また $\Gamma(1)=\int_0^\infty e^{-x}\,dx=\lim_{R\to\infty}(1-e^{-R})=1$。くり返し使うと $\Gamma(n+1)=n\Gamma(n)=n(n-1)\Gamma(n-1)=\cdots=n!\,\Gamma(1)=n!$。$\square$</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 660 252" width="660" role="img" aria-label="ガンマ関数のグラフ"><line x1="50" y1="220" x2="430" y2="220" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="220" x2="50" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="53.1,41 54.3,93.7 55.6,122.8 56.8,141.1 58,153.8 59.3,163.1 60.5,170.1 61.8,175.6 63,180.1 64.3,183.8 65.5,186.8 66.8,189.4 68,191.7 69.2,193.6 70.5,195.3 71.7,196.8 73,198.1 74.2,199.3 75.5,200.3 76.7,201.3 78,202.1 79.2,202.9 80.4,203.6 81.7,204.3 82.9,204.9 84.2,205.4 85.4,205.9 86.7,206.4 87.9,206.8 89.2,207.3 90.4,207.6 91.6,208 92.9,208.3 94.1,208.6 95.4,208.9 96.6,209.2 97.9,209.4 99.1,209.7 100.4,209.9 101.6,210.1 102.8,210.3 104.1,210.5 105.3,210.6 106.6,210.8 107.8,211 109.1,211.1 110.3,211.3 111.5,211.4 112.8,211.5 114,211.6 115.3,211.7 116.5,211.8 117.8,211.9 119,212 120.3,212.1 121.5,212.2 122.7,212.3 124,212.4 125.2,212.4 126.5,212.5 127.7,212.6 129,212.6 130.2,212.7 131.5,212.7 132.7,212.8 133.9,212.8 135.2,212.9 136.4,212.9 137.7,212.9 138.9,213 140.2,213 141.4,213 142.7,213.1 143.9,213.1 145.1,213.1 146.4,213.1 147.6,213.1 148.9,213.1 150.1,213.2 151.4,213.2 152.6,213.2 153.9,213.2 155.1,213.2 156.3,213.2 157.6,213.2 158.8,213.2 160.1,213.2 161.3,213.2 162.6,213.2 163.8,213.2 165.1,213.1 166.3,213.1 167.5,213.1 168.8,213.1 170,213.1 171.3,213.1 172.5,213 173.8,213 175,213 176.3,213 177.5,212.9 178.7,212.9 180,212.9 181.2,212.8 182.5,212.8 183.7,212.8 185,212.7 186.2,212.7 187.4,212.7 188.7,212.6 189.9,212.6 191.2,212.5 192.4,212.5 193.7,212.4 194.9,212.4 196.2,212.3 197.4,212.3 198.6,212.2 199.9,212.1 201.1,212.1 202.4,212 203.6,211.9 204.9,211.9 206.1,211.8 207.4,211.7 208.6,211.7 209.8,211.6 211.1,211.5 212.3,211.4 213.6,211.3 214.8,211.3 216.1,211.2 217.3,211.1 218.6,211 219.8,210.9 221,210.8 222.3,210.7 223.5,210.6 224.8,210.5 226,210.4 227.3,210.3 228.5,210.2 229.8,210.1 231,209.9 232.2,209.8 233.5,209.7 234.7,209.6 236,209.4 237.2,209.3 238.5,209.2 239.7,209 241,208.9 242.2,208.7 243.4,208.6 244.7,208.4 245.9,208.3 247.2,208.1 248.4,208 249.7,207.8 250.9,207.6 252.2,207.5 253.4,207.3 254.6,207.1 255.9,206.9 257.1,206.7 258.4,206.5 259.6,206.3 260.9,206.1 262.1,205.9 263.3,205.7 264.6,205.5 265.8,205.3 267.1,205 268.3,204.8 269.6,204.5 270.8,204.3 272.1,204.1 273.3,203.8 274.5,203.5 275.8,203.3 277,203 278.3,202.7 279.5,202.4 280.8,202.1 282,201.8 283.3,201.5 284.5,201.2 285.7,200.9 287,200.5 288.2,200.2 289.5,199.8 290.7,199.5 292,199.1 293.2,198.7 294.5,198.4 295.7,198 296.9,197.6 298.2,197.2 299.4,196.7 300.7,196.3 301.9,195.9 303.2,195.4 304.4,195 305.7,194.5 306.9,194 308.1,193.5 309.4,193 310.6,192.5 311.9,191.9 313.1,191.4 314.4,190.8 315.6,190.3 316.9,189.7 318.1,189.1 319.3,188.4 320.6,187.8 321.8,187.2 323.1,186.5 324.3,185.8 325.6,185.1 326.8,184.4 328,183.7 329.3,182.9 330.5,182.2 331.8,181.4 333,180.6 334.3,179.7 335.5,178.9 336.8,178 338,177.1 339.2,176.2 340.5,175.3 341.7,174.3 343,173.3 344.2,172.3 345.5,171.3 346.7,170.2 348,169.1 349.2,168 350.4,166.8 351.7,165.6 352.9,164.4 354.2,163.2 355.4,161.9 356.7,160.6 357.9,159.3 359.2,157.9 360.4,156.5 361.6,155 362.9,153.5 364.1,152 365.4,150.4 366.6,148.8 367.9,147.2 369.1,145.5 370.4,143.7 371.6,141.9 372.8,140.1 374.1,138.2 375.3,136.3 376.6,134.3 377.8,132.3 379.1,130.2 380.3,128 381.6,125.8 382.8,123.5 384,121.2 385.3,118.8 386.5,116.3 387.8,113.8 389,111.2 390.3,108.5 391.5,105.8 392.8,102.9 394,100 395.2,97.1 396.5,94 397.7,90.9 399,87.6 400.2,84.3 401.5,80.9 402.7,77.4 403.9,73.7 405.2,70 406.4,66.2 407.7,62.3 408.9,58.3 410.2,54.1 411.4,49.8 412.7,45.4 413.9,40.9 415.1,36.3 416.4,31.5 417.6,26.6 418.9,21.5" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><circle cx="123.1" cy="212.3" r="4.5" style="fill:var(--thm)"/><line x1="123.1" y1="220" x2="123.1" y2="225" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="123.1" y="238" style="text-anchor:middle">1</text><circle cx="196.2" cy="212.3" r="4.5" style="fill:var(--thm)"/><line x1="196.2" y1="220" x2="196.2" y2="225" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="196.2" y="238" style="text-anchor:middle">2</text><circle cx="269.2" cy="204.6" r="4.5" style="fill:var(--thm)"/><line x1="269.2" y1="220" x2="269.2" y2="225" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="269.2" y="238" style="text-anchor:middle">3</text><circle cx="342.3" cy="173.8" r="4.5" style="fill:var(--thm)"/><line x1="342.3" y1="220" x2="342.3" y2="225" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="342.3" y="238" style="text-anchor:middle">4</text><circle cx="415.4" cy="35.4" r="4.5" style="fill:var(--thm)"/><line x1="415.4" y1="220" x2="415.4" y2="225" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="415.4" y="238" style="text-anchor:middle">5</text><text class="tm" x="407.4" y="39.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end;fill:var(--thm)">Γ(5) = 4! = 24</text><text class="tm" x="350.3" y="177.8" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">Γ(4) = 3! = 6</text><circle cx="86.5" cy="206.4" r="4" style="fill:var(--ex)"/><text class="tm" x="94.5" y="200.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--ex)">Γ(1/2) = √π</text><text class="tm" x="44" y="224" style="text-anchor:end">0</text><text class="tm" x="44" y="147.1" style="text-anchor:end">10</text><text class="tm" x="44" y="70.2" style="text-anchor:end">20</text><text class="t" x="426" y="238">s</text><text class="ta" x="450" y="60">青:y = Γ(s)</text><text class="tt" x="450" y="90" style="fill:var(--thm)">橙の点:Γ(n) = (n − 1)!</text><text class="tm" x="450" y="120">階乗 0!, 1!, 2!, 3!, 4! を</text><text class="tm" x="450" y="138">なめらかにつなぐ曲線</text><text class="tm" x="450" y="170">s → 0 で Γ(s) → ∞</text></svg>
       <figcaption>$y=\Gamma(s)$ のグラフ(板書にない図)。自然数の点で階乗 $(n-1)!$ を通る、なめらかな曲線。</figcaption>
     </figure>
-    <div class="box intuit">
-      <div class="label">直感で理解する:階乗を、なめらかにつないだもの</div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:階乗を、なめらかにつないだもの <span class="need need-c">参考</span></div>
       <p>階乗 $n!$ は、自然数 $n$ にしか意味がありません($2.5!$ とは?)。ガンマ関数は、$\Gamma(n+1)=n!$ をみたしながら、自然数の間もなめらかにつなぐ関数です。性質 $\Gamma(s+1)=s\Gamma(s)$ は、階乗の性質 $(n+1)!=(n+1)\cdot n!$ の、なめらか版です。</p>
     </div>
-    <div class="box ex">
-      <div class="label">$\Gamma(\frac12)=\sqrt\pi$(ノート p.4 右下)</div>
+    <div data-need="Y" class="box ex">
+      <div class="label">$\Gamma(\frac12)=\sqrt\pi$(ノート p.4 右下) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$x=u^2$($dx=2u\,du$)と置換すると
       $$\Gamma\Bigl(\frac12\Bigr)=\int_0^\infty e^{-x}x^{-1/2}\,dx=\int_0^\infty e^{-u^2}\,\frac1u\,2u\,du=2\int_0^\infty e^{-u^2}\,du=\sqrt\pi.$$
       最後の等号 $\int_0^\infty e^{-u^2}du=\frac{\sqrt\pi}2$ は、$e^{-u^2}$ の原始関数が初等関数で書けないので、この回の道具では示せません(重積分を使って示すのが普通です。数値積分では $\Gamma(\frac12)=1.772454\ldots=\sqrt\pi$ を確かめました)。</p>
     </div>
-    <figure class="fig">
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 680 196" width="680" role="img" aria-label="e の −x² 乗のグラフ"><line x1="40" y1="170" x2="400" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="220" y1="170" x2="220" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="220,170 220,45 221.8,45.1 223.6,45.4 225.4,46 227.2,46.8 229,47.8 230.8,49 232.6,50.4 234.4,52 236.2,53.8 238,55.8 239.8,57.9 241.6,60.2 243.4,62.6 245.2,65.2 247,67.9 248.8,70.7 250.6,73.6 252.4,76.6 254.2,79.7 256,82.8 257.8,85.9 259.6,89.1 261.4,92.3 263.2,95.6 265,98.8 266.8,102 268.6,105.1 270.4,108.3 272.2,111.4 274,114.4 275.8,117.4 277.6,120.3 279.4,123.1 281.2,125.8 283,128.5 284.8,131.1 286.6,133.5 288.4,135.9 290.2,138.2 292,140.4 293.8,142.5 295.6,144.4 297.4,146.3 299.2,148.1 301,149.8 302.8,151.4 304.6,152.9 306.4,154.3 308.2,155.6 310,156.8 311.8,158 313.6,159 315.4,160 317.2,160.9 319,161.8 320.8,162.6 322.6,163.3 324.4,163.9 326.2,164.6 328,165.1 329.8,165.6 331.6,166.1 333.4,166.5 335.2,166.9 337,167.2 338.8,167.5 340.6,167.8 342.4,168.1 344.2,168.3 346,168.5 347.8,168.7 349.6,168.8 351.4,169 353.2,169.1 355,169.2 356.8,169.3 358.6,169.4 360.4,169.5 362.2,169.5 364,169.6 365.8,169.7 367.6,169.7 369.4,169.7 371.2,169.8 373,169.8 374.8,169.8 376.6,169.9 378.4,169.9 380.2,169.9 382,169.9 383.8,169.9 385.6,169.9 387.4,169.9 389.2,170 391,170 392.8,170 394.6,170 396.4,170 398.2,170 400,170 400,170" style="fill:var(--accent);opacity:.22;stroke:none"/><polyline points="40,170 41.8,170 43.6,170 45.4,170 47.2,170 49,170 50.8,170 52.6,169.9 54.4,169.9 56.2,169.9 58,169.9 59.8,169.9 61.6,169.9 63.4,169.9 65.2,169.8 67,169.8 68.8,169.8 70.6,169.7 72.4,169.7 74.2,169.7 76,169.6 77.8,169.5 79.6,169.5 81.4,169.4 83.2,169.3 85,169.2 86.8,169.1 88.6,169 90.4,168.8 92.2,168.7 94,168.5 95.8,168.3 97.6,168.1 99.4,167.8 101.2,167.5 103,167.2 104.8,166.9 106.6,166.5 108.4,166.1 110.2,165.6 112,165.1 113.8,164.6 115.6,163.9 117.4,163.3 119.2,162.6 121,161.8 122.8,160.9 124.6,160 126.4,159 128.2,158 130,156.8 131.8,155.6 133.6,154.3 135.4,152.9 137.2,151.4 139,149.8 140.8,148.1 142.6,146.3 144.4,144.4 146.2,142.5 148,140.4 149.8,138.2 151.6,135.9 153.4,133.5 155.2,131.1 157,128.5 158.8,125.8 160.6,123.1 162.4,120.3 164.2,117.4 166,114.4 167.8,111.4 169.6,108.3 171.4,105.1 173.2,102 175,98.8 176.8,95.6 178.6,92.3 180.4,89.1 182.2,85.9 184,82.8 185.8,79.7 187.6,76.6 189.4,73.6 191.2,70.7 193,67.9 194.8,65.2 196.6,62.6 198.4,60.2 200.2,57.9 202,55.8 203.8,53.8 205.6,52 207.4,50.4 209.2,49 211,47.8 212.8,46.8 214.6,46 216.4,45.4 218.2,45.1 220,45 221.8,45.1 223.6,45.4 225.4,46 227.2,46.8 229,47.8 230.8,49 232.6,50.4 234.4,52 236.2,53.8 238,55.8 239.8,57.9 241.6,60.2 243.4,62.6 245.2,65.2 247,67.9 248.8,70.7 250.6,73.6 252.4,76.6 254.2,79.7 256,82.8 257.8,85.9 259.6,89.1 261.4,92.3 263.2,95.6 265,98.8 266.8,102 268.6,105.1 270.4,108.3 272.2,111.4 274,114.4 275.8,117.4 277.6,120.3 279.4,123.1 281.2,125.8 283,128.5 284.8,131.1 286.6,133.5 288.4,135.9 290.2,138.2 292,140.4 293.8,142.5 295.6,144.4 297.4,146.3 299.2,148.1 301,149.8 302.8,151.4 304.6,152.9 306.4,154.3 308.2,155.6 310,156.8 311.8,158 313.6,159 315.4,160 317.2,160.9 319,161.8 320.8,162.6 322.6,163.3 324.4,163.9 326.2,164.6 328,165.1 329.8,165.6 331.6,166.1 333.4,166.5 335.2,166.9 337,167.2 338.8,167.5 340.6,167.8 342.4,168.1 344.2,168.3 346,168.5 347.8,168.7 349.6,168.8 351.4,169 353.2,169.1 355,169.2 356.8,169.3 358.6,169.4 360.4,169.5 362.2,169.5 364,169.6 365.8,169.7 367.6,169.7 369.4,169.7 371.2,169.8 373,169.8 374.8,169.8 376.6,169.9 378.4,169.9 380.2,169.9 382,169.9 383.8,169.9 385.6,169.9 387.4,169.9 389.2,170 391,170 392.8,170 394.6,170 396.4,170 398.2,170 400,170" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><text class="t" x="226" y="41">1</text><text class="t" x="220" y="188" style="text-anchor:middle">0</text><text class="ta" x="265" y="152.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">√π / 2</text><text class="ta" x="420" y="60">y = e^(−x²)(正規分布の形)</text><text class="tm" x="420" y="90">青の面積 ∫₀^∞ e^(−x²) dx = √π / 2</text><text class="tj" x="420" y="120">Γ(1/2) = 2 × (青の面積) = √π</text><text class="tm" x="420" y="152">(この値の証明は、この回の範囲外)</text></svg>
       <figcaption>$y=e^{-x^2}$(ノートの図)。統計で使う正規分布の曲線と同じ形。$\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}2$。</figcaption>
     </figure>
-    <p>(性質と合わせると、$\Gamma(\frac32)=\frac12\Gamma(\frac12)=\frac{\sqrt\pi}2$、$\Gamma(\frac52)=\frac32\cdot\frac{\sqrt\pi}2=\frac{3\sqrt\pi}4$ のように、半整数の値も分かります。)</p>
+    <p data-need="Y">(性質と合わせると、$\Gamma(\frac32)=\frac12\Gamma(\frac12)=\frac{\sqrt\pi}2$、$\Gamma(\frac52)=\frac32\cdot\frac{\sqrt\pi}2=\frac{3\sqrt\pi}4$ のように、半整数の値も分かります。)</p>
 
     <!-- ===================== 12 ===================== -->
-    <h2 id="s12">12. 具体例で練習 <span class="page-tag">補足</span></h2>
-    <div class="box supp">
-      <div class="label">問題 A:$\displaystyle\int_0^\infty xe^{-x}\,dx$ を求めよ。</div>
+    <h2 id="s12" data-need="B">12. 具体例で練習 <span class="need need-b">必要</span> <span class="page-tag">補足</span></h2>
+    <div data-need="B" class="box supp">
+      <div class="label">問題 A:$\displaystyle\int_0^\infty xe^{-x}\,dx$ を求めよ。 <span class="need need-b">必要</span></div>
       <p>ガンマ関数で $s=2$ の場合なので、$\Gamma(2)=1!=1$。直接計算しても、部分積分で
       $$\int_0^Rxe^{-x}\,dx=\Bigl[-xe^{-x}\Bigr]_0^R+\int_0^Re^{-x}\,dx=-Re^{-R}+1-e^{-R}\to1\quad(R\to\infty).$$</p>
     </div>
-    <div class="box supp">
-      <div class="label">問題 B:$\displaystyle\int_1^\infty\frac{dx}{x\sqrt{x+1}}$ は収束するか。収束するなら値を求めよ。</div>
+    <div data-need="B" class="box supp">
+      <div class="label">問題 B:$\displaystyle\int_1^\infty\frac{dx}{x\sqrt{x+1}}$ は収束するか。収束するなら値を求めよ。 <span class="need need-b">必要</span></div>
       <p><b>判定:</b>$x\ge1$ で $\sqrt{x+1}\gt\sqrt x$ なので $0\lt\dfrac1{x\sqrt{x+1}}\lt\dfrac1{x^{3/2}}$。$\lambda=\frac32\gt1$ なので収束する(判定法 (1))。</p>
       <p><b>値:</b>$t=\sqrt{x+1}$ とおくと $x=t^2-1$、$dx=2t\,dt$、$x:1\to\infty$ のとき $t:\sqrt2\to\infty$。
       $$\int_{\sqrt2}^\infty\frac{2t\,dt}{(t^2-1)t}=\int_{\sqrt2}^\infty\frac{2\,dt}{t^2-1}=\lim_{T\to\infty}\Bigl[\log\frac{t-1}{t+1}\Bigr]_{\sqrt2}^T=-\log\frac{\sqrt2-1}{\sqrt2+1}=2\log(\sqrt2+1).$$
       ($\frac2{t^2-1}=\frac1{t-1}-\frac1{t+1}$ は第7回の部分分数分解。$\frac{T-1}{T+1}\to1$ なので $\log$ は $0$ に。$\frac{\sqrt2+1}{\sqrt2-1}=(\sqrt2+1)^2$。値は $1.7627\ldots$ で、数値積分と一致しました。)</p>
     </div>
-    <div class="box supp">
-      <div class="label">問題 C:$\displaystyle\int_0^1\frac{dx}{\sqrt{x(1-x)}}$ を求めよ。</div>
+    <div data-need="B" class="box supp">
+      <div class="label">問題 C:$\displaystyle\int_0^1\frac{dx}{\sqrt{x(1-x)}}$ を求めよ。 <span class="need need-b">必要</span></div>
       <p><b>判定:</b>両端で有界でないので、$x=\frac12$ で分ける。$0\lt x\le\frac12$ では $1-x\ge\frac12$ なので $\dfrac1{\sqrt{x(1-x)}}\le\dfrac{\sqrt2}{x^{1/2}}$($\lambda=\frac12\lt1$)。右半分も同様で、どちらも収束する。</p>
       <p><b>値:</b>$x=\sin^2\theta$($0\lt\theta\lt\frac\pi2$)とおくと $dx=2\sin\theta\cos\theta\,d\theta$、$\sqrt{x(1-x)}=\sin\theta\cos\theta$ なので
       $$\int_0^{\pi/2}\frac{2\sin\theta\cos\theta}{\sin\theta\cos\theta}\,d\theta=\int_0^{\pi/2}2\,d\theta=\pi.$$
@@ -457,8 +506,8 @@
     </div>
 
     <!-- ===================== 13 ===================== -->
-    <h2 id="s13">13. まとめ</h2>
-    <ul>
+    <h2 id="s13" data-need="Y">13. まとめ <span class="need need-y">範囲内・過去問なし</span></h2>
+    <ul data-need="Y">
       <li><b>初等関数:</b>有理関数、$e^x$、$\log x$、三角関数とその逆関数(と、その組み合わせ)。有理関数とその置換の積分は、すべてこの中に収まる。</li>
       <li><b>三角関数を積分で定義:</b>弧長 $l(x)=\int_0^x\sqrt{1+f'(t)^2}\,dt$ を単位円に使って $\arcsin x=\int_0^x\frac{dt}{\sqrt{1-t^2}}$、$\sin$ はその逆関数。基本定理と逆関数の微分から $(\sin\theta)'=\cos\theta$。</li>
       <li><b>オイラーの公式:</b>$e^{i\theta}=\sum\frac{(i\theta)^n}{n!}=\cos\theta+i\sin\theta$。$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$、$\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$。</li>
@@ -469,9 +518,9 @@
     </ul>
 
     <!-- ===================== 14 ===================== -->
-    <h2 id="s14">14. この回のノートについてのメモ</h2>
-    <p>ノートは手書きの iPad ノート(4ページ、2段組み)で、ページ番号がありません。PDF の順に p.1〜p.4 と数えました。ノートの画像は、このサイトには載せていません。黄色の枠、基礎の枠、練習問題、ガンマ関数のグラフは、Claude が書き足したものです。この回の値(例 1〜4、例題、問題 A〜C、$\Gamma(n)$、$\Gamma(\frac12)$、オイラーの公式の部分和)は、すべて数値で確かめました。</p>
-    <ul>
+    <h2 id="s14" data-need="X">14. この回のノートについてのメモ <span class="need need-x">不要</span></h2>
+    <p data-need="X">ノートは手書きの iPad ノート(4ページ、2段組み)で、ページ番号がありません。PDF の順に p.1〜p.4 と数えました。ノートの画像は、このサイトには載せていません。黄色の枠、基礎の枠、練習問題、ガンマ関数のグラフは、Claude が書き足したものです。この回の値(例 1〜4、例題、問題 A〜C、$\Gamma(n)$、$\Gamma(\frac12)$、オイラーの公式の部分和)は、すべて数値で確かめました。</p>
+    <ul data-need="X">
       <li><b>11/24 と 12/1 の分。</b>Drive には 11/17 の次が 12/8 のノートで、12/8 は 11/17 の最後のページ($\sin x,\cos x$ の有理式)の書き写しから始まっています。そのため、この2回は授業がなかった(休講など)と判断し、この回を第8回としました。</li>
       <li><b>p.1 左(前回の書き写し)。</b>第7回と同じく、円の図の直線「$y=t(x-1)$」は $y=t(x+1)$ と読み、「$a^2+b^2=c^2$ の実数解」は「整数解」の意味と読みました。</li>
       <li><b>p.1 右の「$\operatorname{ar}\sin x$」。</b>$\int\frac{dx}{\sqrt{1+x^2}}$ の答えなので、$\operatorname{arsinh}x$($\sinh$ の逆関数)の意味と読みました。</li>
