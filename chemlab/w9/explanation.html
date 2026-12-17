@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第九週 予習問題・課題の解説 | 基礎化学実験 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <style>
+    .flow { list-style: none; margin: 14px 0 22px; padding: 0; }
+    .flow > li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 22px; }
+    .flow > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--accent); font-weight: 700; font-size: 1.1rem; line-height: 1; }
+    .flow .sub { display: block; color: var(--muted); font-size: .88em; margin-top: 2px; }
+    .flow .key { color: var(--thm); font-weight: 700; }
+    .cap { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: .9rem; margin: 6px 0; }
+    .goal { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+    .goal ol { margin: 4px 0 0; padding-left: 1.4em; }
+  </style>
+  <style>
+    .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
+    .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
+    .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tree .split.wide { grid-template-columns: 3fr 1fr; }
+    .tree .br { border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px; }
+    .tree .tag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 5px; padding: 0 7px; margin-bottom: 4px; }
+    .tree .tag.p { background: #7a5c2e; color: #fff; } .tree .tag.f { background: #2e6a8a; color: #fff; }
+    .tree .ok { font-weight: 700; color: var(--thm); }
+    .tree .sub { display: block; color: var(--muted); font-size: .86em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    main.note p, main.note li, main.note .box { overflow-wrap: anywhere; }
+    main.note { overflow-x: clip; }
+    .tscroll { position: relative; }
+    .sw { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: -1px; border: 1px solid #0003; margin-right: 3px; }
+    @media (max-width: 640px) { .tree .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">基礎化学実験</a><a href="index.html">第九週</a><a href="prep.html">予習ノート</a><a href="guide.html">手順の解説</a><a href="explanation.html">課題の解説</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第九週(第十二回)予習問題・課題の解説:無機陽イオンの定性分析 III</h1>
+    <div class="meta">基礎化学実験 実験12(テキスト p.139〜146)の予習問題 12・1 と課題 12・1、表 12・1 の溶解度積を使った確かめ。系統分析の樹形図は <a href="prep.html">予習ノート</a>、各操作の反応と意図は <a href="guide.html">手順の解説</a></div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#y1">予習問題 12・1 図 12・1 の矢印の意味と、具体的な操作</a></li>
+        <li><a href="#calc">表 12・1 の溶解度積で、族分けを確かめる</a></li>
+        <li><a href="#k1">課題 12・1 結果のまとめ方、沈殿が出なかった事実、失敗の原因</a></li>
+        <li><a href="#cite">式・内容の出典</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="y1">予習問題 12・1 図 12・1 には反応条件の詳細は記されていない。これまでの実験(表 10・4、表 11・1、表 11・2)をもとに得た知見、あるいは教科書の記述をもとに各反応の条件等を充分検討せよ。図 12・1 の矢印がそれぞれ沈殿に加えることを意味しているのか、溶液に加えることを意味しているのか、よく検討し、具体的にどのような操作を行うか考えよ</h2>
+    <div class="box basic">
+      <div class="label">考え方:矢印の向きと、線の先</div>
+      <p>図 12・1 では、縦線が枝分かれするところで濾過する。<b>Ⓕ(濾液)の線の上にある矢印は「液に加える」、Ⓟ(沈殿)の箱の横にある矢印は「濾過管の中の沈殿に加える」</b>。沈殿に加える試薬の多くは、沈殿を<b>溶かす</b>ためのもの(溶かした液を加圧バルブで押し出して次へ進む)か、沈殿を<b>洗う</b>ためのもの。</p>
+      <p>読み方のこつ:① 試薬の量が「数滴」で、直後に濾過がない → 沈殿を溶かす試薬。② 「水 1 mL」「濃縮」「冷えたら水」 → 液の量や液性を整える操作。③ 指示薬(フェノールフタレイン、チモールフタレイン、ニュートラルレッド)のあとの「中和」 → 色が変わるまで 1 滴ずつ加える。</p>
+      <p><b>直感:</b> 図は「料理のレシピの材料欄」だけを書いたもの。どの鍋(濾過管の中か、受けの試験管か)に入れるかと、火加減(湯浴、時間)は、これまでの実験の手順から補って読む。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">解答(図 12・1 を上から順に)</div>
+      <div class="tscroll"><table class="cmp">
+        <tr><th>段階</th><th>加える相手</th><th>具体的な操作と条件</th><th>根拠</th></tr>
+        <tr><td>① Ⅰ族の分離</td><td>液(検液)</td><td>試料 10 滴 + 水 1.5 mL に 6 M HCl 1 滴。0.1 M HCl を 1 滴ずつ、上澄みが白く濁らなくなるまで(3 滴まで)。大過剰にしない(AgCl が [AgCl₂]⁻ として溶ける)。加圧濾過</td><td>表 10・4、2a</td></tr>
+        <tr><td>Ⅰ族の確認</td><td>沈殿(AgCl)</td><td>濾過管の沈殿に 6 M NH₃ 5 滴を通して溶かし、受けの試験管へ。その液にフェノールフタレイン 1 滴、6 M HCl 6 滴で酸性に → 白色沈殿</td><td>2d</td></tr>
+        <tr><td>② Ⅱ族の分離</td><td>液(① の濾液)</td><td>6 M HCl 1 滴(約 0.3 M の酸性にする)+ 5 % チオアセトアミド 5 滴、沸騰している湯浴で 10 分 → 濾過。沈殿を水 1 mL で 4 回洗い、1 回目の洗液だけ濾液に合わせる</td><td>表 10・4、1、3a</td></tr>
+        <tr><td>⑤ Cd の分離</td><td>沈殿(CuS、CdS、HgS)</td><td>濾過管の沈殿に 6 M HCl 10 滴を 1 滴ずつ → 1 M HCl 5 滴 → 0.1 M HCl 10 滴を通し、溶けた Cd²⁺ を受けに集める(H₂S を逃がしつつ、Cl⁻ と錯イオンをつくって溶かす)</td><td>表 10・4</td></tr>
+        <tr><td>⑦ Cd の確認</td><td>液(⑤ の液)</td><td>6 M NH₃ を約 15 滴、中和するまで → 5 % チオアセトアミド 3 滴、5 分加熱 → 黄色の CdS</td><td>表 10・4、3a</td></tr>
+        <tr><td>⑥ Cu の分離</td><td>沈殿(CuS、HgS)</td><td>水 1 mL で 4 回洗って Cl⁻ を除く(Cl⁻ が残ると HNO₃ と王水のようになり HgS まで溶ける)→ 濾過管を蒸発管に差したまま 6 M HNO₃ 10 滴、湯浴 3 分 → さらに 5 滴、3 分 → 6 M HNO₃ 1 滴を含む水 2 mL で洗い、合わせる</td><td>表 10・4、3a、3i</td></tr>
+        <tr><td>⑧ Cu の確認</td><td>液(⑥ の液)</td><td>蒸発管でほとんど蒸発するまで濃縮(HNO₃ を飛ばす)→ 冷えたら水 1 mL → 0.025 M K₄[Fe(CN)₆] 3 滴 → 褐色沈殿</td><td>3c</td></tr>
+        <tr><td>⑨ Hg の確認</td><td>沈殿(HgS)</td><td>5 % NaClO 3 滴 + 6 M HCl 5 滴で溶かす → 水 1 mL、ほとんど蒸発するまで濃縮(余分な HClO、Cl₂ を除く)→ 水 1 mL → 6 M NH₃ 3 滴、6 M NH₄I 1 滴、6 M NaOH 5 滴 → 褐色沈殿(今回は水銀を使わない見込み)</td><td>3i、3k</td></tr>
+        <tr><td>③ Ⅲ族の分離</td><td>液(② の濾液 + 洗液)</td><td>6 M HCl 1 滴 + 5 % チオアセトアミド 3 滴、3 分加熱(酸性のうちに Fe³⁺ を Fe²⁺ に還元)→ ニュートラルレッド 1 滴、6 M NH₃ を 1 滴ずつ、黄色になるまで → チオアセトアミド 2 滴、5 分加熱 → 濾過、沈殿は濡れているうちに次へ</td><td>表 11・1、4b、4o</td></tr>
+        <tr><td>⑩ Ⅲ族を溶かして 2 組に</td><td>沈殿 → 液</td><td>沈殿に 5 % NaClO 5 滴 + 6 M HCl 5 滴、3 分加熱で溶かし、水 1 mL で流して集める → 蒸発管で 2 滴ぐらいまで濃縮 → 冷えたら水 1 mL → チモールフタレイン 1 滴、6 M NaOH で青くなるまで、さらに 5 滴 → 3 % H₂O₂ 3 滴、3 分加熱 → 濾過</td><td>表 11・1、4p、4l</td></tr>
+        <tr><td>⑪〜⑬ Fe、Ni</td><td>沈殿 → 液</td><td>Fe(OH)₃、Ni(OH)₂ に 6 M HCl 3 滴を通して溶かし、水 2 mL で流す → 二分。一方に 0.1 M NH₄SCN 2 滴(赤)。他方に 0.5 M ロシェル塩 1 滴 → 1 M (NH₄)₂CO₃ を泡が出なくなるまで → 6 M NH₃ 2 滴 → 1 % DMG 2 滴(赤色沈殿)</td><td>表 11・1、4e、4q</td></tr>
+        <tr><td>⑭⑮ Al、Cr</td><td>液(⑩ の濾液)</td><td>6 M CH₃COOH を青色が消えるまで、さらに 5 滴 → 二分。一方にアルミノン 1 滴、1 M (NH₄)₂CO₃ 2 滴で pH 4〜5、加熱(赤色のレーキ)。他方に 0.05 M Pb(CH₃COO)₂ 1 滴(黄色沈殿)</td><td>表 11・1、4j、4m</td></tr>
+        <tr><td>④ Ⅳ族の分離</td><td>液(③ の濾液)</td><td>ニュートラルレッド 1 滴 → 蒸発管で煮沸し、H₂S、NH₃ を追い出して 2 mL ぐらいまで(色が黄 → 赤)→ 6 M NH₃ 3 滴 + 1 M (NH₄)₂CO₃ 5 滴、湯浴で温める → 上澄みに 1 滴足して沈殿しきったか確かめ、濾過。濾液は捨てる</td><td>表 11・2</td></tr>
+        <tr><td>⑯ Ba と Ca</td><td>沈殿 → 液</td><td>BaCO₃、CaCO₃ に 6 M CH₃COOH 5 滴を通して溶かし、水 1 mL で流す → 1 M CH₃COONH₄ 2 滴 + 0.5 M K₂CrO₄ 1 滴 → 濾過(濁ったら濾し直す)</td><td>表 11・2、5c</td></tr>
+        <tr><td>⑰ Ba の確認</td><td>沈殿(BaCrO₄)→ 液</td><td>6 M HNO₃ 5 滴で溶かし、水 1 mL → 3 % H₂O₂ 3 滴、湯浴で加熱(橙 → 淡青)→ 3 M H₂SO₄ 1 滴(白色沈殿)</td><td>表 11・2、5c</td></tr>
+        <tr><td>⑱ Ca の確認</td><td>液(⑯ の濾液)</td><td>蒸発管で 1 mL ぐらいまで濃縮 → 6 M NH₃ 1 滴 + 0.05 M (NH₄)₂C₂O₄ 5 滴(白色沈殿)</td><td>表 11・2、5b</td></tr>
+      </table></div>
+    </div>
+    <div class="box warn">
+      <div class="label">確かめ・補足</div>
+      <ul>
+        <li>図 12・1 で「沈殿に加える」試薬のあとには、必ず「溶けた液を加圧バルブで押し出して受けの試験管に集める」「水で流して合わせる」操作がつく。図には書かれていないので、自分の手順書に書き足しておく。</li>
+        <li>③ で HCl 1 滴を足してからチオアセトアミドで先に加熱するのは、実験 11 の C6 と同じく、酸性のうちに Fe³⁺ を Fe²⁺ に還元しておくため(4b。Fe³⁺ のまま塩基性にすると H₂S を酸化して硫黄が出る)。</li>
+        <li>この表は、実験 10、11 の表(表 10・4、11・1、11・2)の手順を図 12・1 の量に合わせたもの。図とこれまでの表で量が違うところ(たとえば ③ のチオアセトアミドの滴数)は、図 12・1 の量に従う。</li>
+      </ul>
+    </div>
+
+    <h2 id="calc">表 12・1 の溶解度積で、族分けを確かめる</h2>
+    <div class="box basic">
+      <div class="label">考え方</div>
+      <p>硫化物 MS が溶けていられる上限は、$[\mathrm{M^{2+}}][\mathrm{S^{2-}}]=K_\mathrm{sp}(\mathrm{MS})$($K_\mathrm{sp}(\mathrm{MS})$ は $\mathrm{MS}\rightleftharpoons\mathrm{ M^{2+}}+\mathrm{S^{2-}}$ の溶解度積、表 12・1)。S²⁻ の量は液の酸性の強さで決まり、$\mathrm{H_2S}\rightleftharpoons\mathrm{ 2H^+}+\mathrm{S^{2-}}$ の平衡定数 $K_1\times K_2=6.8\times10^{-23}\ \mathrm{M^2}$(実験 10、予習問題 10・1 の値)と、$[\mathrm{H_2S}]=0.1$ M から(導出)</p>
+      $$\log_{10}[\mathrm{M^{2+}}]=23.17-\mathrm{p}K_\mathrm{sp}-2\,\mathrm{pH}$$
+      <p>(実験 10 の予習問題と同じ式。$\mathrm{p}K_\mathrm{sp}=-\log_{10}K_\mathrm{sp}$。)右辺が $\log_{10}0.025\approx-1.6$(検液中の各イオンの濃度、0.1 M × 0.5 mL ÷ 2 mL)より小さければ、そのイオンは沈殿する。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">計算(表 12・1 の値)</div>
+      <div class="tscroll"><table class="cmp">
+        <tr><th>硫化物</th><th>pK<sub>sp</sub>(表 12・1)</th><th>Ⅱ族の条件 pH ≈ 0.5(約 0.3 M HCl)</th><th>Ⅲ族の条件 pH ≈ 9</th></tr>
+        <tr><td>CuS</td><td>35.2</td><td>log[M²⁺] ≈ −13 → 沈殿</td><td>沈殿</td></tr>
+        <tr><td>CdS</td><td>27.7</td><td>log[M²⁺] ≈ −5.5 → 沈殿</td><td>沈殿</td></tr>
+        <tr><td>FeS</td><td>17.2</td><td>log[M²⁺] ≈ +5 → <b>溶けたまま</b></td><td>log[M²⁺] ≈ −12 → 沈殿</td></tr>
+        <tr><td>α-NiS</td><td>18.5</td><td>log[M²⁺] ≈ +3.7 → <b>溶けたまま</b></td><td>log[M²⁺] ≈ −13 → 沈殿</td></tr>
+      </table></div>
+      <p>(数値は導出。pH 0.5 で $23.17-\mathrm{p}K_\mathrm{sp}-1.0$、pH 9 で $23.17-\mathrm{p}K_\mathrm{sp}-18$。)Ⅱ族の酸性では CuS、CdS だけが沈殿し、FeS、NiS は何桁も余裕をもって溶けている。NH₃ で pH を約 9 にすると、[S²⁻] は $10^{17}$ 倍になり、FeS、NiS も沈殿する。これが「酸性で Ⅱ族、弱塩基性で Ⅲ族」の理由。</p>
+      <p>Al³⁺、Cr³⁺ は硫化物ではなく水酸化物として沈殿する。表 12・1 の $K_\mathrm{sp}(\mathrm{Al(OH)_3})=2\times10^{-32}$($\mathrm{Al(OH)_3}\rightleftharpoons\mathrm{ Al^{3+}}+\mathrm{3OH^-}$ の溶解度積)なら、pH 9($[\mathrm{OH^-}]=10^{-5}$ M)で溶けていられるのは $2\times10^{-32}\div(10^{-5})^3=2\times10^{-17}$ M で、ほぼ全部沈殿する(導出)。</p>
+    </div>
+    <div class="box warn">
+      <div class="label">確かめ・補足</div>
+      <ul>
+        <li>CdS は pH 0.5 でも沈殿するが、余裕は小さい(log 値 −5.5 は、−1.6 より約 4 桁小さいだけ)。HCl が多すぎて pH が 0 を下回ると、CdS が沈殿しきらない(実験 10 の予習問題 10・4)。② の HCl が「1 滴」と決まっているのはこのため。</li>
+        <li>⑤ で 6 M HCl を通すと CdS だけが溶けるのも同じ式で説明できる(pH ≈ −0.5 で CdS は溶けられる量が増え、CuS は溶けない)。実際には Cl⁻ との錯イオンや H₂S が抜けることも助ける(補足)。</li>
+        <li>表 12・1 には同じ物質に 2 つの値があるものがある(測定者による違い)。ここでは上の値を使った。</li>
+      </ul>
+    </div>
+
+    <h2 id="k1">課題 12・1 実験の結果を、色の変化、沈殿の様子などの観察事実とともにまとめよ。その際、沈殿が出なかったという事実に関しても記すこと。また、検出に失敗した場合は、その原因も考察せよ</h2>
+    <div class="box basic">
+      <div class="label">考え方:各段階で「何が出たか」と「何が出なかったか」を表にする</div>
+      <p>未知試料の分析は、各段階の観察から「あるイオン」と「ないイオン」を一つずつ決めていく作業。<b>出なかった沈殿も、それだけで「その族のイオンがない」という結論の根拠</b>になる。結果は、図 12・1 の段階ごとに「操作 → 観察 → 結論」の表にまとめるとよい。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">まとめ方の例(試料が <mark>Cu²⁺、Fe³⁺、Ba²⁺</mark> だった場合の想像上の記録)</div>
+      <div class="tscroll"><table class="cmp">
+        <tr><th>段階</th><th>観察</th><th>結論</th></tr>
+        <tr><td>試料</td><td><mark>淡い黄緑色の液</mark></td><td>Cu²⁺(青)と Fe³⁺(黄)の混色と予想</td></tr>
+        <tr><td>① HCl</td><td><mark>沈殿は生じなかった</mark></td><td>Ag⁺ はない</td></tr>
+        <tr><td>② 酸性でチオアセトアミド</td><td><mark>黒色の沈殿</mark></td><td>Ⅱ族がある(CuS または HgS、CdS の可能性)</td></tr>
+        <tr><td>⑤ HCl を通す → ⑦ NH₃ 中和、チオアセトアミド</td><td><mark>黄色の沈殿は生じなかった</mark></td><td>Cd²⁺ はない</td></tr>
+        <tr><td>⑥ 熱い HNO₃ → ⑧ K₄[Fe(CN)₆]</td><td><mark>沈殿は全部溶けた。褐色の沈殿</mark></td><td>Cu²⁺ がある。HgS が残らなかったので Hg²⁺ はない</td></tr>
+        <tr><td>③ 弱塩基性でチオアセトアミド</td><td><mark>黒色の沈殿</mark></td><td>Ⅲ族がある</td></tr>
+        <tr><td>⑩ NaOH + H₂O₂</td><td><mark>赤褐色の沈殿、濾液は無色</mark></td><td>Fe または Ni がある。濾液が黄色くないので Cr³⁺ はない</td></tr>
+        <tr><td>⑫ NH₄SCN / ⑬ DMG</td><td><mark>赤色の液 / 赤色沈殿は生じなかった</mark></td><td>Fe³⁺ がある、Ni²⁺ はない</td></tr>
+        <tr><td>⑭ アルミノン</td><td><mark>赤色の沈殿は生じなかった</mark></td><td>Al³⁺ はない</td></tr>
+        <tr><td>④ CO₃²⁻ → ⑯ K₂CrO₄</td><td><mark>白色沈殿 → 黄色沈殿</mark></td><td>Ba²⁺ がある</td></tr>
+        <tr><td>⑰ H₂SO₄ / ⑱ C₂O₄²⁻</td><td><mark>白色沈殿 / 沈殿は生じなかった</mark></td><td>Ba²⁺ を確認、Ca²⁺ はない</td></tr>
+      </table></div>
+      <p><b>結論</b>:試料に含まれていたのは <mark>Cu²⁺、Fe³⁺、Ba²⁺</mark>。3 種類見つかったことと、試料の色が Cu²⁺ と Fe³⁺ の混色と合うことも、結論を支える。</p>
+    </div>
+    <div class="box warn">
+      <div class="label">検出に失敗したときに考えられる原因(考察の材料)</div>
+      <ul>
+        <li><b>4 種類以上見つかった</b>:前の族を沈殿させきらず、次の族で別の沈殿として現れた(例:Ag⁺ が残って Ⅱ族で Ag₂S)。洗浄が足りず、沈殿についた液が混ざった。硫化物が脱脂綿を通り抜けた。</li>
+        <li><b>2 種類しか見つからなかった</b>:液性が合っていなかった(② の HCl が多すぎて CdS が沈殿しない、Ⅲ族で NH₃ が足りない)、Ⅳ族の前の煮沸が不十分で NH₄⁺ が多く BaCO₃、CaCO₃ が沈殿しきらない、洗液で薄めすぎて検出限界を下回った(実験 11 の C7)。</li>
+        <li><b>色を見誤った</b>:K₂CrO₄ の黄色で白い沈殿が黄色っぽく見える、黒い硫化物に黄色の CdS が隠れる、など。沈殿を洗ってから色を見る。</li>
+        <li><b>試薬の劣化</b>:H₂O₂ が分解していると Cr が CrO₄²⁻ にならない(実験 11 の脚注)。</li>
+      </ul>
+      <p>考察では、「どの段階で、何が起きたと考えられるか」を、その段階の反応式や溶解度積と結びつけて書く。</p>
+    </div>
+
+    <h2 id="cite">式・内容の出典</h2>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>内容</th><th>出典</th></tr>
+      <tr><td>実験の目的、試料(10 種のうち 3 種、0.1 M、10 滴 + 水 1.5 mL)、予習問題 12・1、課題 12・1</td><td>テキスト 12・1、12・2 節(p.139)</td></tr>
+      <tr><td>系統分析の手順と試薬の量</td><td>テキスト 図 12・1(p.140)</td></tr>
+      <tr><td>各イオンの反応式と色(1、2a〜5d の番号)</td><td>テキスト 12・3 節(p.141〜145)</td></tr>
+      <tr><td>溶解度積(pK<sub>sp</sub>)</td><td>テキスト 表 12・1(p.146)</td></tr>
+      <tr><td>H₂S の K₁ × K₂、$\log[\mathrm{M^{2+}}]=23.17-\mathrm{p}K_\mathrm{sp}-2\mathrm{pH}$</td><td>テキスト 実験10(予習問題 10・1)の値から導出</td></tr>
+      <tr><td>各段階の操作の細部(液に加えるか沈殿に加えるか、溶かした液の集め方)</td><td>テキスト 表 10・4、11・1、11・2(実験 10、11)から補った</td></tr>
+      <tr><td>試料の色による予想、Cl⁻ を除く理由、失敗の原因</td><td>補足(これまでの実験と一般的な知識からの推論)</td></tr>
+      <tr><td>課題 12・1 の記録の例</td><td>想像上の値(黄色)。実際の観察で書き直す</td></tr>
+    </table></div>
+
+    <nav class="pager">
+      <a href="index.html">← 第九週(第十二回)</a>
+      <a href="prep.html">予習ノート</a>
+      <a href="guide.html">手順の解説 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

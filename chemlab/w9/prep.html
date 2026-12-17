@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第九週(第十二回) 実験予習ノート | 基礎化学実験 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <style>
+    .flow { list-style: none; margin: 14px 0 22px; padding: 0; }
+    .flow > li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 22px; }
+    .flow > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--accent); font-weight: 700; font-size: 1.1rem; line-height: 1; }
+    .flow .sub { display: block; color: var(--muted); font-size: .88em; margin-top: 2px; }
+    .flow .key { color: var(--thm); font-weight: 700; }
+    .cap { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: .9rem; margin: 6px 0; }
+    .goal { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+    .goal ol { margin: 4px 0 0; padding-left: 1.4em; }
+  </style>
+  <style>
+    .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
+    .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
+    .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tree .split.wide { grid-template-columns: 3fr 1fr; }
+    .tree .br { border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px; }
+    .tree .tag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 5px; padding: 0 7px; margin-bottom: 4px; }
+    .tree .tag.p { background: #7a5c2e; color: #fff; } .tree .tag.f { background: #2e6a8a; color: #fff; }
+    .tree .ok { font-weight: 700; color: var(--thm); }
+    .tree .sub { display: block; color: var(--muted); font-size: .86em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    main.note p, main.note li, main.note .box { overflow-wrap: anywhere; }
+    main.note { overflow-x: clip; }
+    .tscroll { position: relative; }
+    .sw { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: -1px; border: 1px solid #0003; margin-right: 3px; }
+    @media (max-width: 640px) { .tree .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">基礎化学実験</a><a href="index.html">第九週</a><a href="prep.html">予習ノート</a><a href="guide.html">手順の解説</a><a href="explanation.html">課題の解説</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第九週(第十二回)実験予習ノート:無機陽イオンの定性分析 III 未知試料</h1>
+    <div class="meta">基礎化学実験 実験12(テキスト p.139〜146)／目的、キー概念、確認反応の表、図 12・1 の系統分析を樹形図にしたもの、予想と注意。各操作の反応と意図は <a href="guide.html">手順の解説</a>、予習問題と課題は <a href="explanation.html">予習問題・課題の解説</a></div>
+
+    <h2>目的</h2>
+    <div class="goal">
+      <p>実験 10、11 で得た知識をもとに、<b>未知試料の分析</b>を行う(テキスト 12・1 節)。試料には、10 種類の金属イオン(Ⅰ族 Ag⁺、Ⅱ族 Cd²⁺、Cu²⁺、Hg²⁺、Ⅲ族 Fe³⁺、Ni²⁺、Cr³⁺、Al³⁺、Ⅳ族 Ba²⁺、Ca²⁺)のうち <b>3 種類</b>が、各 0.1 M で入っている(12・2 節)。</p>
+      <ol>
+        <li>試料 10 滴(約 0.5 mL)を水 1.5 mL で薄めたものを、分析 1 回分の検液にする。</li>
+        <li>図 12・1 の系統分析で、Ⅰ族からⅣ族まで順に分けて、どの 3 種類が入っているかを決める。</li>
+        <li>試料は一度しか渡されない(少なくとも 2 回分の検液はつくれる)。こぼす、突沸させる、異物を入れる、で無駄にしない。</li>
+      </ol>
+    </div>
+
+    <h2 id="key">この実験のキー概念</h2>
+    <p>新しい反応はほとんどない。実験 10、11 の操作を<b>つなげて、一度に通す</b>ための考え方が中心になる。</p>
+
+    <div class="box basic">
+      <div class="label">① 族分けの順番には理由がある</div>
+      <p>沈殿剤を <b>Cl⁻ → 酸性の S²⁻ → 弱塩基性の S²⁻・OH⁻ → CO₃²⁻</b> の順に加える。後の試薬ほど、多くのイオンを沈殿させてしまう。たとえば CO₃²⁻ を最初に加えると、Ⅰ〜Ⅳ族がまとめて沈殿して分けられない。だから<b>「その試薬で沈殿するのは、まだ残っている族のうちこの族だけ」</b>になる順に並べている。</p>
+      <p>Ⅱ族とⅢ族の分かれ目は、硫化物の溶解度積の大きさの差(Ⅱ族の CuS、CdS は非常に小さく、Ⅲ族の FeS、NiS はそれより何桁も大きい)と、液の酸性の強さ(S²⁻ の量)で決まる。数での確かめは <a href="explanation.html#calc">表 12・1 で確かめる計算</a>。</p>
+      <p><b>直感:</b> ふるいの目を、細かい順ではなく「一番引っかかりやすいものから」順に変えていく。前のふるいで取り残すと、次のふるいで別のものに化けて出てくる。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">② 分けきる、洗う</div>
+      <p>前の族を沈殿させきらないと、残ったイオンが次の族で<b>別の沈殿として現れ、誤認</b>する。例:Ag⁺ が Ⅰ族で沈みきらないと、Ⅱ族で黒い Ag₂S になり、CuS、HgS と区別できない(実験 10 の課題 A1)。だから「上澄みに試薬を 1 滴足して、もう沈殿ができない」ことを確かめてから濾過する。</p>
+      <p>沈殿の表面には、次の族のイオンを含む液がついている。<b>洗液</b>で洗い、1 回目の洗液は濾液に合わせる(次の族のイオンを捨てない)。2 回目以降の洗液は捨てる(薄まりすぎないように)。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">③ 液性を、族ごとに整え直す</div>
+      <p>Ⅱ族は<b>酸性</b>(約 0.3 M の HCl)、Ⅲ族は NH₃ と NH₄Cl の<b>弱塩基性</b>、Ⅳ族は CO₃²⁻ が十分にある<b>塩基性</b>で沈殿させる。前の族で加えた HCl は NH₃ と反応して NH₄Cl として残り、NH₄⁺ が多いと CO₃²⁻ が HCO₃⁻ に変わって Ⅳ族が沈殿しきらない(実験 11 の課題 D1)。そこで Ⅳ族の前に<b>煮沸・濃縮</b>して、H₂S と余分なアンモニウム塩を減らす。</p>
+    </div>
+
+    <div class="box basic">
+      <div class="label">④「沈殿が出なかった」も結果</div>
+      <p>3 種類しか入っていないので、ほとんどの段階で「何も出ない」ことが多い。<b>沈殿が出なかった = その族のイオンはない</b>、と言えるのは、操作が正しく行われたとき(試薬を十分に加えた、液性が合っていた)だけ。課題 12・1 でも、出なかった事実を記録し、その理由まで書くよう求められている。</p>
+      <p>試料そのものの<b>色</b>も手がかりになる:Cu²⁺ 青、Ni²⁺ 緑、Cr³⁺ 緑〜青紫、Fe³⁺ 黄褐色(強い酸性では薄くなる)。それ以外の 6 種は無色。迷ったら、試薬瓶の液の色と見比べる。</p>
+    </div>
+
+    <h2>使う反応と確認の色(テキスト 12・3 節)</h2>
+    <p class="meta">番号はテキスト 12・3 節の反応の番号(2a、3c など)。</p>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>族</th><th>イオン</th><th>族の沈殿</th><th>確認反応(図 12・1)</th></tr>
+      <tr><td>Ⅰ</td><td>Ag⁺</td><td>AgCl 白 <span class="sw" style="background:#f2f2f2"></span>(2a)</td><td>NH₃ に溶けて [Ag(NH₃)₂]⁺、HCl で酸性に戻すと AgCl が再び沈殿(2d)</td></tr>
+      <tr><td rowspan="3">Ⅱ</td><td>Cd²⁺</td><td>CdS 黄 <span class="sw" style="background:#e8c21a"></span>(3a)</td><td>HCl に溶け、NH₃ で中和してチオアセトアミドで再び黄色の CdS</td></tr>
+      <tr><td>Cu²⁺</td><td>CuS 黒 <span class="sw" style="background:#1d1d1d"></span>(3a)</td><td>硝酸に溶け、[Fe(CN)₆]⁴⁻ で褐色の Cu₂[Fe(CN)₆] <span class="sw" style="background:#8b3a1a"></span>(3c)</td></tr>
+      <tr><td>Hg²⁺</td><td>HgS 黒 <span class="sw" style="background:#1d1d1d"></span>(3a)</td><td>NaClO + HCl で溶かし、ネスラー反応で褐色 <span class="sw" style="background:#7a4a1e"></span>(3i、3k)</td></tr>
+      <tr><td rowspan="4">Ⅲ</td><td>Fe³⁺</td><td>FeS 黒(3 価は S²⁻ で 2 価に還元される:4b、4h)</td><td>SCN⁻ で赤色の液 <span class="sw" style="background:#c0262d"></span>(4e)</td></tr>
+      <tr><td>Ni²⁺</td><td>NiS 黒 <span class="sw" style="background:#1d2a3a"></span>(4o)</td><td>NH₃ 塩基性でジメチルグリオキシムと赤色沈殿 <span class="sw" style="background:#c0262d"></span>(4q)</td></tr>
+      <tr><td>Cr³⁺</td><td>Cr(OH)₃ 灰緑 <span class="sw" style="background:#6f8a6a"></span>(4a)</td><td>H₂O₂ で CrO₄²⁻(黄)→ Pb²⁺ で PbCrO₄ 黄 <span class="sw" style="background:#e8c21a"></span>(4l、4m)</td></tr>
+      <tr><td>Al³⁺</td><td>Al(OH)₃ 白 <span class="sw" style="background:#f2f2f2"></span>(4a)</td><td>弱酸性でアルミノンと赤色のレーキ <span class="sw" style="background:#c0262d"></span>(4j)</td></tr>
+      <tr><td rowspan="2">Ⅳ</td><td>Ba²⁺</td><td>BaCO₃ 白(5a)</td><td>CrO₄²⁻ で BaCrO₄ 黄 → 溶かして SO₄²⁻ で BaSO₄ 白(5c)</td></tr>
+      <tr><td>Ca²⁺</td><td>CaCO₃ 白(5a)</td><td>CrO₄²⁻ では沈殿しない → 塩基性で C₂O₄²⁻ と CaC₂O₄ 白(5b)</td></tr>
+    </table></div>
+    <p>使う主な式(テキスト 12・3 節):</p>
+    $$\mathrm{CH_3CSNH_2}+2\,\mathrm{H_2O}\longrightarrow\mathrm{CH_3COONH_4}+2\,\mathrm{H^+}+\mathrm{S^{2-}}\quad(12\text{・}3\ \text{1})$$
+    $$\mathrm{AgCl}+2\,\mathrm{NH_3}\longrightarrow\mathrm{[Ag(NH_3)_2]^+}+\mathrm{Cl^-}\quad(2\text{d})$$
+    $$2\,\mathrm{Cu^{2+}}+\mathrm{[Fe(CN)_6]^{4-}}\longrightarrow\mathrm{Cu_2[Fe(CN)_6]}\quad(3\text{c})$$
+    $$\mathrm{NiS}+\mathrm{HClO}+\mathrm{H^+}\longrightarrow\mathrm{Ni^{2+}}+\mathrm{Cl^-}+\mathrm{S}+\mathrm{H_2O}\quad(4\text{p})$$
+    $$2\,\mathrm{[Cr(OH)_4]^-}+3\,\mathrm{H_2O_2}+2\,\mathrm{OH^-}\longrightarrow2\,\mathrm{CrO_4^{2-}}+8\,\mathrm{H_2O}\quad(4\text{l})$$
+    $$\mathrm{Ba^{2+}}+\mathrm{CrO_4^{2-}}\longrightarrow\mathrm{BaCrO_4},\quad\mathrm{Ca^{2+}}+\mathrm{C_2O_4^{2-}}\longrightarrow\mathrm{CaC_2O_4}\quad(5\text{c}、5\text{b})$$
+    <p class="meta">チオアセトアミドの式は、テキストでは S²⁻ が出る形で書かれている(実際には H₂S として出てくると考えてよい)。反応は遅いので、十分に加熱する。</p>
+
+    <h2>系統分析の樹形図(図 12・1)</h2>
+    <p class="meta">1 滴 = 約 0.05 mL。加熱は湯浴。「沈殿」は濾過管に残るもの、「濾液」は濾過管を通った液。図 12・1 の矢印が沈殿と液のどちらに加えるものかは、<a href="explanation.html#y1">予習問題 12・1</a> で一つずつ確かめる。</p>
+
+    <span class="cap">全体:族分け(①〜④)</span>
+    
+    <figure class="fig qtree"><svg viewBox="0 0 420 480" width="588" role="img" aria-label="族分けの全体の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M210 56V76"/><path class="qe" d="M42 76H252"/><path class="qe" d="M42 76V87"/><path class="qa" d="M38 81L42 87L46 81"/><path class="qe" d="M252 76V87"/><path class="qa" d="M248 81L252 87L256 81"/><text class="ql" x="216" y="69">① HCl(Cl⁻)</text><path class="qe" d="M252 117V154"/><path class="qe" d="M126 154H294"/><path class="qe" d="M126 154V165"/><path class="qa" d="M122 159L126 165L130 159"/><path class="qe" d="M294 154V165"/><path class="qa" d="M290 159L294 165L298 159"/><text class="ql" x="258" y="147">② 酸性でチオアセトアミド(S²⁻)</text><path class="qe" d="M294 195V266"/><path class="qe" d="M210 266H336"/><path class="qe" d="M210 266V277"/><path class="qa" d="M206 271L210 277L214 271"/><path class="qe" d="M336 266V277"/><path class="qa" d="M332 271L336 277L340 271"/><text class="ql" text-anchor="end" x="288" y="259">③ 弱塩基性でチオアセトアミド</text><path class="qe" d="M336 307V395"/><path class="qe" d="M294 395H378"/><path class="qe" d="M294 395V406"/><path class="qa" d="M290 400L294 406L298 400"/><path class="qe" d="M378 395V406"/><path class="qa" d="M374 400L378 406L382 400"/><text class="ql" text-anchor="end" x="330" y="388">④ 煮沸、濃縮 → NH₃ + CO₃²⁻</text><g data-w="412"><rect class="qb root" x="4" y="10" width="412" height="46" rx="7"/><text class="qn" x="12" y="30">検液:試料 10 滴(約 0.5 mL)+ 水 1.5 mL</text><text class="qm" x="12" y="47">10 種のうち 3 種、各 0.1 M。2 回分以上つくれる</text></g><g data-w="76"><rect class="qb" x="4" y="88" width="76" height="46" rx="7"/><rect x="12" y="97" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="108">沈殿</text><text class="qn" x="42" y="108">Ⅰ族</text><text class="qn" x="12" y="125">AgCl <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="328"><rect class="qb" x="88" y="88" width="328" height="29" rx="7"/><rect x="96" y="97" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="109" y="108">濾液</text><text class="qn" x="126" y="108">Ⅱ族以下</text></g><g data-w="76"><rect class="qb" x="88" y="166" width="76" height="80" rx="7"/><rect x="96" y="175" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="109" y="186">沈殿</text><text class="qn" x="126" y="186">Ⅱ族</text><text class="qn" x="96" y="203">CuS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="96" y="220">CdS <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="96" y="237">HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="244"><rect class="qb" x="172" y="166" width="244" height="29" rx="7"/><rect x="180" y="175" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="193" y="186">濾液</text><text class="qn" x="210" y="186">Ⅲ族以下</text></g><g data-w="76"><rect class="qb" x="172" y="278" width="76" height="97" rx="7"/><rect x="180" y="287" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="193" y="298">沈殿</text><text class="qn" x="210" y="298">Ⅲ族</text><text class="qn" x="180" y="315">FeS <tspan style="fill:#1d2a3a;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="180" y="332">NiS <tspan style="fill:#1d2a3a;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="180" y="349">Al(OH)₃</text><text class="qn" x="180" y="366">Cr(OH)₃</text></g><g data-w="160"><rect class="qb" x="256" y="278" width="160" height="29" rx="7"/><rect x="264" y="287" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="277" y="298">濾液</text><text class="qn" x="294" y="298">Ⅳ族以下</text></g><g data-w="76"><rect class="qb" x="256" y="407" width="76" height="63" rx="7"/><rect x="264" y="416" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="277" y="427">沈殿</text><text class="qn" x="294" y="427">Ⅳ族</text><text class="qn" x="264" y="444">BaCO₃</text><text class="qn" x="264" y="461">CaCO₃</text></g><g data-w="76"><rect class="qb" x="340" y="407" width="76" height="46" rx="7"/><rect x="348" y="416" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="361" y="427">濾液</text><text class="qn" x="378" y="427">Ⅴ族</text><text class="qm" x="348" y="444">捨てる</text></g></svg></figure>
+    <div class="tsteps"><p>図 12・1 の左の縦の流れ(濾液を次の族へ渡していく流れ)だけを取り出した図。各族の沈殿の先は、下の 3 つの図。</p>
+      <ul>
+        <li><b>①</b> 検液に 6 M HCl 1 滴、0.1 M HCl を 3 滴まで(上澄みに 1 滴足して、もう白く濁らなくなるまで)→ 濾過。白い沈殿があれば Ⅰ族(Ag⁺)</li>
+        <li><b>②</b> 濾液に 6 M HCl 1 滴 + 5 % チオアセトアミド 5 滴、10 分加熱 → 濾過。沈殿を水 1 mL で 4 回洗い、<b>1 回目の洗液だけ濾液に合わせる</b>。沈殿があれば Ⅱ族</li>
+        <li><b>③</b> 濾液に 6 M HCl 1 滴 + 5 % チオアセトアミド 3 滴、3 分加熱 → ニュートラルレッド 1 滴、6 M NH₃ で中和(黄色になるまで)→ 5 % チオアセトアミド 2 滴、5 分加熱 → 濾過。沈殿があれば Ⅲ族</li>
+        <li><b>④</b> 濾液にニュートラルレッド 1 滴 → 煮沸して H₂S・NH₃ を追い出し、2 mL ぐらいまで濃縮 → 6 M NH₃ 3 滴 + 1 M (NH₄)₂CO₃ 5 滴 → 濾過。沈殿があれば Ⅳ族。濾液(Ⅴ族)は捨てる</li>
+      </ul>
+    </div>
+
+    <span class="cap">Ⅰ族(Ag⁺)</span>
+    <div class="tsteps"><ul>
+      <li>AgCl の沈殿に 6 M NH₃ 5 滴(溶ける)→ フェノールフタレイン 1 滴 → 6 M HCl 6 滴(赤色が消えて酸性になる)→ 白色沈殿 AgCl が再び現れれば Ag⁺</li>
+    </ul></div>
+
+    <span class="cap">Ⅱ族(Cd²⁺、Cu²⁺、Hg²⁺)</span>
+    
+    <figure class="fig qtree"><svg viewBox="0 0 360 351" width="504" role="img" aria-label="Ⅱ族の系統分析の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M180 56V76"/><path class="qe" d="M90 76H270"/><path class="qe" d="M90 76V87"/><path class="qa" d="M86 81L90 87L94 81"/><path class="qe" d="M270 76V87"/><path class="qa" d="M266 81L270 87L274 81"/><text class="ql" x="186" y="69">⑤ 6 M HCl → 1 M → 0.1 M</text><path class="qe" d="M90 134V171"/><path class="qe" d="M90 171H270"/><path class="qe dim" d="M90 171V182"/><path class="qa dim" d="M86 176L90 182L94 176"/><path class="qe" d="M270 171V182"/><path class="qa" d="M266 176L270 182L274 176"/><text class="ql" x="96" y="164">⑥ 熱い 6 M HNO₃</text><path class="qe dim" d="M90 212V266"/><path class="qe dim" d="M90 266V277"/><path class="qa dim" d="M86 271L90 277L94 271"/><text class="ql dim" x="96" y="259">NaClO + HCl</text><g data-w="352"><rect class="qb root" x="4" y="10" width="352" height="46" rx="7"/><text class="qn" x="12" y="30">Ⅱ族の沈殿:CuS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan>  CdS <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan>  HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text><text class="qm" x="12" y="47">水 1 mL で 4 回洗ったもの</text></g><g data-w="172"><rect class="qb" x="4" y="88" width="172" height="46" rx="7"/><rect x="12" y="97" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="108">沈殿</text><text class="qn" x="42" y="108">CuS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text><text class="qn" x="12" y="125">HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="172"><rect class="qb" x="184" y="88" width="172" height="63" rx="7"/><rect x="192" y="97" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="205" y="108">濾液</text><text class="qn" x="222" y="108">Cd²⁺</text><text class="qn" x="192" y="125">⑦ NH₃ で中和 → S²⁻</text><text class="qr" x="192" y="142">黄色沈殿 CdS <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g><g class="dim" data-w="172"><rect class="qb dash" x="4" y="183" width="172" height="29" rx="7"/><rect x="12" y="192" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="203">沈殿</text><text class="qn" x="42" y="203">HgS <tspan style="fill:#1d1d1d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="172"><rect class="qb" x="184" y="183" width="172" height="63" rx="7"/><rect x="192" y="192" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="205" y="203">濾液</text><text class="qn" x="222" y="203">Cu²⁺</text><text class="qn" x="192" y="220">⑧ K₄[Fe(CN)₆]</text><text class="qr" x="192" y="237">褐色沈殿 <tspan style="fill:#8b3a1a;stroke:#888;stroke-width:.6">■</tspan></text></g><g class="dim" data-w="172"><rect class="qb dash" x="4" y="278" width="172" height="63" rx="7"/><text class="qn" x="12" y="298">Hg²⁺</text><text class="qn" x="12" y="315">⑨ ネスラー反応</text><text class="qr" x="12" y="332">褐色沈殿 <tspan style="fill:#7a4a1e;stroke:#888;stroke-width:.6">■</tspan></text></g></svg></figure>
+    <div class="tsteps"><p>点線の枝(Hg)は、実験10 と同じく、今回の授業では水銀を使わないので行わない見込み(試料の説明で確かめる)。</p>
+      <ul>
+        <li><b>⑤</b> 沈殿に 6 M HCl 10 滴 → 1 M HCl 5 滴 → 0.1 M HCl 10 滴を順に通す(CdS だけが溶ける)</li>
+        <li><b>⑥</b> 残った沈殿を水 1 mL で 4 回洗う(Cl⁻ を除く)→ 濾過管を蒸発管に入れ、6 M HNO₃ 10 滴、湯浴で 3 分 → さらに 6 M HNO₃ 5 滴、3 分 → 6 M HNO₃ 1 滴を加えた水 2 mL で洗い、濾液に合わせる(CuS だけが溶ける)</li>
+        <li><b>⑦</b> ⑤ の濾液を 6 M NH₃ 約 15 滴で中和 → 5 % チオアセトアミド 3 滴、5 分加熱 → 黄色沈殿 CdS = Cd²⁺</li>
+        <li><b>⑧</b> ⑥ の濾液を、ほとんど蒸発するまで濃縮 → 冷えたら水 1 mL → 0.025 M K₄[Fe(CN)₆] 3 滴 → 褐色沈殿 Cu₂[Fe(CN)₆] = Cu²⁺</li>
+        <li><b>⑨</b>(図 12・1)HgS に 5 % NaClO 3 滴 + 6 M HCl 5 滴 → 水 1 mL、濃縮 → 水 1 mL → 6 M NH₃ 3 滴、6 M NH₄I 1 滴、6 M NaOH 5 滴 → 褐色沈殿 [OHg₂NH₂]I = Hg²⁺</li>
+      </ul>
+    </div>
+
+    <span class="cap">Ⅲ族(Fe³⁺、Ni²⁺、Cr³⁺、Al³⁺)</span>
+    
+    <figure class="fig qtree"><svg viewBox="0 0 400 236" width="560" role="img" aria-label="Ⅲ族の系統分析の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M200 39V73"/><path class="qe" d="M100 73H300"/><path class="qe" d="M100 73V84"/><path class="qa" d="M96 78L100 84L104 78"/><path class="qe" d="M300 73V84"/><path class="qa" d="M296 78L300 84L304 78"/><text class="ql" x="206" y="52">⑩ NaClO + HCl で溶かす → 濃縮</text><text class="ql" x="206" y="66">　→ NaOH 過剰 + H₂O₂</text><path class="qe" d="M100 114V151"/><path class="qe" d="M50 151H150"/><path class="qe" d="M50 151V162"/><path class="qa" d="M46 156L50 162L54 156"/><path class="qe" d="M150 151V162"/><path class="qa" d="M146 156L150 162L154 156"/><text class="ql" x="106" y="144">⑪ HCl・二分</text><path class="qe" d="M300 131V151"/><path class="qe" d="M250 151H350"/><path class="qe" d="M250 151V162"/><path class="qa" d="M246 156L250 162L254 156"/><path class="qe" d="M350 151V162"/><path class="qa" d="M346 156L350 162L354 156"/><text class="ql" x="306" y="144">酢酸・二分</text><g data-w="392"><rect class="qb root" x="4" y="10" width="392" height="29" rx="7"/><text class="qn" x="12" y="30">Ⅲ族の沈殿:FeS <tspan style="fill:#1d2a3a;stroke:#888;stroke-width:.6">■</tspan>  NiS <tspan style="fill:#1d2a3a;stroke:#888;stroke-width:.6">■</tspan>  Al(OH)₃ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan>  Cr(OH)₃ <tspan style="fill:#6f8a6a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="192"><rect class="qb" x="4" y="85" width="192" height="29" rx="7"/><rect x="12" y="94" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="105">沈殿</text><text class="qn" x="42" y="105">Fe(OH)₃ <tspan style="fill:#8b3a1a;stroke:#888;stroke-width:.6">■</tspan>  Ni(OH)₂ <tspan style="fill:#4f8f4a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="192"><rect class="qb" x="204" y="85" width="192" height="46" rx="7"/><rect x="212" y="94" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="225" y="105">濾液</text><text class="qn" x="242" y="105">[Al(OH)₄]⁻(無色)</text><text class="qn" x="212" y="122">CrO₄²⁻(黄色)<tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="4" y="163" width="92" height="63" rx="7"/><text class="qn" x="12" y="183">Fe³⁺</text><text class="qn" x="12" y="200">⑫ NH₄SCN</text><text class="qr" x="12" y="217">赤色の液 <tspan style="fill:#c0262d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="104" y="163" width="92" height="63" rx="7"/><text class="qn" x="112" y="183">Ni²⁺</text><text class="qn" x="112" y="200">⑬ DMG</text><text class="qr" x="112" y="217">赤色沈殿 <tspan style="fill:#c0262d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="204" y="163" width="92" height="63" rx="7"/><text class="qn" x="212" y="183">Al³⁺</text><text class="qn" x="212" y="200">⑭ アルミノン</text><text class="qr" x="212" y="217">赤色レーキ <tspan style="fill:#c0262d;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="92"><rect class="qb" x="304" y="163" width="92" height="63" rx="7"/><text class="qn" x="312" y="183">Cr³⁺</text><text class="qn" x="312" y="200">⑮ Pb²⁺</text><text class="qr" x="312" y="217">黄色沈殿 <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g></svg></figure>
+    <div class="tsteps"><p>濾液が黄色なら Cr がある、無色なら Cr はない(CrO₄²⁻ の色そのものが手がかり)。</p>
+      <ul>
+        <li><b>⑩</b> 沈殿に 5 % NaClO 5 滴 + 6 M HCl 5 滴、3 分加熱 → 水 1 mL → 2 滴ぐらいになるまで濃縮 → 冷えたら水 1 mL → チモールフタレイン 1 滴、6 M NaOH で中和(青)、さらに 6 M NaOH 5 滴 → 3 % H₂O₂ 3 滴、3 分加熱 → 濾過</li>
+        <li><b>⑪</b> 沈殿(Fe(OH)₃、Ni(OH)₂)に 6 M HCl 3 滴 → 水 2 mL → 二分</li>
+        <li><b>⑫</b> Fe³⁺:0.1 M NH₄SCN 2 滴 → 赤色の液 Fe(SCN)₃</li>
+        <li><b>⑬</b> Ni²⁺:0.5 M ロシェル塩 1 滴(Fe を抱え込む)→ 1 M (NH₄)₂CO₃ で中和 → 6 M NH₃ 2 滴 → 1 % ジメチルグリオキシム(DMG)2 滴 → 赤色沈殿</li>
+        <li><b>⑭⑮</b> 濾液を 6 M CH₃COOH で中和、さらに 5 滴 → 二分。Al³⁺:アルミノン試薬 1 滴、1 M (NH₄)₂CO₃ 2 滴で pH 4〜5 → 赤色のレーキ。Cr³⁺:0.05 M Pb(CH₃COO)₂ 1 滴 → 黄色沈殿 PbCrO₄</li>
+      </ul>
+    </div>
+
+    <span class="cap">Ⅳ族(Ba²⁺、Ca²⁺)</span>
+    
+    <figure class="fig qtree"><svg viewBox="0 0 360 239" width="504" role="img" aria-label="Ⅳ族の系統分析の樹形図"><style>
+      figure.qtree .qb{fill:var(--surface);stroke:var(--border);stroke-width:1.2}
+      figure.qtree .qb.root{stroke:var(--accent);stroke-width:1.6}
+      figure.qtree .qb.dash{stroke-dasharray:4 3}
+      figure.qtree .dim{opacity:.55}
+      figure.qtree .qe{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qe.dim{stroke-dasharray:4 3}
+      figure.qtree .qa{fill:none;stroke:var(--muted);stroke-width:1.3}
+      figure.qtree .qn{font-size:12.5px;fill:var(--text)}
+      figure.qtree .qr{font-size:12.5px;font-weight:700;fill:var(--thm)}
+      figure.qtree .qm{font-size:11px;fill:var(--muted)}
+      figure.qtree .ql{font-size:11.5px;font-weight:700;fill:var(--accent)}
+      figure.qtree .qt{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle}
+    </style><path class="qe" d="M180 39V59"/><path class="qe" d="M60 59H240"/><path class="qe" d="M60 59V70"/><path class="qa" d="M56 64L60 70L64 64"/><path class="qe" d="M240 59V70"/><path class="qa" d="M236 64L240 70L244 64"/><text class="ql" x="186" y="52">⑯ 酢酸で溶かす → K₂CrO₄</text><path class="qe" d="M60 100V154"/><path class="qe" d="M60 154V165"/><path class="qa" d="M56 159L60 165L64 159"/><text class="ql" x="66" y="147">HNO₃ で溶かす</text><g data-w="352"><rect class="qb root" x="4" y="10" width="352" height="29" rx="7"/><text class="qn" x="12" y="30">Ⅳ族の沈殿:BaCO₃ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan>  CaCO₃ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="112"><rect class="qb" x="4" y="71" width="112" height="29" rx="7"/><rect x="12" y="80" width="26" height="15" rx="4" style="fill:#7a5c2e"/><text class="qt" x="25" y="91">沈殿</text><text class="qn" x="42" y="91">BaCrO₄ <tspan style="fill:#e8c21a;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="232"><rect class="qb" x="124" y="71" width="232" height="63" rx="7"/><rect x="132" y="80" width="26" height="15" rx="4" style="fill:#2e6a8a"/><text class="qt" x="145" y="91">濾液</text><text class="qn" x="162" y="91">Ca²⁺</text><text class="qn" x="132" y="108">⑱ 濃縮 → NH₃ + C₂O₄²⁻</text><text class="qr" x="132" y="125">白色沈殿 CaC₂O₄ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g><g data-w="112"><rect class="qb" x="4" y="166" width="112" height="63" rx="7"/><text class="qn" x="12" y="186">Ba²⁺</text><text class="qn" x="12" y="203">⑰ H₂O₂ → H₂SO₄</text><text class="qr" x="12" y="220">白色 BaSO₄ <tspan style="fill:#f2f2f2;stroke:#888;stroke-width:.6">■</tspan></text></g></svg></figure>
+    <div class="tsteps"><p>K₂CrO₄ を加えた濾液は CrO₄²⁻ で黄色い。CaC₂O₄ の白い沈殿が黄色っぽく見えることがあるので、沈殿を少し洗って色を見る。</p>
+      <ul>
+        <li><b>⑯</b> 沈殿に 6 M CH₃COOH 5 滴、水 1 mL → 1 M CH₃COONH₄ 2 滴 + 0.5 M K₂CrO₄ 1 滴 → 濾過(BaCrO₄ は細かいので、濾液が濁ったら濾し直す)</li>
+        <li><b>⑰</b> BaCrO₄ に 6 M HNO₃ 5 滴、水 1 mL → 3 % H₂O₂ 3 滴 → 3 M H₂SO₄ 1 滴 → 白色沈殿 BaSO₄ = Ba²⁺</li>
+        <li><b>⑱</b> 濾液を 1 mL ぐらいまで濃縮 → 6 M NH₃ 1 滴 + 0.05 M (NH₄)₂C₂O₄ 5 滴 → 白色沈殿 CaC₂O₄ = Ca²⁺</li>
+      </ul>
+    </div>
+
+    <h2>予想・注意のポイント</h2>
+    <ul>
+      <li><b>最初に試料の色を見る</b>:青なら Cu²⁺、緑なら Ni²⁺ か Cr³⁺、黄褐色なら Fe³⁺ が入っている見込み。無色なら Cu、Ni、Cr、Fe はなさそう(キー概念 ④)。</li>
+      <li><b>原液を少し残す</b>:分析用の検液を 2 回分取ったあとも、確認のために原液を少し残しておくと、やり直しや最後の確かめに使える。</li>
+      <li><b>① の HCl を入れすぎない</b>:Cl⁻ が多すぎると AgCl が [AgCl₂]⁻ になって溶け、Ⅱ族で Ag₂S(黒)として現れる(テキスト 2a)。</li>
+      <li><b>硫化物の濾過</b>:脱脂綿の上に黒い沈殿が乗っている状態がよい。脱脂綿全体が黒いときは、沈殿が濾液に漏れている(詰め直す)。</li>
+      <li><b>Ⅲ族の Ni²⁺</b>:中和しきってから DMG(赤色沈殿は酸性ではできない)。Fe があるときはロシェル塩を先に(テキスト 4q の脚注)。</li>
+      <li><b>Ⅳ族の前の煮沸</b>:ニュートラルレッドが黄 → 赤に変わり、液が澄むまで。NH₄⁺ 塩が多いと Ba²⁺、Ca²⁺ が沈殿しきらない(キー概念 ③)。</li>
+      <li><b>Ba と Ca の見分け</b>:K₂CrO₄ を加えた<b>あとの濾液</b>が鍵。黄色い液の中の白い沈殿(CaC₂O₄)を見落とさない。</li>
+      <li>難しい組合わせ:Al³⁺(白い沈殿で目立たない)、Ca²⁺(最後まで残る)、Cr³⁺(操作が多い)を含むもの。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="index.html">← 第九週(第十二回)</a>
+      <a href="guide.html">手順の解説</a>
+      <a href="explanation.html">予習問題・課題の解説 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
