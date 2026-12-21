@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>過去問の解説:微分積分学演習 小テスト(2025年12月16日) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">微積</a><a href="../basics.html">春学期のまとめ</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>過去問の解説:微分積分学演習 小テスト(2025年12月16日)</h1>
+    <div class="meta">2025年12月16日(火)／担当:榎園／[1]〜[5](実質的な期末試験)</div>
+
+    <div class="box note-box">
+      <div class="label">このページの使い方</div>
+      <p>2025年度の小テスト(実質的な期末試験)の全5問を、演習の解説と同じ形で解説します。各問は、① <b>問題</b> → ② <b>該当範囲</b>(授業のどの回・どの節の内容を使うか。リンクで飛べます)→ ③ <b>この問題で問われていること</b> → ④ <b>必要な概念</b>(紫色の枠)→ ⑤ <b>解答</b>(答案にそのまま書ける形)→ ⑥ <b>確かめ・つまずきやすい点・別解</b> の順です。</p>
+      <p>各回のノートにも、その問題を解く道具がそろった位置に、赤い枠で問題と解答を抜粋しています(下の表の右の列)。ノートを読み進めながら、その場で解いてみてください。そのすぐ後には、同じ型の<b>練習問題</b>(オリジナル、橙の枠)を置いています。答えはすべて、数値計算で確かめてあります。</p>
+      <p><b>授業との対応:</b>[1](一様連続)・[2](リーマン積分の定義)は第5回、[3](積分を含む関数の決定)は第6回、[5](広義積分の収束)は第8回の内容です。[4](重積分)は、<b>第8回(12/8)の時点で授業でまだ扱っていません</b>(<b>【未習】</b>)。道具から一から説明し、ノートへの抜粋は、授業で扱われるまで保留しています。[5](1) の値 $\frac\pi2$ の計算だけは重積分を使います。</p>
+      <p><b>この試験の傾向:</b>2024年度・2025年度とも、<b>計算が中心</b>です(具体的な関数・積分の値を求める、具体的な点列を見せる)。抽象的な議論より、手順を正確に実行できることが求められます。そこで各問に「<b>例題で確かめる</b>」の節を設け、過去問・演習をもとにした具体的な計算例を並べました。</p>
+    </div>
+
+    <h2 id="scope">該当範囲の一覧</h2>
+    <div class="tscroll" style="position:relative"><table class="cmp">
+      <thead><tr><th>問</th><th>内容</th><th>授業の該当範囲</th><th>ノートの中の抜粋</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#p1">[1]</a></td><td>$f(x)=x^2$ は一様連続か(3つの定義域)</td><td>第5回 8.・9.(一様連続)<br>演習 第1回 [1](ほぼ同じ型)</td><td><a href="../weeks/week-05.html#kk25-p1" data-xref>第5回の節 8. の最後</a></td></tr>
+        <tr><td><a href="#p2">[2]</a></td><td>$\int_0^1x\,dx$ をリーマン積分の定義で計算</td><td>第5回 3.・5.・11.(上限和・下限和、リーマン積分の定義)</td><td><a href="../weeks/week-05.html#kk25-p2" data-xref>第5回の節 11. の最後</a></td></tr>
+        <tr><td><a href="#p3">[3]</a></td><td>$f(x)=e^x+\int_1^2xf(x)\,dx$ を満たす $f$</td><td>第6回 10.・11.(定積分の計算)<br>部分積分</td><td><a href="../weeks/week-06.html#kk25-p3" data-xref>第6回の節 11. の最後</a></td></tr>
+        <tr><td><a href="#p4">[4]</a></td><td>重積分の計算(正方形・菱形・三角形)</td><td><b>【未習】</b>(第8回の時点)<br>道具:累次積分、対称性</td><td>保留(未習)</td></tr>
+        <tr><td><a href="#p5">[5]</a></td><td>$\int_0^\infty\frac{\sin x}x\,dx$ と $\int_0^\infty\frac{|\sin x|}x\,dx$</td><td>第8回 6.・8.〜10.(広義積分の収束)<br>値の計算は重積分(未習)</td><td><a href="../weeks/week-08.html#kk25-p5" data-xref>第8回の節 10. の最後</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#scope">該当範囲の一覧</a></li>
+        <li><a href="#p1">[1] $f(x)=x^2$ は一様連続か(3つの定義域)</a>
+          <div class="sub">$\R$、$\{x\gt0\}$、$(0,1)$</div></li>
+        <li><a href="#p2">[2] $\int_0^1x\,dx$ をリーマン積分の定義で計算</a>
+          <div class="sub">上限和と下限和で、はさみうち</div></li>
+        <li><a href="#p3">[3] $f(x)=e^x+\int_1^2xf(x)\,dx$ を満たす $f$</a>
+          <div class="sub">定積分は「ただの数」とおく</div></li>
+        <li><a href="#p4">[4] 重積分の計算(正方形・菱形・三角形)</a>
+          <div class="sub">$(x+y)^a$、$x^2y^2$($|x|+|y|\le a$)、$e^{y/x}$</div></li>
+        <li><a href="#p5">[5] $\int_0^\infty\frac{\sin x}x\,dx$ と $\int_0^\infty\frac{|\sin x|}x\,dx$</a>
+          <div class="sub">(1) 収束して $\frac\pi2$、(2) 発散</div></li>
+        <li><a href="#sum">まとめ(試験に向けて)</a></li>
+        <li><a href="#memo">このページについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="p1">[1] $f(x)=x^2$ は一様連続か(3つの定義域)</h2>
+    <div class="box ex">
+      <div class="label">問題 [1]</div>
+      <p>一変数関数 $f(x)=x^2$ を考える。定義域 $D$ が以下の場合に、$f$ が $D$ 上一様連続かどうかを(証明を付けて)答えよ。<br>
+      (1) $\R$　(2) $\{x\in\R\mid x\gt0\}$　(3) $(0,1)$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li>第5回 8.:<a href="../weeks/week-05.html#s8" data-xref>一様連続の定義と例($f(x)=ax$)</a>(この問題の中心)</li>
+        <li>第5回 9.:<a href="../weeks/week-05.html#s9" data-xref>有界閉区間の連続関数は一様連続</a></li>
+        <li>演習 第1回 [1]:<a href="ex-01.html#p1" data-xref>$f=x^2+y^2$ は一様連続か(3つの領域)</a>(<b>ほぼ同じ問題の2変数版</b>)</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-05.html#kk25-p1" data-xref>第5回の節 8. の最後</a>。</p>
+      <p><b>演習・レポートの関連問題:</b><a href="ex-01.html#p1" data-xref>演習 第1回 [1]</a>(一様連続(3つの領域)):<b>ほぼ同じ問題</b>。2025年度 [1] は1変数の $x^2$ を3つの定義域で、演習は2変数の $x^2+y^2$ を3つの領域で調べる。一様連続でないことは点列で、一様連続であることは $|f(p)-f(q)|\le L|p-q|$ の形で示す。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>$f(x)=x^2$ が、3つの定義域それぞれで<b>一様連続かどうか</b>を決め、証明する。</li>
+      <li>「一様連続である」なら、$\varepsilon$ に対して<b>場所によらない $\delta$</b> を具体的に決める(ここでは $\delta=\frac\varepsilon2$)。</li>
+      <li>「一様連続でない」なら、<b>距離が 0 に近づくのに、値の差が縮まらない2つの点列</b> $a_n,b_n$ を見せる(ここでは $a_n=n$、$b_n=n+\frac1n$)。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic"><div class="label">基礎:連続と一様連続 <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+      <p><b>連続</b>($x=\alpha$ で):任意の $\varepsilon\gt0$ に対し、ある $\delta\gt0$ があって、$|x-\alpha|\lt\delta$ なら $|f(x)-f(\alpha)|\lt\varepsilon$。<b>$\delta$ は点 $\alpha$ ごとに選んでよい。</b></p>
+      <p><b>一様連続</b>($D$ 上で):任意の $\varepsilon\gt0$ に対し、ある $\delta\gt0$ があって、<b>$D$ のどの2点 $x,y$ でも</b>、$|x-y|\lt\delta$ なら $|f(x)-f(y)|\lt\varepsilon$。<b>$\delta$ は場所によらず1つ</b>。</p>
+      <p><b>一様連続でないことの示し方。</b>$D$ の点列 $a_n,b_n$ で、$|a_n-b_n|\to0$ なのに $|f(a_n)-f(b_n)|\ge c$(ある正の定数)となるものを見つければよい。どんな $\delta$ をとっても、$n$ を大きくすれば $|a_n-b_n|\lt\delta$ なのに $|f(a_n)-f(b_n)|\ge c$ となり、$\varepsilon=c$ について定義が成り立たないからです。</p>
+      <p><b>直感:</b>一様連続は「どこでも同じ精度の入力で、同じ精度の出力が保証される」こと。坂がどこまでも急になる関数では、場所によって必要な精度が変わるので、一様連続になりません。</p>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 660 292" width="660" role="img" aria-label="y = x² の上の点の組"><line x1="40" y1="270" x2="351.4" y2="270" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="270" x2="40" y2="22" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="40,270 41.9,270 43.8,270 45.7,269.9 47.6,269.8 49.5,269.8 51.4,269.7 53.2,269.5 55.1,269.4 57,269.2 58.9,269 60.8,268.8 62.7,268.6 64.6,268.4 66.5,268.1 68.4,267.8 70.3,267.6 72.2,267.2 74.1,266.9 75.9,266.5 77.8,266.2 79.7,265.8 81.6,265.4 83.5,264.9 85.4,264.5 87.3,264 89.2,263.5 91.1,263 93,262.5 94.9,262 96.8,261.4 98.6,260.8 100.5,260.2 102.4,259.6 104.3,258.9 106.2,258.3 108.1,257.6 110,256.9 111.9,256.2 113.8,255.4 115.7,254.7 117.6,253.9 119.5,253.1 121.4,252.3 123.2,251.5 125.1,250.6 127,249.7 128.9,248.9 130.8,248 132.7,247 134.6,246.1 136.5,245.1 138.4,244.1 140.3,243.1 142.2,242.1 144.1,241 145.9,240 147.8,238.9 149.7,237.8 151.6,236.7 153.5,235.5 155.4,234.4 157.3,233.2 159.2,232 161.1,230.8 163,229.6 164.9,228.3 166.8,227 168.6,225.7 170.5,224.4 172.4,223.1 174.3,221.8 176.2,220.4 178.1,219 180,217.6 181.9,216.2 183.8,214.7 185.7,213.3 187.6,211.8 189.5,210.3 191.4,208.8 193.2,207.2 195.1,205.6 197,204.1 198.9,202.5 200.8,200.9 202.7,199.2 204.6,197.6 206.5,195.9 208.4,194.2 210.3,192.5 212.2,190.7 214.1,189 215.9,187.2 217.8,185.4 219.7,183.6 221.6,181.8 223.5,180 225.4,178.1 227.3,176.2 229.2,174.3 231.1,172.4 233,170.4 234.9,168.5 236.8,166.5 238.6,164.5 240.5,162.5 242.4,160.4 244.3,158.4 246.2,156.3 248.1,154.2 250,152.1 251.9,150 253.8,147.8 255.7,145.6 257.6,143.4 259.5,141.2 261.4,139 263.2,136.7 265.1,134.5 267,132.2 268.9,129.9 270.8,127.6 272.7,125.2 274.6,122.8 276.5,120.5 278.4,118.1 280.3,115.6 282.2,113.2 284.1,110.7 285.9,108.3 287.8,105.8 289.7,103.2 291.6,100.7 293.5,98.2 295.4,95.6 297.3,93 299.2,90.4 301.1,87.7 303,85.1 304.9,82.4 306.8,79.7 308.6,77 310.5,74.3 312.4,71.6 314.3,68.8 316.2,66 318.1,63.2 320,60.4 321.9,57.5 323.8,54.7 325.7,51.8 327.6,48.9 329.5,46 331.4,43 333.2,40.1 335.1,37.1 337,34.1 338.9,31.1 340.8,28.1 342.7,25" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><line x1="126.5" y1="270" x2="126.5" y2="250" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="213" y1="270" x2="213" y2="190" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><rect x="126.5" y="263" width="86.5" height="7" rx="0" style="fill:var(--thm);opacity:.7"/><line x1="126.5" y1="250" x2="223" y2="250" style="stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 3"/><rect x="217" y="190" width="6" height="60" rx="0" style="fill:#c0392b;opacity:.8"/><circle cx="126.5" cy="250" r="3.5" style="fill:var(--thm)"/><circle cx="213" cy="190" r="3.5" style="fill:var(--thm)"/><text class="tm" x="169.7" y="288" style="text-anchor:middle">n=1</text><text class="tm" x="227" y="224" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:#c0392b">差 3.00</text><line x1="213" y1="270" x2="213" y2="190" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="256.2" y1="270" x2="256.2" y2="145" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><rect x="213" y="263" width="43.2" height="7" rx="0" style="fill:var(--thm);opacity:.7"/><line x1="213" y1="190" x2="266.2" y2="190" style="stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 3"/><rect x="260.2" y="145" width="6" height="45" rx="0" style="fill:#c0392b;opacity:.8"/><circle cx="213" cy="190" r="3.5" style="fill:var(--thm)"/><circle cx="256.2" cy="145" r="3.5" style="fill:var(--thm)"/><text class="tm" x="234.6" y="288" style="text-anchor:middle">n=2</text><text class="tm" x="270.2" y="171.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:#c0392b">差 2.25</text><line x1="299.5" y1="270" x2="299.5" y2="90" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="328.3" y1="270" x2="328.3" y2="47.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><rect x="299.5" y="263" width="28.8" height="7" rx="0" style="fill:var(--thm);opacity:.7"/><line x1="299.5" y1="90" x2="338.3" y2="90" style="stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 3"/><rect x="332.3" y="47.8" width="6" height="42.2" rx="0" style="fill:#c0392b;opacity:.8"/><circle cx="299.5" cy="90" r="3.5" style="fill:var(--thm)"/><circle cx="328.3" cy="47.8" r="3.5" style="fill:var(--thm)"/><text class="tm" x="313.9" y="288" style="text-anchor:middle">n=3</text><text class="tm" x="342.3" y="72.9" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:#c0392b">差 2.11</text><text class="tt" x="418" y="60">橙(横):x の差 1/n</text><text class="tm" x="418" y="80">→ 1, 0.5, 0.33, … と縮む</text><text class="tt" x="418" y="112" style="fill:#c0392b">赤(縦):f の差 2 + 1/n²</text><text class="tm" x="418" y="132">→ 3, 2.25, 2.11, … 2 より小さく</text><text class="tm" x="418" y="150">   ならない</text><text class="tj" x="418" y="186">どんな δ をとっても、</text><text class="tj" x="418" y="206">幅 δ 未満で差が 2 以上の組がある</text><text class="tj" x="418" y="226">→ 一様連続でない</text></svg><figcaption>$y=x^2$ の上の点の組 $a_n=n$、$b_n=n+\frac1n$($n=1,2,3$)。横の幅 $\frac1n$ は小さくなるのに、縦の差 $2+\frac1{n^2}$ は 2 より小さくならない。</figcaption></figure>
+
+    <h3>例題で確かめる</h3>
+    <p>この試験は計算が中心です。解答に入る前に、同じ道具を使う小さな計算で手を慣らします(過去問・演習・各回のノートの例をもとにしたもの)。</p>
+    <div class="box ex"><div class="label">例題 1:場所によって、必要な $\delta$ が変わる($f(x)=x^2$)</div>
+      <p>「値の差を $\varepsilon=1$ 未満にしたい」とき、$|x^2-y^2|=|x+y|\,|x-y|$ なので、必要な入力の幅はおよそ $\frac1{|x+y|}$ です。</p>
+      <div class="tscroll" style="position:relative"><table class="cmp">
+        <thead><tr><th>場所</th><th>$x+y$ の大きさ</th><th>必要な幅 $\delta$ の目安</th></tr></thead>
+        <tbody>
+          <tr><td>$x,y$ が $0$ と $1$ の間</td><td>$2$ 未満</td><td>$\frac12$ で十分(どこでも同じ)</td></tr>
+          <tr><td>$x,y$ が $10$ の近く</td><td>約 $20$</td><td>約 $\frac1{20}$</td></tr>
+          <tr><td>$x,y$ が $1000$ の近く</td><td>約 $2000$</td><td>約 $\frac1{2000}$</td></tr>
+        </tbody>
+      </table></div>
+      <p>$\R$ や $\{x\gt0\}$ では、遠くへ行くほど必要な $\delta$ が $0$ に近づくので、「1つの $\delta$」は選べません(一様連続でない)。$(0,1)$ では $x+y\lt2$ なので、$\delta=\frac\varepsilon2$ で全部の場所をまかなえます(一様連続)。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 2:一様連続である例 $f(x)=3x$(第5回 8. の例と同じ型)</div>
+      <p>$|f(x)-f(y)|=3|x-y|$。$\varepsilon\gt0$ に対し $\delta=\frac\varepsilon3$ とおけば、$|x-y|\lt\delta$ のとき $|f(x)-f(y)|\lt3\delta=\varepsilon$。<b>$\delta$ に $x,y$ が入っていない</b>ので、$\R$ 全体で一様連続です。一般に「$|f(x)-f(y)|\le L|x-y|$($L$ は定数)」と書ければ、$\delta=\frac\varepsilon L$ で一様連続。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 3:一様連続でない例 $f(x)=\frac1x$ を $(0,1)$ で(区間が有界でもだめな場合)</div>
+      <p>$a_n=\frac1n$、$b_n=\frac1{n+1}$ とすると、$|a_n-b_n|=\frac1{n(n+1)}\to0$ なのに、$|f(a_n)-f(b_n)|=|n-(n+1)|=1$。よって一様連続でない。$x^2$ と違い、$\frac1x$ は $0$ の近くで坂がいくらでも急になるのが原因です。</p>
+    </div>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>答え:一様連続でない。</b></p>
+      <p>$a_n=n$、$b_n=n+\frac1n$($n=1,2,\dots$)とおく。どちらも $\R$ の点で、$|a_n-b_n|=\frac1n\to0$。一方
+      $$|f(b_n)-f(a_n)|=\Bigl(n+\frac1n\Bigr)^2-n^2=2+\frac1{n^2}\ge2.$$
+      一様連続だと仮定すると、$\varepsilon=2$ に対してある $\delta\gt0$ があり、$|x-y|\lt\delta$ なら $|f(x)-f(y)|\lt2$。$\frac1n\lt\delta$ となる $n$ をとると $|a_n-b_n|\lt\delta$ なのに $|f(a_n)-f(b_n)|\ge2$ で矛盾。よって一様連続でない。</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>答え:一様連続でない。</b></p>
+      <p>(1) と同じ $a_n=n$、$b_n=n+\frac1n$ は、どちらも正なので $D$ の点。$|a_n-b_n|=\frac1n\to0$、$|f(a_n)-f(b_n)|=2+\frac1{n^2}\ge2$。(1) と同じ理由で、一様連続でない。</p>
+    </div>
+
+    <h3>(3) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>答え:一様連続である。</b></p>
+      <p>$x,y\in(0,1)$ なら $0\lt x+y\lt2$ なので
+      $$|f(x)-f(y)|=|x+y|\,|x-y|\le2|x-y|.$$
+      任意の $\varepsilon\gt0$ に対し $\delta=\frac\varepsilon2$ とおくと、$x,y\in(0,1)$、$|x-y|\lt\delta$ のとき $|f(x)-f(y)|\le2|x-y|\lt2\delta=\varepsilon$。$\delta$ は $x,y$ によらないので、$f$ は $(0,1)$ 上一様連続。</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点・別解</h3>
+    <div class="box ex"><div class="label">確かめ(数値)</div>
+      <p>$n=10$:$a=10$、$b=10.1$ で、$x$ の差 $0.1$、$f$ の差 $102.01-100=2.01$。$n=1000$:$x$ の差 $0.001$、$f$ の差 $2.000001$。入力の差はいくらでも小さくなるのに、出力の差はずっと 2 より大きい。これが「一様連続でない」の正体です。</p>
+    </div>
+    <div class="box intuit"><div class="label">別解の考え方:(3) は有界閉区間の定理から</div>
+      <p>$f(x)=x^2$ は閉区間 $[0,1]$ で連続なので、第5回 9. の定理より $[0,1]$ で一様連続。$(0,1)$ はその一部なので、そのまま一様連続です。ただし $(0,1)$ は閉区間ではないので、定理を $(0,1)$ に直接使うのではなく、「$[0,1]$ に広げてから使う」と書きます。答案では、上の $\delta=\frac\varepsilon2$ の直接の証明のほうが短くて安全です。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>「$(0,1)$ は閉区間でないから一様連続でない」は誤り</b>。閉区間の定理は「閉区間なら一様連続」という十分条件で、逆は言っていません。$x^2$ は $(0,1)$ でも一様連続、$\frac1x$ は $(0,1)$ で一様連続でない(例題 3)。<br>
+      ② (1)(2) で、$\delta$ が $x$ によって変わること($\delta=\frac\varepsilon{2|x|+1}$ など)を示すだけでは不十分。「<b>どんな $\delta$ でもだめ</b>」を、点列で示します。<br>
+      ③ 点列の差は、$|a_n-b_n|\to0$ と $|f(a_n)-f(b_n)|\ge c\gt0$ の<b>両方</b>を書く。<br>
+      ④ (2) の点列が $D$ に入っていること($a_n,b_n\gt0$)も一言書く。</p>
+    </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [1] を意識して作った問題です。解答は折りたたんであります。数値の答えは、数値計算で確かめてあります。</p>
+    <div class="box kakomon renshu" id="q1-1"><div class="label">練習 [1]-1(過去問 2025年度 [1] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [1] と同じ手順で、$x^3$。$(0,1)$ では一様連続、$\R$ ではそうでない。</p>
+      <p><b>問題</b> $f(x)=x^3$ は、(1) $(0,1)$ 上で、(2) $\R$ 上で、一様連続か。証明を付けて答えよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 一様連続。</b>$|x^3-y^3|=|x-y|\,|x^2+xy+y^2|$ で、$x,y\in(0,1)$ なら $x^2+xy+y^2\lt3$。よって $|f(x)-f(y)|\le3|x-y|$ で、$\delta=\frac\varepsilon3$ とおけばよい。</p>
+      <p><b>(2) 一様連続でない。</b>$a_n=n$、$b_n=n+\frac1n$ とすると $|a_n-b_n|=\frac1n\to0$、$|f(b_n)-f(a_n)|=3n+\frac3n+\frac1{n^3}\ge3$(実は $\infty$ に発散)。</p>
+      <p>$x^2$ のときの因数 $x+y$ が、$x^3$ では $x^2+xy+y^2$ になるだけで、手順は同じです。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="q1-2"><div class="label">練習 [1]-2(過去問 2025年度 [1] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:「区間が有界なら一様連続」という思い込みを崩す。$\frac1x$ は $(0,1)$ でだめ、$[1,\infty)$ ではよい。</p>
+      <p><b>問題</b> $f(x)=\dfrac1x$ は、(1) $(0,1)$ 上で、(2) $[1,\infty)$ 上で、一様連続か。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 一様連続でない。</b>$a_n=\frac1n$、$b_n=\frac1{n+1}$($n\ge2$)は $(0,1)$ の点で、$|a_n-b_n|=\frac1{n(n+1)}\to0$ なのに $|f(a_n)-f(b_n)|=1$。</p>
+      <p><b>(2) 一様連続。</b>$x,y\ge1$ なら $|f(x)-f(y)|=\frac{|x-y|}{xy}\le|x-y|$。$\delta=\varepsilon$ でよい。</p>
+      <p>過去問の $x^2$ と<b>ちょうど逆</b>:$x^2$ は遠くで急になり、$\frac1x$ は $0$ の近くで急になる。「どこで坂が急になるか」を見ると、答えの見当がつきます。</p>
+      </details>
+    </div><!--kakomon-->
+
+    <h2 id="p2">[2] $\int_0^1x\,dx$ をリーマン積分の定義で計算</h2>
+    <div class="box ex">
+      <div class="label">問題 [2]</div>
+      <p>定積分 $\displaystyle\int_0^1x\,dx$ をリーマン積分の定義に従って計算せよ。</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li>第5回 3.・5.:<a href="../weeks/week-05.html#s3" data-xref>上限和と下限和</a>、<a href="../weeks/week-05.html#s5" data-xref>リーマン積分の定義(上積分・下積分)</a>(この問題の中心)</li>
+        <li>第5回 11.:<a href="../weeks/week-05.html#s11" data-xref>$\int_0^1x^2\,dx$ を上限和・下限和で計算</a>(同じ型の例)</li>
+        <li>上限・下限:<a href="../weeks/week-05.html#w-sup5" data-xref>第5回 1.2</a></li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-05.html#kk25-p2" data-xref>第5回の節 11. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>原始関数($\frac{x^2}2$)を使わずに、<b>上限和と下限和</b>から $\int_0^1x\,dx=\frac12$ を導く。</li>
+      <li>$n$ 等分の分割で上限和 $S_n$・下限和 $s_n$ を<b>具体的な式</b>で計算し($\sum_{i=1}^ni=\frac{n(n+1)}2$ を使う)、上積分と下積分が両方 $\frac12$ になることを示す。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic"><div class="label">基礎:上限和・下限和とリーマン積分(第5回) <a class="xref-link" href="../weeks/week-05.html#s5" data-xref>→ 第5回 5.</a></div>
+      <p>$[a,b]$ の分割 $\Delta:a=x_0\lt x_1\lt\cdots\lt x_n=b$ について、各小区間 $[x_{i-1},x_i]$ での $f$ の上限 $M_i$・下限 $m_i$ を高さにした長方形の面積の和が、上限和 $S(f,\Delta)=\sum M_i(x_i-x_{i-1})$ と下限和 $s(f,\Delta)=\sum m_i(x_i-x_{i-1})$。</p>
+      <p>上積分 $S(f)=\inf_\Delta S(f,\Delta)$、下積分 $s(f)=\sup_\Delta s(f,\Delta)$ とし、$S(f)=s(f)$ のとき、その値を $\int_a^bf$ と定める(リーマン積分)。どの分割でも $s(f,\Delta)\le s(f)\le S(f)\le S(f,\Delta)$ が成り立つ。</p>
+      <p><b>計算の手順:</b>① $n$ 等分の分割をとる → ② $M_i,m_i$ を求める(単調な関数なら区間の端の値)→ ③ 和の公式で $S_n,s_n$ を $n$ の式にする → ④ $s_n\le s(f)\le S(f)\le S_n$ で $n\to\infty$。</p>
+      <p><b>直感:</b>曲線の下の面積を、外側からはみ出す長方形(上限和)と内側に収まる長方形(下限和)ではさむ。分割を細かくすると、はさむ幅が 0 に縮む。</p>
+    </div>
+    <div class="box basic"><div class="label">基礎:和の公式</div>
+      <p>$\displaystyle\sum_{i=1}^ni=\frac{n(n+1)}2,\quad\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6,\quad\sum_{i=1}^ni^3=\Bigl(\frac{n(n+1)}2\Bigr)^2.$</p>
+      <p>確かめ:$n=3$ で $1+2+3=6=\frac{3\cdot4}2$、$1+4+9=14=\frac{3\cdot4\cdot7}6$、$1+8+27=36=6^2$。</p>
+      <p><b>直感:</b>$1+2+\cdots+n$ は、同じ和を逆順に並べて足すと $(n+1)$ が $n$ 個なので、その半分。</p>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 660 302" width="660" role="img" aria-label="f(x) = x の上限和と下限和"><line x1="30" y1="230" x2="275.5" y2="230" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="30" y1="230" x2="30" y2="23.8" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><rect x="30" y="191.8" width="45.5" height="38.2" rx="0" style="fill:var(--thm);opacity:.35;stroke:var(--thm);stroke-width:1"/><rect x="75.5" y="153.6" width="45.5" height="76.4" rx="0" style="fill:var(--thm);opacity:.35;stroke:var(--thm);stroke-width:1"/><rect x="120.9" y="115.5" width="45.5" height="114.5" rx="0" style="fill:var(--thm);opacity:.35;stroke:var(--thm);stroke-width:1"/><rect x="166.4" y="77.3" width="45.5" height="152.7" rx="0" style="fill:var(--thm);opacity:.35;stroke:var(--thm);stroke-width:1"/><rect x="211.8" y="39.1" width="45.5" height="190.9" rx="0" style="fill:var(--thm);opacity:.35;stroke:var(--thm);stroke-width:1"/><line x1="30" y1="230" x2="268.6" y2="29.5" style="stroke:var(--text);stroke-width:2"/><text class="t" x="257.3" y="248" style="text-anchor:middle">1</text><text class="t" x="22" y="44.1" style="text-anchor:end">1</text><text class="tm" x="143.6" y="248" style="text-anchor:middle">1/5 ずつ</text><text class="tj" x="155" y="268" style="text-anchor:middle">上限和:各区間の右端の高さ</text><text class="tt" x="155" y="290" style="text-anchor:middle">S₅ = 15/25 = 0.6</text><line x1="360" y1="230" x2="605.5" y2="230" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="360" y1="230" x2="360" y2="23.8" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><rect x="360" y="230" width="45.5" height="0" rx="0" style="fill:var(--accent);opacity:.35;stroke:var(--accent);stroke-width:1"/><rect x="405.5" y="191.8" width="45.5" height="38.2" rx="0" style="fill:var(--accent);opacity:.35;stroke:var(--accent);stroke-width:1"/><rect x="450.9" y="153.6" width="45.5" height="76.4" rx="0" style="fill:var(--accent);opacity:.35;stroke:var(--accent);stroke-width:1"/><rect x="496.4" y="115.5" width="45.5" height="114.5" rx="0" style="fill:var(--accent);opacity:.35;stroke:var(--accent);stroke-width:1"/><rect x="541.8" y="77.3" width="45.5" height="152.7" rx="0" style="fill:var(--accent);opacity:.35;stroke:var(--accent);stroke-width:1"/><line x1="360" y1="230" x2="598.6" y2="29.5" style="stroke:var(--text);stroke-width:2"/><text class="t" x="587.3" y="248" style="text-anchor:middle">1</text><text class="t" x="352" y="44.1" style="text-anchor:end">1</text><text class="tm" x="473.6" y="248" style="text-anchor:middle">1/5 ずつ</text><text class="tj" x="485" y="268" style="text-anchor:middle">下限和:各区間の左端の高さ</text><text class="tt" x="485" y="290" style="text-anchor:middle;fill:var(--accent)">s₅ = 10/25 = 0.4</text></svg><figcaption>$f(x)=x$、$n=5$ 等分。上限和(橙、長方形の右上が直線に乗る)は面積 $\frac12$ より大きく、下限和(青)は小さい。差は細い階段の合計 $\frac1n$。</figcaption></figure>
+
+    <h3>例題で確かめる</h3>
+    <p>この試験は計算が中心です。解答に入る前に、同じ道具を使う小さな計算で手を慣らします(過去問・演習・各回のノートの例をもとにしたもの)。</p>
+    <div class="box ex"><div class="label">例題 1:$n=4$ で、実際に数を出してみる($f(x)=x$)</div>
+      <p>分点は $0,\frac14,\frac12,\frac34,1$。$f$ は増加関数なので、各区間の上限は右端、下限は左端の値。</p>
+      <p>上限和 $S_4=\frac14\bigl(\frac14+\frac24+\frac34+\frac44\bigr)=\frac{10}{16}=0.625$、下限和 $s_4=\frac14\bigl(0+\frac14+\frac24+\frac34\bigr)=\frac6{16}=0.375$。</p>
+      <p>本当の値 $0.5$ は、その間にあります。$n=100$ なら $S=0.505$、$s=0.495$。差は $\frac1n$ で縮みます。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 2:$\int_0^1x^2\,dx$(第5回 11. と同じ)</div>
+      <p>$n$ 等分で、上限和 $S_n=\frac1n\sum_{i=1}^n\bigl(\frac in\bigr)^2=\frac{n(n+1)(2n+1)}{6n^3}$、下限和 $s_n=\frac1n\sum_{i=1}^n\bigl(\frac{i-1}n\bigr)^2=\frac{(n-1)n(2n-1)}{6n^3}$。$n\to\infty$ で両方 $\frac13$ に近づくので、$\int_0^1x^2\,dx=\frac13$。<b>この問題の $x$ を $x^2$ にしただけ</b>の、同じ手順です。</p>
+    </div>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$f(x)=x$ とし、$[0,1]$ の $n$ 等分の分割 $\Delta_n$:$x_i=\frac in$($i=0,1,\dots,n$)をとる。$f$ は増加関数なので、小区間 $[x_{i-1},x_i]$ での上限は $M_i=\frac in$、下限は $m_i=\frac{i-1}n$。よって
+      $$S(f,\Delta_n)=\sum_{i=1}^n\frac in\cdot\frac1n=\frac1{n^2}\cdot\frac{n(n+1)}2=\frac{n+1}{2n},$$
+      $$s(f,\Delta_n)=\sum_{i=1}^n\frac{i-1}n\cdot\frac1n=\frac1{n^2}\cdot\frac{(n-1)n}2=\frac{n-1}{2n}.$$</p>
+      <p>上積分 $S(f)$・下積分 $s(f)$ について、どの $n$ でも
+      $$\frac{n-1}{2n}=s(f,\Delta_n)\le s(f)\le S(f)\le S(f,\Delta_n)=\frac{n+1}{2n}.$$
+      $n\to\infty$ とすると、左端も右端も $\frac12$ に収束するので、$s(f)=S(f)=\frac12$。よって $f$ は $[0,1]$ でリーマン積分可能で
+      $$\int_0^1x\,dx=\frac12.$$</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点・別解</h3>
+    <div class="box ex"><div class="label">確かめ</div>
+      <p>原始関数を使うと $\bigl[\frac{x^2}2\bigr]_0^1=\frac12$ で一致。図形としても、底辺 1・高さ 1 の直角三角形の面積 $\frac12$。$n=10$ で $S=0.55$、$s=0.45$(数値計算で確認)。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① <b>上限和だけ</b>計算して $n\to\infty$ で $\frac12$、で終わらない。リーマン積分の定義は「上積分 = 下積分」なので、<b>下限和も</b>計算して、はさみうちにします。<br>
+      ② 上限 $M_i$ と下限 $m_i$ の取り違え。増加関数では、上限が<b>右端</b>の値、下限が<b>左端</b>の値。<br>
+      ③ $s(f,\Delta)\le s(f)\le S(f)\le S(f,\Delta)$ の不等式を書かずに、いきなり「$\lim S_n=\int$」としない(なぜ極限が積分になるのかの根拠がこの不等式です)。<br>
+      ④ $\sum_{i=1}^n(i-1)=\frac{(n-1)n}2$(和の範囲が1つずれる)。</p>
+    </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [2] を意識して作った問題です。解答は折りたたんであります。数値の答えは、数値計算で確かめてあります。</p>
+    <div class="box kakomon renshu" id="q2-1"><div class="label">練習 [2]-1(過去問 2025年度 [2] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [2] と同じ手順。定数項がついても、上限和・下限和の計算は同じ。</p>
+      <p><b>問題</b> $\displaystyle\int_0^1(2x+1)\,dx$ を、リーマン積分の定義に従って計算せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$n$ 等分、$f(x)=2x+1$ は増加関数なので、上限は右端、下限は左端の値。
+      $$S_n=\sum_{i=1}^n\Bigl(\frac{2i}n+1\Bigr)\frac1n=\frac2{n^2}\cdot\frac{n(n+1)}2+1=2+\frac1n,$$
+      $$s_n=\sum_{i=1}^n\Bigl(\frac{2(i-1)}n+1\Bigr)\frac1n=\frac{n-1}n+1=2-\frac1n.$$
+      $s_n\le s(f)\le S(f)\le S_n$ で $n\to\infty$ とすると $s(f)=S(f)=2$。よって $\int_0^1(2x+1)\,dx=2$。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="q2-2"><div class="label">練習 [2]-2(過去問 2025年度 [2] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:和の公式 $\sum i^3=\bigl(\frac{n(n+1)}2\bigr)^2$ を使う版。</p>
+      <p><b>問題</b> $\displaystyle\int_0^1x^3\,dx$ を、リーマン積分の定義に従って計算せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$n$ 等分で、
+      $$S_n=\frac1n\sum_{i=1}^n\Bigl(\frac in\Bigr)^3=\frac1{n^4}\Bigl(\frac{n(n+1)}2\Bigr)^2=\frac{(n+1)^2}{4n^2},\qquad s_n=\frac1{n^4}\Bigl(\frac{(n-1)n}2\Bigr)^2=\frac{(n-1)^2}{4n^2}.$$
+      $n\to\infty$ で両方 $\frac14$ に近づくので、$\int_0^1x^3\,dx=\frac14$。($n=1000$ で $S_n=0.2505\ldots$、数値で確認。)</p>
+      </details>
+    </div><!--kakomon-->
+
+    <h2 id="p3">[3] $f(x)=e^x+\int_1^2xf(x)\,dx$ を満たす $f$</h2>
+    <div class="box ex">
+      <div class="label">問題 [3]</div>
+      <p>$\displaystyle f(x)=e^x+\int_1^2xf(x)\,dx$ を満たす一変数関数 $f(x)$ を求めよ。</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li>第6回 11.:<a href="../weeks/week-06.html#s11" data-xref>定積分は原始関数の差</a>(定積分は数になる)</li>
+        <li>部分積分:<a href="../weeks/week-07.html#w-subst" data-xref>第7回 1.1 置換積分と部分積分</a></li>
+        <li>第6回 10.:<a href="../weeks/week-06.html#s10" data-xref>微分積分学の基本定理</a></li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-06.html#kk25-p3" data-xref>第6回の節 11. の最後</a>。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>右辺の $\int_1^2xf(x)\,dx$ は、$x$ について積分し終わった<b>定数</b>であることに気づく。$c$ とおくと $f(x)=e^x+c$ の形に決まる。</li>
+      <li>$f(x)=e^x+c$ を定義の式に代入し、<b>$c$ についての1次方程式</b>を解く。途中で部分積分 $\int xe^x\,dx$ を使う。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic"><div class="label">基礎:定積分は「数」/積分変数は「仮の名前」 <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+      <p>$\int_1^2xf(x)\,dx$ の $x$ は、積分の中だけで動く<b>仮の名前</b>(積分変数)で、$\int_1^2tf(t)\,dt$ と書いても同じ値です。積分し終わると $x$ は残らず、<b>1つの数</b>になります。だから $\int_1^2xf(x)\,dx=c$ とおけて、$f(x)=e^x+c$。</p>
+      <p><b>直感:</b>「1 から 2 までの面積」は、外の $x$ が何であっても変わらない1つの数。</p>
+    </div>
+    <div class="box basic"><div class="label">基礎:部分積分 <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+      <p>$\displaystyle\int_a^bf(x)g'(x)\,dx=\bigl[f(x)g(x)\bigr]_a^b-\int_a^bf'(x)g(x)\,dx.$</p>
+      <p>例:$\displaystyle\int xe^x\,dx=xe^x-\int1\cdot e^x\,dx=(x-1)e^x+C$(微分すると $e^x+(x-1)e^x=xe^x$ ✓)。$x\times$(積分しやすいもの)の形では、$x$ を微分する側に回すと、$x$ が消えます。</p>
+      <p><b>直感:</b>積の微分 $(fg)'=f'g+fg'$ を積分して、移項しただけ。</p>
+    </div>
+
+    <h3>例題で確かめる</h3>
+    <p>この試験は計算が中心です。解答に入る前に、同じ道具を使う小さな計算で手を慣らします(過去問・演習・各回のノートの例をもとにしたもの)。</p>
+    <div class="box ex"><div class="label">例題 1:いちばん簡単な形</div>
+      <p>$f(x)=1+\int_0^1tf(t)\,dt$ を満たす $f$ を求める。$c=\int_0^1tf(t)\,dt$ とおくと $f(x)=1+c$(定数関数)。代入すると $c=\int_0^1t(1+c)\,dt=\frac{1+c}2$ なので $c=1$、<b>$f(x)=2$</b>。確かめ:$1+\int_0^1t\cdot2\,dt=1+1=2$ ✓。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 2:積分の<b>外</b>に $x$ があるとき</div>
+      <p>$f(x)=x^2+x\int_0^1f(t)\,dt$ なら、$c=\int_0^1f(t)\,dt$ とおいて $f(x)=x^2+cx$(今度は $x$ の1次の項)。$c=\int_0^1(t^2+ct)\,dt=\frac13+\frac c2$ より $c=\frac23$、$f(x)=x^2+\frac23x$。<b>$x$ が積分の中か外か</b>で、$c$ の掛かり方が変わります。</p>
+    </div>
+
+    <h3>解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$\displaystyle c=\int_1^2xf(x)\,dx$ とおく。これは定数なので、$f(x)=e^x+c$ と表せる。これを $c$ の定義に代入して
+      $$c=\int_1^2x(e^x+c)\,dx=\int_1^2xe^x\,dx+c\int_1^2x\,dx.$$</p>
+      <p>部分積分より $\displaystyle\int_1^2xe^x\,dx=\bigl[(x-1)e^x\bigr]_1^2=e^2-0=e^2$。また $\displaystyle\int_1^2x\,dx=\Bigl[\frac{x^2}2\Bigr]_1^2=\frac32$。よって
+      $$c=e^2+\frac32c\quad\Longrightarrow\quad-\frac12c=e^2\quad\Longrightarrow\quad c=-2e^2.$$</p>
+      <p>したがって $f(x)=e^x-2e^2$。</p>
+      <p>(確かめ:$\int_1^2x(e^x-2e^2)\,dx=e^2-2e^2\cdot\frac32=-2e^2$ なので、$e^x+(-2e^2)=f(x)$ ✓。)</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点・別解</h3>
+    <div class="box ex"><div class="label">確かめ(数値)</div>
+      <p>$f(x)=e^x-2e^2$ について、数値積分で $\int_1^2xf(x)\,dx\approx-14.778=-2e^2$ を確かめ、$x=0.3$ で両辺が一致することも確かめました。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① 右辺の $x$ と積分の中の $x$ を<b>同じもの</b>と思い、$f(x)=e^x+x\cdot(\dots)$ としてしまう。積分の中の $x$ は積分変数で、積分し終わると消えます。<br>
+      ② 部分積分の符号:$\int xe^x=xe^x-e^x$。$[(x-1)e^x]_1^2$ の下端は $0\cdot e=0$。<br>
+      ③ 最後に「$c$ の方程式」を解き忘れて、$f(x)=e^x+c$ で止めない。<br>
+      ④ 確かめの代入は1行でできるので、答案の最後に書いておくと安心です。</p>
+    </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [3] を意識して作った問題です。解答は折りたたんであります。数値の答えは、数値計算で確かめてあります。</p>
+    <div class="box kakomon renshu" id="q3-1"><div class="label">練習 [3]-1(過去問 2025年度 [3] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [3] と同じ形。積分を $c$ とおき、1次方程式を解く。</p>
+      <p><b>問題</b> $\displaystyle f(x)=x^2+\int_0^1tf(t)\,dt$ を満たす $f(x)$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$c=\int_0^1tf(t)\,dt$ とおくと $f(x)=x^2+c$。$c=\int_0^1t(t^2+c)\,dt=\frac14+\frac c2$ より $c=\frac12$。<b>$f(x)=x^2+\frac12$</b>。確かめ:$\int_0^1t(t^2+\frac12)\,dt=\frac14+\frac14=\frac12$ ✓。</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="q3-2"><div class="label">練習 [3]-2(過去問 2025年度 [3] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:積分の<b>外</b>に $x$ がある形。$f$ の形が変わることを確かめる。</p>
+      <p><b>問題</b> $\displaystyle f(x)=\sin x+x\int_0^\pi f(t)\,dt$ を満たす $f(x)$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$c=\int_0^\pi f(t)\,dt$ とおくと $f(x)=\sin x+cx$。
+      $$c=\int_0^\pi(\sin t+ct)\,dt=2+\frac{\pi^2}2c\quad\Longrightarrow\quad c\Bigl(1-\frac{\pi^2}2\Bigr)=2\quad\Longrightarrow\quad c=\frac4{2-\pi^2}.$$
+      <b>$f(x)=\sin x+\dfrac{4x}{2-\pi^2}$</b>。($x=1.3$ で両辺が一致することを数値で確認。)</p>
+      </details>
+    </div><!--kakomon-->
+
+    <h2 id="p4">[4] 重積分の計算(正方形・菱形・三角形)</h2>
+    <div class="box ex">
+      <div class="label">問題 [4]</div>
+      <p>次の重積分を計算せよ。ただし $a$ は正の定数とする。<br>
+      (1) $\displaystyle\iint_D(x+y)^a\,dxdy$、$D=\{(x,y)\mid0\le x\le1,\ 0\le y\le1\}$<br>
+      (2) $\displaystyle\iint_Dx^2y^2\,dxdy$、$D=\{(x,y)\mid|x|+|y|\le a\}$<br>
+      (3) $\displaystyle\iint_De^{\frac yx}\,dxdy$、$D=\{(x,y)\mid0\lt x\le a,\ 0\le y\le x\}$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li><b>【未習】</b> 重積分・累次積分は、第8回の時点で授業でまだ扱っていない。授業で扱われたら、抜粋をその回に移す。</li>
+        <li>2024年度 [3]:<a href="kakomon-2024.html#p3" data-xref>重積分の計算(累次積分・極座標)</a>(<b>(1) はほぼ同じ問題</b>。2024年度は三角形の領域)</li>
+        <li>第6回 11.:<a href="../weeks/week-06.html#s11" data-xref>定積分は原始関数の差</a>(累次積分の中身は1変数の積分)</li>
+      </ul>
+      <p>授業でまだ扱っていないので、各回のノートへの抜粋は、扱われるまで保留しています。</p>
+      <p><b>ほかの年度の似た問題:</b><a href="kakomon-2024.html#p3" data-xref>2024年度 [3]</a>:同じ $(x+y)^a$ の重積分。2024年度は三角形 $0\le y\le x\le1$、2025年度は正方形 $[0,1]^2$ の上。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>(1) 正方形の上で、累次積分($y$ → $x$ の順)。2024年度 [3](1) の領域を正方形にしたもの。</li>
+      <li>(2) 菱形 $|x|+|y|\le a$ の上で。<b>対称性</b>で第1象限の4倍にし、$0\le y\le a-x$ の累次積分。</li>
+      <li>(3) 三角形の上で $e^{y/x}$。<b>$y$ から先に積分</b>すると、$x$ を定数とみて $e^{y/x}$ がすぐ積分できる。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic"><div class="label">基礎(<b>【未習】</b>):重積分と累次積分 <a class="xref-link" href="kakomon-2024.html#p3" data-xref>→ 2024年度 [3] の解説</a></div>
+      <p>$D=\{a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$ で $f$ が連続なら
+      $$\iint_Df(x,y)\,dxdy=\int_a^b\Bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\Bigr)dx.$$
+      内側の積分では $x$ を定数とみる。<b>手順:</b>① 領域の図を描く → ② $x$ を止めたときの $y$ の範囲を読む → ③ 内側 → 外側の順に1変数の積分。</p>
+      <p><b>対称性:</b>領域が $x\to-x$ でも $y\to-y$ でも変わらず、関数も変わらない(偶関数)なら、第1象限の部分の4倍。</p>
+      <p><b>直感:</b>立体を薄切りにして、切り口の面積を足し合わせる。対称な形なら、4分の1だけ測って4倍。</p>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 720 292" width="720" role="img" aria-label="菱形の領域と三角形の領域"><line x1="25" y1="140" x2="275" y2="140" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="150" y1="260" x2="150" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="250,140 150,40 50,140 150,240" style="fill:var(--accent);opacity:.15;stroke:var(--accent);stroke-width:2"/><polygon points="150,140 250,140 150,40" style="fill:var(--accent);opacity:.35;stroke:none"/><rect x="190" y="80" width="7" height="60" rx="0" style="fill:var(--thm);opacity:.7"/><text class="tm" x="184" y="180" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">0 ≤ y ≤ a − x</text><text class="t" x="254" y="158">a</text><text class="tm" x="46" y="158" style="text-anchor:end">−a</text><text class="t" x="156" y="36">a</text><text class="tm" x="216" y="74" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">x + y = a</text><text class="tj" x="150" y="280" style="text-anchor:middle">(2) |x| + |y| ≤ a:第1象限の4倍</text><line x1="349.6" y1="232.4" x2="590.4" y2="232.4" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="359.3" y1="241.2" x2="359.3" y2="35.3" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="359.3,232.4 551.9,232.4 551.9,56.4" style="fill:var(--accent);opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="359.3" y1="232.4" x2="551.9" y2="188.4" style="stroke:var(--thm);stroke-width:1.6"/><text class="tm" x="557.9" y="192.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">y/x = 0.25:値 e^(1/4)</text><line x1="359.3" y1="232.4" x2="551.9" y2="144.4" style="stroke:var(--thm);stroke-width:1.6"/><text class="tm" x="557.9" y="148.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">y/x = 0.5:値 e^(1/2)</text><line x1="359.3" y1="232.4" x2="551.9" y2="100.4" style="stroke:var(--thm);stroke-width:1.6"/><text class="tm" x="557.9" y="104.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">y/x = 0.75:値 e^(3/4)</text><text class="tm" x="557.9" y="60.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">y = x</text><text class="t" x="551.9" y="250.4" style="text-anchor:middle">a</text><text class="tj" x="470" y="280" style="text-anchor:middle">(3) 半直線の上で e^(y/x) は一定</text></svg><figcaption>左:(2) の菱形 $|x|+|y|\le a$。第1象限(濃い部分)では $0\le y\le a-x$。右:(3) の三角形。原点からの半直線 $y=kx$ の上では $\frac yx=k$ が一定なので、$e^{y/x}$ も一定。</figcaption></figure>
+
+    <h3>例題で確かめる</h3>
+    <p>この試験は計算が中心です。解答に入る前に、同じ道具を使う小さな計算で手を慣らします(過去問・演習・各回のノートの例をもとにしたもの)。</p>
+    <div class="box ex"><div class="label">例題 1:面積から始める</div>
+      <p>菱形 $|x|+|y|\le a$ の面積を累次積分で:$4\int_0^a\Bigl(\int_0^{a-x}1\,dy\Bigr)dx=4\int_0^a(a-x)\,dx=4\cdot\frac{a^2}2=2a^2$。対角線 $2a$ の正方形を 45° 回したものなので、$\frac{(2a)^2}2=2a^2$ ✓。<b>(2) は、この「1」を $x^2y^2$ に変えただけ</b>です。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 2:正方形の上の簡単な例</div>
+      <p>$\iint_{[0,1]^2}(x+y)\,dxdy=\int_0^1\Bigl[xy+\frac{y^2}2\Bigr]_{y=0}^1dx=\int_0^1\Bigl(x+\frac12\Bigr)dx=1$。(1) の答えの式に $a=1$ を入れた値 $\frac{2^3-2}{2\cdot3}=1$ と一致します。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 3:$\int_0^at^2(a-t)^3\,dt$ の計算((2) の途中で出る)</div>
+      <p>$t=as$ とおくと $a^6\int_0^1s^2(1-s)^3\,ds$。展開して $\int_0^1(s^2-3s^3+3s^4-s^5)\,ds=\frac13-\frac34+\frac35-\frac16=\frac{20-45+36-10}{60}=\frac1{60}$。よって $\frac{a^6}{60}$。</p>
+    </div>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$$\iint_D(x+y)^a\,dxdy=\int_0^1\Bigl[\frac{(x+y)^{a+1}}{a+1}\Bigr]_{y=0}^{y=1}dx=\frac1{a+1}\int_0^1\bigl((x+1)^{a+1}-x^{a+1}\bigr)\,dx$$
+      $$=\frac1{a+1}\Bigl[\frac{(x+1)^{a+2}-x^{a+2}}{a+2}\Bigr]_0^1=\frac{(2^{a+2}-1)-(1-0)}{(a+1)(a+2)}=\frac{2^{a+2}-2}{(a+1)(a+2)}.$$</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$D$ も $x^2y^2$ も、$x\to-x$、$y\to-y$ で変わらないので、第1象限の部分 $D_1=\{x\ge0,\ y\ge0,\ x+y\le a\}=\{0\le x\le a,\ 0\le y\le a-x\}$ の4倍:
+      $$\iint_Dx^2y^2\,dxdy=4\int_0^ax^2\Bigl(\int_0^{a-x}y^2\,dy\Bigr)dx=\frac43\int_0^ax^2(a-x)^3\,dx.$$
+      $x=at$ とおくと $\displaystyle\int_0^ax^2(a-x)^3\,dx=a^6\int_0^1t^2(1-t)^3\,dt=\frac{a^6}{60}$(例題 3)。よって
+      $$\iint_Dx^2y^2\,dxdy=\frac43\cdot\frac{a^6}{60}=\frac{a^6}{45}.$$</p>
+    </div>
+
+    <h3>(3) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p>$y$ から先に積分する($x$ を止めると $0\le y\le x$)。$x$ を定数とみて $\int e^{y/x}\,dy=xe^{y/x}$ なので
+      $$\iint_De^{\frac yx}\,dxdy=\int_0^a\Bigl[xe^{\frac yx}\Bigr]_{y=0}^{y=x}dx=\int_0^ax(e-1)\,dx=\frac{(e-1)a^2}2.$$
+      (被積分関数は $D$ 上で $1\le e^{y/x}\le e$ と有界なので、$x=0$ が除かれていても問題なく積分できる。)</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点・別解</h3>
+    <div class="box ex"><div class="label">確かめ</div>
+      <p>(1) $a=1$ で $1$(例題 2)。(2) $a=1$ で $\frac1{45}\approx0.0222$。菱形の面積 2 の上で、$x^2y^2$ は最大でも $\frac1{16}$(点 $(\frac12,\frac12)$)なので、小さい値はもっともらしい。(3) 平均すると $e^{y/x}$ は $e-1\approx1.72$(半直線ごとに一定で、$k$ について平均)、三角形の面積 $\frac{a^2}2$ を掛けて答え。3つとも数値積分で一致を確かめました。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① (3) で <b>$x$ から先に</b>積分しようとすると、$\int e^{y/x}\,dx$ は初等関数で書けず行き詰まる。<b>積分の順番は、内側が楽に積分できるほうを選ぶ</b>。<br>
+      ② (2) で対称性の4倍を忘れる/第1象限の $y$ の範囲を $0\le y\le a$ にしてしまう。図を描いて $y\le a-x$ を読み取る。<br>
+      ③ (1) の内側の積分で、$\int(x+y)^a\,dy=\frac{(x+y)^{a+1}}{a+1}$($x$ は定数)。$a+1$ で割るのを忘れない。<br>
+      ④ (1) の $2^{a+2}-2$:上端 $x=1$ で $2^{a+2}-1$、下端 $x=0$ で $1-0=1$、差は $2^{a+2}-2$。</p>
+    </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [4] を意識して作った問題です。解答は折りたたんであります。数値の答えは、数値計算で確かめてあります。</p>
+    <div class="box kakomon renshu" id="q4-1"><div class="label">練習 [4]-1(過去問 2025年度 [4] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [4](2) と同じ菱形。対称性と $0\le y\le a-x$ の累次積分。</p>
+      <p><b>問題</b> $D=\{|x|+|y|\le1\}$ のとき、$\displaystyle\iint_D(x^2+y^2)\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>対称性で第1象限の4倍。さらに $x$ と $y$ を入れかえても同じなので、$\iint(x^2+y^2)=2\iint x^2$:
+      $$4\cdot2\int_0^1x^2\Bigl(\int_0^{1-x}dy\Bigr)dx=8\int_0^1x^2(1-x)\,dx=8\Bigl(\frac13-\frac14\Bigr)=\frac23.$$</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="q4-2"><div class="label">練習 [4]-2(過去問 2025年度 [4] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [4](3) と同じ「内側が楽に積分できる順番」を選ぶ問題。</p>
+      <p><b>問題</b> $D=\{0\lt x\le1,\ 0\le y\le x^2\}$ のとき、$\displaystyle\iint_De^{y/x^2}\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$y$ から先に:$\int_0^{x^2}e^{y/x^2}\,dy=\bigl[x^2e^{y/x^2}\bigr]_0^{x^2}=x^2(e-1)$。よって $\int_0^1x^2(e-1)\,dx=\dfrac{e-1}3$。</p>
+      </details>
+    </div><!--kakomon-->
+
+    <h2 id="p5">[5] $\int_0^\infty\frac{\sin x}x\,dx$ と $\int_0^\infty\frac{|\sin x|}x\,dx$</h2>
+    <div class="box ex">
+      <div class="label">問題 [5]</div>
+      <p>次の広義積分は収束するかどうかを(証明を付けて)答えよ。収束するならばその値を求めよ。<br>
+      (1) $\displaystyle\int_0^\infty\frac{\sin x}x\,dx$　(2) $\displaystyle\int_0^\infty\frac{|\sin x|}x\,dx$</p>
+    </div>
+
+    <h3>該当範囲(授業とのつながり)</h3>
+    <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
+      <ul>
+        <li>第8回 6.:<a href="../weeks/week-08.html#s6" data-xref>広義積分(無限区間)の定義</a></li>
+        <li>第8回 8.:<a href="../weeks/week-08.html#s8" data-xref>比較判定法、絶対収束 ⟹ 収束、発散の判定</a>(この問題の中心)</li>
+        <li>第8回 9.・10.:<a href="../weeks/week-08.html#s9" data-xref>$\int_1^\infty\frac{dx}{x^\lambda}$ の収束・発散</a>、<a href="../weeks/week-08.html#s10" data-xref>収束の判定法</a></li>
+        <li>部分積分:<a href="../weeks/week-08.html#w-subst8" data-xref>第8回 1.1</a></li>
+        <li>(1) の値 $\frac\pi2$ の計算は、重積分(<b>【未習】</b>)の順序交換を使う。</li>
+      </ul>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-08.html#kk25-p5" data-xref>第8回の節 10. の最後</a>。</p>
+      <p><b>ほかの年度の似た問題:</b><a href="kakomon-2024.html#p4" data-xref>2024年度 [4]</a>:どちらも、$\int_1^\infty\frac{dx}{x^\lambda}$ との比較で広義積分の収束を判定する(第8回 9.)。</p>
+    </div>
+
+    <h3>この問題で問われていること</h3>
+    <ul>
+      <li>(1) $\frac{\sin x}x$ は正と負を行き来しながら $\frac1x$ のように減る。<b>部分積分</b>で $\frac{\cos x}{x^2}$ の積分に直すと、絶対収束(比較判定法)が使えて収束が言える。値 $\frac\pi2$ も求める。</li>
+      <li>(2) 絶対値をつけると打ち消し合いがなくなり、各山の面積が $\frac2{k\pi}$ 程度になって、その和(調和級数)が発散する。</li>
+      <li>「<b>収束するが、絶対収束しない</b>」(条件収束)の代表例を、計算で確かめる問題。</li>
+    </ul>
+
+    <h3>必要な概念</h3>
+    <div class="box basic"><div class="label">基礎:広義積分と収束の判定(第8回) <a class="xref-link" href="../weeks/week-08.html#s8" data-xref>→ 第8回 8.</a></div>
+      <p><b>定義:</b>$\displaystyle\int_a^\infty f(x)\,dx=\lim_{R\to\infty}\int_a^Rf(x)\,dx$(極限があれば収束)。</p>
+      <p><b>比較判定法:</b>$|f(x)|\le g(x)$ で $\int_a^\infty g$ が収束するなら、$\int_a^\infty|f|$ も $\int_a^\infty f$ も収束(絶対収束 ⟹ 収束)。</p>
+      <p><b>発散の判定:</b>$f(x)\ge g(x)\ge0$ で $\int_a^\infty g$ が発散するなら、$\int_a^\infty f$ も発散。</p>
+      <p><b>比べる相手:</b>$\int_1^\infty\frac{dx}{x^\lambda}$ は $\lambda\gt1$ で収束、$\lambda\le1$ で発散。</p>
+      <p><b>直感:</b>$\frac1{x^2}$ のように速く減れば面積は有限。$\frac1x$ では、減り方が遅すぎて面積が無限。$\frac{\sin x}x$ は大きさは $\frac1x$ 程度なのに、正と負の打ち消し合いのおかげで収束する。</p>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 640 290" width="640" role="img" aria-label="sin x/x と |sin x|/x"><line x1="40" y1="95.6" x2="600" y2="95.6" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="118.4" x2="40" y2="10" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="40,95.6 40,14.1 41.6,14.1 43.1,14.2 44.7,14.4 46.2,14.7 47.8,15 49.3,15.4 50.9,15.9 52.4,16.4 54,17.1 55.6,17.7 57.1,18.5 58.7,19.3 60.2,20.2 61.8,21.2 63.3,22.2 64.9,23.3 66.4,24.4 68,25.6 69.6,26.9 71.1,28.2 72.7,29.5 74.2,30.9 75.8,32.4 77.3,33.9 78.9,35.4 80.4,37 82,38.6 83.6,40.3 85.1,42 86.7,43.7 88.2,45.4 89.8,47.2 91.3,49 92.9,50.8 94.4,52.6 96,54.4 97.6,56.3 99.1,58.1 100.7,60 102.2,61.9 103.8,63.7 105.3,65.6 106.9,67.4 108.4,69.3 110,71.1 111.6,72.9 113.1,74.7 114.7,76.5 116.2,78.3 117.8,80 119.3,81.7 120.9,83.4 122.4,85 124,86.7 125.6,88.2 127.1,89.8 128.7,91.3 130.2,92.8 131.8,94.2 133.3,95.6 133.3,95.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="133.3" y="110.6" style="text-anchor:middle">π</text><polygon points="133.3,95.6 133.3,95.6 134.9,96.9 136.4,98.2 138,99.4 139.6,100.6 141.1,101.8 142.7,102.8 144.2,103.9 145.8,104.9 147.3,105.8 148.9,106.7 150.4,107.5 152,108.3 153.6,109 155.1,109.6 156.7,110.2 158.2,110.8 159.8,111.3 161.3,111.7 162.9,112.1 164.4,112.4 166,112.7 167.6,112.9 169.1,113.1 170.7,113.2 172.2,113.2 173.8,113.3 175.3,113.2 176.9,113.1 178.4,113 180,112.8 181.6,112.6 183.1,112.4 184.7,112.1 186.2,111.7 187.8,111.4 189.3,111 190.9,110.5 192.4,110.1 194,109.6 195.6,109 197.1,108.5 198.7,107.9 200.2,107.3 201.8,106.7 203.3,106 204.9,105.4 206.4,104.7 208,104 209.6,103.3 211.1,102.6 212.7,101.9 214.2,101.2 215.8,100.5 217.3,99.8 218.9,99.1 220.4,98.3 222,97.6 223.6,96.9 225.1,96.2 226.7,95.6 226.7,95.6" style="fill:#c0392b;opacity:.3;stroke:none"/><text class="tm" x="226.7" y="110.6" style="text-anchor:middle">2π</text><polygon points="226.7,95.6 226.7,95.6 228.2,94.9 229.8,94.2 231.3,93.6 232.9,92.9 234.4,92.3 236,91.7 237.6,91.2 239.1,90.6 240.7,90.1 242.2,89.6 243.8,89.1 245.3,88.6 246.9,88.2 248.4,87.8 250,87.4 251.6,87.1 253.1,86.7 254.7,86.4 256.2,86.2 257.8,85.9 259.3,85.7 260.9,85.5 262.4,85.4 264,85.3 265.6,85.2 267.1,85.1 268.7,85.1 270.2,85.1 271.8,85.1 273.3,85.2 274.9,85.3 276.4,85.4 278,85.5 279.6,85.7 281.1,85.9 282.7,86.1 284.2,86.3 285.8,86.6 287.3,86.8 288.9,87.1 290.4,87.4 292,87.8 293.6,88.1 295.1,88.5 296.7,88.9 298.2,89.3 299.8,89.7 301.3,90.1 302.9,90.5 304.4,91 306,91.4 307.6,91.9 309.1,92.3 310.7,92.8 312.2,93.3 313.8,93.7 315.3,94.2 316.9,94.6 318.4,95.1 320,95.6 320,95.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="320" y="110.6" style="text-anchor:middle">3π</text><polygon points="320,95.6 320,95.6 321.6,96 323.1,96.4 324.7,96.9 326.2,97.3 327.8,97.7 329.3,98.1 330.9,98.5 332.4,98.9 334,99.3 335.6,99.7 337.1,100 338.7,100.3 340.2,100.6 341.8,100.9 343.3,101.2 344.9,101.5 346.4,101.7 348,101.9 349.6,102.1 351.1,102.3 352.7,102.5 354.2,102.6 355.8,102.7 357.3,102.8 358.9,102.9 360.4,102.9 362,103 363.6,103 365.1,103 366.7,103 368.2,102.9 369.8,102.9 371.3,102.8 372.9,102.7 374.4,102.5 376,102.4 377.6,102.3 379.1,102.1 380.7,101.9 382.2,101.7 383.8,101.5 385.3,101.2 386.9,101 388.4,100.7 390,100.4 391.6,100.2 393.1,99.9 394.7,99.6 396.2,99.3 397.8,98.9 399.3,98.6 400.9,98.3 402.4,97.9 404,97.6 405.6,97.3 407.1,96.9 408.7,96.6 410.2,96.2 411.8,95.9 413.3,95.6 413.3,95.6" style="fill:#c0392b;opacity:.3;stroke:none"/><text class="tm" x="413.3" y="110.6" style="text-anchor:middle">4π</text><polygon points="413.3,95.6 413.3,95.6 414.9,95.2 416.4,94.9 418,94.6 419.6,94.2 421.1,93.9 422.7,93.6 424.2,93.3 425.8,93 427.3,92.7 428.9,92.4 430.4,92.2 432,91.9 433.6,91.7 435.1,91.5 436.7,91.2 438.2,91 439.8,90.8 441.3,90.7 442.9,90.5 444.4,90.4 446,90.2 447.6,90.1 449.1,90 450.7,89.9 452.2,89.9 453.8,89.8 455.3,89.8 456.9,89.8 458.4,89.8 460,89.8 461.6,89.8 463.1,89.9 464.7,89.9 466.2,90 467.8,90.1 469.3,90.2 470.9,90.3 472.4,90.4 474,90.6 475.6,90.7 477.1,90.9 478.7,91.1 480.2,91.3 481.8,91.5 483.3,91.7 484.9,91.9 486.4,92.1 488,92.4 489.6,92.6 491.1,92.9 492.7,93.1 494.2,93.4 495.8,93.7 497.3,93.9 498.9,94.2 500.4,94.5 502,94.7 503.6,95 505.1,95.3 506.7,95.6 506.7,95.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="506.7" y="110.6" style="text-anchor:middle">5π</text><polygon points="506.7,95.6 506.7,95.6 508.2,95.8 509.8,96.1 511.3,96.4 512.9,96.6 514.4,96.9 516,97.1 517.6,97.4 519.1,97.6 520.7,97.8 522.2,98.1 523.8,98.3 525.3,98.5 526.9,98.7 528.4,98.9 530,99 531.6,99.2 533.1,99.4 534.7,99.5 536.2,99.6 537.8,99.8 539.3,99.9 540.9,100 542.4,100.1 544,100.1 545.6,100.2 547.1,100.2 548.7,100.3 550.2,100.3 551.8,100.3 553.3,100.3 554.9,100.3 556.4,100.2 558,100.2 559.6,100.1 561.1,100 562.7,100 564.2,99.9 565.8,99.8 567.3,99.6 568.9,99.5 570.4,99.4 572,99.2 573.6,99.1 575.1,98.9 576.7,98.7 578.2,98.6 579.8,98.4 581.3,98.2 582.9,98 584.4,97.8 586,97.6 587.6,97.4 589.1,97.1 590.7,96.9 592.2,96.7 593.8,96.5 595.3,96.2 596.9,96 598.4,95.8 600,95.6 600,95.6" style="fill:#c0392b;opacity:.3;stroke:none"/><text class="tm" x="600" y="110.6" style="text-anchor:middle">6π</text><polyline points="40,14.1 40.9,14.1 41.9,14.1 42.8,14.2 43.7,14.3 44.7,14.4 45.6,14.6 46.5,14.7 47.5,14.9 48.4,15.2 49.3,15.4 50.3,15.7 51.2,16 52.1,16.3 53.1,16.7 54,17.1 54.9,17.5 55.9,17.9 56.8,18.3 57.7,18.8 58.7,19.3 59.6,19.9 60.5,20.4 61.5,21 62.4,21.6 63.3,22.2 64.3,22.8 65.2,23.5 66.1,24.2 67.1,24.9 68,25.6 68.9,26.4 69.9,27.1 70.8,27.9 71.7,28.7 72.7,29.5 73.6,30.4 74.5,31.2 75.5,32.1 76.4,33 77.3,33.9 78.3,34.8 79.2,35.7 80.1,36.7 81.1,37.7 82,38.6 82.9,39.6 83.9,40.6 84.8,41.6 85.7,42.7 86.7,43.7 87.6,44.7 88.5,45.8 89.5,46.8 90.4,47.9 91.3,49 92.3,50.1 93.2,51.1 94.1,52.2 95.1,53.3 96,54.4 96.9,55.6 97.9,56.7 98.8,57.8 99.7,58.9 100.7,60 101.6,61.1 102.5,62.2 103.5,63.4 104.4,64.5 105.3,65.6 106.3,66.7 107.2,67.8 108.1,68.9 109.1,70 110,71.1 110.9,72.2 111.9,73.3 112.8,74.4 113.7,75.4 114.7,76.5 115.6,77.6 116.5,78.6 117.5,79.6 118.4,80.7 119.3,81.7 120.3,82.7 121.2,83.7 122.1,84.7 123.1,85.7 124,86.7 124.9,87.6 125.9,88.5 126.8,89.5 127.7,90.4 128.7,91.3 129.6,92.2 130.5,93 131.5,93.9 132.4,94.7 133.3,95.6 134.3,96.4 135.2,97.2 136.1,97.9 137.1,98.7 138,99.4 138.9,100.1 139.9,100.8 140.8,101.5 141.7,102.2 142.7,102.8 143.6,103.5 144.5,104.1 145.5,104.7 146.4,105.2 147.3,105.8 148.3,106.3 149.2,106.8 150.1,107.3 151.1,107.8 152,108.3 152.9,108.7 153.9,109.1 154.8,109.5 155.7,109.9 156.7,110.2 157.6,110.6 158.5,110.9 159.5,111.2 160.4,111.4 161.3,111.7 162.3,111.9 163.2,112.1 164.1,112.3 165.1,112.5 166,112.7 166.9,112.8 167.9,112.9 168.8,113 169.7,113.1 170.7,113.2 171.6,113.2 172.5,113.2 173.5,113.3 174.4,113.2 175.3,113.2 176.3,113.2 177.2,113.1 178.1,113 179.1,113 180,112.8 180.9,112.7 181.9,112.6 182.8,112.4 183.7,112.3 184.7,112.1 185.6,111.9 186.5,111.7 187.5,111.5 188.4,111.2 189.3,111 190.3,110.7 191.2,110.4 192.1,110.2 193.1,109.9 194,109.6 194.9,109.2 195.9,108.9 196.8,108.6 197.7,108.2 198.7,107.9 199.6,107.5 200.5,107.2 201.5,106.8 202.4,106.4 203.3,106 204.3,105.6 205.2,105.2 206.1,104.8 207.1,104.4 208,104 208.9,103.6 209.9,103.2 210.8,102.8 211.7,102.3 212.7,101.9 213.6,101.5 214.5,101.1 215.5,100.6 216.4,100.2 217.3,99.8 218.3,99.3 219.2,98.9 220.1,98.5 221.1,98.1 222,97.6 222.9,97.2 223.9,96.8 224.8,96.4 225.7,96 226.7,95.6 227.6,95.2 228.5,94.7 229.5,94.4 230.4,94 231.3,93.6 232.3,93.2 233.2,92.8 234.1,92.5 235.1,92.1 236,91.7 236.9,91.4 237.9,91.1 238.8,90.7 239.7,90.4 240.7,90.1 241.6,89.8 242.5,89.5 243.5,89.2 244.4,88.9 245.3,88.6 246.3,88.4 247.2,88.1 248.1,87.9 249.1,87.6 250,87.4 250.9,87.2 251.9,87 252.8,86.8 253.7,86.6 254.7,86.4 255.6,86.3 256.5,86.1 257.5,86 258.4,85.8 259.3,85.7 260.3,85.6 261.2,85.5 262.1,85.4 263.1,85.3 264,85.3 264.9,85.2 265.9,85.2 266.8,85.1 267.7,85.1 268.7,85.1 269.6,85.1 270.5,85.1 271.5,85.1 272.4,85.1 273.3,85.2 274.3,85.2 275.2,85.3 276.1,85.3 277.1,85.4 278,85.5 278.9,85.6 279.9,85.7 280.8,85.8 281.7,85.9 282.7,86.1 283.6,86.2 284.5,86.4 285.5,86.5 286.4,86.7 287.3,86.8 288.3,87 289.2,87.2 290.1,87.4 291.1,87.6 292,87.8 292.9,88 293.9,88.2 294.8,88.4 295.7,88.7 296.7,88.9 297.6,89.1 298.5,89.4 299.5,89.6 300.4,89.9 301.3,90.1 302.3,90.4 303.2,90.6 304.1,90.9 305.1,91.2 306,91.4 306.9,91.7 307.9,92 308.8,92.2 309.7,92.5 310.7,92.8 311.6,93.1 312.5,93.3 313.5,93.6 314.4,93.9 315.3,94.2 316.3,94.5 317.2,94.7 318.1,95 319.1,95.3 320,95.6 320.9,95.8 321.9,96.1 322.8,96.4 323.7,96.6 324.7,96.9 325.6,97.1 326.5,97.4 327.5,97.6 328.4,97.9 329.3,98.1 330.3,98.4 331.2,98.6 332.1,98.8 333.1,99.1 334,99.3 334.9,99.5 335.9,99.7 336.8,99.9 337.7,100.1 338.7,100.3 339.6,100.5 340.5,100.7 341.5,100.9 342.4,101 343.3,101.2 344.3,101.4 345.2,101.5 346.1,101.6 347.1,101.8 348,101.9 348.9,102 349.9,102.2 350.8,102.3 351.7,102.4 352.7,102.5 353.6,102.5 354.5,102.6 355.5,102.7 356.4,102.8 357.3,102.8 358.3,102.9 359.2,102.9 360.1,102.9 361.1,103 362,103 362.9,103 363.9,103 364.8,103 365.7,103 366.7,103 367.6,102.9 368.5,102.9 369.5,102.9 370.4,102.8 371.3,102.8 372.3,102.7 373.2,102.6 374.1,102.6 375.1,102.5 376,102.4 376.9,102.3 377.9,102.2 378.8,102.1 379.7,102 380.7,101.9 381.6,101.8 382.5,101.6 383.5,101.5 384.4,101.4 385.3,101.2 386.3,101.1 387.2,100.9 388.1,100.8 389.1,100.6 390,100.4 390.9,100.3 391.9,100.1 392.8,99.9 393.7,99.7 394.7,99.6 395.6,99.4 396.5,99.2 397.5,99 398.4,98.8 399.3,98.6 400.3,98.4 401.2,98.2 402.1,98 403.1,97.8 404,97.6 404.9,97.4 405.9,97.2 406.8,97 407.7,96.8 408.7,96.6 409.6,96.4 410.5,96.2 411.5,96 412.4,95.8 413.3,95.6 414.3,95.4 415.2,95.2 416.1,94.9 417.1,94.8 418,94.6 418.9,94.4 419.9,94.2 420.8,94 421.7,93.8 422.7,93.6 423.6,93.4 424.5,93.2 425.5,93.1 426.4,92.9 427.3,92.7 428.3,92.6 429.2,92.4 430.1,92.2 431.1,92.1 432,91.9 432.9,91.8 433.9,91.6 434.8,91.5 435.7,91.4 436.7,91.2 437.6,91.1 438.5,91 439.5,90.9 440.4,90.8 441.3,90.7 442.3,90.6 443.2,90.5 444.1,90.4 445.1,90.3 446,90.2 446.9,90.2 447.9,90.1 448.8,90 449.7,90 450.7,89.9 451.6,89.9 452.5,89.9 453.5,89.8 454.4,89.8 455.3,89.8 456.3,89.8 457.2,89.8 458.1,89.8 459.1,89.8 460,89.8 460.9,89.8 461.9,89.8 462.8,89.9 463.7,89.9 464.7,89.9 465.6,90 466.5,90 467.5,90.1 468.4,90.1 469.3,90.2 470.3,90.3 471.2,90.3 472.1,90.4 473.1,90.5 474,90.6 474.9,90.7 475.9,90.8 476.8,90.9 477.7,91 478.7,91.1 479.6,91.2 480.5,91.3 481.5,91.4 482.4,91.6 483.3,91.7 484.3,91.8 485.2,92 486.1,92.1 487.1,92.2 488,92.4 488.9,92.5 489.9,92.7 490.8,92.8 491.7,93 492.7,93.1 493.6,93.3 494.5,93.4 495.5,93.6 496.4,93.8 497.3,93.9 498.3,94.1 499.2,94.2 500.1,94.4 501.1,94.6 502,94.7 502.9,94.9 503.9,95.1 504.8,95.2 505.7,95.4 506.7,95.6 507.6,95.7 508.5,95.9 509.5,96 510.4,96.2 511.3,96.4 512.3,96.5 513.2,96.7 514.1,96.8 515.1,97 516,97.1 516.9,97.3 517.9,97.4 518.8,97.6 519.7,97.7 520.7,97.8 521.6,98 522.5,98.1 523.5,98.2 524.4,98.4 525.3,98.5 526.3,98.6 527.2,98.7 528.1,98.8 529.1,98.9 530,99 530.9,99.2 531.9,99.2 532.8,99.3 533.7,99.4 534.7,99.5 535.6,99.6 536.5,99.7 537.5,99.7 538.4,99.8 539.3,99.9 540.3,99.9 541.2,100 542.1,100 543.1,100.1 544,100.1 544.9,100.2 545.9,100.2 546.8,100.2 547.7,100.2 548.7,100.3 549.6,100.3 550.5,100.3 551.5,100.3 552.4,100.3 553.3,100.3 554.3,100.3 555.2,100.2 556.1,100.2 557.1,100.2 558,100.2 558.9,100.1 559.9,100.1 560.8,100.1 561.7,100 562.7,100 563.6,99.9 564.5,99.8 565.5,99.8 566.4,99.7 567.3,99.6 568.3,99.6 569.2,99.5 570.1,99.4 571.1,99.3 572,99.2 572.9,99.1 573.9,99 574.8,99 575.7,98.8 576.7,98.7 577.6,98.6 578.5,98.5 579.5,98.4 580.4,98.3 581.3,98.2 582.3,98.1 583.2,97.9 584.1,97.8 585.1,97.7 586,97.6 586.9,97.4 587.9,97.3 588.8,97.2 589.7,97 590.7,96.9 591.6,96.8 592.5,96.6 593.5,96.5 594.4,96.4 595.3,96.2 596.3,96.1 597.2,96 598.1,95.8 599.1,95.7 600,95.6" style="fill:none;stroke:var(--text);stroke-width:1.8"/><text class="tj" x="596" y="26" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">y = sin x / x:山(青)と谷(赤)が打ち消し合う → 収束(π/2)</text><line x1="40" y1="245.6" x2="600" y2="245.6" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="40" y1="268.4" x2="40" y2="160" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="40,245.6 40,164.1 41.6,164.1 43.1,164.2 44.7,164.4 46.2,164.7 47.8,165 49.3,165.4 50.9,165.9 52.4,166.4 54,167.1 55.6,167.7 57.1,168.5 58.7,169.3 60.2,170.2 61.8,171.2 63.3,172.2 64.9,173.3 66.4,174.4 68,175.6 69.6,176.9 71.1,178.2 72.7,179.5 74.2,180.9 75.8,182.4 77.3,183.9 78.9,185.4 80.4,187 82,188.6 83.6,190.3 85.1,192 86.7,193.7 88.2,195.4 89.8,197.2 91.3,199 92.9,200.8 94.4,202.6 96,204.4 97.6,206.3 99.1,208.1 100.7,210 102.2,211.9 103.8,213.7 105.3,215.6 106.9,217.4 108.4,219.3 110,221.1 111.6,222.9 113.1,224.7 114.7,226.5 116.2,228.3 117.8,230 119.3,231.7 120.9,233.4 122.4,235 124,236.7 125.6,238.2 127.1,239.8 128.7,241.3 130.2,242.8 131.8,244.2 133.3,245.6 133.3,245.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="133.3" y="260.6" style="text-anchor:middle">π</text><polygon points="133.3,245.6 133.3,245.6 134.9,244.2 136.4,242.9 138,241.7 139.6,240.5 141.1,239.4 142.7,238.3 144.2,237.2 145.8,236.2 147.3,235.3 148.9,234.4 150.4,233.6 152,232.9 153.6,232.1 155.1,231.5 156.7,230.9 158.2,230.3 159.8,229.8 161.3,229.4 162.9,229 164.4,228.7 166,228.4 167.6,228.2 169.1,228.1 170.7,227.9 172.2,227.9 173.8,227.9 175.3,227.9 176.9,228 178.4,228.1 180,228.3 181.6,228.5 183.1,228.7 184.7,229 186.2,229.4 187.8,229.7 189.3,230.1 190.9,230.6 192.4,231 194,231.5 195.6,232.1 197.1,232.6 198.7,233.2 200.2,233.8 201.8,234.4 203.3,235.1 204.9,235.7 206.4,236.4 208,237.1 209.6,237.8 211.1,238.5 212.7,239.2 214.2,239.9 215.8,240.6 217.3,241.3 218.9,242.1 220.4,242.8 222,243.5 223.6,244.2 225.1,244.9 226.7,245.6 226.7,245.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="226.7" y="260.6" style="text-anchor:middle">2π</text><polygon points="226.7,245.6 226.7,245.6 228.2,244.9 229.8,244.2 231.3,243.6 232.9,242.9 234.4,242.3 236,241.7 237.6,241.2 239.1,240.6 240.7,240.1 242.2,239.6 243.8,239.1 245.3,238.6 246.9,238.2 248.4,237.8 250,237.4 251.6,237.1 253.1,236.7 254.7,236.4 256.2,236.2 257.8,235.9 259.3,235.7 260.9,235.5 262.4,235.4 264,235.3 265.6,235.2 267.1,235.1 268.7,235.1 270.2,235.1 271.8,235.1 273.3,235.2 274.9,235.3 276.4,235.4 278,235.5 279.6,235.7 281.1,235.9 282.7,236.1 284.2,236.3 285.8,236.6 287.3,236.8 288.9,237.1 290.4,237.4 292,237.8 293.6,238.1 295.1,238.5 296.7,238.9 298.2,239.3 299.8,239.7 301.3,240.1 302.9,240.5 304.4,241 306,241.4 307.6,241.9 309.1,242.3 310.7,242.8 312.2,243.3 313.8,243.7 315.3,244.2 316.9,244.6 318.4,245.1 320,245.6 320,245.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="320" y="260.6" style="text-anchor:middle">3π</text><polygon points="320,245.6 320,245.6 321.6,245.1 323.1,244.7 324.7,244.2 326.2,243.8 327.8,243.4 329.3,243 330.9,242.6 332.4,242.2 334,241.8 335.6,241.5 337.1,241.1 338.7,240.8 340.2,240.5 341.8,240.2 343.3,239.9 344.9,239.7 346.4,239.4 348,239.2 349.6,239 351.1,238.8 352.7,238.7 354.2,238.5 355.8,238.4 357.3,238.3 358.9,238.2 360.4,238.2 362,238.1 363.6,238.1 365.1,238.1 366.7,238.1 368.2,238.2 369.8,238.3 371.3,238.3 372.9,238.4 374.4,238.6 376,238.7 377.6,238.9 379.1,239 380.7,239.2 382.2,239.4 383.8,239.7 385.3,239.9 386.9,240.1 388.4,240.4 390,240.7 391.6,240.9 393.1,241.2 394.7,241.5 396.2,241.9 397.8,242.2 399.3,242.5 400.9,242.8 402.4,243.2 404,243.5 405.6,243.8 407.1,244.2 408.7,244.5 410.2,244.9 411.8,245.2 413.3,245.6 413.3,245.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="413.3" y="260.6" style="text-anchor:middle">4π</text><polygon points="413.3,245.6 413.3,245.6 414.9,245.2 416.4,244.9 418,244.6 419.6,244.2 421.1,243.9 422.7,243.6 424.2,243.3 425.8,243 427.3,242.7 428.9,242.4 430.4,242.2 432,241.9 433.6,241.7 435.1,241.5 436.7,241.2 438.2,241 439.8,240.8 441.3,240.7 442.9,240.5 444.4,240.4 446,240.2 447.6,240.1 449.1,240 450.7,239.9 452.2,239.9 453.8,239.8 455.3,239.8 456.9,239.8 458.4,239.8 460,239.8 461.6,239.8 463.1,239.9 464.7,239.9 466.2,240 467.8,240.1 469.3,240.2 470.9,240.3 472.4,240.4 474,240.6 475.6,240.7 477.1,240.9 478.7,241.1 480.2,241.3 481.8,241.5 483.3,241.7 484.9,241.9 486.4,242.1 488,242.4 489.6,242.6 491.1,242.9 492.7,243.1 494.2,243.4 495.8,243.7 497.3,243.9 498.9,244.2 500.4,244.5 502,244.7 503.6,245 505.1,245.3 506.7,245.6 506.7,245.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="506.7" y="260.6" style="text-anchor:middle">5π</text><polygon points="506.7,245.6 506.7,245.6 508.2,245.3 509.8,245 511.3,244.8 512.9,244.5 514.4,244.2 516,244 517.6,243.7 519.1,243.5 520.7,243.3 522.2,243 523.8,242.8 525.3,242.6 526.9,242.4 528.4,242.2 530,242.1 531.6,241.9 533.1,241.7 534.7,241.6 536.2,241.5 537.8,241.3 539.3,241.2 540.9,241.1 542.4,241.1 544,241 545.6,240.9 547.1,240.9 548.7,240.9 550.2,240.8 551.8,240.8 553.3,240.8 554.9,240.9 556.4,240.9 558,240.9 559.6,241 561.1,241.1 562.7,241.2 564.2,241.2 565.8,241.3 567.3,241.5 568.9,241.6 570.4,241.7 572,241.9 573.6,242 575.1,242.2 576.7,242.4 578.2,242.5 579.8,242.7 581.3,242.9 582.9,243.1 584.4,243.3 586,243.5 587.6,243.8 589.1,244 590.7,244.2 592.2,244.4 593.8,244.6 595.3,244.9 596.9,245.1 598.4,245.3 600,245.6 600,245.6" style="fill:var(--accent);opacity:.3;stroke:none"/><text class="tm" x="600" y="260.6" style="text-anchor:middle">6π</text><polyline points="40,164.1 40.9,164.1 41.9,164.1 42.8,164.2 43.7,164.3 44.7,164.4 45.6,164.6 46.5,164.7 47.5,164.9 48.4,165.2 49.3,165.4 50.3,165.7 51.2,166 52.1,166.3 53.1,166.7 54,167.1 54.9,167.5 55.9,167.9 56.8,168.3 57.7,168.8 58.7,169.3 59.6,169.9 60.5,170.4 61.5,171 62.4,171.6 63.3,172.2 64.3,172.8 65.2,173.5 66.1,174.2 67.1,174.9 68,175.6 68.9,176.4 69.9,177.1 70.8,177.9 71.7,178.7 72.7,179.5 73.6,180.4 74.5,181.2 75.5,182.1 76.4,183 77.3,183.9 78.3,184.8 79.2,185.7 80.1,186.7 81.1,187.7 82,188.6 82.9,189.6 83.9,190.6 84.8,191.6 85.7,192.7 86.7,193.7 87.6,194.7 88.5,195.8 89.5,196.8 90.4,197.9 91.3,199 92.3,200.1 93.2,201.1 94.1,202.2 95.1,203.3 96,204.4 96.9,205.6 97.9,206.7 98.8,207.8 99.7,208.9 100.7,210 101.6,211.1 102.5,212.2 103.5,213.4 104.4,214.5 105.3,215.6 106.3,216.7 107.2,217.8 108.1,218.9 109.1,220 110,221.1 110.9,222.2 111.9,223.3 112.8,224.4 113.7,225.4 114.7,226.5 115.6,227.6 116.5,228.6 117.5,229.6 118.4,230.7 119.3,231.7 120.3,232.7 121.2,233.7 122.1,234.7 123.1,235.7 124,236.7 124.9,237.6 125.9,238.5 126.8,239.5 127.7,240.4 128.7,241.3 129.6,242.2 130.5,243 131.5,243.9 132.4,244.7 133.3,245.6 134.3,244.7 135.2,244 136.1,243.2 137.1,242.4 138,241.7 138.9,241 139.9,240.3 140.8,239.6 141.7,238.9 142.7,238.3 143.6,237.6 144.5,237 145.5,236.4 146.4,235.9 147.3,235.3 148.3,234.8 149.2,234.3 150.1,233.8 151.1,233.3 152,232.9 152.9,232.4 153.9,232 154.8,231.6 155.7,231.2 156.7,230.9 157.6,230.6 158.5,230.2 159.5,229.9 160.4,229.7 161.3,229.4 162.3,229.2 163.2,229 164.1,228.8 165.1,228.6 166,228.4 166.9,228.3 167.9,228.2 168.8,228.1 169.7,228 170.7,227.9 171.6,227.9 172.5,227.9 173.5,227.9 174.4,227.9 175.3,227.9 176.3,227.9 177.2,228 178.1,228.1 179.1,228.2 180,228.3 180.9,228.4 181.9,228.5 182.8,228.7 183.7,228.8 184.7,229 185.6,229.2 186.5,229.4 187.5,229.7 188.4,229.9 189.3,230.1 190.3,230.4 191.2,230.7 192.1,231 193.1,231.2 194,231.5 194.9,231.9 195.9,232.2 196.8,232.5 197.7,232.9 198.7,233.2 199.6,233.6 200.5,233.9 201.5,234.3 202.4,234.7 203.3,235.1 204.3,235.5 205.2,235.9 206.1,236.3 207.1,236.7 208,237.1 208.9,237.5 209.9,237.9 210.8,238.3 211.7,238.8 212.7,239.2 213.6,239.6 214.5,240 215.5,240.5 216.4,240.9 217.3,241.3 218.3,241.8 219.2,242.2 220.1,242.6 221.1,243.1 222,243.5 222.9,243.9 223.9,244.3 224.8,244.7 225.7,245.1 226.7,245.6 227.6,245.2 228.5,244.7 229.5,244.4 230.4,244 231.3,243.6 232.3,243.2 233.2,242.8 234.1,242.5 235.1,242.1 236,241.7 236.9,241.4 237.9,241.1 238.8,240.7 239.7,240.4 240.7,240.1 241.6,239.8 242.5,239.5 243.5,239.2 244.4,238.9 245.3,238.6 246.3,238.4 247.2,238.1 248.1,237.9 249.1,237.6 250,237.4 250.9,237.2 251.9,237 252.8,236.8 253.7,236.6 254.7,236.4 255.6,236.3 256.5,236.1 257.5,236 258.4,235.8 259.3,235.7 260.3,235.6 261.2,235.5 262.1,235.4 263.1,235.3 264,235.3 264.9,235.2 265.9,235.2 266.8,235.1 267.7,235.1 268.7,235.1 269.6,235.1 270.5,235.1 271.5,235.1 272.4,235.1 273.3,235.2 274.3,235.2 275.2,235.3 276.1,235.3 277.1,235.4 278,235.5 278.9,235.6 279.9,235.7 280.8,235.8 281.7,235.9 282.7,236.1 283.6,236.2 284.5,236.4 285.5,236.5 286.4,236.7 287.3,236.8 288.3,237 289.2,237.2 290.1,237.4 291.1,237.6 292,237.8 292.9,238 293.9,238.2 294.8,238.4 295.7,238.7 296.7,238.9 297.6,239.1 298.5,239.4 299.5,239.6 300.4,239.9 301.3,240.1 302.3,240.4 303.2,240.6 304.1,240.9 305.1,241.2 306,241.4 306.9,241.7 307.9,242 308.8,242.2 309.7,242.5 310.7,242.8 311.6,243.1 312.5,243.3 313.5,243.6 314.4,243.9 315.3,244.2 316.3,244.5 317.2,244.7 318.1,245 319.1,245.3 320,245.6 320.9,245.3 321.9,245 322.8,244.7 323.7,244.5 324.7,244.2 325.6,244 326.5,243.7 327.5,243.5 328.4,243.2 329.3,243 330.3,242.7 331.2,242.5 332.1,242.3 333.1,242 334,241.8 334.9,241.6 335.9,241.4 336.8,241.2 337.7,241 338.7,240.8 339.6,240.6 340.5,240.4 341.5,240.2 342.4,240.1 343.3,239.9 344.3,239.8 345.2,239.6 346.1,239.5 347.1,239.3 348,239.2 348.9,239.1 349.9,239 350.8,238.9 351.7,238.8 352.7,238.7 353.6,238.6 354.5,238.5 355.5,238.4 356.4,238.4 357.3,238.3 358.3,238.3 359.2,238.2 360.1,238.2 361.1,238.1 362,238.1 362.9,238.1 363.9,238.1 364.8,238.1 365.7,238.1 366.7,238.1 367.6,238.2 368.5,238.2 369.5,238.2 370.4,238.3 371.3,238.3 372.3,238.4 373.2,238.5 374.1,238.5 375.1,238.6 376,238.7 376.9,238.8 377.9,238.9 378.8,239 379.7,239.1 380.7,239.2 381.6,239.3 382.5,239.5 383.5,239.6 384.4,239.7 385.3,239.9 386.3,240 387.2,240.2 388.1,240.3 389.1,240.5 390,240.7 390.9,240.8 391.9,241 392.8,241.2 393.7,241.4 394.7,241.5 395.6,241.7 396.5,241.9 397.5,242.1 398.4,242.3 399.3,242.5 400.3,242.7 401.2,242.9 402.1,243.1 403.1,243.3 404,243.5 404.9,243.7 405.9,243.9 406.8,244.1 407.7,244.3 408.7,244.5 409.6,244.7 410.5,244.9 411.5,245.1 412.4,245.4 413.3,245.6 414.3,245.4 415.2,245.2 416.1,244.9 417.1,244.8 418,244.6 418.9,244.4 419.9,244.2 420.8,244 421.7,243.8 422.7,243.6 423.6,243.4 424.5,243.2 425.5,243.1 426.4,242.9 427.3,242.7 428.3,242.6 429.2,242.4 430.1,242.2 431.1,242.1 432,241.9 432.9,241.8 433.9,241.6 434.8,241.5 435.7,241.4 436.7,241.2 437.6,241.1 438.5,241 439.5,240.9 440.4,240.8 441.3,240.7 442.3,240.6 443.2,240.5 444.1,240.4 445.1,240.3 446,240.2 446.9,240.2 447.9,240.1 448.8,240 449.7,240 450.7,239.9 451.6,239.9 452.5,239.9 453.5,239.8 454.4,239.8 455.3,239.8 456.3,239.8 457.2,239.8 458.1,239.8 459.1,239.8 460,239.8 460.9,239.8 461.9,239.8 462.8,239.9 463.7,239.9 464.7,239.9 465.6,240 466.5,240 467.5,240.1 468.4,240.1 469.3,240.2 470.3,240.3 471.2,240.3 472.1,240.4 473.1,240.5 474,240.6 474.9,240.7 475.9,240.8 476.8,240.9 477.7,241 478.7,241.1 479.6,241.2 480.5,241.3 481.5,241.4 482.4,241.6 483.3,241.7 484.3,241.8 485.2,242 486.1,242.1 487.1,242.2 488,242.4 488.9,242.5 489.9,242.7 490.8,242.8 491.7,243 492.7,243.1 493.6,243.3 494.5,243.4 495.5,243.6 496.4,243.8 497.3,243.9 498.3,244.1 499.2,244.2 500.1,244.4 501.1,244.6 502,244.7 502.9,244.9 503.9,245.1 504.8,245.2 505.7,245.4 506.7,245.6 507.6,245.4 508.5,245.2 509.5,245.1 510.4,244.9 511.3,244.8 512.3,244.6 513.2,244.4 514.1,244.3 515.1,244.1 516,244 516.9,243.8 517.9,243.7 518.8,243.5 519.7,243.4 520.7,243.3 521.6,243.1 522.5,243 523.5,242.9 524.4,242.7 525.3,242.6 526.3,242.5 527.2,242.4 528.1,242.3 529.1,242.2 530,242.1 530.9,242 531.9,241.9 532.8,241.8 533.7,241.7 534.7,241.6 535.6,241.5 536.5,241.4 537.5,241.4 538.4,241.3 539.3,241.2 540.3,241.2 541.2,241.1 542.1,241.1 543.1,241 544,241 544.9,241 545.9,240.9 546.8,240.9 547.7,240.9 548.7,240.9 549.6,240.8 550.5,240.8 551.5,240.8 552.4,240.8 553.3,240.8 554.3,240.9 555.2,240.9 556.1,240.9 557.1,240.9 558,240.9 558.9,241 559.9,241 560.8,241.1 561.7,241.1 562.7,241.2 563.6,241.2 564.5,241.3 565.5,241.3 566.4,241.4 567.3,241.5 568.3,241.5 569.2,241.6 570.1,241.7 571.1,241.8 572,241.9 572.9,242 573.9,242.1 574.8,242.2 575.7,242.3 576.7,242.4 577.6,242.5 578.5,242.6 579.5,242.7 580.4,242.8 581.3,242.9 582.3,243 583.2,243.2 584.1,243.3 585.1,243.4 586,243.5 586.9,243.7 587.9,243.8 588.8,243.9 589.7,244.1 590.7,244.2 591.6,244.3 592.5,244.5 593.5,244.6 594.4,244.7 595.3,244.9 596.3,245 597.2,245.1 598.1,245.3 599.1,245.4 600,245.6" style="fill:none;stroke:var(--text);stroke-width:1.8"/><text class="tj" x="596" y="176" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">y = |sin x| / x:全部が山 → 面積の合計は無限(発散)</text></svg><figcaption>上:$y=\frac{\sin x}x$。山(青)と谷(赤)の面積が交互に打ち消し合い、合計は $\frac\pi2$ に近づく。下:$y=\frac{|\sin x|}x$。谷が折り返されて全部が山になり、山の面積 $\approx\frac2{k\pi}$ の合計は限りなく大きくなる。</figcaption></figure>
+
+    <h3>例題で確かめる</h3>
+    <p>この試験は計算が中心です。解答に入る前に、同じ道具を使う小さな計算で手を慣らします(過去問・演習・各回のノートの例をもとにしたもの)。</p>
+    <div class="box ex"><div class="label">例題 1:4つの積分を見比べる</div>
+      <div class="tscroll" style="position:relative"><table class="cmp">
+        <thead><tr><th>積分</th><th>結果</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>$\int_1^\infty\frac{dx}{x^2}$</td><td>収束(値 1)</td><td>$\lambda=2\gt1$</td></tr>
+          <tr><td>$\int_1^\infty\frac{dx}x$</td><td>発散</td><td>$\int_1^R=\log R\to\infty$</td></tr>
+          <tr><td>$\int_1^\infty\frac{\cos x}{x^2}\,dx$</td><td>絶対収束</td><td>$\bigl|\frac{\cos x}{x^2}\bigr|\le\frac1{x^2}$(比較判定法)</td></tr>
+          <tr><td>$\int_0^\infty\sin x\,dx$</td><td>発散(振動)</td><td>$\int_0^R\sin x\,dx=1-\cos R$ は極限をもたない</td></tr>
+        </tbody>
+      </table></div>
+      <p>(1) は、部分積分で3行目の形に帰着させます。最後の行のように「打ち消し合っても、減らなければ収束しない」ことにも注意。</p>
+    </div>
+    <div class="box ex"><div class="label">例題 2:山の面積を数える</div>
+      <p>$\int_{(k-1)\pi}^{k\pi}|\sin x|\,dx=2$(どの山も面積 2)。$\frac1x$ はこの区間で $\frac1{k\pi}$ 以上なので、$\int_{(k-1)\pi}^{k\pi}\frac{|\sin x|}x\,dx\ge\frac2{k\pi}$。数値では、$\int_0^{10\pi}\approx3.31$、$\int_0^{100\pi}\approx4.77$、$\int_0^{1000\pi}\approx6.24$。範囲を10倍にするたびに約 $1.47=\frac2\pi\log10$ ずつ増え続けます(発散)。</p>
+    </div>
+
+    <h3>(1) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>答え:収束し、値は $\dfrac\pi2$。</b></p>
+      <p><b>① $x=0$ の近く。</b>$\lim_{x\to0}\frac{\sin x}x=1$ なので、$x=0$ で値 1 と定めれば $[0,1]$ で連続。$\int_0^1\frac{\sin x}x\,dx$ は普通の積分(有限の値)。</p>
+      <p><b>② $\int_1^\infty$ の収束。</b>部分積分($\sin x=(-\cos x)'$)より、$R\gt1$ で
+      $$\int_1^R\frac{\sin x}x\,dx=\Bigl[-\frac{\cos x}x\Bigr]_1^R-\int_1^R\frac{\cos x}{x^2}\,dx=\cos1-\frac{\cos R}R-\int_1^R\frac{\cos x}{x^2}\,dx.$$
+      $R\to\infty$ で $\bigl|\frac{\cos R}R\bigr|\le\frac1R\to0$。また $\bigl|\frac{\cos x}{x^2}\bigr|\le\frac1{x^2}$ で $\int_1^\infty\frac{dx}{x^2}$ は収束するので、比較判定法より $\int_1^\infty\frac{\cos x}{x^2}\,dx$ は(絶対)収束。よって $\int_1^R\frac{\sin x}x\,dx$ は $R\to\infty$ で収束し、① と合わせて $\int_0^\infty\frac{\sin x}x\,dx$ は収束する。</p>
+      <p><b>③ 値の計算。</b>$x\gt0$ で $\frac1x=\int_0^\infty e^{-xt}\,dt$ なので、積分の順序を交換すると(重積分。<b>【未習】</b>)
+      $$\int_0^R\frac{\sin x}x\,dx=\int_0^\infty\Bigl(\int_0^Re^{-xt}\sin x\,dx\Bigr)dt=\int_0^\infty\frac{1-e^{-Rt}(t\sin R+\cos R)}{1+t^2}\,dt.$$
+      (内側は、部分積分を2回して $\int_0^Re^{-xt}\sin x\,dx=\frac{1-e^{-Rt}(t\sin R+\cos R)}{1+t^2}$。)右辺の第1項は $\int_0^\infty\frac{dt}{1+t^2}=\frac\pi2$。第2項は $\bigl|\frac{e^{-Rt}(t\sin R+\cos R)}{1+t^2}\bigr|\le e^{-Rt}(t+1)$ で、$\int_0^\infty e^{-Rt}(t+1)\,dt=\frac1{R^2}+\frac1R\to0$。よって
+      $$\int_0^\infty\frac{\sin x}x\,dx=\frac\pi2.$$</p>
+    </div>
+
+    <h3>(2) 解答</h3>
+    <div class="box proof"><div class="label">解答</div>
+      <p><b>答え:発散する($+\infty$)。</b></p>
+      <p>被積分関数は $0$ 以上なので、$F(R)=\int_0^R\frac{|\sin x|}x\,dx$ は $R$ について単調に増加する。$R=N\pi$ のとき、区間 $[(k-1)\pi,k\pi]$($k=1,\dots,N$)では $\frac1x\ge\frac1{k\pi}$、$\int_{(k-1)\pi}^{k\pi}|\sin x|\,dx=2$ なので
+      $$F(N\pi)=\sum_{k=1}^N\int_{(k-1)\pi}^{k\pi}\frac{|\sin x|}x\,dx\ge\sum_{k=1}^N\frac2{k\pi}=\frac2\pi\sum_{k=1}^N\frac1k.$$
+      $\frac1k\ge\int_k^{k+1}\frac{dx}x$ より $\sum_{k=1}^N\frac1k\ge\int_1^{N+1}\frac{dx}x=\log(N+1)\to\infty$。よって $F(N\pi)\to\infty$ で、$F$ は単調増加なので $\lim_{R\to\infty}F(R)=\infty$。広義積分は発散する。</p>
+      <p>((1) と合わせると、$\int_0^\infty\frac{\sin x}x\,dx$ は<b>収束するが絶対収束しない</b>例になっています。)</p>
+    </div>
+
+    <h3>確かめ・つまずきやすい点・別解</h3>
+    <div class="box ex"><div class="label">確かめ(数値)</div>
+      <p>(1) $0$ から $2000\pi$ までの数値積分に、残りの近似 $\frac{\cos R}R$ を足すと $1.5707963\approx\frac\pi2$。(2) 例題 2 の数値のとおり、$\log$ のように増え続けます。</p>
+    </div>
+    <div class="box intuit"><div class="label">直感で理解する:打ち消し合いの効き方</div>
+      <p>$\frac{\sin x}x$ の山と谷の面積はおよそ $\frac2\pi,-\frac2{2\pi},\frac2{3\pi},-\frac2{4\pi},\dots$。符号が交互で、大きさが単調に 0 に減るので、和は収束します($1-\frac12+\frac13-\cdots=\log2$ と同じ仕組み)。絶対値をつけると $\frac2\pi(1+\frac12+\frac13+\cdots)$ になり、調和級数なので発散します。</p>
+    </div>
+    <div class="box warn"><div class="label">つまずきやすい点</div>
+      <p>① (1) で「$\bigl|\frac{\sin x}x\bigr|\le\frac1x$ で、$\int\frac{dx}x$ は発散するから発散」は<b>誤り</b>。比較判定法は「大きい方が収束 ⟹ 小さい方も収束」の向きにしか使えず、大きい方が発散しても何も言えません。<br>
+      ② (1) で比較判定法を直接使おうとしても、$\frac{\sin x}x$ は絶対収束しないので使えない。<b>部分積分で $\frac1{x^2}$ の形を作る</b>のが鍵。<br>
+      ③ $x=0$ の端も確認する($\frac{\sin x}x\to1$ なので問題なし)。<br>
+      ④ (2) は、下から $\frac2{k\pi}$ で抑えて、和が発散することを示す。「$\frac1x$ が発散するから」だけでは不十分(下から抑える不等式が必要)。</p>
+    </div>
+
+    <h3>練習問題(同じ型・オリジナル)</h3>
+    <p>過去問 [5] を意識して作った問題です。解答は折りたたんであります。数値の答えは、数値計算で確かめてあります。</p>
+    <div class="box kakomon renshu" id="q5-1"><div class="label">練習 [5]-1(過去問 2025年度 [5] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:過去問 [5](1) の部分積分を、$\cos$ で練習する。絶対収束と条件収束の区別。</p>
+      <p><b>問題</b> 次の広義積分は収束するか。(1) $\displaystyle\int_1^\infty\frac{\cos x}{x^2}\,dx$　(2) $\displaystyle\int_1^\infty\frac{\cos x}x\,dx$　(3) $\displaystyle\int_1^\infty\frac{|\cos x|}x\,dx$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 収束(絶対収束)。</b>$\bigl|\frac{\cos x}{x^2}\bigr|\le\frac1{x^2}$ と比較判定法。</p>
+      <p><b>(2) 収束。</b>部分積分 $\int_1^R\frac{\cos x}x\,dx=\bigl[\frac{\sin x}x\bigr]_1^R+\int_1^R\frac{\sin x}{x^2}\,dx$。$\frac{\sin R}R\to0$、$\int_1^\infty\frac{\sin x}{x^2}$ は (1) と同様に絶対収束。</p>
+      <p><b>(3) 発散。</b>$|\cos x|\ge\cos^2x=\frac{1+\cos2x}2$ なので $\frac{|\cos x|}x\ge\frac1{2x}+\frac{\cos2x}{2x}$。右辺の第2項の積分は (2) と同様に収束し、第1項の積分は発散するので、発散。(過去問 [5](2) のように、山ごとに下から抑えてもよい。)</p>
+      </details>
+    </div><!--kakomon-->
+    <div class="box kakomon renshu" id="q5-2"><div class="label">練習 [5]-2(過去問 2025年度 [5] と同じ型・オリジナル)</div>
+      <p class="kk-tools">ねらい:振動しても、減れば収束する/減らなければ収束しない、の対比。</p>
+      <p><b>問題</b> (1) $\displaystyle\int_0^\infty e^{-x}\sin x\,dx$ は収束するか。するなら値を求めよ。　(2) $\displaystyle\int_0^\infty\sin x\,dx$ は収束するか。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 収束し、値は $\frac12$。</b>$|e^{-x}\sin x|\le e^{-x}$ で $\int_0^\infty e^{-x}dx=1$ なので絶対収束。部分積分を2回すると $I=\int_0^\infty e^{-x}\sin x\,dx=1-I$ なので $I=\frac12$(数値でも確認)。</p>
+      <p><b>(2) 発散(振動)。</b>$\int_0^R\sin x\,dx=1-\cos R$ は、$R\to\infty$ で $0$ と $2$ の間を行き来し、極限をもたない。<b>打ち消し合いだけでは足りず、$\frac1x$ や $e^{-x}$ のように大きさが減ることが必要</b>です。</p>
+      </details>
+    </div><!--kakomon-->
+
+    <h2 id="sum">まとめ(試験に向けて)</h2>
+    <ul>
+      <li><b>一様連続([1]):</b>「である」は $|f(x)-f(y)|\le L|x-y|$ の形に評価して $\delta=\frac\varepsilon L$。「でない」は $a_n=n,\ b_n=n+\frac1n$ のように、<b>差が 0 に近づくのに値の差が縮まらない点列</b>を見せる。坂がどこで急になるかを先に見る。</li>
+      <li><b>リーマン積分の定義([2]):</b>$n$ 等分 → 上限和・下限和を和の公式で $n$ の式に → $s_n\le s(f)\le S(f)\le S_n$ で $n\to\infty$。<b>上限和と下限和の両方</b>を書く。</li>
+      <li><b>積分を含む関数([3]):</b>定積分は数なので $c$ とおく → $f$ の形が決まる → 代入して $c$ の1次方程式。積分の中か外かで $x$ の扱いが変わる。</li>
+      <li><b>重積分([4]):</b>図を描き、内側が楽に積分できる順番を選ぶ。対称な領域は第1象限の4倍。</li>
+      <li><b>広義積分([5]):</b>比較判定法は「大きい方が収束 ⟹ 小さい方も収束」。振動する $\frac{\sin x}x$ は部分積分で $\frac1{x^2}$ の形にする。絶対値をつけたものは、山ごとに下から抑えて調和級数で発散。</li>
+    </ul>
+
+    <h2 id="memo">このページについてのメモ</h2>
+    <ul>
+      <li>問題用紙の写真には、前の持ち主による書き込み(○や印)があります。印刷された問題文だけを問題とみなしました。</li>
+      <li>[4] は、第8回(12/8)の時点で授業でまだ扱っていない内容です。授業で扱われたら、ノートへの抜粋をその回に移します。</li>
+      <li>すべての答えは、数値計算で確かめました([4] は2重の数値積分、[5](1) は $0$ から $2000\pi$ までの数値積分)。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="kakomon-2024.html">← 2024年度の過去問</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次へ →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

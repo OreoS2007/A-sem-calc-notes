@@ -33,17 +33,17 @@
 
     <div class="box note-box need-legend">
       <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
-      <p>微分積分学演習の小テスト(2024年12月17日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
-      <p>過去問:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分(累次積分・極座標) ／ [4] 広義重積分 ／ [5] 曲面積。[3]〜[5] は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
+      <p>微分積分学演習の小テスト(2024年12月17日(火)・2025年12月16日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分 ／ [4] 広義重積分 ／ [5] 曲面積。<br>2025年度:[1] $x^2$ は一様連続か ／ [2] $\int_0^1x\,dx$ をリーマン積分の定義で ／ [3] 積分を含む関数の決定 ／ [4] 重積分 ／ [5] 広義積分の収束($\frac{\sin x}x$)。<br>重積分・曲面積は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
       <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
-      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
+      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024・2025年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
       <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
       <script>(function(){var r=document.documentElement,k='calc-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
     </div>
     <nav class="toc">
       <div class="toc-title">目次</div>
       <ol>
-        <li><a href="#p1">[1] $f=x^2+y^2$ は一様連続か(3つの領域)</a> <span class="need need-y">範囲内・過去問なし</span>
+        <li><a href="#p1">[1] $f=x^2+y^2$ は一様連続か(3つの領域)</a> <span class="need need-a">必須</span>
           <div class="sub">連続と一様連続／否定の示し方／傾きを抑える(平均値の定理)／(1)(2) 一様連続でない／(3) 一様連続</div></li>
         <li><a href="#p2">[2] 曲線 $x^2+xy+y^2=3$:陰関数・導関数・$x+y$ の最大最小</a> <span class="need need-y">範囲内・過去問なし</span>
           <div class="sub">陰関数の定理と $C^\infty$／陰関数の微分／ラグランジュの未定乗数法と最大・最小の存在／(1)(2)(3)</div></li>
@@ -56,9 +56,9 @@
     </nav>
 
     <!-- ===================== [1] ===================== -->
-    <h2 id="p1" data-need="Y">[1] $f=x^2+y^2$ は一様連続か(3つの領域) <span class="need need-y">範囲内・過去問なし</span></h2>
-    <div data-need="Y" class="box ex">
-      <div class="label">問題 [1] <span class="need need-y">範囲内・過去問なし</span></div>
+    <h2 id="p1" data-need="A">[1] $f=x^2+y^2$ は一様連続か(3つの領域) <span class="need need-a">必須</span></h2>
+    <div data-need="A" class="box ex">
+      <div class="label">問題 [1] <span class="need need-a">必須</span></div>
       <p>$\R^2$ の部分集合 $D$ 上定義された関数 $f(x,y)=x^2+y^2$ を考える。$D$ が以下の場合に $f$ が一様連続かどうかを(証明を付けて)答えよ。<br>
       (1) $\R^2$　(2) $\{(x,y)\in\R^2\mid 0\lt x\lt1\}$　(3) $\{(x,y)\in\R^2\mid 0\lt x\lt1,\ 0\lt y\lt1\}$</p>
     </div>
@@ -66,19 +66,20 @@
       <p class="kk-tools">この問題は、小テスト(実質の期末試験)の次の過去問と関係があります。</p>
       <ul>
         <li><a href="kakomon-2024.html#p1" data-xref>2024年度 [1]</a>(開集合か、閉集合か(円板と円環)):領域が「開集合か・有界か」で結論が変わる問題。開集合の定義(どの点にも、はみ出さない円板がある)を、過去問 [1] と同じ形で使う</li>
+        <li><a href="kakomon-2025.html#p1" data-xref>2025年度 [1]</a>($f(x)=x^2$ は一様連続か(3つの定義域)):<b>ほぼ同じ問題</b>。2025年度 [1] は1変数の $x^2$ を3つの定義域で、演習は2変数の $x^2+y^2$ を3つの領域で調べる。一様連続でないことは点列で、一様連続であることは $|f(p)-f(q)|\le L|p-q|$ の形で示す</li>
       </ul>
     </div><!--kakomon-->
 
     <h3>この問題で問われていること</h3>
-    <ul data-need="Y">
+    <ul data-need="B">
       <li>「一様連続である」か「一様連続でない」かを、領域ごとに<b>判定して、証明する</b>問題です。</li>
       <li>一様連続である場合は、「$\varepsilon$ だけで決まる $\delta$ を、具体的に示す」のが証明です。一様連続でない場合は、定義の<b>否定</b>を満たす例(点の組)を、具体的に挙げて示します。</li>
       <li>$f=x^2+y^2$ は、どの領域でも<b>連続</b>です。問題は、連続より強い「一様連続」かどうかです。</li>
     </ul>
 
     <h3>必要な概念</h3>
-    <div data-need="Y" class="box basic">
-      <div class="label">概念 1:連続と一様連続 <span class="need need-y">範囲内・過去問なし</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+    <div data-need="A" class="box basic">
+      <div class="label">概念 1:連続と一様連続 <span class="need need-a">必須</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
       <p>$D\subset\R^2$ 上の関数 $f$ について、$|p-q|$ で、2点 $p,q$ の距離を表します($p=(x,y),\ q=(x',y')$ なら $|p-q|=\sqrt{(x-x')^2+(y-y')^2}$)。</p>
       <p><b>連続</b>(各点で):どの点 $p\in D$ でも、「任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ が存在して、$|q-p|\lt\delta$ ならば $|f(q)-f(p)|\lt\varepsilon$」。このとき $\delta$ は、$\varepsilon$ だけでなく、<b>点 $p$ にも依存してよい</b>。</p>
       <p><b>一様連続</b>:「任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ が存在して、<b>すべての</b> $p,q\in D$ について、$|p-q|\lt\delta$ ならば $|f(p)-f(q)|\lt\varepsilon$」。このとき $\delta$ は、<b>$\varepsilon$ だけで決まり、場所 $p$ によらない</b>。</p>
@@ -87,34 +88,34 @@
       <p><b>直感:</b> 「地形のどこでも、同じ細かさで追従できるか」です。急な坂があちこちに(特に、遠くへ行くほど)あると、坂の急なところでは、小さな $\delta$ でないと値のずれを $\varepsilon$ 以内に収められません。全体で同じ $\delta$ が通用するには、<b>坂の急さが全体で抑えられている</b>必要があります。</p>
     </div>
 
-    <figure data-need="Y" class="fig">
+    <figure data-need="B" class="fig">
       <svg viewBox="0 0 460 280" width="460" role="img" aria-label="入力の幅が同じでも出力のずれが違う"><line x1="50" y1="232" x2="431.6" y2="232" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="232" x2="50" y2="18.8" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="427.6" y="250">x</text><text class="t" x="34" y="24.8">y</text><polyline points="50,232 53,232 56.1,231.9 59.1,231.9 62.1,231.8 65.2,231.6 68.2,231.5 71.2,231.3 74.2,231.1 77.3,230.8 80.3,230.5 83.3,230.2 86.4,229.9 89.4,229.5 92.4,229.2 95.4,228.7 98.5,228.3 101.5,227.8 104.5,227.3 107.6,226.8 110.6,226.2 113.6,225.6 116.7,225 119.7,224.3 122.7,223.6 125.8,222.9 128.8,222.2 131.8,221.4 134.8,220.6 137.9,219.8 140.9,218.9 143.9,218 147,217.1 150,216.2 153,215.2 156.1,214.2 159.1,213.2 162.1,212.1 165.1,211 168.2,209.9 171.2,208.8 174.2,207.6 177.3,206.4 180.3,205.1 183.3,203.9 186.4,202.6 189.4,201.3 192.4,199.9 195.4,198.5 198.5,197.1 201.5,195.7 204.5,194.2 207.6,192.7 210.6,191.2 213.6,189.7 216.7,188.1 219.7,186.5 222.7,184.8 225.7,183.1 228.8,181.4 231.8,179.7 234.8,178 237.9,176.2 240.9,174.4 243.9,172.5 247,170.6 250,168.7 253,166.8 256,164.8 259.1,162.9 262.1,160.8 265.1,158.8 268.2,156.7 271.2,154.6 274.2,152.5 277.3,150.3 280.3,148.1 283.3,145.9 286.3,143.6 289.4,141.4 292.4,139.1 295.4,136.7 298.5,134.4 301.5,132 304.5,129.5 307.6,127.1 310.6,124.6 313.6,122.1 316.6,119.5 319.7,117 322.7,114.4 325.7,111.7 328.8,109.1 331.8,106.4 334.8,103.7 337.9,100.9 340.9,98.2 343.9,95.4 346.9,92.5 350,89.7 353,86.8 356,83.9 359.1,80.9 362.1,77.9 365.1,74.9 368.2,71.9 371.2,68.8 374.2,65.7 377.2,62.6 380.3,59.5 383.3,56.3 386.3,53.1 389.4,49.8 392.4,46.6 395.4,43.3 398.5,39.9 401.5,36.6 404.5,33.2 407.5,29.8 410.6,26.4 413.6,22.9" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><line x1="86" y1="230" x2="50" y2="230" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="122" y1="223.8" x2="50" y2="223.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="86" y1="232" x2="86" y2="230" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="122" y1="232" x2="122" y2="223.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="86" y1="232" x2="122" y2="232" style="stroke:var(--accent);stroke-width:5"/><line x1="50" y1="230" x2="50" y2="223.8" style="stroke:var(--accent);stroke-width:5"/><text class="tt" x="104" y="252" style="text-anchor:middle;fill:var(--accent)">幅 0.5</text><text class="tm" x="60" y="191" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--accent)">出力のずれ 0.75(小)</text><line x1="338" y1="100.8" x2="50" y2="100.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="374" y1="66" x2="50" y2="66" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="338" y1="232" x2="338" y2="100.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="374" y1="232" x2="374" y2="66" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="338" y1="232" x2="374" y2="232" style="stroke:var(--thm);stroke-width:5"/><line x1="50" y1="100.8" x2="50" y2="66" style="stroke:var(--thm);stroke-width:5"/><text class="tt" x="356" y="252" style="text-anchor:middle;fill:var(--thm)">幅 0.5</text><text class="tm" x="60" y="82.8" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">出力のずれ 4.25(大)</text><text class="t" x="44" y="250" style="text-anchor:end">0</text><text class="tm" x="86" y="268" style="text-anchor:middle">0.5〜1</text><text class="tm" x="356" y="268" style="text-anchor:middle">4〜4.5</text><text class="ta" x="381.2" y="39.4" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">y = x²</text></svg>
       <figcaption>同じ幅 $0.5$ の入力でも、原点の近く(青、$0.5\le x\le1$)では出力が $0.75$ しか変わらず、遠く(オレンジ、$4\le x\le4.5$)では $4.25$ も変わります。遠くへ行くほど坂が急になる関数は、全体に共通の $\delta$ が選べません(1変数で描いたもので、$f=x^2+y^2$ でも同じことが起こります)。</figcaption>
     </figure>
 
-    <div data-need="Y" class="box basic">
-      <div class="label">概念 2:一様連続でないことの示し方 <span class="need need-y">範囲内・過去問なし</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+    <div data-need="A" class="box basic">
+      <div class="label">概念 2:一様連続でないことの示し方 <span class="need need-a">必須</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
       <p>一様連続の定義を<b>否定</b>します(「任意」と「存在」を入れ替え、最後の不等号を逆にする)。
       $$\text{一様連続でない}\iff\exists\,\varepsilon\gt0\ \ \forall\delta\gt0\ \ \exists\,p,q\in D:\ |p-q|\lt\delta\ \text{かつ}\ |f(p)-f(q)|\ge\varepsilon.$$
       言葉でいうと、「<b>ある $\varepsilon$ があって、どんなに小さい $\delta$ をとっても、$\delta$ より近い2点なのに、値が $\varepsilon$ 以上離れているものがある</b>」です。</p>
       <p><b>使い方(点列で示す):</b> 距離が $\to0$ なのに、値の差が一定以上のままの点の組を、$n=1,2,\dots$ で作ります。$|p_n-q_n|\to0$、かつ $|f(p_n)-f(q_n)|\ge\varepsilon_0$($\varepsilon_0$ は $n$ によらない定数)。すると、どんな $\delta$ に対しても、$|p_n-q_n|\lt\delta$ となる大きな $n$ をとれば、否定が成り立ちます。</p>
       <p><b>実演:</b> $g(x)=x^2$($\R$ 上)。$p_n=n,\ q_n=n+\tfrac1n$ とすると、$|p_n-q_n|=\tfrac1n\to0$、$g(q_n)-g(p_n)=\left(n+\tfrac1n\right)^2-n^2=2+\tfrac1{n^2}\ge2$。$\varepsilon_0=1$ ととれば、どんな $\delta\gt0$ に対しても、$n\gt1/\delta$ なる $n$ で $|p_n-q_n|\lt\delta$ かつ $|g(p_n)-g(q_n)|\ge2\gt1$。よって一様連続でない。</p>
     </div>
-    <div data-need="Y" class="box basic">
-      <div class="label">概念 3:傾きを抑えれば、一様連続(平均値の定理の使い方) <span class="need need-y">範囲内・過去問なし</span> <a class="xref-link" href="../basics.html#mvt2" data-xref>→ 詳しい解説</a></div>
+    <div data-need="B" class="box basic">
+      <div class="label">概念 3:傾きを抑えれば、一様連続(平均値の定理の使い方) <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#mvt2" data-xref>→ 詳しい解説</a></div>
       <p>$D$ が<b>凸</b>($D$ の2点 $p,q$ を結ぶ線分が、いつも $D$ に含まれる。$\R^2$、帯、正方形はどれも凸)で、$f$ が $C^1$ 級、かつ $D$ で $|\nabla f|\le M$ とします。2変数の平均値の定理($f(q)-f(p)=\nabla f(\xi)\cdot(q-p)$、$\xi$ は線分上の点)と、内積の不等式 $|\vec u\cdot\vec v|\le|\vec u||\vec v|$ から、
       $$|f(q)-f(p)|\le|\nabla f(\xi)|\,|q-p|\le M\,|q-p|.$$
       したがって、$\delta=\varepsilon/M$ ととれば、$|p-q|\lt\delta$ のとき $|f(p)-f(q)|\lt\varepsilon$。$\delta$ は $\varepsilon$ だけで決まるので、<b>一様連続</b>です。</p>
       <p><b>直感:</b> 勾配の大きさ $|\nabla f|$ は「坂の急さ」です。坂の急さが全体で $M$ 以下なら、距離 $\delta$ だけ動いても、高さは $M\delta$ 以下しか変わりません。</p>
     </div>
-    <div data-need="Y" class="box basic">
-      <div class="label">概念 4:有界閉集合の上の連続関数は一様連続 <span class="need need-y">範囲内・過去問なし</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+    <div data-need="C" class="box basic">
+      <div class="label">概念 4:有界閉集合の上の連続関数は一様連続 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
       <p>$K$ が $\R^2$ の<b>有界な閉集合</b>(第2回の第10節)で、$f$ が $K$ 上で連続ならば、$f$ は $K$ 上で一様連続です(<b>ハイネ・カントールの定理</b>)。「有界閉集合上の連続関数は最大・最小をもつ」と並ぶ、有界閉集合の大事な性質です。証明は難しいので、結果だけを使います。</p>
     </div>
 
     <h3>(1) $D=\R^2$:一様連続でない</h3>
-    <p data-need="Y"><b>方針。</b> 遠くへ行くほど坂が急になる($|\nabla f|=2\sqrt{x^2+y^2}$ がいくらでも大きくなる)ので、一様連続でなさそうです。概念 2 の実演と同じ点列を使います。</p>
-    <div data-need="Y" class="box proof"><div class="label">解答 <span class="need need-y">範囲内・過去問なし</span></div>
+    <p data-need="B"><b>方針。</b> 遠くへ行くほど坂が急になる($|\nabla f|=2\sqrt{x^2+y^2}$ がいくらでも大きくなる)ので、一様連続でなさそうです。概念 2 の実演と同じ点列を使います。</p>
+    <div data-need="A" class="box proof"><div class="label">解答 <span class="need need-a">必須</span></div>
       <p><b>答え:</b> 一様連続でない。</p>
       <p>$p_n=(n,0),\ q_n=\left(n+\tfrac1n,\,0\right)$($n=1,2,\dots$)とおく。どちらも $\R^2$ の点で、</p>
       <p>・$|p_n-q_n|=\dfrac1n$。</p>
@@ -123,8 +124,8 @@
     </div>
 
     <h3>(2) $D=\{0\lt x\lt1\}$:一様連続でない</h3>
-    <p data-need="Y"><b>方針。</b> $x$ は $0$ と $1$ の間に閉じ込められていますが、<b>$y$ は、いくらでも大きくなれます</b>(縦に無限に伸びた帯)。$y$ の方向に遠くへ行けば、坂は急になります。(1) と同じように、$y$ 方向に動く点列をとります。</p>
-    <div data-need="Y" class="box proof"><div class="label">解答 <span class="need need-y">範囲内・過去問なし</span></div>
+    <p data-need="C"><b>方針。</b> $x$ は $0$ と $1$ の間に閉じ込められていますが、<b>$y$ は、いくらでも大きくなれます</b>(縦に無限に伸びた帯)。$y$ の方向に遠くへ行けば、坂は急になります。(1) と同じように、$y$ 方向に動く点列をとります。</p>
+    <div data-need="C" class="box proof"><div class="label">解答 <span class="need need-c">参考</span></div>
       <p><b>答え:</b> 一様連続でない。</p>
       <p>$p_n=\left(\tfrac12,\,n\right),\ q_n=\left(\tfrac12,\,n+\tfrac1n\right)$($n=1,2,\dots$)とおく。どちらも $0\lt x=\tfrac12\lt1$ なので $D$ の点である。</p>
       <p>・$|p_n-q_n|=\dfrac1n$。</p>
@@ -133,8 +134,8 @@
     </div>
 
     <h3>(3) $D=\{0\lt x\lt1,\ 0\lt y\lt1\}$:一様連続</h3>
-    <p data-need="Y"><b>方針。</b> $D$ は有界(正方形)で、この中では坂の急さが抑えられています($|\nabla f|=2\sqrt{x^2+y^2}\lt2\sqrt2$)。$\varepsilon$ だけで決まる $\delta$ を、具体的に作ります。</p>
-    <div data-need="Y" class="box proof"><div class="label">解答 <span class="need need-y">範囲内・過去問なし</span></div>
+    <p data-need="B"><b>方針。</b> $D$ は有界(正方形)で、この中では坂の急さが抑えられています($|\nabla f|=2\sqrt{x^2+y^2}\lt2\sqrt2$)。$\varepsilon$ だけで決まる $\delta$ を、具体的に作ります。</p>
+    <div data-need="A" class="box proof"><div class="label">解答 <span class="need need-a">必須</span></div>
       <p><b>答え:</b> 一様連続である。</p>
       <p>$p=(x,y),\ q=(x',y')\in D$ とする。$0\lt x,x',y,y'\lt1$ なので、$x+x'\lt2,\ y+y'\lt2$。したがって
       $$|f(p)-f(q)|=\bigl|(x^2-x'^2)+(y^2-y'^2)\bigr|\le|x-x'|\,(x+x')+|y-y'|\,(y+y')\le2|x-x'|+2|y-y'|.$$
@@ -143,28 +144,28 @@
       $$|f(p)-f(q)|\le4\,|p-q|.$$
       任意の $\varepsilon\gt0$ に対して、$\delta=\varepsilon/4$ とおくと、$|p-q|\lt\delta$ ならば $|f(p)-f(q)|\le4|p-q|\lt4\delta=\varepsilon$。この $\delta$ は $\varepsilon$ だけで決まり、$p,q$ によらない。したがって $f$ は $D$ 上で一様連続である。 $\square$</p>
     </div>
-    <details data-need="Y"><summary>別解1:平均値の定理(概念 3) <span class="need need-y">範囲内・過去問なし</span></summary>
-      <div class="box proof" data-need="Y"><div class="label">別解 <span class="need need-y">範囲内・過去問なし</span></div>
+    <details data-need="C"><summary>別解1:平均値の定理(概念 3) <span class="need need-c">参考</span></summary>
+      <div class="box proof" data-need="C"><div class="label">別解 <span class="need need-c">参考</span></div>
         <p>$D$ は凸で、$\nabla f=(2x,2y)$、$|\nabla f|=2\sqrt{x^2+y^2}\lt2\sqrt2$($0\lt x,y\lt1$ だから)。$M=2\sqrt2$ として、概念 3 より $|f(p)-f(q)|\le2\sqrt2\,|p-q|$。$\delta=\varepsilon/(2\sqrt2)$ とおけば一様連続。(上の解答の定数 $4$ より、良い定数になっています。)</p></div>
     </details>
-    <details data-need="Y"><summary>別解2:有界閉集合上の連続関数は一様連続(概念 4) <span class="need need-y">範囲内・過去問なし</span></summary>
-      <div class="box proof" data-need="Y"><div class="label">別解 <span class="need need-y">範囲内・過去問なし</span></div>
+    <details data-need="C"><summary>別解2:有界閉集合上の連続関数は一様連続(概念 4) <span class="need need-c">参考</span></summary>
+      <div class="box proof" data-need="C"><div class="label">別解 <span class="need need-c">参考</span></div>
         <p>$D$ の閉包 $K=\{0\le x\le1,\ 0\le y\le1\}$(縁を含む正方形)は、有界な閉集合です。$f=x^2+y^2$ は $K$ 上で連続なので、ハイネ・カントールの定理により、$K$ 上で一様連続。$D\subset K$ なので、$D$ 上でも一様連続(「すべての $p,q\in K$」の条件が、$D$ の点にも成り立つため)。</p></div>
     </details>
 
-    <div data-need="Y" class="box warn"><div class="label">つまずきやすい点 <span class="need need-y">範囲内・過去問なし</span></div>
+    <div data-need="B" class="box warn"><div class="label">つまずきやすい点 <span class="need need-b">必要</span></div>
       <p>① <b>(2) は、帯が有界ではないことが原因です。</b>$x$ の範囲は有界($0\lt x\lt1$)でも、$y$ が自由なので、$y$ 方向に遠くへ行けば、(1) と同じ理由で一様連続でなくなります。「$x$ が $0$ と $1$ の間だから大丈夫」と思わないこと。</p>
       <p>② <b>(3) は、有界なことが効いています。</b>(3) と (2) の差は、$y$ が有界($0\lt y\lt1$)かどうかだけです。有界だと、坂の急さが全体で抑えられます。</p>
       <p>③ <b>「連続」と「一様連続」の混同。</b>この問題の $f$ は、(1)(2)(3) のどれでも連続です。「連続だから一様連続」とは言えません(一様連続は、連続より強い条件)。</p>
       <p>④ <b>否定の示し方。</b>点列を1つ挙げるだけでは足りません。「<b>任意の $\delta$</b> に対して、$|p-q|\lt\delta$ なのに値の差が $\varepsilon_0$ 以上となる点がある」ことを、$n\gt1/\delta$ の取り方まで書いて示します。</p>
     </div>
-    <div data-need="Y" class="box ex">
-      <div class="label">具体例での確かめ <span class="need need-y">範囲内・過去問なし</span></div>
+    <div data-need="B" class="box ex">
+      <div class="label">具体例での確かめ <span class="need need-b">必要</span></div>
       <p>(2) の点列で、$n=10$:$p=(\tfrac12,10),\ q=(\tfrac12,10.1)$。距離 $0.1$。$f(p)=0.25+100=100.25$、$f(q)=0.25+102.01=102.26$ なので、値の差は $2.01$($=2+\tfrac1{100}$)。$n=100$ では距離 $0.01$ で差 $2.0001$。距離をいくら縮めても、差が $2$ 以上のまま、というのが一様連続でない理由です。</p>
       <p>(3) の評価:$p=(0.9,0.9),\ q=(0.91,0.9)$。距離 $0.01$。$f(q)-f(p)=0.91^2-0.9^2=0.0181\lt4\times0.01=0.04$。いくつか試しても、差が距離の $4$ 倍を超えることはありません(実際には、最大でも約 $2\sqrt2$ 倍です)。</p>
     </div>
 
-    <figure data-need="Y" class="fig">
+    <figure data-need="B" class="fig">
       <svg viewBox="0 0 560 264" width="560" role="img" aria-label="3つの領域"><rect x="10" y="22" width="150" height="170" rx="0" style="fill:var(--accent);opacity:.12"/><line x1="10" y1="110" x2="160" y2="110" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="85" y1="192" x2="85" y2="22" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="154" y="126">x</text><text class="t" x="90" y="34">y</text><line x1="115" y1="80" x2="145.1" y2="49.9" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="151,44 147.7,53.5 141.5,47.3" style="fill:var(--thm)"/><line x1="55" y1="140" x2="24.9" y2="170.1" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="19,176 22.3,166.5 28.5,172.7" style="fill:var(--thm)"/><line x1="115" y1="140" x2="145.1" y2="170.1" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="151,176 141.5,172.7 147.7,166.5" style="fill:var(--thm)"/><line x1="55" y1="80" x2="24.9" y2="49.9" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="19,44 28.5,47.3 22.3,53.5" style="fill:var(--thm)"/><rect x="275" y="22" width="40" height="170" rx="0" style="fill:var(--accent);opacity:.15"/><line x1="315" y1="22" x2="315" y2="192" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4"/><line x1="200" y1="110" x2="350" y2="110" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="275" y1="192" x2="275" y2="22" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="344" y="126">x</text><text class="t" x="280" y="34">y</text><text class="t" x="311" y="126">1</text><line x1="295" y1="70" x2="295" y2="34.4" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="295,26 299.4,35 290.6,35" style="fill:var(--thm)"/><line x1="295" y1="150" x2="295" y2="181.6" style="stroke:var(--thm);stroke-width:2.4;fill:none"/><polygon points="295,190 290.6,181 299.4,181" style="fill:var(--thm)"/><rect x="465" y="70" width="40" height="40" rx="0" style="fill:var(--ex);opacity:.2"/><rect x="465" y="70" width="40" height="40" rx="0" style="fill:none;stroke:var(--ex);stroke-width:1.4;stroke-dasharray:5 4"/><line x1="390" y1="110" x2="540" y2="110" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="465" y1="192" x2="465" y2="22" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="534" y="126">x</text><text class="t" x="470" y="34">y</text><text class="t" x="501" y="126">1</text><text class="t" x="453" y="75">1</text><text class="tj" x="85" y="216" style="text-anchor:middle">(1) R² 全体</text><text class="tm" x="85" y="234" style="text-anchor:middle">どの方向にも無限に広がる</text><text class="tj" x="275" y="216" style="text-anchor:middle">(2) 0 &lt; x &lt; 1</text><text class="tm" x="275" y="234" style="text-anchor:middle">縦に無限に伸びた帯</text><text class="tj" x="465" y="216" style="text-anchor:middle">(3) 0 &lt; x &lt; 1, 0 &lt; y &lt; 1</text><text class="tm" x="465" y="234" style="text-anchor:middle">有界(正方形)</text><text class="tt" x="85" y="252" style="text-anchor:middle;fill:var(--thm)">→ 一様連続でない</text><text class="tt" x="275" y="252" style="text-anchor:middle;fill:var(--thm)">→ 一様連続でない</text><text class="tt" x="465" y="252" style="text-anchor:middle;fill:var(--ex)">→ 一様連続</text></svg>
       <figcaption>3つの領域。(1) と (2) は、遠くへ行ける(有界でない)ので、坂がいくらでも急になり、一様連続でない。(3) は有界なので、坂の急さが抑えられ、一様連続です。</figcaption>
     </figure>

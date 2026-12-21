@@ -26,10 +26,10 @@
 
     <div class="box note-box need-legend">
       <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
-      <p>微分積分学演習の小テスト(2024年12月17日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
-      <p>過去問:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分(累次積分・極座標) ／ [4] 広義重積分 ／ [5] 曲面積。[3]〜[5] は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
+      <p>微分積分学演習の小テスト(2024年12月17日(火)・2025年12月16日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分 ／ [4] 広義重積分 ／ [5] 曲面積。<br>2025年度:[1] $x^2$ は一様連続か ／ [2] $\int_0^1x\,dx$ をリーマン積分の定義で ／ [3] 積分を含む関数の決定 ／ [4] 重積分 ／ [5] 広義積分の収束($\frac{\sin x}x$)。<br>重積分・曲面積は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
       <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
-      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
+      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024・2025年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
       <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
       <script>(function(){var r=document.documentElement,k='calc-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
     </div>
@@ -40,16 +40,16 @@
         <li><a href="#s1">準備:この回で使う基礎</a> <span class="need need-b">必要</span>
           <div class="sub">原始関数と不定積分／上限・下限と実数の連続性／点列と部分列／有界閉区間の連続関数</div></li>
         <li><a href="#s2">有界な関数と、区間の分割(p.1)</a></li>
-        <li><a href="#s3">上限和 $S(f,\Delta)$ と下限和 $s(f,\Delta)$(p.1)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s3">上限和 $S(f,\Delta)$ と下限和 $s(f,\Delta)$(p.1)</a> <span class="need need-a">必須</span></li>
         <li><a href="#s4">細分と共通の細分(p.1)</a> <span class="need need-y">範囲内・過去問なし</span></li>
-        <li><a href="#s5">リーマン積分の定義(p.2)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s5">リーマン積分の定義(p.2)</a> <span class="need need-a">必須</span></li>
         <li><a href="#s6">例:リーマン積分できない関数(p.2)</a> <span class="need need-c">参考</span></li>
         <li><a href="#s7">いつでも $S(f)\ge s(f)$(p.2)</a> <span class="need need-y">範囲内・過去問なし</span></li>
-        <li><a href="#s8">一様連続(p.2–3)</a> <span class="need need-y">範囲内・過去問なし</span></li>
-        <li><a href="#s9">有界閉区間の連続関数は一様連続(p.3)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s8">一様連続(p.2–3)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s9">有界閉区間の連続関数は一様連続(p.3)</a> <span class="need need-b">必要</span></li>
         <li><a href="#s10">連続関数は積分可能(p.3–4)</a> <span class="need need-y">範囲内・過去問なし</span></li>
-        <li><a href="#s11">具体例で練習</a> <span class="need need-c">参考</span></li>
-        <li><a href="#s12">まとめ</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s11">具体例で練習</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s12">まとめ</a> <span class="need need-b">必要</span></li>
         <li><a href="#s13">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
       </ol>
     </nav>
@@ -94,9 +94,9 @@
       <p><b>直感:</b> 原始関数は「速さ $f$ から位置 $F$ を復元する」ことです。速さが分かっても、出発点(定数 $C$)は分からないので、答えは定数の分だけ決まりません。</p>
     </div>
 
-    <h3 id="w-sup5" data-need="C">1.2 上限・下限と実数の連続性 <span class="need need-c">参考</span></h3>
-    <div data-need="C" class="box basic">
-      <div class="label">基礎:上限・下限 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#sup" data-xref>→ 詳しい解説</a></div>
+    <h3 id="w-sup5" data-need="B">1.2 上限・下限と実数の連続性 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:上限・下限 <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#sup" data-xref>→ 詳しい解説</a></div>
       <p>実数の集合 $A$ について、すべての $x\in A$ で $x\le M$ となる $M$ を<b>上界</b>といい、上界のうち最小のものを<b>上限</b> $\sup A$ という。同様に、下界のうち最大のものが<b>下限</b> $\inf A$。</p>
       <p><b>実数の連続性:</b>空でなく上に有界な実数の集合には、必ず上限がある(下に有界なら下限がある)。</p>
       <p><b>上限の2つの性質:</b>(1) すべての $x\in A$ で $x\le\sup A$。(2) どんな $\varepsilon\gt0$ に対しても、$\sup A-\varepsilon\lt x$ となる $x\in A$ がある(上限より少しでも下の数は、もう上界ではない)。</p>
@@ -130,31 +130,31 @@
     </div>
     <p data-need="Y">(ノートでは「$x\lt M$、$x\gt m$」と不等号に等号がありませんが、上界を少し大きくとれば同じことなので、どちらでもかまいません。)有界でない関数、たとえば $(0,1]$ で $1/x$ のように無限に大きくなる関数は、この回の定義の対象外です。</p>
 
-    <h3 id="w-partition" data-need="Y">2.2 区間の分割 <span class="need need-y">範囲内・過去問なし</span></h3>
-    <div data-need="Y" class="box def">
-      <div class="label">定義(区間の分割) <span class="need need-y">範囲内・過去問なし</span></div>
+    <h3 id="w-partition" data-need="B">2.2 区間の分割 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box def">
+      <div class="label">定義(区間の分割) <span class="need need-b">必要</span></div>
       <p>区間 $[a,b]$ の<b>分割</b> $\Delta$ とは、
       $$a=a_0\lt a_1\lt\cdots\lt a_{i-1}\lt a_i\lt\cdots\lt a_n=b$$
       と点を選んで、$[a,b]$ を $n$ 個の小区間 $[a_{i-1},a_i]$($i=1,\dots,n$)に分けること。$\{a_0,a_1,\dots,a_n\}$ を<b>分割点</b>という。</p>
     </div>
-    <p data-need="Y">ノートの注意:「<b>必ずしも $n$ 等分ではない</b>」。小区間の幅 $a_i-a_{i-1}$ はばらばらでかまいません。高校の区分求積では $n$ 等分でしたが、ここではもっと自由に分けます。</p>
+    <p data-need="B">ノートの注意:「<b>必ずしも $n$ 等分ではない</b>」。小区間の幅 $a_i-a_{i-1}$ はばらばらでかまいません。高校の区分求積では $n$ 等分でしたが、ここではもっと自由に分けます。</p>
 
     <!-- ===================== 3 ===================== -->
-    <h2 id="s3" data-need="Y">3. 上限和 $S(f,\Delta)$ と下限和 $s(f,\Delta)$ <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.1</span></h2>
-    <p data-need="Y">各小区間 $[a_{i-1},a_i]$ で、長方形の高さを決めます。自然なのは「その区間での $f$ の最大値・最小値」ですが、$f$ は連続とは限らないので、<b>最大値・最小値をもつとは限りません</b>(ノートの例の図:山の頂上だけ値が下にずれていて、頂上の高さには届かない)。</p>
-    <figure data-need="Y" class="fig">
+    <h2 id="s3" data-need="A">3. 上限和 $S(f,\Delta)$ と下限和 $s(f,\Delta)$ <span class="need need-a">必須</span> <span class="page-tag">ノート p.1</span></h2>
+    <p data-need="B">各小区間 $[a_{i-1},a_i]$ で、長方形の高さを決めます。自然なのは「その区間での $f$ の最大値・最小値」ですが、$f$ は連続とは限らないので、<b>最大値・最小値をもつとは限りません</b>(ノートの例の図:山の頂上だけ値が下にずれていて、頂上の高さには届かない)。</p>
+    <figure data-need="C" class="fig">
       <svg viewBox="0 0 480 200" width="480" role="img" aria-label="上限はあるが最大値はない例"><line x1="60" y1="170" x2="320" y2="170" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="86,154.6 87.3,153.8 88.6,153 89.9,152.1 91.1,151.2 92.4,150.3 93.7,149.4 95,148.4 96.3,147.4 97.6,146.4 98.8,145.4 100.1,144.3 101.4,143.1 102.7,142 104,140.8 105.3,139.6 106.5,138.3 107.8,137.1 109.1,135.7 110.4,134.4 111.7,133 113,131.6 114.2,130.2 115.5,128.7 116.8,127.3 118.1,125.7 119.4,124.2 120.7,122.7 121.9,121.1 123.2,119.5 124.5,117.8 125.8,116.2 127.1,114.5 128.4,112.9 129.6,111.2 130.9,109.5 132.2,107.7 133.5,106 134.8,104.3 136.1,102.5 137.4,100.8 138.6,99.1 139.9,97.3 141.2,95.6 142.5,93.8 143.8,92.1 145.1,90.4 146.3,88.7 147.6,87 148.9,85.3 150.2,83.7 151.5,82 152.8,80.4 154,78.8 155.3,77.3 156.6,75.8 157.9,74.3 159.2,72.8 160.5,71.4 161.7,70 163,68.7 164.3,67.4 165.6,66.2 166.9,65 168.2,63.9 169.4,62.8 170.7,61.8 172,60.8 173.3,59.9 174.6,59 175.9,58.2 177.1,57.5 178.4,56.9 179.7,56.3 181,55.7 182.3,55.3 183.6,54.9 184.8,54.6 186.1,54.3 187.4,54.1 188.7,54" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><polyline points="191.3,54 192.6,54.1 193.9,54.3 195.2,54.6 196.4,54.9 197.7,55.3 199,55.7 200.3,56.3 201.6,56.9 202.9,57.5 204.1,58.2 205.4,59 206.7,59.9 208,60.8 209.3,61.8 210.6,62.8 211.8,63.9 213.1,65 214.4,66.2 215.7,67.4 217,68.7 218.3,70 219.5,71.4 220.8,72.8 222.1,74.3 223.4,75.8 224.7,77.3 226,78.8 227.2,80.4 228.5,82 229.8,83.7 231.1,85.3 232.4,87 233.7,88.7 234.9,90.4 236.2,92.1 237.5,93.8 238.8,95.6 240.1,97.3 241.4,99.1 242.7,100.8 243.9,102.5 245.2,104.3 246.5,106 247.8,107.7 249.1,109.5 250.4,111.2 251.6,112.9 252.9,114.5 254.2,116.2 255.5,117.8 256.8,119.5 258.1,121.1 259.3,122.7 260.6,124.2 261.9,125.7 263.2,127.3 264.5,128.7 265.8,130.2 267,131.6 268.3,133 269.6,134.4 270.9,135.7 272.2,137.1 273.5,138.3 274.7,139.6 276,140.8 277.3,142 278.6,143.1 279.9,144.3 281.2,145.4 282.4,146.4 283.7,147.4 285,148.4 286.3,149.4 287.6,150.3 288.9,151.2 290.1,152.1 291.4,153 292.7,153.8 294,154.6" style="fill:none;stroke:var(--accent);stroke-width:2.6"/><circle cx="190" cy="54" r="4.5" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><circle cx="190" cy="106.2" r="4.5" style="fill:var(--accent)"/><line x1="86" y1="54" x2="294" y2="54" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tm" x="298.3" y="58">sup = 1(とられない)</text><line x1="86" y1="170" x2="86" y2="154.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="294" y1="170" x2="294" y2="154.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="86" y="188" style="text-anchor:middle">aᵢ₋₁</text><text class="t" x="294" y="188" style="text-anchor:middle">aᵢ</text><text class="tm" x="198" y="110.2">f の値はここ</text></svg>
       <figcaption>山の頂上の点だけ、値が下にずれている関数。値は $1$ にいくらでも近づくが、$1$ にはならないので、最大値はない。けれども上限は $1$ です。</figcaption>
     </figure>
-    <p data-need="Y">それでも、$f$ は有界なので、<b>上限・下限は必ず存在します</b>(実数の連続性)。そこで、最大値・最小値の代わりに上限・下限を使います。</p>
-    <div data-need="Y" class="box def">
-      <div class="label">定義(上限和・下限和) <span class="need need-y">範囲内・過去問なし</span></div>
+    <p data-need="B">それでも、$f$ は有界なので、<b>上限・下限は必ず存在します</b>(実数の連続性)。そこで、最大値・最小値の代わりに上限・下限を使います。</p>
+    <div data-need="A" class="box def">
+      <div class="label">定義(上限和・下限和) <span class="need need-a">必須</span></div>
       <p>$$M_i=\sup_{a_{i-1}\le x\le a_i}f(x),\qquad m_i=\inf_{a_{i-1}\le x\le a_i}f(x)$$
       とおき、分割 $\Delta$ に対して
       $$S(f,\Delta)=\sum_{i=1}^nM_i\,(a_i-a_{i-1}),\qquad s(f,\Delta)=\sum_{i=1}^nm_i\,(a_i-a_{i-1})$$
       と定める。$S(f,\Delta)$ を<b>上限和</b>(過剰和)、$s(f,\Delta)$ を<b>下限和</b>(不足和)という。</p>
     </div>
-    <figure data-need="Y" class="fig">
+    <figure data-need="A" class="fig">
       <svg viewBox="0 0 660 264" width="660" role="img" aria-label="上限和と下限和"><line x1="50" y1="230" x2="420" y2="230" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="50" y1="230" x2="50" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="t" x="416" y="248">x</text><rect x="75.2" y="72.2" width="50.5" height="44.6" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="75.2" y="116.8" width="50.5" height="113.2" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="125.7" y="60.4" width="42" height="11.8" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="125.7" y="72.2" width="42" height="157.8" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="167.7" y="60.4" width="75.7" height="35.8" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="167.7" y="96.2" width="75.7" height="133.8" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="243.4" y="96.2" width="42" height="30.9" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="243.4" y="127.1" width="42" height="102.9" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="285.5" y="127.1" width="67.3" height="19.9" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="285.5" y="147" width="67.3" height="83" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><rect x="352.7" y="125.6" width="42" height="20.4" rx="0" style="fill:var(--thm);opacity:.28;stroke:var(--thm);stroke-width:1"/><rect x="352.7" y="146" width="42" height="84" rx="0" style="fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:1"/><polyline points="62.6,131.2 64.3,129.2 66.1,127.2 67.8,125.2 69.5,123.2 71.2,121.3 73,119.3 74.7,117.4 76.4,115.5 78.1,113.6 79.9,111.7 81.6,109.9 83.3,108.1 85,106.2 86.7,104.5 88.5,102.7 90.2,101 91.9,99.2 93.6,97.6 95.4,95.9 97.1,94.3 98.8,92.7 100.5,91.1 102.3,89.6 104,88.1 105.7,86.6 107.4,85.2 109.2,83.8 110.9,82.4 112.6,81.1 114.3,79.8 116.1,78.5 117.8,77.3 119.5,76.1 121.2,75 122.9,73.9 124.7,72.8 126.4,71.8 128.1,70.9 129.8,69.9 131.6,69 133.3,68.2 135,67.4 136.7,66.6 138.5,65.9 140.2,65.2 141.9,64.6 143.6,64 145.4,63.4 147.1,63 148.8,62.5 150.5,62.1 152.3,61.7 154,61.4 155.7,61.1 157.4,60.9 159.1,60.7 160.9,60.6 162.6,60.5 164.3,60.4 166,60.4 167.8,60.4 169.5,60.5 171.2,60.6 172.9,60.8 174.7,61 176.4,61.3 178.1,61.6 179.8,61.9 181.6,62.3 183.3,62.7 185,63.1 186.7,63.6 188.5,64.1 190.2,64.7 191.9,65.3 193.6,65.9 195.4,66.6 197.1,67.3 198.8,68.1 200.5,68.8 202.2,69.7 204,70.5 205.7,71.4 207.4,72.3 209.1,73.2 210.9,74.2 212.6,75.1 214.3,76.2 216,77.2 217.8,78.3 219.5,79.3 221.2,80.5 222.9,81.6 224.7,82.7 226.4,83.9 228.1,85.1 229.8,86.3 231.6,87.5 233.3,88.7 235,90 236.7,91.3 238.4,92.5 240.2,93.8 241.9,95.1 243.6,96.4 245.3,97.7 247.1,99 248.8,100.3 250.5,101.6 252.2,103 254,104.3 255.7,105.6 257.4,106.9 259.1,108.2 260.9,109.5 262.6,110.9 264.3,112.2 266,113.4 267.8,114.7 269.5,116 271.2,117.3 272.9,118.5 274.6,119.7 276.4,121 278.1,122.2 279.8,123.4 281.5,124.5 283.3,125.7 285,126.8 286.7,127.9 288.4,129 290.2,130.1 291.9,131.1 293.6,132.1 295.3,133.1 297.1,134.1 298.8,135 300.5,135.9 302.2,136.8 304,137.7 305.7,138.5 307.4,139.2 309.1,140 310.8,140.7 312.6,141.4 314.3,142 316,142.6 317.7,143.2 319.5,143.7 321.2,144.2 322.9,144.7 324.6,145.1 326.4,145.5 328.1,145.8 329.8,146.1 331.5,146.4 333.3,146.6 335,146.8 336.7,146.9 338.4,147 340.2,147 341.9,147 343.6,147 345.3,146.9 347.1,146.7 348.8,146.5 350.5,146.3 352.2,146.1 353.9,145.7 355.7,145.4 357.4,145 359.1,144.5 360.8,144 362.6,143.5 364.3,142.9 366,142.3 367.7,141.6 369.5,140.9 371.2,140.2 372.9,139.4 374.6,138.5 376.4,137.6 378.1,136.7 379.8,135.7 381.5,134.7 383.3,133.7 385,132.6 386.7,131.4 388.4,130.3 390.1,129 391.9,127.8 393.6,126.5 395.3,125.2 397,123.8 398.8,122.4 400.5,121 402.2,119.5 403.9,118 405.7,116.5 407.4,114.9" style="fill:none;stroke:var(--text);stroke-width:2.4"/><line x1="75.2" y1="230" x2="75.2" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="75.2" y="250" style="text-anchor:middle">a=a₀</text><line x1="125.7" y1="230" x2="125.7" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="125.7" y="250" style="text-anchor:middle">a₁</text><line x1="167.7" y1="230" x2="167.7" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="167.7" y="250" style="text-anchor:middle">a₂</text><line x1="243.4" y1="230" x2="243.4" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="243.4" y="250" style="text-anchor:middle">a₃</text><line x1="285.5" y1="230" x2="285.5" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="285.5" y="250" style="text-anchor:middle">a₄</text><line x1="352.7" y1="230" x2="352.7" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="352.7" y="250" style="text-anchor:middle">a₅</text><line x1="394.8" y1="230" x2="394.8" y2="235" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><text class="tm" x="394.8" y="250" style="text-anchor:middle">aₙ=b</text><text class="ta" x="450" y="50">青の長方形の合計 = s(f, Δ)</text><text class="tm" x="450" y="72">(各区間の下限 mᵢ が高さ)</text><text class="tt" x="450" y="104" style="fill:var(--thm)">青+橙の長方形の合計</text><text class="tt" x="450" y="124" style="fill:var(--thm)">= S(f, Δ)</text><text class="tm" x="450" y="146">(各区間の上限 Mᵢ が高さ)</text><text class="tj" x="450" y="184">本当の面積は、この2つの間</text></svg>
       <figcaption>分割点 $a_0,\dots,a_6$(幅はばらばら)。各小区間で、高さ $m_i$(下限)の長方形(青)と、高さ $M_i$(上限)の長方形(青+橙)。$m_i\le M_i$ なので、いつも $s(f,\Delta)\le S(f,\Delta)$。</figcaption>
     </figure>
@@ -189,20 +189,20 @@
     </div>
 
     <!-- ===================== 5 ===================== -->
-    <h2 id="s5" data-need="Y">5. リーマン積分の定義 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.2</span></h2>
+    <h2 id="s5" data-need="A">5. リーマン積分の定義 <span class="need need-a">必須</span> <span class="page-tag">ノート p.2</span></h2>
     <p data-need="C">どんな分割 $\Delta$ でも $S(f,\Delta)\ge s(f,\Delta)\ge m(b-a)$ なので、上限和全体の集合は<b>下に有界</b>です。実数の連続性から、下限が存在します。同様に、下限和全体には上限があります。</p>
-    <div data-need="Y" class="box def">
-      <div class="label">定義(上積分・下積分) <span class="need need-y">範囲内・過去問なし</span></div>
+    <div data-need="A" class="box def">
+      <div class="label">定義(上積分・下積分) <span class="need need-a">必須</span></div>
       <p>$$S(f)=\inf_\Delta S(f,\Delta),\qquad s(f)=\sup_\Delta s(f,\Delta)$$
       (すべての分割 $\Delta$ についての下限・上限)とおく。</p>
     </div>
-    <div data-need="Y" class="box def">
-      <div class="label">定義(リーマン積分) <span class="need need-y">範囲内・過去問なし</span></div>
+    <div data-need="A" class="box def">
+      <div class="label">定義(リーマン積分) <span class="need need-a">必須</span></div>
       <p>$f$ は有界閉区間 $[a,b]$ で有界とする。$f$ が $[a,b]$ で<b>リーマンの意味で定積分可能</b>(リーマン積分可能)であるとは、
       $$S(f)=s(f)$$
       となることで、この共通の値を $\displaystyle\int_a^bf(x)\,dx$ で表す。</p>
     </div>
-    <p data-need="C">$S(f)$ は「上からの見積もりを、どこまで下げられるか」、$s(f)$ は「下からの見積もりを、どこまで上げられるか」です。この2つが同じ値になるとき、面積が1つに決まる、と考えるのです。</p>
+    <p data-need="B">$S(f)$ は「上からの見積もりを、どこまで下げられるか」、$s(f)$ は「下からの見積もりを、どこまで上げられるか」です。この2つが同じ値になるとき、面積が1つに決まる、と考えるのです。</p>
     <figure data-need="C" class="fig">
       <svg viewBox="0 0 640 132" width="640" role="img" aria-label="上限和・下限和の大小関係"><line x1="30" y1="60" x2="610" y2="60" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="80" y1="52" x2="80" y2="68" style="stroke:var(--accent);stroke-width:2"/><text class="tt" x="80" y="90" style="text-anchor:middle;fill:var(--accent)">s(f, Δ)</text><line x1="230" y1="52" x2="230" y2="68" style="stroke:var(--accent);stroke-width:2"/><text class="tt" x="230" y="90" style="text-anchor:middle;fill:var(--accent)">s(f) = sup s</text><line x1="400" y1="52" x2="400" y2="68" style="stroke:var(--thm);stroke-width:2"/><text class="tt" x="400" y="90" style="text-anchor:middle;fill:var(--thm)">S(f) = inf S</text><line x1="550" y1="52" x2="550" y2="68" style="stroke:var(--thm);stroke-width:2"/><text class="tt" x="550" y="90" style="text-anchor:middle;fill:var(--thm)">S(f, Δ)</text><line x1="110" y1="40" x2="201.6" y2="40" style="stroke:var(--accent);stroke-width:1.6;fill:none"/><polygon points="210,40 201,44.4 201,35.6" style="fill:var(--accent)"/><line x1="520" y1="40" x2="428.4" y2="40" style="stroke:var(--thm);stroke-width:1.6;fill:none"/><polygon points="420,40 429,35.6 429,44.4" style="fill:var(--thm)"/><text class="tm" x="160" y="30" style="text-anchor:middle">分割を細かく</text><text class="tm" x="470" y="30" style="text-anchor:middle">分割を細かく</text><text class="tj" x="315" y="118" style="text-anchor:middle">積分可能 ⟺ 真ん中の2つが一致(S(f) = s(f))</text></svg>
       <figcaption>分割を細かくすると、上限和は下がって $S(f)$ に、下限和は上がって $s(f)$ に近づく。次の第7節で示すように、いつも $s(f)\le S(f)$。</figcaption>
@@ -244,38 +244,78 @@
     <p data-need="C">(ノートの数直線の図は、$S(f)$ の右に幅 $\varepsilon$ のところに $S(f,\Delta)$、$s(f)$ の左に幅 $\varepsilon$ のところに $s(f,\Delta)$ をとって、$S(f,\Delta)\lt s(f,\Delta)$ になってしまう様子を描いたものです。)</p>
 
     <!-- ===================== 8 ===================== -->
-    <h2 id="s8" data-need="Y">8. 一様連続 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.2–3</span></h2>
+    <h2 id="s8" data-need="A">8. 一様連続 <span class="need need-a">必須</span> <span class="page-tag">ノート p.2–3</span></h2>
     <p data-need="C">ノート p.2 の右で、次の定理が予告されます。</p>
     <div data-need="Y" class="box thm">
       <div class="label">定理(この回の目標) <span class="need need-y">範囲内・過去問なし</span></div>
       <p>$f(x)$ が $[a,b]$ で<b>連続</b>ならば、リーマンの意味で定積分可能。すなわち $\displaystyle\int_a^bf(x)\,dx$ が存在する。</p>
     </div>
     <p data-need="C">この証明に必要なのが<b>一様連続</b>です(赤の下線)。演習第1回 [1] でも扱った概念です。</p>
-    <div data-need="Y" class="box def">
-      <div class="label">定義(連続と一様連続) <span class="need need-y">範囲内・過去問なし</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+    <div data-need="A" class="box def">
+      <div class="label">定義(連続と一様連続) <span class="need need-a">必須</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
       <p><b>$x=\alpha$ で連続:</b>任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ が存在して、$|x-\alpha|\lt\delta\Rightarrow|f(x)-f(\alpha)|\lt\varepsilon$。<br>注:この $\delta$ は、$\varepsilon$ と $\alpha$(場所)に<b>よっている</b>。</p>
       <p><b>一様連続</b>(定義域は $I$):任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ が存在して、すべての $x,y\in I$ について $|x-y|\lt\delta\Rightarrow|f(x)-f(y)|\lt\varepsilon$。<br>注:この場合 $\delta$ は $x,y\in I$ に<b>よらずに</b>定まる。</p>
     </div>
-    <div data-need="C" class="box ex">
-      <div class="label">例(ノート p.3) <span class="need need-c">参考</span></div>
+    <div data-need="B" class="box ex">
+      <div class="label">例(ノート p.3) <span class="need need-b">必要</span></div>
       <p><b>$f(x)=ax$($a\gt0$)は $\R$ で一様連続。</b>$|ax-ay|=a|x-y|$ なので、任意の $\varepsilon\gt0$ に対して $\delta=\varepsilon/a$ とすると、$|x-y|\lt\delta\Rightarrow|f(x)-f(y)|\lt a\delta=\varepsilon$。$\delta$ は場所によらない。</p>
       <p><b>$f(x)=x^2$($x\in\R$)は一様連続ではない。</b>幅 $\delta$ を固定しても、
       $$|f(x+\delta)-f(x)|=|x^2+2\delta x+\delta^2-x^2|=|2\delta x+\delta^2|\ \xrightarrow{x\to\infty}\ \infty$$
       となり、右へ行くほど値の差が大きくなる。どんなに小さい $\delta$ を選んでも、遠くでは差が $\varepsilon$ を超えてしまう。</p>
     </div>
-    <figure data-need="C" class="fig">
+    <figure data-need="B" class="fig">
       <svg viewBox="0 0 600 262" width="600" role="img" aria-label="一様連続かどうか"><line x1="30" y1="200" x2="260" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="30" y1="200" x2="30" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="30,200 31.9,199 33.7,197.9 35.6,196.9 37.4,195.9 39.3,194.8 41.1,193.8 43,192.8 44.9,191.7 46.7,190.7 48.6,189.7 50.4,188.6 52.3,187.6 54.1,186.6 56,185.5 57.9,184.5 59.7,183.5 61.6,182.4 63.4,181.4 65.3,180.4 67.1,179.3 69,178.3 70.8,177.3 72.7,176.2 74.6,175.2 76.4,174.2 78.3,173.1 80.1,172.1 82,171.1 83.8,170 85.7,169 87.6,168 89.4,166.9 91.3,165.9 93.1,164.9 95,163.8 96.8,162.8 98.7,161.8 100.6,160.7 102.4,159.7 104.3,158.7 106.1,157.6 108,156.6 109.8,155.6 111.7,154.5 113.6,153.5 115.4,152.5 117.3,151.4 119.1,150.4 121,149.4 122.8,148.3 124.7,147.3 126.6,146.3 128.4,145.2 130.3,144.2 132.1,143.2 134,142.1 135.8,141.1 137.7,140.1 139.5,139 141.4,138 143.3,137 145.1,135.9 147,134.9 148.8,133.9 150.7,132.8 152.5,131.8 154.4,130.8 156.3,129.7 158.1,128.7 160,127.7 161.8,126.6 163.7,125.6 165.5,124.6 167.4,123.5 169.3,122.5 171.1,121.5 173,120.4 174.8,119.4 176.7,118.4 178.5,117.3 180.4,116.3 182.3,115.3 184.1,114.2 186,113.2 187.8,112.2 189.7,111.1 191.5,110.1 193.4,109.1 195.3,108 197.1,107 199,106 200.8,104.9 202.7,103.9 204.5,102.9 206.4,101.8 208.2,100.8 210.1,99.8 212,98.7 213.8,97.7 215.7,96.7 217.5,95.6 219.4,94.6 221.2,93.6 223.1,92.5 225,91.5 226.8,90.5 228.7,89.4 230.5,88.4 232.4,87.4 234.2,86.3 236.1,85.3 238,84.3 239.8,83.2 241.7,82.2 243.5,81.2 245.4,80.1 247.2,79.1 249.1,78.1 251,77 252.8,76" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><line x1="58.8" y1="200" x2="94.7" y2="200" style="stroke:var(--ex);stroke-width:5"/><line x1="30" y1="184" x2="30" y2="164" style="stroke:var(--ex);stroke-width:5"/><line x1="58.8" y1="184" x2="30" y2="184" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="94.7" y1="164" x2="30" y2="164" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="202.5" y1="200" x2="238.4" y2="200" style="stroke:var(--thm);stroke-width:5"/><line x1="30" y1="104" x2="30" y2="84" style="stroke:var(--thm);stroke-width:5"/><line x1="202.5" y1="104" x2="30" y2="104" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="238.4" y1="84" x2="30" y2="84" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tj" x="145" y="226" style="text-anchor:middle">f(x) = 2x:どこでも出力の幅は同じ</text><line x1="330" y1="200" x2="560" y2="200" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><line x1="330" y1="200" x2="330" y2="20" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polyline points="330,200 331.9,200 333.7,199.9 335.6,199.9 337.4,199.8 339.3,199.7 341.1,199.5 343,199.3 344.9,199.1 346.7,198.9 348.6,198.7 350.4,198.4 352.3,198.1 354.1,197.7 356,197.4 357.9,197 359.7,196.6 361.6,196.1 363.4,195.7 365.3,195.2 367.1,194.7 369,194.1 370.8,193.5 372.7,192.9 374.6,192.3 376.4,191.7 378.3,191 380.1,190.3 382,189.5 383.8,188.8 385.7,188 387.6,187.2 389.4,186.3 391.3,185.5 393.1,184.6 395,183.6 396.8,182.7 398.7,181.7 400.6,180.7 402.4,179.7 404.3,178.6 406.1,177.6 408,176.5 409.8,175.3 411.7,174.2 413.6,173 415.4,171.8 417.3,170.5 419.1,169.2 421,168 422.8,166.6 424.7,165.3 426.6,163.9 428.4,162.5 430.3,161.1 432.1,159.6 434,158.1 435.8,156.6 437.7,155.1 439.5,153.5 441.4,152 443.3,150.3 445.1,148.7 447,147 448.8,145.3 450.7,143.6 452.5,141.9 454.4,140.1 456.3,138.3 458.1,136.5 460,134.6 461.8,132.7 463.7,130.8 465.5,128.9 467.4,126.9 469.3,124.9 471.1,122.9 473,120.9 474.8,118.8 476.7,116.7 478.5,114.6 480.4,112.4 482.3,110.3 484.1,108.1 486,105.8 487.8,103.6 489.7,101.3 491.5,99 493.4,96.6 495.3,94.3 497.1,91.9 499,89.5 500.8,87 502.7,84.6 504.5,82.1 506.4,79.5 508.3,77 510.1,74.4 512,71.8 513.8,69.2 515.7,66.5 517.5,63.8 519.4,61.1 521.2,58.4 523.1,55.6 525,52.8 526.8,50 528.7,47.2 530.5,44.3 532.4,41.4 534.2,38.5 536.1,35.5 538,32.6 539.8,29.6 541.7,26.5 543.5,23.5 545.4,20.4 547.2,17.3 549.1,14.2 551,11 552.8,7.8" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><line x1="358.8" y1="200" x2="394.7" y2="200" style="stroke:var(--ex);stroke-width:5"/><line x1="330" y1="196.8" x2="330" y2="183.8" style="stroke:var(--ex);stroke-width:5"/><line x1="358.8" y1="196.8" x2="330" y2="196.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="394.7" y1="183.8" x2="330" y2="183.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="502.5" y1="200" x2="538.4" y2="200" style="stroke:var(--thm);stroke-width:5"/><line x1="330" y1="84.8" x2="330" y2="31.8" style="stroke:var(--thm);stroke-width:5"/><line x1="502.5" y1="84.8" x2="330" y2="84.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="538.4" y1="31.8" x2="330" y2="31.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tj" x="445" y="226" style="text-anchor:middle">f(x) = x²:右へ行くほど幅が広がる</text><text class="tm" x="300" y="250" style="text-anchor:middle">入力の幅(横の太線)はどれも 0.5。出力の幅(縦の太線)を比べる</text></svg>
       <figcaption>入力の幅(横の太線)をどこでも 0.5 にしたとき、出力の幅(縦の太線)。$2x$ ではどこでも 1 で同じ。$x^2$ では右ほど大きくなる(ノート p.3 の図の赤い縦線)。</figcaption>
     </figure>
-    <div data-need="C" class="box intuit">
-      <div class="label">直感で理解する:「どこでも同じ精度で」 <span class="need need-c">参考</span></div>
+    <div data-need="B" class="box intuit">
+      <div class="label">直感で理解する:「どこでも同じ精度で」 <span class="need need-b">必要</span></div>
       <p>連続は「場所ごとに、その場所用の $\delta$ を用意してよい」、一様連続は「全体で1つの $\delta$ で足りる」です。坂の急さが場所によっていくらでも急になる関数($x^2$ の遠く、$1/x$ の $0$ の近く)は、共通の $\delta$ がつくれません。逆に、坂の急さが全体で抑えられていれば、一様連続になります。</p>
     </div>
 
     <!-- ===================== 9 ===================== -->
-    <h2 id="s9" data-need="Y">9. 有界閉区間の連続関数は一様連続 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.3</span></h2>
-    <div data-need="Y" class="box thm">
-      <div class="label">定理 <span class="need need-y">範囲内・過去問なし</span></div>
+    <div data-need="A" class="box kakomon" id="kk25-p1"><div class="label">過去問:小テスト(2025年12月16日) [1] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#p1" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:一様連続の定義(この節)、一様連続でないことを示す点列。演習 第1回 [1] が、ほぼ同じ問題の2変数版です。</p>
+      <p class="kk-tools">演習・レポートで似た問題:<a href="../exercises/ex-01.html#p1" data-xref>演習 第1回 [1]</a>(一様連続(3つの領域)):<b>ほぼ同じ問題</b>。2025年度 [1] は1変数の $x^2$ を3つの定義域で、演習は2変数の $x^2+y^2$ を3つの領域で調べる。一様連続でないことは点列で、一様連続であることは $|f(p)-f(q)|\le L|p-q|$ の形で示す。</p>
+      <p><b>問題</b> 一変数関数 $f(x)=x^2$ を考える。定義域 $D$ が以下の場合に、$f$ が $D$ 上一様連続かどうかを(証明を付けて)答えよ。<br>
+      (1) $\R$　(2) $\{x\in\R\mid x\gt0\}$　(3) $(0,1)$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b></p>
+      <p><b>答え:一様連続でない。</b></p>
+      <p>$a_n=n$、$b_n=n+\frac1n$($n=1,2,\dots$)とおく。どちらも $\R$ の点で、$|a_n-b_n|=\frac1n\to0$。一方
+      $$|f(b_n)-f(a_n)|=\Bigl(n+\frac1n\Bigr)^2-n^2=2+\frac1{n^2}\ge2.$$
+      一様連続だと仮定すると、$\varepsilon=2$ に対してある $\delta\gt0$ があり、$|x-y|\lt\delta$ なら $|f(x)-f(y)|\lt2$。$\frac1n\lt\delta$ となる $n$ をとると $|a_n-b_n|\lt\delta$ なのに $|f(a_n)-f(b_n)|\ge2$ で矛盾。よって一様連続でない。</p>
+      <p><b>(2)</b></p>
+      <p><b>答え:一様連続でない。</b></p>
+      <p>(1) と同じ $a_n=n$、$b_n=n+\frac1n$ は、どちらも正なので $D$ の点。$|a_n-b_n|=\frac1n\to0$、$|f(a_n)-f(b_n)|=2+\frac1{n^2}\ge2$。(1) と同じ理由で、一様連続でない。</p>
+      <p><b>(3)</b></p>
+      <p><b>答え:一様連続である。</b></p>
+      <p>$x,y\in(0,1)$ なら $0\lt x+y\lt2$ なので
+      $$|f(x)-f(y)|=|x+y|\,|x-y|\le2|x-y|.$$
+      任意の $\varepsilon\gt0$ に対し $\delta=\frac\varepsilon2$ とおくと、$x,y\in(0,1)$、$|x-y|\lt\delta$ のとき $|f(x)-f(y)|\le2|x-y|\lt2\delta=\varepsilon$。$\delta$ は $x,y$ によらないので、$f$ は $(0,1)$ 上一様連続。</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2025.html#p1" data-xref>過去問の解説ページの [1]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="q1-1"><div class="label">練習 [1]-1(過去問 2025年度 [1] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#q1-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [1] と同じ手順で、$x^3$。$(0,1)$ では一様連続、$\R$ ではそうでない。</p>
+      <p><b>問題</b> $f(x)=x^3$ は、(1) $(0,1)$ 上で、(2) $\R$ 上で、一様連続か。証明を付けて答えよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 一様連続。</b>$|x^3-y^3|=|x-y|\,|x^2+xy+y^2|$ で、$x,y\in(0,1)$ なら $x^2+xy+y^2\lt3$。よって $|f(x)-f(y)|\le3|x-y|$ で、$\delta=\frac\varepsilon3$ とおけばよい。</p>
+      <p><b>(2) 一様連続でない。</b>$a_n=n$、$b_n=n+\frac1n$ とすると $|a_n-b_n|=\frac1n\to0$、$|f(b_n)-f(a_n)|=3n+\frac3n+\frac1{n^3}\ge3$(実は $\infty$ に発散)。</p>
+      <p>$x^2$ のときの因数 $x+y$ が、$x^3$ では $x^2+xy+y^2$ になるだけで、手順は同じです。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="q1-2"><div class="label">練習 [1]-2(過去問 2025年度 [1] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#q1-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:「区間が有界なら一様連続」という思い込みを崩す。$\frac1x$ は $(0,1)$ でだめ、$[1,\infty)$ ではよい。</p>
+      <p><b>問題</b> $f(x)=\dfrac1x$ は、(1) $(0,1)$ 上で、(2) $[1,\infty)$ 上で、一様連続か。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1) 一様連続でない。</b>$a_n=\frac1n$、$b_n=\frac1{n+1}$($n\ge2$)は $(0,1)$ の点で、$|a_n-b_n|=\frac1{n(n+1)}\to0$ なのに $|f(a_n)-f(b_n)|=1$。</p>
+      <p><b>(2) 一様連続。</b>$x,y\ge1$ なら $|f(x)-f(y)|=\frac{|x-y|}{xy}\le|x-y|$。$\delta=\varepsilon$ でよい。</p>
+      <p>過去問の $x^2$ と<b>ちょうど逆</b>:$x^2$ は遠くで急になり、$\frac1x$ は $0$ の近くで急になる。「どこで坂が急になるか」を見ると、答えの見当がつきます。</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s9" data-need="B">9. 有界閉区間の連続関数は一様連続 <span class="need need-b">必要</span> <span class="page-tag">ノート p.3</span></h2>
+    <div data-need="B" class="box thm">
+      <div class="label">定理 <span class="need need-b">必要</span></div>
       <p>有界閉区間 $[a,b]$ 上の連続関数は、一様連続である。</p>
     </div>
     <div data-need="C" class="box intuit">
@@ -296,7 +336,7 @@
       $$\lim_{n\to\infty}\bigl|f(x_{\sigma(n)})-f(y_{\sigma(n)})\bigr|=|f(\alpha)-f(\alpha)|=0.$$
       これは、すべての $n$ について $|f(x_n)-f(y_n)|\ge\varepsilon$(とくに $|f(x_{\sigma(n)})-f(y_{\sigma(n)})|\ge\varepsilon$)であることに反する。$\square$</p>
     </div>
-    <p data-need="C">「閉」と「有界」の両方が効いています。有界でないと、点の組が遠くへ逃げられます($x^2$ on $\R$)。閉でないと、集まる先が区間の外(縁)になってしまい、そこで連続性が使えません($1/x$ on $(0,1]$ は、$0$ の近くで一様連続でない)。</p>
+    <p data-need="B">「閉」と「有界」の両方が効いています。有界でないと、点の組が遠くへ逃げられます($x^2$ on $\R$)。閉でないと、集まる先が区間の外(縁)になってしまい、そこで連続性が使えません($1/x$ on $(0,1]$ は、$0$ の近くで一様連続でない)。</p>
 
     <!-- ===================== 10 ===================== -->
     <h2 id="s10" data-need="Y">10. 連続関数は積分可能 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.3–4</span></h2>
@@ -327,9 +367,9 @@
     <p data-need="C">ノート p.4 の数直線の図は、$s(f,\Delta)\le s(f)\le S(f)\le S(f,\Delta)$ の並びを描いたもので、外側の幅($S(f,\Delta)-s(f,\Delta)$)が内側の幅($S(f)-s(f)$)より小さくなることはありえない、という矛盾を表しています。</p>
 
     <!-- ===================== 11 ===================== -->
-    <h2 id="s11" data-need="C">11. 具体例で練習 <span class="need need-c">参考</span> <span class="page-tag">補足</span></h2>
-    <div data-need="C" class="box supp">
-      <div class="label">板書にない補足:$\int_0^1x^2\,dx$ を、上限和・下限和で計算する <span class="need need-c">参考</span></div>
+    <h2 id="s11" data-need="A">11. 具体例で練習 <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
+    <div data-need="A" class="box supp">
+      <div class="label">板書にない補足:$\int_0^1x^2\,dx$ を、上限和・下限和で計算する <span class="need need-a">必須</span></div>
       <p>$f(x)=x^2$、$[0,1]$ を $n$ 等分する分割 $\Delta_n$($a_i=i/n$)をとる。$f$ は増加関数なので、各区間の上限は右端の値、下限は左端の値です:$M_i=(i/n)^2$、$m_i=((i-1)/n)^2$。</p>
       <p>$$S(f,\Delta_n)=\sum_{i=1}^n\frac{i^2}{n^2}\cdot\frac1n=\frac{n(n+1)(2n+1)}{6n^3},\qquad s(f,\Delta_n)=\sum_{i=1}^n\frac{(i-1)^2}{n^3}=\frac{(n-1)n(2n-1)}{6n^3}.$$</p>
       <p>($\sum_{i=1}^ni^2=\tfrac{n(n+1)(2n+1)}6$ を使った。)$n\to\infty$ でどちらも $\tfrac13$ に近づく。$S(f)\le S(f,\Delta_n)$、$s(f)\ge s(f,\Delta_n)$ なので $\tfrac13\le s(f)\le S(f)\le\tfrac13$、すなわち
@@ -343,8 +383,41 @@
     </div>
 
     <!-- ===================== 12 ===================== -->
-    <h2 id="s12" data-need="Y">12. まとめ <span class="need need-y">範囲内・過去問なし</span></h2>
-    <ul data-need="Y">
+    <div data-need="A" class="box kakomon" id="kk25-p2"><div class="label">過去問:小テスト(2025年12月16日) [2] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#p2" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:上限和・下限和(3.)、リーマン積分の定義(5.)、和の公式。すぐ上の $\int_0^1x^2\,dx$ の計算と同じ手順です。</p>
+      <p><b>問題</b> 定積分 $\displaystyle\int_0^1x\,dx$ をリーマン積分の定義に従って計算せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$f(x)=x$ とし、$[0,1]$ の $n$ 等分の分割 $\Delta_n$:$x_i=\frac in$($i=0,1,\dots,n$)をとる。$f$ は増加関数なので、小区間 $[x_{i-1},x_i]$ での上限は $M_i=\frac in$、下限は $m_i=\frac{i-1}n$。よって
+      $$S(f,\Delta_n)=\sum_{i=1}^n\frac in\cdot\frac1n=\frac1{n^2}\cdot\frac{n(n+1)}2=\frac{n+1}{2n},$$
+      $$s(f,\Delta_n)=\sum_{i=1}^n\frac{i-1}n\cdot\frac1n=\frac1{n^2}\cdot\frac{(n-1)n}2=\frac{n-1}{2n}.$$</p>
+      <p>上積分 $S(f)$・下積分 $s(f)$ について、どの $n$ でも
+      $$\frac{n-1}{2n}=s(f,\Delta_n)\le s(f)\le S(f)\le S(f,\Delta_n)=\frac{n+1}{2n}.$$
+      $n\to\infty$ とすると、左端も右端も $\frac12$ に収束するので、$s(f)=S(f)=\frac12$。よって $f$ は $[0,1]$ でリーマン積分可能で
+      $$\int_0^1x\,dx=\frac12.$$</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2025.html#p2" data-xref>過去問の解説ページの [2]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="q2-1"><div class="label">練習 [2]-1(過去問 2025年度 [2] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#q2-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [2] と同じ手順。定数項がついても、上限和・下限和の計算は同じ。</p>
+      <p><b>問題</b> $\displaystyle\int_0^1(2x+1)\,dx$ を、リーマン積分の定義に従って計算せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$n$ 等分、$f(x)=2x+1$ は増加関数なので、上限は右端、下限は左端の値。
+      $$S_n=\sum_{i=1}^n\Bigl(\frac{2i}n+1\Bigr)\frac1n=\frac2{n^2}\cdot\frac{n(n+1)}2+1=2+\frac1n,$$
+      $$s_n=\sum_{i=1}^n\Bigl(\frac{2(i-1)}n+1\Bigr)\frac1n=\frac{n-1}n+1=2-\frac1n.$$
+      $s_n\le s(f)\le S(f)\le S_n$ で $n\to\infty$ とすると $s(f)=S(f)=2$。よって $\int_0^1(2x+1)\,dx=2$。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="q2-2"><div class="label">練習 [2]-2(過去問 2025年度 [2] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#q2-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:和の公式 $\sum i^3=\bigl(\frac{n(n+1)}2\bigr)^2$ を使う版。</p>
+      <p><b>問題</b> $\displaystyle\int_0^1x^3\,dx$ を、リーマン積分の定義に従って計算せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$n$ 等分で、
+      $$S_n=\frac1n\sum_{i=1}^n\Bigl(\frac in\Bigr)^3=\frac1{n^4}\Bigl(\frac{n(n+1)}2\Bigr)^2=\frac{(n+1)^2}{4n^2},\qquad s_n=\frac1{n^4}\Bigl(\frac{(n-1)n}2\Bigr)^2=\frac{(n-1)^2}{4n^2}.$$
+      $n\to\infty$ で両方 $\frac14$ に近づくので、$\int_0^1x^3\,dx=\frac14$。($n=1000$ で $S_n=0.2505\ldots$、数値で確認。)</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s12" data-need="B">12. まとめ <span class="need need-b">必要</span></h2>
+    <ul data-need="B">
       <li><b>動機:</b>原始関数を使った定積分の定義では、「どの $f$ に原始関数があるか」が分からない。そこで定積分を区分求積の極限として定義し直す。</li>
       <li><b>上限和・下限和:</b>分割 $\Delta$ の各小区間で、上限 $M_i$・下限 $m_i$ を高さとする長方形の和 $S(f,\Delta)=\sum M_i(a_i-a_{i-1})$、$s(f,\Delta)=\sum m_i(a_i-a_{i-1})$。$f$ は有界なら連続でなくてよい(上限・下限は実数の連続性で存在)。</li>
       <li><b>細分:</b>分割点を加えると $S$ は下がり、$s$ は上がる。2つの分割には共通の細分がある。</li>
