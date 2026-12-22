@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第9回 重積分(定義・累次積分・一般の領域・重心) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}','\\N':'\\mathbb{N}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">微積</a><a href="../basics.html">春学期のまとめ</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第9回:重積分(定義・累次積分・一般の領域・重心)</h1>
+    <div class="meta">微分積分学②(東京大学 教養学部 秋学期)／2026年12月15日(火)／ノート p.1〜p.6(ページ番号がないため、PDF の順に数えています)</div>
+
+    <div class="box note-box need-legend">
+      <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
+      <p>微分積分学演習の小テスト(2024年12月17日(火)・2025年12月16日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分 ／ [4] 広義重積分 ／ [5] 曲面積。<br>2025年度:[1] $x^2$ は一様連続か ／ [2] $\int_0^1x\,dx$ をリーマン積分の定義で ／ [3] 積分を含む関数の決定 ／ [4] 重積分 ／ [5] 広義積分の収束($\frac{\sin x}x$)。<br>重積分・曲面積は、第8回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
+      <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
+      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024・2025年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
+      <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
+      <script>(function(){var r=document.documentElement,k='calc-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
+    </div>
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s1">準備:この回で使う基礎</a> <span class="need need-b">必要</span>
+          <div class="sub">上限・下限／1変数のリーマン積分／一様連続／有界な集合／置換積分／偏微分(変数を止める)</div></li>
+        <li><a href="#s2">長方形の分割(p.1)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s3">上限和・下限和と重積分の定義(p.1〜p.2)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s4">連続なら積分可能(p.2)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s5">重積分の図形的な意味:体積(p.3)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s6">累次積分:1変数の積分のくり返し(p.3〜p.4)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s7">例題:放物面の下の体積(p.4)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s8">一般の有界な領域の上の重積分と面積(p.4〜p.5)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s9">縦線領域の累次積分と、積分の順序交換(p.5)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s10">重積分の応用:平均値と重心(p.5〜p.6)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s11">具体例で練習</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s12">まとめ</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s13">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0" data-need="B">0. この回の全体像 <span class="need need-b">必要</span> <span class="page-tag">ノート p.1〜p.6</span></h2>
+    <p data-need="C">第5回から第8回までは、1変数の関数 $f(x)$ の積分を扱いました。この回から、<b>2変数の関数 $f(x,y)$ の積分(重積分)</b>に進みます。</p>
+    <p data-need="C">やることは、1変数のときとまったく同じ形です。1変数では区間 $[a,b]$ を小さな区間に分け、「幅 × 高さ」の長方形の面積を足しました。2変数では長方形 $[a,b]\times[c,d]$ を小さな長方形に分け、「底面積 × 高さ」の<b>柱の体積</b>を足します。</p>
+    <div data-need="B" class="box thm">
+      <div class="label">この回のゴール <span class="need need-b">必要</span></div>
+      <p>① <b>重積分の定義:</b>長方形 $K$ を格子に分け、上限和 $S_\Delta=\sum M_{ij}\times(\text{面積})$ と下限和 $s_\Delta=\sum m_{ij}\times(\text{面積})$ をつくる。上限和の下限と下限和の上限が一致するとき積分可能で、その値が $\iint_Kf(x,y)\,dxdy$。連続関数は積分可能。</p>
+      <p>② <b>意味:</b>$f\ge0$ なら、$\iint_Kf\,dxdy$ はグラフ $z=f(x,y)$ の下側の立体の体積。</p>
+      <p>③ <b>計算(累次積分):</b>$\displaystyle\iint_Kf\,dxdy=\int_c^d\Bigl(\int_a^bf(x,y)\,dx\Bigr)dy$。1変数の積分を2回すればよい。順番は入れかえてもよい(順序交換)。</p>
+      <p>④ <b>一般の領域:</b>$D=\{a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$ なら $\displaystyle\iint_Df\,dxdy=\int_a^b\Bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\Bigr)dx$。$f=1$ なら $D$ の面積。</p>
+      <p>⑤ <b>応用:</b>平均値 $\mu=\dfrac{\iint_Df}{\iint_D1}$、重心 $x_G=\dfrac{\iint_Dx\rho}{\iint_D\rho}$、$y_G=\dfrac{\iint_Dy\rho}{\iint_D\rho}$。</p>
+    </div>
+    <p data-need="C">小テスト(実質の期末試験)では、重積分は毎年出ています(2024年度 [3]、2025年度 [4])。計算の中心は ③ と ④ の<b>累次積分</b>なので、第9節と第11節の例を、手を動かして確かめてください。</p>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1" data-need="B">1. 準備:この回で使う基礎 <span class="need need-b">必要</span></h2>
+    <p data-need="C">この回で使う道具を、先に並べておきます。くわしい説明は「→ 詳しい解説」から、春学期のまとめのページに飛べます。</p>
+
+    <h3 id="w-sup9" data-need="C">1.1 上限と下限 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:上限・下限 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#sup" data-xref>→ 詳しい解説</a></div>
+      <p>実数の集合 $A$ の<b>上限</b> $\sup A$ は、「$A$ のどの数よりも大きいか等しい数(上界)のうち、いちばん小さいもの」。<b>下限</b> $\inf A$ は、「$A$ のどの数よりも小さいか等しい数(下界)のうち、いちばん大きいもの」。上に有界な(空でない)集合には、必ず上限がある(実数の連続性)。</p>
+      <p>例:$A=\{x\mid 0\lt x\lt1\}$ なら $\sup A=1$、$\inf A=0$(どちらも $A$ には入っていない)。$[0,1]$ 上の $f(x)=x^2$ の上限は $1$、下限は $0$(こちらは最大値・最小値と同じ)。</p>
+      <p><b>直感:</b> 上限は「天井」、下限は「床」です。最大値は天井に手が届くとき(集合の中にあるとき)の天井で、届かなくても天井そのものは決まります。</p>
+    </div>
+
+    <h3 id="w-riem9" data-need="C">1.2 1変数のリーマン積分(第5回の復習) <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:上限和・下限和と、リーマン積分 <span class="need need-c">参考</span> <a class="xref-link" href="week-05.html#s5" data-xref>→ 第5回 5.</a></div>
+      <p>有界な関数 $f$ と、区間の分割 $\Delta:a=x_0\lt x_1\lt\cdots\lt x_n=b$ に対して、小区間 $[x_{i-1},x_i]$ での $f$ の上限を $M_i$、下限を $m_i$ とし、
+      $$S_\Delta=\sum_{i=1}^nM_i(x_i-x_{i-1})\ (\text{上限和}),\qquad s_\Delta=\sum_{i=1}^nm_i(x_i-x_{i-1})\ (\text{下限和}).$$
+      分割を細かくする(<b>細分</b>)と、$S_\Delta$ は減り、$s_\Delta$ は増える。$S=\inf_\Delta S_\Delta$ と $s=\sup_\Delta s_\Delta$ が一致するとき<b>積分可能</b>で、その値が $\int_a^bf(x)\,dx$。連続関数は積分可能(第5回)。</p>
+      <p><b>例:</b>$f(x)=x$ を $[0,1]$ で $n$ 等分すると、$S_\Delta=\frac{n+1}{2n}$、$s_\Delta=\frac{n-1}{2n}$ で、どちらも $\frac12$ に近づく(2025年度の過去問 [2])。</p>
+      <p><b>直感:</b> 上限和は「面積を多めに見積もった値」、下限和は「少なめに見積もった値」。両方から挟んで、すき間が $0$ になれば、面積が1つに決まります。</p>
+    </div>
+
+    <h3 id="w-unif9" data-need="C">1.3 一様連続 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:一様連続 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#unifcont" data-xref>→ 詳しい解説</a></div>
+      <p>$f$ が集合 $K$ で<b>一様連続</b>とは:任意の $\varepsilon\gt0$ に対して、ある $\delta\gt0$ があって、$K$ のどの2点 $P,Q$ でも、距離 $|P-Q|\lt\delta$ なら $|f(P)-f(Q)|\lt\varepsilon$。ふつうの連続と違い、$\delta$ が<b>場所によらない</b>。</p>
+      <p><b>使う事実:</b>有界な閉集合(長方形 $[a,b]\times[c,d]$ など)の上の連続関数は、一様連続(第5回で1変数版を示した。2変数でも同じ)。</p>
+      <p><b>直感:</b> 「どこでも同じ細かさの網目にすれば、網目の中での $f$ の変化を $\varepsilon$ 以下に抑えられる」ということです。端のない区間では、$x^2$ のように遠くで急になって、網目を場所ごとに細かくしないといけないことがあります。</p>
+    </div>
+
+    <h3 id="w-bdd9" data-need="C">1.4 有界な集合 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:有界な集合 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#closed" data-xref>→ 詳しい解説</a></div>
+      <p>$\R^2$ の集合 $D$ が<b>有界</b>とは、ある大きな円板(または長方形)の中に、まるごと収まること。式で書くと、ある $M$ があって、$D$ のすべての点 $(x,y)$ で $|x|\le M$、$|y|\le M$。</p>
+      <p>例:円板 $x^2+y^2\le1$、三角形、長方形は有界。第1象限 $\{x\ge0,\ y\ge0\}$ や、帯 $\{0\le y\le1\}$ は有界でない(どこまでも続く)。</p>
+      <p><b>直感:</b> 有界な領域は「紙1枚に描ける図形」です。有界でない領域の上の積分は、広義積分(第8回の2変数版)になり、別に扱います。</p>
+    </div>
+
+    <h3 id="w-subst9" data-need="B">1.5 置換積分と部分積分 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:置換積分・部分積分 <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+      <p><b>置換積分:</b>$t=g(x)$ とおくと $dt=g'(x)\,dx$。たとえば $\int_0^1xe^{x^2}dx$ は、$t=x^2$($dt=2x\,dx$)で $\frac12\int_0^1e^t\,dt=\frac{e-1}2$。端も一緒に取りかえる。</p>
+      <p><b>部分積分:</b>$\int_a^bf'g\,dx=[fg]_a^b-\int_a^bfg'\,dx$。たとえば $\int_0^1te^t\,dt=[te^t]_0^1-\int_0^1e^t\,dt=e-(e-1)=1$。</p>
+      <p><b>直感:</b> 置換は「物差しの取りかえ」、部分積分は「積の微分 $(fg)'=f'g+fg'$ を逆に読む」ことです。重積分でも、最後は必ず1変数の積分になるので、この2つを使います。</p>
+    </div>
+
+    <h3 id="w-partial9" data-need="B">1.6 偏微分:1つの変数を止める <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:偏微分(ほかの変数を定数とみる) <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#partial" data-xref>→ 詳しい解説</a></div>
+      <p>$f_x(x,y)$ は、$y$ を定数とみて $x$ で微分したもの。たとえば $f=x^2y^3$ なら $f_x=2xy^3$、$f_y=3x^2y^2$。</p>
+      <p>累次積分でも、まったく同じ考え方をします:$\int_0^1x^2y^3\,dy$ では、$x$ を定数とみて $y$ で積分し、$x^2\cdot\frac{y^4}4\Bigr|_0^1=\frac{x^2}4$。</p>
+      <p><b>直感:</b> 2変数の関数を、1つの変数を止めて「1変数の関数の束」として見る、という考え方です。偏微分では「束の1本ずつの傾き」、累次積分では「束の1本ずつの面積」を考えます。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2" data-need="C">2. 長方形の分割 <span class="need need-c">参考</span> <span class="page-tag">ノート p.1</span></h2>
+    <p data-need="C">$f(x,y)$ を2変数関数、$D\subset\R^2$ を領域とします。目標は、積分 $\iint_Df(x,y)\,dxdy$ を定めることです(ノート p.1)。まず、いちばん簡単な領域、<b>長方形</b>
+    $$K=\{(x,y)\in\R^2\mid a\le x\le b,\ c\le y\le d\}=[a,b]\times[c,d]$$
+    の場合を考えます。$f(x,y)$ は $K$ で<b>有界</b>とします。</p>
+    <p data-need="C">$K$ の<b>分割</b> $\Delta$ とは、$x$ 方向と $y$ 方向の区間を、それぞれ分割すること:
+    $$a=x_0\lt x_1\lt\cdots\lt x_m=b,\qquad c=y_0\lt y_1\lt\cdots\lt y_n=d.$$
+    これで $K$ は、$m\times n$ 個の小さな長方形
+    $$K_{ij}=\{x_{i-1}\le x\le x_i,\ y_{j-1}\le y\le y_j\}\qquad(1\le i\le m,\ 1\le j\le n)$$
+    に分かれます。$K_{ij}$ の面積は $(x_i-x_{i-1})(y_j-y_{j-1})$ です。</p>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 720 300" width="720" role="img" aria-label="長方形の分割と小さな長方形"><line x1="60" y1="260" x2="421.6" y2="260" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="430,260 421,264.4 421,255.6" style="fill:var(--muted)"/><line x1="70" y1="270" x2="70" y2="38.4" style="stroke:var(--muted);stroke-width:1.4;fill:none"/><polygon points="70,30 74.4,39 65.6,39" style="fill:var(--muted)"/><rect x="225" y="125" width="60" height="55" rx="0" style="fill:var(--thm);fill-opacity:.35;stroke:none"/><line x1="110" y1="230" x2="110" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><line x1="160" y1="230" x2="160" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><line x1="225" y1="230" x2="225" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><line x1="285" y1="230" x2="285" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><line x1="345" y1="230" x2="345" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><line x1="400" y1="230" x2="400" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><line x1="110" y1="230" x2="400" y2="230" style="stroke:var(--accent);stroke-width:1.4"/><line x1="110" y1="180" x2="400" y2="180" style="stroke:var(--accent);stroke-width:1.4"/><line x1="110" y1="125" x2="400" y2="125" style="stroke:var(--accent);stroke-width:1.4"/><line x1="110" y1="70" x2="400" y2="70" style="stroke:var(--accent);stroke-width:1.4"/><text class="t" x="110" y="280" style="text-anchor:middle">a = x₀</text><text class="t" x="225" y="280" style="text-anchor:middle">xᵢ₋₁</text><text class="t" x="285" y="280" style="text-anchor:middle">xᵢ</text><text class="t" x="400" y="280" style="text-anchor:middle">b = xₘ</text><text class="t" x="62" y="235" style="text-anchor:end">c</text><text class="t" x="62" y="185" style="text-anchor:end">yⱼ₋₁</text><text class="t" x="62" y="130" style="text-anchor:end">yⱼ</text><text class="t" x="62" y="75" style="text-anchor:end">d</text><line x1="225" y1="230" x2="225" y2="260" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="285" y1="230" x2="285" y2="260" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="70" y1="180" x2="110" y2="180" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="70" y1="125" x2="110" y2="125" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tt" x="255" y="157.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle;fill:var(--thm)">Kᵢⱼ</text><text class="ta" x="450" y="50">青:K = [a, b] × [c, d] の分割 Δ</text><text class="tm" x="450" y="78">x 方向に m 個、y 方向に n 個に切る</text><text class="tm" x="450" y="98">(等間隔でなくてよい)</text><text class="tt" x="450" y="132" style="fill:var(--thm)">橙:小さな長方形 Kᵢⱼ</text><text class="tm" x="450" y="154">xᵢ₋₁ ≤ x ≤ xᵢ, yⱼ₋₁ ≤ y ≤ yⱼ</text><text class="tm" x="450" y="176">面積 (xᵢ − xᵢ₋₁)(yⱼ − yⱼ₋₁)</text><text class="tj" x="450" y="210">この上の f の上限 Mᵢⱼ、下限 mᵢⱼ</text></svg>
+      <figcaption>長方形 $K$ を格子に分ける(ノート p.1 の図)。区切りは等間隔でなくてよい。</figcaption>
+    </figure>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3" data-need="C">3. 上限和・下限和と重積分の定義 <span class="need need-c">参考</span> <span class="page-tag">ノート p.1〜p.2</span></h2>
+    <p data-need="C">小さな長方形 $K_{ij}$ における $f(x,y)$ の上限を $M_{ij}$、下限を $m_{ij}$ とします(1.1)。</p>
+    <div data-need="C" class="box def">
+      <div class="label">定義(上限和・下限和、ノート p.1〜p.2) <span class="need need-c">参考</span></div>
+      <p>$$S_\Delta=\sum_{i,j}M_{ij}(x_i-x_{i-1})(y_j-y_{j-1}),\qquad s_\Delta=\sum_{i,j}m_{ij}(x_i-x_{i-1})(y_j-y_{j-1}).$$
+      ここで $\sum_{i,j}$ は、$1\le i\le m$、$1\le j\le n$ のすべての組についての和。</p>
+    </div>
+    <p data-need="C">$M_{ij}\times(\text{面積})$ は、底面が $K_{ij}$、高さが $M_{ij}$ の<b>柱(直方体)の体積</b>です。上限和は、グラフ $z=f(x,y)$ の下側の立体を、<b>上からはみ出す柱</b>で覆った体積、下限和は<b>中に収まる柱</b>の体積です(ノート p.2 の柱の図)。</p>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 720 320" width="720" role="img" aria-label="上限和と下限和の柱"><line x1="190" y1="245" x2="89.5" y2="295.2" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="82,299 88.1,291 92,298.9" style="fill:var(--muted)"/><line x1="190" y1="245" x2="341.1" y2="245" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="349.5,245 340.5,249.4 340.5,240.6" style="fill:var(--muted)"/><line x1="190" y1="245" x2="190" y2="53.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="190,45 194.4,54 185.6,54" style="fill:var(--muted)"/><text class="t" x="74" y="303">x</text><text class="t" x="360.5" y="249">y</text><text class="t" x="196" y="37">z</text><polygon points="60,255 115,255 115,115 60,115" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="135,245 115,255 115,115 135,105" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="80,105 60,115 115,115 135,105" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="40,265 95,265 95,130 40,130" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="115,255 95,265 95,130 115,120" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="60,120 40,130 95,130 115,120" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="115,255 170,255 170,95 115,95" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="190,245 170,255 170,95 190,85" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="135,85 115,95 170,95 190,85" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="20,275 75,275 75,155 20,155" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="95,265 75,275 75,155 95,145" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="40,145 20,155 75,155 95,145" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="95,265 150,265 150,110 95,110" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="170,255 150,265 150,110 170,100" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="115,100 95,110 150,110 170,100" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="170,255 225,255 225,95 170,95" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="245,245 225,255 225,95 245,85" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="190,85 170,95 225,95 245,85" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="0,285 55,285 55,190 0,190" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="75,275 55,285 55,190 75,180" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="20,180 0,190 55,190 75,180" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="75,275 130,275 130,135 75,135" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="150,265 130,275 130,135 150,125" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="95,125 75,135 130,135 150,125" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="150,265 205,265 205,110 150,110" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="225,255 205,265 205,110 225,100" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="170,100 150,110 205,110 225,100" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="225,255 280,255 280,115 225,115" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="300,245 280,255 280,115 300,105" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="245,105 225,115 280,115 300,105" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="55,285 110,285 110,170 55,170" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="130,275 110,285 110,170 130,160" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="75,160 55,170 110,170 130,160" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="130,275 185,275 185,135 130,135" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="205,265 185,275 185,135 205,125" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="150,125 130,135 185,135 205,125" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="205,265 260,265 260,130 205,130" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="280,255 260,265 260,130 280,120" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="225,120 205,130 260,130 280,120" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="110,285 165,285 165,170 110,170" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="185,275 165,285 165,170 185,160" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="130,160 110,170 165,170 185,160" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="185,275 240,275 240,155 185,155" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="260,265 240,275 240,155 260,145" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="205,145 185,155 240,155 260,145" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="165,285 220,285 220,190 165,190" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="240,275 220,285 220,190 240,180" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="185,180 165,190 220,190 240,180" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><text class="tt" x="190" y="300" style="text-anchor:middle;fill:var(--thm)">上限和(柱の高さ = 上限 Mᵢⱼ)</text><line x1="530" y1="245" x2="429.5" y2="295.2" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="422,299 428.1,291 432,298.9" style="fill:var(--muted)"/><line x1="530" y1="245" x2="681.1" y2="245" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="689.5,245 680.5,249.4 680.5,240.6" style="fill:var(--muted)"/><line x1="530" y1="245" x2="530" y2="53.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="530,45 534.4,54 525.6,54" style="fill:var(--muted)"/><text class="t" x="414" y="303">x</text><text class="t" x="700.5" y="249">y</text><text class="t" x="536" y="37">z</text><polygon points="400,255 455,255 455,180 400,180" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="475,245 455,255 455,180 475,170" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="420,170 400,180 455,180 475,170" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="380,265 435,265 435,205 380,205" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="455,255 435,265 435,205 455,195" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="400,195 380,205 435,205 455,195" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="455,255 510,255 510,120 455,120" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="530,245 510,255 510,120 530,110" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="475,110 455,120 510,120 530,110" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="360,275 415,275 415,240 360,240" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="435,265 415,275 415,240 435,230" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="380,230 360,240 415,240 435,230" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="435,265 490,265 490,145 435,145" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="510,255 490,265 490,145 510,135" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="455,135 435,145 490,145 510,135" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="510,255 565,255 565,120 510,120" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="585,245 565,255 565,120 585,110" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="530,110 510,120 565,120 585,110" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="340,285 395,285 395,285 340,285" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="415,275 395,285 395,285 415,275" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="360,275 340,285 395,285 415,275" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="415,275 470,275 470,180 415,180" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="490,265 470,275 470,180 490,170" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="435,170 415,180 470,180 490,170" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="490,265 545,265 545,145 490,145" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="565,255 545,265 545,145 565,135" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="510,135 490,145 545,145 565,135" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="565,255 620,255 620,180 565,180" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="640,245 620,255 620,180 640,170" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="585,170 565,180 620,180 640,170" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="395,285 450,285 450,225 395,225" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="470,275 450,285 450,225 470,215" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="415,215 395,225 450,225 470,215" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="470,275 525,275 525,180 470,180" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="545,265 525,275 525,180 545,170" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="490,170 470,180 525,180 545,170" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="545,265 600,265 600,205 545,205" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="620,255 600,265 600,205 620,195" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="565,195 545,205 600,205 620,195" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="450,285 505,285 505,225 450,225" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="525,275 505,285 505,225 525,215" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="470,215 450,225 505,225 525,215" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="525,275 580,275 580,240 525,240" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="600,265 580,275 580,240 600,230" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="545,230 525,240 580,240 600,230" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="505,285 560,285 560,285 505,285" style="fill:var(--accent);fill-opacity:.45;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="580,275 560,285 560,285 580,275" style="fill:var(--accent);fill-opacity:.7;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polygon points="525,275 505,285 560,285 580,275" style="fill:var(--thm);fill-opacity:.75;stroke:var(--text);stroke-width:.7;stroke-linejoin:round"/><polyline points="420,165 418,166.1 416,167.2 414,168.5 412,169.8 410,171.3 408,172.8 406,174.5 404,176.2 402,178.1 400,180 398,182.1 396,184.2 394,186.5 392,188.8 390,191.3 388,193.8 386,196.5 384,199.2 382,202.1 380,205 378,208.1 376,211.2 374,214.5 372,217.8 370,221.3 368,224.8 366,228.5 364,232.2 362,236.1 360,240 358,244.1 356,248.2 354,252.5 352,256.8 350,261.3 348,265.8 346,270.5 344,275.2 342,280.1 340,285" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="475,105 473,106.1 471,107.2 469,108.5 467,109.8 465,111.3 463,112.8 461,114.5 459,116.2 457,118 455,120 453,122.1 451,124.2 449,126.5 447,128.8 445,131.3 443,133.8 441,136.5 439,139.2 437,142.1 435,145 433,148.1 431,151.2 429,154.5 427,157.8 425,161.3 423,164.8 421,168.5 419,172.2 417,176.1 415,180 413,184.1 411,188.2 409,192.5 407,196.8 405,201.3 403,205.8 401,210.5 399,215.2 397,220.1 395,225" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="530,85 528,86.1 526,87.2 524,88.4 522,89.8 520,91.3 518,92.8 516,94.4 514,96.2 512,98 510,100 508,102.1 506,104.2 504,106.5 502,108.8 500,111.3 498,113.8 496,116.5 494,119.2 492,122.1 490,125 488,128.1 486,131.2 484,134.5 482,137.8 480,141.3 478,144.8 476,148.5 474,152.2 472,156.1 470,160 468,164.1 466,168.2 464,172.5 462,176.8 460,181.3 458,185.8 456,190.5 454,195.2 452,200.1 450,205" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="585,105 583,106.1 581,107.2 579,108.5 577,109.8 575,111.3 573,112.8 571,114.5 569,116.2 567,118 565,120 563,122.1 561,124.2 559,126.5 557,128.8 555,131.3 553,133.8 551,136.5 549,139.2 547,142.1 545,145 543,148.1 541,151.2 539,154.5 537,157.8 535,161.3 533,164.8 531,168.5 529,172.2 527,176.1 525,180 523,184.1 521,188.2 519,192.5 517,196.8 515,201.3 513,205.8 511,210.5 509,215.2 507,220.1 505,225" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="640,165 638,166.1 636,167.2 634,168.5 632,169.8 630,171.3 628,172.8 626,174.5 624,176.2 622,178.1 620,180 618,182.1 616,184.2 614,186.5 612,188.8 610,191.3 608,193.8 606,196.5 604,199.2 602,202.1 600,205 598,208.1 596,211.2 594,214.5 592,217.8 590,221.3 588,224.8 586,228.5 584,232.2 582,236.1 580,240 578,244.1 576,248.2 574,252.5 572,256.8 570,261.3 568,265.8 566,270.5 564,275.2 562,280.1 560,285" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="420,165 423.7,159.8 427.3,154.7 431,149.8 434.7,145.1 438.3,140.6 442,136.2 445.7,132 449.3,128 453,124.2 456.7,120.6 460.3,117.1 464,113.8 467.7,110.7 471.3,107.8 475,105 478.7,102.4 482.3,100 486,97.8 489.7,95.8 493.3,93.9 497,92.2 500.7,90.7 504.3,89.4 508,88.2 511.7,87.2 515.3,86.4 519,85.8 522.7,85.4 526.3,85.1 530,85 533.7,85.1 537.3,85.4 541,85.8 544.7,86.4 548.3,87.2 552,88.2 555.7,89.4 559.3,90.7 563,92.2 566.7,93.9 570.3,95.8 574,97.8 577.7,100 581.3,102.4 585,105 588.7,107.8 592.3,110.7 596,113.8 599.7,117.1 603.3,120.6 607,124.2 610.7,128 614.3,132 618,136.2 621.7,140.6 625.3,145.1 629,149.8 632.7,154.7 636.3,159.8 640,165" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="380,205 383.7,199.8 387.3,194.7 391,189.8 394.7,185.1 398.3,180.6 402,176.2 405.7,172 409.3,168 413,164.2 416.7,160.6 420.3,157.1 424,153.8 427.7,150.7 431.3,147.8 435,145 438.7,142.4 442.3,140 446,137.8 449.7,135.8 453.3,133.9 457,132.2 460.7,130.7 464.3,129.4 468,128.2 471.7,127.2 475.3,126.4 479,125.8 482.7,125.4 486.3,125.1 490,125 493.7,125.1 497.3,125.4 501,125.8 504.7,126.4 508.3,127.2 512,128.2 515.7,129.4 519.3,130.7 523,132.2 526.7,133.9 530.3,135.8 534,137.8 537.7,140 541.3,142.4 545,145 548.7,147.8 552.3,150.7 556,153.8 559.7,157.1 563.3,160.6 567,164.2 570.7,168 574.3,172 578,176.2 581.7,180.6 585.3,185.1 589,189.8 592.7,194.7 596.3,199.8 600,205" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="340,285 343.7,279.8 347.3,274.7 351,269.8 354.7,265.1 358.3,260.6 362,256.2 365.7,252 369.3,248 373,244.2 376.7,240.6 380.3,237.1 384,233.8 387.7,230.7 391.3,227.8 395,225 398.7,222.4 402.3,220 406,217.8 409.7,215.8 413.3,213.9 417,212.2 420.7,210.7 424.3,209.4 428,208.2 431.7,207.2 435.3,206.4 439,205.8 442.7,205.4 446.3,205.1 450,205 453.7,205.1 457.3,205.4 461,205.8 464.7,206.4 468.3,207.2 472,208.2 475.7,209.4 479.3,210.7 483,212.2 486.7,213.9 490.3,215.8 494,217.8 497.7,220 501.3,222.4 505,225 508.7,227.8 512.3,230.7 516,233.8 519.7,237.1 523.3,240.6 527,244.2 530.7,248 534.3,252 538,256.2 541.7,260.6 545.3,265.1 549,269.8 552.7,274.7 556.3,279.8 560,285" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><text class="tt" x="530" y="300" style="text-anchor:middle;fill:var(--thm)">下限和(柱の高さ = 下限 mᵢⱼ)</text></svg>
+      <figcaption>$z=2-x^2-y^2$($0\le x\le1$、$-1\le y\le1$)を $4\times4$ に分けた柱。左:上限和(柱は曲面の上に出る)$S_\Delta=3.31$。右:下限和(柱は曲面(緑の線)の下に収まる)$s_\Delta=1.81$。本当の体積は $\frac83=2.67$(第7節)。</figcaption>
+    </figure>
+    <p data-need="C">1変数のときと同じく、分割をさらに細かくした分割(<b>細分</b>)$\Delta'$ をとると(ノート p.2)、
+    $$S_\Delta\ge S_{\Delta'},\qquad s_\Delta\le s_{\Delta'}.$$
+    (柱を細かく分けると、上にはみ出す分が減り、中に収まる分が増える。)そこで、<b>すべての分割</b> $\Delta$ についての下限・上限
+    $$S=\inf_\Delta S_\Delta,\qquad s=\sup_\Delta s_\Delta$$
+    を考えます(ノート:「$\Delta$ はすべての分割をとる」)。いつでも $s\le S$ です。</p>
+    <div data-need="C" class="box def">
+      <div class="label">定義(重積分、ノート p.2) <span class="need need-c">参考</span></div>
+      <p>$f(x,y)$ が $K$ で<b>リーマンの意味で積分可能</b>とは、$S=s$ となること。この値を
+      $$\iint_Kf(x,y)\,dxdy\qquad\Bigl(\text{または }\int_Kf(x,y)\,dxdy,\ \ \int_c^d\!\!\int_a^bf(x,y)\,dxdy\Bigr)$$
+      で表し、<b>重積分</b>という。</p>
+    </div>
+    <p data-need="C">分割を細かくしていったときの値の変化を、上の例で表にすると(数値で計算):</p>
+    <div data-need="C" class="tscroll" style="position:relative"><table class="cmp">
+      <tr><th>分け方($n\times n$)</th><th>上限和 $S_\Delta$</th><th>下限和 $s_\Delta$</th><th>差</th></tr>
+      <tr><td>$2\times2$</td><td>$3.750$</td><td>$0.750$</td><td>$3.000$</td></tr>
+      <tr><td>$4\times4$</td><td>$3.313$</td><td>$1.813$</td><td>$1.500$</td></tr>
+      <tr><td>$8\times8$</td><td>$3.016$</td><td>$2.266$</td><td>$0.750$</td></tr>
+      <tr><td>$64\times64$</td><td>$2.713$</td><td>$2.619$</td><td>$0.094$</td></tr>
+    </table></div>
+    <p data-need="C">両方とも $\frac83=2.666\ldots$ に近づき、差は $0$ に近づきます。これが「積分可能」の様子です。</p>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:積み木で立体の体積を測る <span class="need need-c">参考</span></div>
+      <p>山の形をした立体の体積を、同じ底面の積み木の柱で測ることを考えます。各柱を「その場所の山のいちばん高いところ」まで積むと、山をすっぽり覆えて、体積は多めになります(上限和)。「いちばん低いところ」までなら、山の中に収まり、少なめになります(下限和)。柱を細くしていくと、多めと少なめの差がなくなり、山の体積が1つに決まります。</p>
+    </div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4" data-need="C">4. 連続なら積分可能 <span class="need need-c">参考</span> <span class="page-tag">ノート p.2</span></h2>
+    <div data-need="C" class="box thm">
+      <div class="label">定理(ノート p.2) <span class="need need-c">参考</span></div>
+      <p>$f(x,y)$ が長方形 $K$ で連続ならば、$f$ は $K$ で積分可能($\iint_Kf(x,y)\,dxdy$ が存在する)。</p>
+    </div>
+    <p data-need="C"><b>なぜ成り立ちそうか:</b>連続なら、小さな長方形の中で $f$ はほとんど変わらないので、$M_{ij}$ と $m_{ij}$ の差は小さく、上限和と下限和の差も小さくなるはずです。それを「どこでも同じように小さくできる」と保証するのが、一様連続(1.3)です。</p>
+    <div data-need="X" class="box proof">
+      <div class="label">証明(ノート p.2 の余白のメモを、くわしく書いたもの) <span class="need need-x">不要</span></div>
+      <p><b>① 一様連続を使う。</b>$K$ は有界な閉集合なので、連続な $f$ は $K$ で一様連続(1.3)。よって、任意の $\varepsilon\gt0$ に対して、分割の網目を十分細かくとると(各 $K_{ij}$ の対角線が $\delta$ より短くなるようにすると)、どの $K_{ij}$ でも
+      $$M_{ij}-m_{ij}\lt\varepsilon.$$
+      ($K_{ij}$ の中のどの2点も距離 $\lt\delta$ なので、$f$ の値の差は $\lt\varepsilon$。最大値・最小値の差も $\le\varepsilon$ より小さくとれる。)</p>
+      <p><b>② 上限和と下限和の差を評価する。</b>$v_{ij}=M_{ij}-m_{ij}$、$w_{ij}=(x_i-x_{i-1})(y_j-y_{j-1})$(面積)とおくと、
+      $$S_\Delta-s_\Delta=\sum_{i,j}v_{ij}w_{ij}\lt\sum_{i,j}\varepsilon\,w_{ij}=\varepsilon(b-a)(d-c).$$
+      (小さな長方形の面積を全部足すと、$K$ の面積 $(b-a)(d-c)$。)</p>
+      <p><b>③ 結論。</b>$s_\Delta\le s\le S\le S_\Delta$ なので、$0\le S-s\le S_\Delta-s_\Delta\lt\varepsilon(b-a)(d-c)$。$\varepsilon$ はいくらでも小さくとれるので、$S=s$。$\square$</p>
+    </div>
+    <div data-need="C" class="box note-box">
+      <div class="label">不連続な点がある場合(ノート p.2 の余白) <span class="need need-c">参考</span></div>
+      <p>ノートには、「不連続点の(集まりの)面積が $0$ であれば積分可能」とあります。たとえば、$f$ が1本の曲線の上でだけ値が飛ぶ(曲線の左右で式が違う)ような場合です。曲線は面積が $0$ なので、その曲線にかかる小さな長方形の面積の合計は、分割を細かくすればいくらでも小さくでき、そこでの $M_{ij}-m_{ij}$ が大きくても、上限和と下限和の差には効かなくなります。第8節の $f\chi_D$ が、まさにこの形です。</p>
+    </div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5" data-need="B">5. 重積分の図形的な意味:体積 <span class="need need-b">必要</span> <span class="page-tag">ノート p.3</span></h2>
+    <p data-need="C">$z=f(x,y)$ のグラフ $\{(x,y,f(x,y))\mid(x,y)\in K\}$ を考えます(ノート p.3)。</p>
+    <div data-need="B" class="box thm">
+      <div class="label">重積分と体積(ノート p.3) <span class="need need-b">必要</span></div>
+      <p>$f\ge0$ のとき、$\iint_Kf(x,y)\,dxdy$ は、$z=f(x,y)$ のグラフの下側で、
+      $$a\le x\le b,\quad c\le y\le d,\quad z\ge0$$
+      の部分(底面が $K$、ふたがグラフの立体)の<b>体積</b>を表す。</p>
+    </div>
+    <p data-need="C">ノートの青字のメモにあるとおり、これは「重積分を使って、<b>体積を定義する</b>」と考えるのが正確です。曲がったふたをもつ立体の体積は、そもそも、柱で近似して極限をとる以外に決めようがないからです(1変数で、曲線の下の面積を積分で定義したのと同じ)。</p>
+    <p data-need="C">$f$ が負の値をとるところでは、その部分の体積がマイナスとして数えられます(1変数で、$x$ 軸より下の面積がマイナスになるのと同じ)。</p>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6" data-need="A">6. 累次積分:1変数の積分のくり返し <span class="need need-a">必須</span> <span class="page-tag">ノート p.3〜p.4</span></h2>
+    <p data-need="C">定義のままでは、重積分は計算できません。そこで、<b>1変数の積分を2回くり返す</b>(累次積分)ことで計算します。</p>
+    <p data-need="C">$f(x,y)$ は $K$ で積分可能とします。さらに、$c\le y\le d$ となる $y$ を<b>固定する</b>とき、$f(x,y)$ は $x$ の関数として $a\le x\le b$ で(1変数の意味で)積分可能とします。つまり
+    $$F(y)=\int_a^bf(x,y)\,dx$$
+    が存在するとします(ノート p.3)。$F(y)$ は、立体を「$y=$ 一定」の平面で切った<b>切り口の面積</b>です。</p>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 720 300" width="720" role="img" aria-label="y を止めた切り口"><line x1="60" y1="155" x2="271.6" y2="155" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="280,155 271,159.4 271,150.6" style="fill:var(--muted)"/><line x1="70" y1="260" x2="70" y2="48.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="70,40 74.4,49 65.6,49" style="fill:var(--muted)"/><rect x="90" y="70" width="160" height="170" rx="0" style="fill:var(--accent);fill-opacity:.15;stroke:var(--accent);stroke-width:1.6"/><line x1="70" y1="112.5" x2="250" y2="112.5" style="stroke:var(--thm);stroke-width:3"/><text class="tt" x="62" y="117.5" style="text-anchor:end;fill:var(--thm)">y</text><text class="t" x="90" y="173" style="text-anchor:middle">a</text><text class="t" x="250" y="173" style="text-anchor:middle">b</text><text class="t" x="62" y="75" style="text-anchor:end">d</text><text class="t" x="62" y="245" style="text-anchor:end">c</text><text class="tm" x="170" y="285" style="text-anchor:middle">左:y を止めて、K を横に切る</text><line x1="400" y1="240" x2="661.6" y2="240" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="670,240 661,244.4 661,235.6" style="fill:var(--muted)"/><line x1="410" y1="255" x2="410" y2="53.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="410,45 414.4,54 405.6,54" style="fill:var(--muted)"/><polygon points="420,240 420,91.3 421.8,91.3 423.7,91.3 425.5,91.3 427.3,91.3 429.2,91.4 431,91.5 432.8,91.5 434.7,91.6 436.5,91.7 438.3,91.8 440.2,92 442,92.1 443.8,92.2 445.7,92.4 447.5,92.6 449.3,92.8 451.2,93 453,93.2 454.8,93.4 456.7,93.6 458.5,93.9 460.3,94.1 462.2,94.4 464,94.7 465.8,94.9 467.7,95.2 469.5,95.6 471.3,95.9 473.2,96.2 475,96.6 476.8,96.9 478.7,97.3 480.5,97.7 482.3,98.1 484.2,98.5 486,98.9 487.8,99.3 489.7,99.8 491.5,100.2 493.3,100.7 495.2,101.2 497,101.7 498.8,102.2 500.7,102.7 502.5,103.2 504.3,103.7 506.2,104.3 508,104.9 509.8,105.4 511.7,106 513.5,106.6 515.3,107.2 517.2,107.8 519,108.5 520.8,109.1 522.7,109.8 524.5,110.4 526.3,111.1 528.2,111.8 530,112.5 531.8,113.2 533.7,113.9 535.5,114.7 537.3,115.4 539.2,116.2 541,117 542.8,117.7 544.7,118.5 546.5,119.4 548.3,120.2 550.2,121 552,121.9 553.8,122.7 555.7,123.6 557.5,124.5 559.3,125.3 561.2,126.2 563,127.2 564.8,128.1 566.7,129 568.5,130 570.3,130.9 572.2,131.9 574,132.9 575.8,133.9 577.7,134.9 579.5,135.9 581.3,137 583.2,138 585,139.1 586.8,140.1 588.7,141.2 590.5,142.3 592.3,143.4 594.2,144.5 596,145.7 597.8,146.8 599.7,147.9 601.5,149.1 603.3,150.3 605.2,151.5 607,152.7 608.8,153.9 610.7,155.1 612.5,156.3 614.3,157.6 616.2,158.8 618,160.1 619.8,161.4 621.7,162.7 623.5,164 625.3,165.3 627.2,166.6 629,168 630.8,169.3 632.7,170.7 634.5,172.1 636.3,173.4 638.2,174.8 640,176.3 640,240" style="fill:var(--thm);fill-opacity:.3;stroke:none"/><polyline points="420,91.3 421.8,91.3 423.7,91.3 425.5,91.3 427.3,91.3 429.2,91.4 431,91.5 432.8,91.5 434.7,91.6 436.5,91.7 438.3,91.8 440.2,92 442,92.1 443.8,92.2 445.7,92.4 447.5,92.6 449.3,92.8 451.2,93 453,93.2 454.8,93.4 456.7,93.6 458.5,93.9 460.3,94.1 462.2,94.4 464,94.7 465.8,94.9 467.7,95.2 469.5,95.6 471.3,95.9 473.2,96.2 475,96.6 476.8,96.9 478.7,97.3 480.5,97.7 482.3,98.1 484.2,98.5 486,98.9 487.8,99.3 489.7,99.8 491.5,100.2 493.3,100.7 495.2,101.2 497,101.7 498.8,102.2 500.7,102.7 502.5,103.2 504.3,103.7 506.2,104.3 508,104.9 509.8,105.4 511.7,106 513.5,106.6 515.3,107.2 517.2,107.8 519,108.5 520.8,109.1 522.7,109.8 524.5,110.4 526.3,111.1 528.2,111.8 530,112.5 531.8,113.2 533.7,113.9 535.5,114.7 537.3,115.4 539.2,116.2 541,117 542.8,117.7 544.7,118.5 546.5,119.4 548.3,120.2 550.2,121 552,121.9 553.8,122.7 555.7,123.6 557.5,124.5 559.3,125.3 561.2,126.2 563,127.2 564.8,128.1 566.7,129 568.5,130 570.3,130.9 572.2,131.9 574,132.9 575.8,133.9 577.7,134.9 579.5,135.9 581.3,137 583.2,138 585,139.1 586.8,140.1 588.7,141.2 590.5,142.3 592.3,143.4 594.2,144.5 596,145.7 597.8,146.8 599.7,147.9 601.5,149.1 603.3,150.3 605.2,151.5 607,152.7 608.8,153.9 610.7,155.1 612.5,156.3 614.3,157.6 616.2,158.8 618,160.1 619.8,161.4 621.7,162.7 623.5,164 625.3,165.3 627.2,166.6 629,168 630.8,169.3 632.7,170.7 634.5,172.1 636.3,173.4 638.2,174.8 640,176.3" style="fill:none;stroke:var(--ex);stroke-width:2.4"/><text class="t" x="420" y="258" style="text-anchor:middle">a</text><text class="t" x="640" y="258" style="text-anchor:middle">b</text><text class="t" x="662" y="245">x</text><text class="tj" x="519" y="180.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">F(y)</text><text class="tt" x="556.4" y="113.9" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--ex)">z = f(x, y)</text><text class="tm" x="530" y="285" style="text-anchor:middle">右:切り口の面積 F(y) = ∫ₐᵇ f(x, y) dx</text></svg>
+      <figcaption>左:$y$ を止めると、$K$ の上の横の線(橙、ノート p.3 の黄色の線)。右:その線の上で $f$ をグラフにすると、切り口の面積が $F(y)$。この図は $f=2-x^2-y^2$、$y=\frac12$。</figcaption>
+    </figure>
+    <div data-need="B" class="box thm">
+      <div class="label">定理(累次積分、ノート p.3〜p.4) <span class="need need-b">必要</span></div>
+      <p>この仮定の下で、$F(y)$ は $[c,d]$ で積分可能で、
+      $$\iint_Kf(x,y)\,dxdy=\int_c^dF(y)\,dy=\int_c^d\Bigl(\int_a^bf(x,y)\,dx\Bigr)dy.$$
+      同様に、$x$ を固定したとき $f(x,y)$ が $y$ について $c\le y\le d$ で積分可能なら、
+      $$\iint_Kf(x,y)\,dxdy=\int_a^b\Bigl(\int_c^df(x,y)\,dy\Bigr)dx.$$
+      とくに、両方の仮定の下で(たとえば $f$ が連続なら)、
+      $$\int_c^d\Bigl(\int_a^bf(x,y)\,dx\Bigr)dy=\int_a^b\Bigl(\int_c^df(x,y)\,dy\Bigr)dx\qquad(\textbf{積分の順序交換}).$$</p>
+    </div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:食パンの体積は、スライスの面積の合計 <span class="need need-c">参考</span></div>
+      <p>食パン1斤の体積を測るのに、薄くスライスして、各スライスの面積に厚みをかけて足し合わせる、という方法があります。$F(y)$ がスライスの面積、$dy$ が厚みです。縦にスライスしても横にスライスしても、パン全体の体積は同じです。これが順序交換です。</p>
+    </div>
+    <div data-need="X" class="box proof">
+      <div class="label">証明(ノート p.3〜p.4 の余白) <span class="need need-x">不要</span></div>
+      <p><b>① 1本の帯で挟む。</b>分割 $\Delta$ をとり、$y_{j-1}\le\eta_j\le y_j$ となる $\eta_j$ を1つ固定する。$x_{i-1}\le x\le x_i$ で $m_{ij}\le f(x,\eta_j)\le M_{ij}$ なので、$x$ で積分して
+      $$m_{ij}(x_i-x_{i-1})\le\int_{x_{i-1}}^{x_i}f(x,\eta_j)\,dx\le M_{ij}(x_i-x_{i-1}).$$
+      $i$ について足すと、真ん中は $\int_a^bf(x,\eta_j)\,dx=F(\eta_j)$。</p>
+      <p><b>② 帯の幅をかけて足す。</b>両辺に $y_j-y_{j-1}$ をかけて $j$ についても足すと
+      $$s_\Delta\le\sum_jF(\eta_j)(y_j-y_{j-1})\le S_\Delta.$$
+      真ん中は、$F(y)$ の($[c,d]$ の分割についての)リーマン和です。</p>
+      <p><b>③ 極限。</b>$f$ は $K$ で積分可能なので、$I=\iint_Kf\,dxdy$ とおくと、分割を十分細かくすれば $S_\Delta$ も $s_\Delta$ も $I$ にいくらでも近い。挟まれた $\sum_jF(\eta_j)(y_j-y_{j-1})$ も、$\eta_j$ の選び方によらず $I$ に近づく。$\eta_j$ を $F$ の上限・下限の近くにとれば、$F$ の上限和・下限和も $I$ に近づくので、$F$ は $[c,d]$ で積分可能で、$\int_c^dF(y)\,dy=I$。$\square$</p>
+    </div>
+    <p data-need="A"><b>計算のしかた:</b>内側の $\int_a^bf(x,y)\,dx$ では、$y$ を<b>定数とみて</b> $x$ で積分します(偏微分で $y$ を止めるのと同じ、1.6)。結果は $y$ だけの式になるので、それを $y$ で積分します。</p>
+    <div data-need="A" class="box ex">
+      <div class="label">小さな例:$\displaystyle\iint_{[0,1]\times[0,2]}xy^2\,dxdy$ <span class="need need-a">必須</span></div>
+      <p><b>$x$ から先:</b>$\displaystyle\int_0^2\Bigl(\int_0^1xy^2\,dx\Bigr)dy=\int_0^2\frac{y^2}2\,dy=\frac{8}{6}=\frac43$。</p>
+      <p><b>$y$ から先:</b>$\displaystyle\int_0^1\Bigl(\int_0^2xy^2\,dy\Bigr)dx=\int_0^1\frac{8x}3\,dx=\frac43$。</p>
+      <p>どちらの順でも同じ値です。このように $f=g(x)h(y)$ の形で、領域が長方形なら、$\Bigl(\int_0^1x\,dx\Bigr)\Bigl(\int_0^2y^2\,dy\Bigr)=\frac12\cdot\frac83=\frac43$ と、1変数の積分の<b>積</b>に分かれます。</p>
+    </div>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7" data-need="A">7. 例題:放物面の下の体積 <span class="need need-a">必須</span> <span class="page-tag">ノート p.4</span></h2>
+    <div data-need="B" class="box ex">
+      <div class="label">例題(ノート p.4 右) <span class="need need-b">必要</span></div>
+      <p>$z=f(x,y)=2-x^2-y^2$ のグラフの下側で、$K=\{(x,y)\mid0\le x\le1,\ -1\le y\le1\}$ の上にある部分の体積 $V$ を求めよ。</p>
+    </div>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 720 310" width="720" role="img" aria-label="放物面の下の立体"><line x1="230" y1="245" x2="129.5" y2="295.2" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="122,299 128.1,291 132,298.9" style="fill:var(--muted)"/><line x1="230" y1="245" x2="381.1" y2="245" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="389.5,245 380.5,249.4 380.5,240.6" style="fill:var(--muted)"/><line x1="230" y1="245" x2="230" y2="53.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="230,45 234.4,54 225.6,54" style="fill:var(--muted)"/><text class="t" x="114" y="303">x</text><text class="t" x="400.5" y="249">y</text><text class="t" x="236" y="37">z</text><polygon points="120,245 40,285 260,285 340,245" style="fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-width:1.4"/><polyline points="40,285 43.7,279.8 47.3,274.7 51,269.8 54.7,265.1 58.3,260.6 62,256.2 65.7,252 69.3,248 73,244.2 76.7,240.6 80.3,237.1 84,233.8 87.7,230.7 91.3,227.8 95,225 98.7,222.4 102.3,220 106,217.8 109.7,215.8 113.3,213.9 117,212.2 120.7,210.7 124.3,209.4 128,208.2 131.7,207.2 135.3,206.4 139,205.8 142.7,205.4 146.3,205.1 150,205 153.7,205.1 157.3,205.4 161,205.8 164.7,206.4 168.3,207.2 172,208.2 175.7,209.4 179.3,210.7 183,212.2 186.7,213.9 190.3,215.8 194,217.8 197.7,220 201.3,222.4 205,225 208.7,227.8 212.3,230.7 216,233.8 219.7,237.1 223.3,240.6 227,244.2 230.7,248 234.3,252 238,256.2 241.7,260.6 245.3,265.1 249,269.8 252.7,274.7 256.3,279.8 260,285" style="fill:none;stroke:var(--thm);stroke-width:2"/><polyline points="340,165 338,166.1 336,167.2 334,168.5 332,169.8 330,171.3 328,172.8 326,174.5 324,176.2 322,178.1 320,180 318,182.1 316,184.2 314,186.5 312,188.8 310,191.3 308,193.8 306,196.5 304,199.2 302,202.1 300,205 298,208.1 296,211.2 294,214.5 292,217.8 290,221.3 288,224.8 286,228.5 284,232.2 282,236.1 280,240 278,244.1 276,248.2 274,252.5 272,256.8 270,261.3 268,265.8 266,270.5 264,275.2 262,280 260,285" style="fill:none;stroke:var(--thm);stroke-width:2"/><polyline points="120,165 118,166.1 116,167.2 114,168.5 112,169.8 110,171.3 108,172.8 106,174.5 104,176.2 102,178.1 100,180 98,182.1 96,184.2 94,186.5 92,188.8 90,191.3 88,193.8 86,196.5 84,199.2 82,202.1 80,205 78,208.1 76,211.2 74,214.5 72,217.8 70,221.3 68,224.8 66,228.5 64,232.2 62,236.1 60,240 58,244.1 56,248.2 54,252.5 52,256.8 50,261.3 48,265.8 46,270.5 44,275.2 42,280 40,285" style="fill:none;stroke:var(--thm);stroke-width:1.4;stroke-dasharray:5 4"/><line x1="40" y1="285" x2="40" y2="285" style="stroke:var(--thm);stroke-width:1.2"/><line x1="260" y1="285" x2="260" y2="285" style="stroke:var(--thm);stroke-width:1.2"/><line x1="340" y1="245" x2="340" y2="165" style="stroke:var(--thm);stroke-width:1.2"/><polyline points="120,165 118,166.1 116,167.2 114,168.5 112,169.8 110,171.3 108,172.8 106,174.5 104,176.2 102,178.1 100,180 98,182.1 96,184.2 94,186.5 92,188.8 90,191.3 88,193.8 86,196.5 84,199.2 82,202.1 80,205 78,208.1 76,211.2 74,214.5 72,217.8 70,221.3 68,224.8 66,228.5 64,232.2 62,236.1 60,240 58,244.1 56,248.2 54,252.5 52,256.8 50,261.3 48,265.8 46,270.5 44,275.2 42,280.1 40,285" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="175,105 173,106.1 171,107.2 169,108.5 167,109.8 165,111.3 163,112.8 161,114.5 159,116.2 157,118 155,120 153,122.1 151,124.2 149,126.5 147,128.8 145,131.3 143,133.8 141,136.5 139,139.2 137,142.1 135,145 133,148.1 131,151.2 129,154.5 127,157.8 125,161.3 123,164.8 121,168.5 119,172.2 117,176.1 115,180 113,184.1 111,188.2 109,192.5 107,196.8 105,201.3 103,205.8 101,210.5 99,215.2 97,220.1 95,225" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="230,85 228,86.1 226,87.2 224,88.4 222,89.8 220,91.3 218,92.8 216,94.4 214,96.2 212,98 210,100 208,102.1 206,104.2 204,106.5 202,108.8 200,111.3 198,113.8 196,116.5 194,119.2 192,122.1 190,125 188,128.1 186,131.2 184,134.5 182,137.8 180,141.3 178,144.8 176,148.5 174,152.2 172,156.1 170,160 168,164.1 166,168.2 164,172.5 162,176.8 160,181.3 158,185.8 156,190.5 154,195.2 152,200.1 150,205" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="285,105 283,106.1 281,107.2 279,108.5 277,109.8 275,111.3 273,112.8 271,114.5 269,116.2 267,118 265,120 263,122.1 261,124.2 259,126.5 257,128.8 255,131.3 253,133.8 251,136.5 249,139.2 247,142.1 245,145 243,148.1 241,151.2 239,154.5 237,157.8 235,161.3 233,164.8 231,168.5 229,172.2 227,176.1 225,180 223,184.1 221,188.2 219,192.5 217,196.8 215,201.3 213,205.8 211,210.5 209,215.2 207,220.1 205,225" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="340,165 338,166.1 336,167.2 334,168.5 332,169.8 330,171.3 328,172.8 326,174.5 324,176.2 322,178.1 320,180 318,182.1 316,184.2 314,186.5 312,188.8 310,191.3 308,193.8 306,196.5 304,199.2 302,202.1 300,205 298,208.1 296,211.2 294,214.5 292,217.8 290,221.3 288,224.8 286,228.5 284,232.2 282,236.1 280,240 278,244.1 276,248.2 274,252.5 272,256.8 270,261.3 268,265.8 266,270.5 264,275.2 262,280.1 260,285" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="120,165 123.7,159.8 127.3,154.7 131,149.8 134.7,145.1 138.3,140.6 142,136.2 145.7,132 149.3,128 153,124.2 156.7,120.6 160.3,117.1 164,113.8 167.7,110.7 171.3,107.8 175,105 178.7,102.4 182.3,100 186,97.8 189.7,95.8 193.3,93.9 197,92.2 200.7,90.7 204.3,89.4 208,88.2 211.7,87.2 215.3,86.4 219,85.8 222.7,85.4 226.3,85.1 230,85 233.7,85.1 237.3,85.4 241,85.8 244.7,86.4 248.3,87.2 252,88.2 255.7,89.4 259.3,90.7 263,92.2 266.7,93.9 270.3,95.8 274,97.8 277.7,100 281.3,102.4 285,105 288.7,107.8 292.3,110.7 296,113.8 299.7,117.1 303.3,120.6 307,124.2 310.7,128 314.3,132 318,136.2 321.7,140.6 325.3,145.1 329,149.8 332.7,154.7 336.3,159.8 340,165" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="80,205 83.7,199.8 87.3,194.7 91,189.8 94.7,185.1 98.3,180.6 102,176.2 105.7,172 109.3,168 113,164.2 116.7,160.6 120.3,157.1 124,153.8 127.7,150.7 131.3,147.8 135,145 138.7,142.4 142.3,140 146,137.8 149.7,135.8 153.3,133.9 157,132.2 160.7,130.7 164.3,129.4 168,128.2 171.7,127.2 175.3,126.4 179,125.8 182.7,125.4 186.3,125.1 190,125 193.7,125.1 197.3,125.4 201,125.8 204.7,126.4 208.3,127.2 212,128.2 215.7,129.4 219.3,130.7 223,132.2 226.7,133.9 230.3,135.8 234,137.8 237.7,140 241.3,142.4 245,145 248.7,147.8 252.3,150.7 256,153.8 259.7,157.1 263.3,160.6 267,164.2 270.7,168 274.3,172 278,176.2 281.7,180.6 285.3,185.1 289,189.8 292.7,194.7 296.3,199.8 300,205" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><polyline points="40,285 43.7,279.8 47.3,274.7 51,269.8 54.7,265.1 58.3,260.6 62,256.2 65.7,252 69.3,248 73,244.2 76.7,240.6 80.3,237.1 84,233.8 87.7,230.7 91.3,227.8 95,225 98.7,222.4 102.3,220 106,217.8 109.7,215.8 113.3,213.9 117,212.2 120.7,210.7 124.3,209.4 128,208.2 131.7,207.2 135.3,206.4 139,205.8 142.7,205.4 146.3,205.1 150,205 153.7,205.1 157.3,205.4 161,205.8 164.7,206.4 168.3,207.2 172,208.2 175.7,209.4 179.3,210.7 183,212.2 186.7,213.9 190.3,215.8 194,217.8 197.7,220 201.3,222.4 205,225 208.7,227.8 212.3,230.7 216,233.8 219.7,237.1 223.3,240.6 227,244.2 230.7,248 234.3,252 238,256.2 241.7,260.6 245.3,265.1 249,269.8 252.7,274.7 256.3,279.8 260,285" style="fill:none;stroke:var(--ex);stroke-width:1.3"/><text class="tm" x="238" y="75" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">2</text><text class="tt" x="440" y="60" style="fill:var(--ex)">緑:曲面 z = 2 − x² − y²</text><text class="ta" x="440" y="84">青:底面 K = [0, 1] × [−1, 1]</text><text class="tm" x="440" y="118">K の上、曲面の下の立体の体積</text><text class="tm" x="440" y="140">= ∬_K (2 − x² − y²) dxdy</text><text class="tj" x="440" y="174">= 8/3(例題、7.)</text><text class="tm" x="440" y="208">K の上で z ≥ 1 &gt; 0 なので、</text><text class="tm" x="440" y="226">立体は底面からはみ出さない</text></svg>
+      <figcaption>放物面 $z=2-x^2-y^2$(緑の線)と、底面 $K$(青)。橙の線は、立体の側面の輪郭。</figcaption>
+    </figure>
+    <p data-need="B"><b>確認:</b>$(x,y)\in K$ では $x^2\le1$、$y^2\le1$ なので $z=2-x^2-y^2\ge0$(ノート:「$(x,y)\in K$ で $z\ge0$」)。よって、重積分はそのまま体積です。$f$ は連続なので、累次積分で計算できます。</p>
+    <p data-need="A"><b>$x$ から先に積分する</b>(ノートの順番):
+    $$V=\iint_Kf(x,y)\,dxdy=\int_{-1}^1\Bigl(\int_0^1(2-x^2-y^2)\,dx\Bigr)dy.$$
+    内側($y$ は定数):
+    $$\int_0^1(2-x^2-y^2)\,dx=\Bigl[(2-y^2)x-\frac{x^3}3\Bigr]_0^1=2-y^2-\frac13=\frac53-y^2.$$
+    外側:被積分関数 $\frac53-y^2$ は偶関数なので、
+    $$V=\int_{-1}^1\Bigl(\frac53-y^2\Bigr)dy=2\int_0^1\Bigl(\frac53-y^2\Bigr)dy=2\Bigl[\frac53y-\frac{y^3}3\Bigr]_0^1=2\cdot\frac43=\frac83.$$</p>
+    <p data-need="B"><b>答え:</b>$V=\dfrac83$。</p>
+    <p data-need="B"><b>確かめ(逆の順):</b>$\displaystyle\int_0^1\Bigl(\int_{-1}^1(2-x^2-y^2)\,dy\Bigr)dx=\int_0^1\Bigl(4-2x^2-\frac23\Bigr)dx=\frac{10}3-\frac23=\frac83$。同じ値になります。数値計算(第3節の表)とも一致します。</p>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8" data-need="B">8. 一般の有界な領域の上の重積分と面積 <span class="need need-b">必要</span> <span class="page-tag">ノート p.4〜p.5</span></h2>
+    <p data-need="C">次に、長方形でない領域 $D$ の上の積分を考えます。$D$ は有界(1.4)とします。有界なので、ある長方形
+    $$K=\{(x,y)\mid a\le x\le b,\ c\le y\le d\}$$
+    が存在して、$D\subset K$ となります(ノート p.4)。</p>
+    <div data-need="B" class="box def">
+      <div class="label">定義(一般の領域の上の重積分、ノート p.4) <span class="need need-b">必要</span></div>
+      <p>領域 $D$ に対して、関数 $\chi_D(x,y)$ を
+      $$\chi_D(x,y)=\begin{cases}1&(x,y)\in D\\0&(x,y)\notin D\end{cases}$$
+      で定めて($\chi$ は「カイ」と読む)、
+      $$\iint_Df(x,y)\,dxdy=\iint_Kf(x,y)\,\chi_D(x,y)\,dxdy$$
+      と定める(右辺が積分可能なとき)。</p>
+    </div>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 720 280" width="720" role="img" aria-label="領域 D と、それをふくむ長方形 K"><rect x="70" y="40" width="330" height="210" rx="0" style="fill:none;stroke:var(--muted);stroke-width:1.6"/><polygon points="381.4,145 382.9,141.5 384,138 384.6,134.4 384.8,130.8 384.5,127.2 383.7,123.6 382.3,120.1 380.5,116.6 378.2,113.3 375.4,110.1 372.1,107.1 368.4,104.2 364.3,101.6 359.8,99.1 354.9,96.9 349.8,95 344.3,93.3 338.7,91.8 332.9,90.7 327.1,89.8 321.1,89.1 315.1,88.7 309.2,88.5 303.4,88.6 297.6,88.8 292,89.2 286.6,89.7 281.4,90.3 276.4,91.1 271.7,91.9 267.2,92.7 262.9,93.5 258.8,94.3 255,95.1 251.3,95.8 247.8,96.4 244.5,96.8 241.3,97.2 238.1,97.4 235,97.5 231.9,97.4 228.7,97.2 225.5,96.8 222.2,96.4 218.7,95.8 215,95.1 211.2,94.3 207.1,93.5 202.8,92.7 198.3,91.9 193.6,91.1 188.6,90.3 183.4,89.7 178,89.2 172.4,88.8 166.6,88.6 160.8,88.5 154.9,88.7 148.9,89.1 142.9,89.8 137.1,90.7 131.3,91.8 125.7,93.3 120.2,95 115.1,96.9 110.2,99.1 105.7,101.6 101.6,104.2 97.9,107.1 94.6,110.1 91.8,113.3 89.5,116.6 87.7,120.1 86.3,123.6 85.5,127.2 85.2,130.8 85.4,134.4 86,138 87.1,141.5 88.6,145 90.5,148.4 92.7,151.7 95.3,154.9 98.1,158 101.2,161 104.5,163.8 108,166.5 111.6,169 115.4,171.5 119.2,173.8 123,176 126.9,178 130.8,180 134.7,181.9 138.6,183.7 142.4,185.4 146.2,187 149.9,188.6 153.7,190.1 157.3,191.6 161,193 164.6,194.4 168.3,195.8 171.9,197.1 175.5,198.4 179.2,199.7 182.8,200.9 186.5,202.1 190.3,203.2 194.1,204.2 198,205.2 201.9,206.1 205.9,206.9 209.9,207.7 214,208.3 218.1,208.8 222.3,209.3 226.5,209.6 230.8,209.7 235,209.8 239.2,209.7 243.5,209.6 247.7,209.3 251.9,208.8 256,208.3 260.1,207.7 264.1,206.9 268.1,206.1 272,205.2 275.9,204.2 279.7,203.2 283.5,202.1 287.2,200.9 290.8,199.7 294.5,198.4 298.1,197.1 301.7,195.8 305.4,194.4 309,193 312.7,191.6 316.3,190.1 320.1,188.6 323.8,187 327.6,185.4 331.4,183.7 335.3,181.9 339.2,180 343.1,178 347,176 350.8,173.8 354.6,171.5 358.4,169 362,166.5 365.5,163.8 368.8,161 371.9,158 374.7,154.9 377.3,151.7 379.5,148.4 381.4,145" style="fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2"/><text class="tj" x="235" y="140" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">D</text><text class="tt" x="235" y="166" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle;fill:var(--accent)">χ_D = 1</text><text class="tm" x="118" y="70" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">χ_D = 0</text><text class="tj" x="380" y="236" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">K</text><text class="tm" x="440" y="60">灰:D をふくむ長方形 K</text><text class="ta" x="440" y="82">青:有界な領域 D</text><text class="tm" x="440" y="116">χ_D は、D の上で 1、外で 0</text><text class="tj" x="440" y="150">∬_D f dxdy = ∬_K f χ_D dxdy</text><text class="tm" x="440" y="184">D の外では f χ_D = 0 なので、</text><text class="tm" x="440" y="202">K で積分しても D の分だけ残る</text><text class="tt" x="440" y="236" style="fill:var(--thm)">f = 1 なら、D の面積</text></svg>
+      <figcaption>領域 $D$ を長方形 $K$ に入れ、外では $0$ になる関数 $f\chi_D$ を、$K$ の上で積分する(ノート p.4 の図)。</figcaption>
+    </figure>
+    <p data-need="C">ノートの青字のとおり、$f$ が連続でも、$f\chi_D$ は $D$ の境界で値が飛ぶので、一般には連続とはいえません。それでも、境界の曲線の面積が $0$ なら積分可能です(第4節の補足)。</p>
+    <div data-need="B" class="box def">
+      <div class="label">面積(ノート p.4〜p.5) <span class="need need-b">必要</span></div>
+      <p>とくに $f(x,y)$ が恒等的に $1$ のとき、
+      $$\iint_D\chi_D(x,y)\,dxdy=\iint_D1\,dxdy$$
+      を、領域 $D$ の<b>面積</b>と定義する。$D$ の<b>面積が確定する</b>とは、リーマンの意味で $\iint_K\chi_D\,dxdy$ が積分可能であること。</p>
+    </div>
+    <p data-need="C">体積と同じく、曲がった境界をもつ図形の面積も、重積分で定義するわけです。高さ $1$ の立体の体積は、底面積と同じ値になる、と考えると自然です。</p>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9" data-need="A">9. 縦線領域の累次積分と、積分の順序交換 <span class="need need-a">必須</span> <span class="page-tag">ノート p.5</span></h2>
+    <p data-need="B">実際の計算で出てくる領域は、ほとんどが次の形です(ノート p.5 の例)。</p>
+    <div data-need="A" class="box thm">
+      <div class="label">縦線領域の累次積分(ノート p.5) <span class="need need-a">必須</span></div>
+      <p>$D=\{(x,y)\mid a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$($\varphi_1,\varphi_2$ は連続)で、$f$ が連続なら
+      $$\iint_Df(x,y)\,dxdy=\iint_Kf\chi_D\,dxdy=\int_a^b\Bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\Bigr)dx.$$</p>
+    </div>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 720 280" width="720" role="img" aria-label="縦線領域と、x を止めた切り口"><line x1="40" y1="250" x2="411.6" y2="250" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="420,250 411,254.4 411,245.6" style="fill:var(--muted)"/><line x1="50" y1="265" x2="50" y2="38.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="50,30 54.4,39 45.6,39" style="fill:var(--muted)"/><polygon points="111,76.6 113.1,77.1 115.3,77.5 117.4,77.9 119.5,78.4 121.6,78.9 123.8,79.4 125.9,79.9 128,80.4 130.1,80.9 132.3,81.5 134.4,82 136.5,82.6 138.6,83.1 140.8,83.7 142.9,84.3 145,84.9 147.1,85.5 149.3,86.1 151.4,86.7 153.5,87.4 155.6,88 157.8,88.6 159.9,89.3 162,89.9 164.1,90.6 166.3,91.2 168.4,91.9 170.5,92.6 172.6,93.2 174.8,93.9 176.9,94.6 179,95.2 181.1,95.9 183.3,96.6 185.4,97.3 187.5,97.9 189.6,98.6 191.7,99.3 193.9,99.9 196,100.6 198.1,101.3 200.3,101.9 202.4,102.6 204.5,103.2 206.6,103.9 208.8,104.5 210.9,105.1 213,105.7 215.1,106.4 217.3,107 219.4,107.6 221.5,108.2 223.6,108.7 225.8,109.3 227.9,109.9 230,110.4 232.1,111 234.2,111.5 236.4,112 238.5,112.5 240.6,113 242.8,113.5 244.9,113.9 247,114.4 249.1,114.8 251.3,115.3 253.4,115.7 255.5,116.1 257.6,116.4 259.8,116.8 261.9,117.2 264,117.5 266.1,117.8 268.3,118.1 270.4,118.4 272.5,118.6 274.6,118.9 276.8,119.1 278.9,119.3 281,119.5 283.1,119.7 285.3,119.9 287.4,120 289.5,120.1 291.6,120.2 293.8,120.3 295.9,120.4 298,120.5 300.1,120.5 302.3,120.5 304.4,120.5 306.5,120.5 308.6,120.4 310.8,120.4 312.9,120.3 315,120.2 317.1,120.1 319.3,119.9 321.4,119.8 323.5,119.6 325.6,119.4 327.8,119.2 329.9,119 332,118.8 334.1,118.5 336.3,118.2 338.4,117.9 340.5,117.6 342.6,117.3 344.8,117 346.9,116.6 349,116.2 351.1,115.9 353.3,115.5 355.4,115 357.5,114.6 359.6,114.2 361.8,113.7 363.9,113.2 366,112.7 366,225.5 363.9,225.4 361.8,225.4 359.6,225.3 357.5,225.2 355.4,225 353.3,224.9 351.1,224.7 349,224.5 346.9,224.2 344.8,224 342.6,223.7 340.5,223.3 338.4,223 336.3,222.6 334.1,222.3 332,221.9 329.9,221.4 327.8,221 325.6,220.5 323.5,220 321.4,219.5 319.3,219 317.1,218.4 315,217.9 312.9,217.3 310.8,216.7 308.6,216 306.5,215.4 304.4,214.8 302.3,214.1 300.1,213.4 298,212.7 295.9,212 293.8,211.3 291.6,210.6 289.5,209.8 287.4,209.1 285.3,208.3 283.1,207.6 281,206.8 278.9,206 276.8,205.2 274.6,204.4 272.5,203.7 270.4,202.9 268.3,202.1 266.1,201.3 264,200.5 261.9,199.7 259.8,198.9 257.6,198.1 255.5,197.3 253.4,196.5 251.3,195.7 249.1,195 247,194.2 244.9,193.4 242.8,192.7 240.6,191.9 238.5,191.2 236.4,190.5 234.2,189.8 232.1,189.1 230,188.4 227.9,187.7 225.8,187 223.6,186.4 221.5,185.8 219.4,185.1 217.3,184.5 215.1,184 213,183.4 210.9,182.9 208.8,182.3 206.6,181.8 204.5,181.3 202.4,180.9 200.3,180.4 198.1,180 196,179.6 193.9,179.2 191.8,178.9 189.6,178.5 187.5,178.2 185.4,178 183.3,177.7 181.1,177.5 179,177.3 176.9,177.1 174.8,176.9 172.6,176.8 170.5,176.7 168.4,176.6 166.3,176.5 164.1,176.5 162,176.5 159.9,176.5 157.8,176.6 155.6,176.6 153.5,176.7 151.4,176.9 149.3,177 147.1,177.2 145,177.4 142.9,177.6 140.8,177.9 138.6,178.1 136.5,178.4 134.4,178.8 132.3,179.1 130.1,179.5 128,179.9 125.9,180.3 123.8,180.7 121.6,181.2 119.5,181.7 117.4,182.2 115.3,182.7 113.1,183.2 111,183.8" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="247" y1="194.2" x2="247" y2="114.4" style="stroke:var(--thm);stroke-width:4"/><line x1="247" y1="250" x2="247" y2="194.2" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="111" y1="250" x2="111" y2="183.8" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="366" y1="250" x2="366" y2="225.5" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="111" y="268" style="text-anchor:middle">a</text><text class="tt" x="247" y="268" style="text-anchor:middle;fill:var(--thm)">x</text><text class="t" x="366" y="268" style="text-anchor:middle">b</text><text class="tm" x="315" y="110.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">y = φ₂(x)</text><text class="tm" x="162" y="198.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">y = φ₁(x)</text><circle cx="247" cy="194.2" r="4" style="fill:var(--thm)"/><circle cx="247" cy="114.4" r="4" style="fill:var(--thm)"/><text class="tm" x="450" y="60">x を止めると(橙の線)、</text><text class="tt" x="450" y="80" style="fill:var(--thm)">y は φ₁(x) から φ₂(x) まで</text><text class="tj" x="450" y="120">∬_D f dxdy</text><text class="tj" x="450" y="144">= ∫ₐᵇ ( ∫ f(x, y) dy ) dx</text><text class="tm" x="450" y="166">(内側は φ₁(x) から φ₂(x) まで)</text><text class="tm" x="450" y="204">内側の端に x が入るので、</text><text class="tm" x="450" y="222">x の積分は外側(あと)</text></svg>
+      <figcaption>$x$ を止めると、$y$ は下の曲線 $\varphi_1(x)$ から上の曲線 $\varphi_2(x)$ まで動く(ノート p.5 の図)。</figcaption>
+    </figure>
+    <p data-need="C"><b>理由:</b>$K$ の上の累次積分(第6節)で、$x$ を先に固定します。$x$ を止めると、$f\chi_D$ は、$y$ が $\varphi_1(x)$ と $\varphi_2(x)$ の間で $f(x,y)$、それ以外で $0$ なので、内側の積分は $\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy$ になります。</p>
+    <p data-need="C">ノートには「$x$ を先に固定して…($y$ 固定だと $\varphi$ の逆関数がいる)」とあります。$y$ を先に止めると、$x$ の範囲を $y$ の式で書くために、$y=\varphi_1(x)$ を $x$ について解く(逆関数)必要があり、面倒になるからです。</p>
+    <div data-need="A" class="box note-box">
+      <div class="label">読み方のコツ:内側の端に入っている文字は、あとで積分する <span class="need need-a">必須</span></div>
+      <p>内側の積分の端 $\varphi_1(x),\varphi_2(x)$ には $x$ が入っています。先に $x$ で積分してしまうと、$x$ が消えて端が決まらなくなるので、<b>$x$ は必ず外側(あと)</b>です。式の右端の $dx$ は、外側の $\int_a^b$ の組を閉じているだけです(かっこと同じで、内側から計算する)。</p>
+    </div>
+    <p data-need="A"><b>手順:</b>① 領域の図を描く → ② 外側の変数の範囲(数)を決める → ③ その変数を止めて、内側の変数の範囲(式)を図から読む → ④ 内側 → 外側の順に1変数の積分。</p>
+
+    <h3 id="w-swap" data-need="A">9.1 例題:積分の順序交換(ノート p.5) <span class="need need-a">必須</span></h3>
+    <div data-need="A" class="box ex">
+      <div class="label">例題(ノート p.5) <span class="need need-a">必須</span></div>
+      <p>$\displaystyle I=\int_0^1\Bigl(\int_y^1y^2e^{x^2}\,dx\Bigr)dy$ を求めよ。</p>
+    </div>
+    <p data-need="A"><b>このままでは計算できない:</b>内側は $x$ の積分ですが、$\int e^{x^2}dx$ は初等関数では表せません(第8回)。また、内側の端に $y$ が入っているので、長方形の場合のように、単純に順番を入れかえることもできません(ノートの青字:「長方形ではないので」)。</p>
+    <p data-need="A"><b>重積分として表す:</b>$y$ は $0$ から $1$、$y$ を止めると $x$ は $y$ から $1$ まで、なので、積分の範囲は
+    $$D=\{(x,y)\mid0\le y\le x\le1\}$$
+    (三角形)。$I=\iint_Dy^2e^{x^2}\,dxdy$ です。</p>
+    <figure data-need="B" class="fig">
+      <svg viewBox="0 0 720 302" width="720" role="img" aria-label="三角形を縦に切るか横に切るか"><line x1="45" y1="240" x2="281.6" y2="240" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="290,240 281,244.4 281,235.6" style="fill:var(--muted)"/><line x1="60" y1="255" x2="60" y2="23.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="60,15 64.4,24 55.6,24" style="fill:var(--muted)"/><polygon points="60,240 260,240 260,40" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="260" y1="40" x2="60" y2="40" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="260" y="258" style="text-anchor:middle">1</text><text class="t" x="52" y="45" style="text-anchor:end">1</text><text class="t" x="52" y="256" style="text-anchor:end">0</text><text class="tm" x="170" y="116" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">y = x</text><rect x="179" y="116" width="10" height="124" rx="0" style="fill:var(--thm);fill-opacity:.6;stroke:none"/><text class="tt" x="184" y="258" style="text-anchor:middle;fill:var(--thm)">x</text><text class="tt" x="160" y="290" style="text-anchor:middle;fill:var(--thm)">x を止める:0 ≤ y ≤ x</text><line x1="405" y1="240" x2="641.6" y2="240" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="650,240 641,244.4 641,235.6" style="fill:var(--muted)"/><line x1="420" y1="255" x2="420" y2="23.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="420,15 424.4,24 415.6,24" style="fill:var(--muted)"/><polygon points="420,240 620,240 620,40" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="620" y1="40" x2="420" y2="40" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="620" y="258" style="text-anchor:middle">1</text><text class="t" x="412" y="45" style="text-anchor:end">1</text><text class="t" x="412" y="256" style="text-anchor:end">0</text><text class="tm" x="530" y="116" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">y = x</text><rect x="496" y="159" width="124" height="10" rx="0" style="fill:var(--thm);fill-opacity:.6;stroke:none"/><text class="tt" x="412" y="169" style="text-anchor:end;fill:var(--thm)">y</text><text class="tt" x="520" y="290" style="text-anchor:middle;fill:var(--thm)">y を止める:y ≤ x ≤ 1</text></svg>
+      <figcaption>同じ三角形 $D$ を、縦に切る(左)か横に切る(右)か。右が問題の式の切り方、左が順序を交換した切り方。</figcaption>
+    </figure>
+    <p data-need="A"><b>順序を交換する:</b>今度は $x$ を先に止めます。$x$ は $0$ から $1$、$x$ を止めると $y$ は $0$ から $x$ まで(図の左)。
+    $$I=\int_0^1\Bigl(\int_0^xy^2e^{x^2}\,dy\Bigr)dx=\int_0^1e^{x^2}\Bigl[\frac{y^3}3\Bigr]_{y=0}^{y=x}dx=\int_0^1e^{x^2}\cdot\frac{x^3}3\,dx.$$
+    ($e^{x^2}$ は $y$ によらないので、内側の積分の外に出せる。)</p>
+    <p data-need="A"><b>置換と部分積分(1.5):</b>$t=x^2$ とおくと $dt=2x\,dx$、$x^3\,dx=x^2\cdot x\,dx=\frac t2\,dt$、$x:0\to1$ のとき $t:0\to1$。
+    $$I=\frac13\int_0^1e^t\cdot\frac t2\,dt=\frac16\int_0^1te^t\,dt=\frac16\Bigl(\Bigl[te^t\Bigr]_0^1-\int_0^1e^t\,dt\Bigr)=\frac16\bigl(e-(e-1)\bigr)=\frac16.$$</p>
+    <p data-need="A"><b>答え:</b>$I=\dfrac16$(数値積分でも $0.16667$ を確かめました)。</p>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:行き詰まったら、切る向きを変える <span class="need need-c">参考</span></div>
+      <p>同じ立体の体積は、縦に切っても横に切っても同じです。片方の切り方で内側の積分ができないとき、もう一方の切り方では、内側が簡単になることがあります。この例では、$y$ で先に積分すると、$e^{x^2}$ が「ただの定数」になり、$x^3$ がちょうど置換 $t=x^2$ に必要な $x\,dx$ を作ってくれました。</p>
+    </div>
+
+    <!-- ===================== 10 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p3-1"><div class="label">過去問:小テスト(2024年12月17日) [3] (1) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p3" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b><b>(2) は極座標への変数変換(未習)を使うので、(1) だけを抜粋しています。</b>使うもの:縦線領域の累次積分(この節)。三角形 $0\le y\le x\le1$ は、この節の例題と同じ領域です。内側では $x$ を定数とみて $\int(x+y)^a\,dy=\frac{(x+y)^{a+1}}{a+1}$。</p>
+      <p><b>問題</b> <b>(1) の累次積分は、第9回(12/15)で扱いました。(2) の極座標への変数変換は、第9回の時点で授業でまだ扱っていません(<b>【未習】</b>)。</b><br>
+      次の重積分を計算せよ。ただし $a\gt0$ とする。<br>
+      (1) $\displaystyle\iint_D(x+y)^a\,dxdy$、$D=\{(x,y)\mid 0\le y\le x\le1\}$<br>
+      (2) $\displaystyle\iint_D(x^2+y^2)\,dxdy$、$D=\{(x,y)\mid x^2+y^2\le a^2\}$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b></p>
+      <p>$D=\{0\le x\le1,\ 0\le y\le x\}$ なので、累次積分で
+      $$\iint_D(x+y)^a\,dxdy=\int_0^1\Bigl(\int_0^x(x+y)^a\,dy\Bigr)dx.$$
+      内側($x$ を定数とみる):$\displaystyle\int_0^x(x+y)^a\,dy=\Bigl[\frac{(x+y)^{a+1}}{a+1}\Bigr]_{y=0}^{y=x}=\frac{(2x)^{a+1}-x^{a+1}}{a+1}=\frac{2^{a+1}-1}{a+1}\,x^{a+1}$。</p>
+      <p>外側:$\displaystyle\frac{2^{a+1}-1}{a+1}\int_0^1x^{a+1}\,dx=\frac{2^{a+1}-1}{a+1}\cdot\frac1{a+2}$。</p>
+      <p><b>答え</b> $\displaystyle\frac{2^{a+1}-1}{(a+1)(a+2)}$。</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2024.html#p3" data-xref>過去問の解説ページの [3]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r3-1"><div class="label">練習 [3]-1(過去問 2024年度 [3] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r3-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [3](1) と同じ三角形の領域。<b>積分の順番</b>を間違えると計算できなくなる問題。</p>
+      <p><b>問題</b> $D=\{(x,y)\mid 0\le y\le x\le1\}$ のとき、$\displaystyle\iint_De^{x^2}\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$e^{x^2}$ の原始関数は初等関数で書けないので、<b>先に $x$ で積分すると行き詰まります</b>。先に $y$ で積分する($x$ を止めると $0\le y\le x$):
+      $$\int_0^1\Bigl(\int_0^xe^{x^2}\,dy\Bigr)dx=\int_0^1xe^{x^2}\,dx=\Bigl[\frac12e^{x^2}\Bigr]_0^1=\frac{e-1}2.$$
+      内側の積分で、$e^{x^2}$ は $y$ によらない定数なので、$y$ の区間の長さ $x$ が掛かるだけ。それが、ちょうど $x^2$ の微分の形を作ってくれます。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon" id="kk25-p4"><div class="label">過去問:小テスト(2025年12月16日) [4] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#p4" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:縦線領域の累次積分(この節)、対称性(第11節の例 E)、置換積分(1.5)。(3) は「内側が楽に積分できる順番」を選ぶ問題で、この節の例題と同じ考え方です。</p>
+      <p><b>問題</b> <b>重積分と累次積分は、第9回(12/15)で扱いました。</b><br>
+      次の重積分を計算せよ。ただし $a$ は正の定数とする。<br>
+      (1) $\displaystyle\iint_D(x+y)^a\,dxdy$、$D=\{(x,y)\mid0\le x\le1,\ 0\le y\le1\}$<br>
+      (2) $\displaystyle\iint_Dx^2y^2\,dxdy$、$D=\{(x,y)\mid|x|+|y|\le a\}$<br>
+      (3) $\displaystyle\iint_De^{\frac yx}\,dxdy$、$D=\{(x,y)\mid0\lt x\le a,\ 0\le y\le x\}$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b></p>
+      <p>$$\iint_D(x+y)^a\,dxdy=\int_0^1\Bigl[\frac{(x+y)^{a+1}}{a+1}\Bigr]_{y=0}^{y=1}dx=\frac1{a+1}\int_0^1\bigl((x+1)^{a+1}-x^{a+1}\bigr)\,dx$$
+      $$=\frac1{a+1}\Bigl[\frac{(x+1)^{a+2}-x^{a+2}}{a+2}\Bigr]_0^1=\frac{(2^{a+2}-1)-(1-0)}{(a+1)(a+2)}=\frac{2^{a+2}-2}{(a+1)(a+2)}.$$</p>
+      <p><b>(2)</b></p>
+      <p>$D$ も $x^2y^2$ も、$x\to-x$、$y\to-y$ で変わらないので、第1象限の部分 $D_1=\{x\ge0,\ y\ge0,\ x+y\le a\}=\{0\le x\le a,\ 0\le y\le a-x\}$ の4倍:
+      $$\iint_Dx^2y^2\,dxdy=4\int_0^ax^2\Bigl(\int_0^{a-x}y^2\,dy\Bigr)dx=\frac43\int_0^ax^2(a-x)^3\,dx.$$
+      $x=at$ とおくと $\displaystyle\int_0^ax^2(a-x)^3\,dx=a^6\int_0^1t^2(1-t)^3\,dt=\frac{a^6}{60}$(例題 3)。よって
+      $$\iint_Dx^2y^2\,dxdy=\frac43\cdot\frac{a^6}{60}=\frac{a^6}{45}.$$</p>
+      <p><b>(3)</b></p>
+      <p>$y$ から先に積分する($x$ を止めると $0\le y\le x$)。$x$ を定数とみて $\int e^{y/x}\,dy=xe^{y/x}$ なので
+      $$\iint_De^{\frac yx}\,dxdy=\int_0^a\Bigl[xe^{\frac yx}\Bigr]_{y=0}^{y=x}dx=\int_0^ax(e-1)\,dx=\frac{(e-1)a^2}2.$$
+      (被積分関数は $D$ 上で $1\le e^{y/x}\le e$ と有界なので、$x=0$ が除かれていても問題なく積分できる。)</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2025.html#p4" data-xref>過去問の解説ページの [4]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="q4-1"><div class="label">練習 [4]-1(過去問 2025年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#q4-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [4](2) と同じ菱形。対称性と $0\le y\le a-x$ の累次積分。</p>
+      <p><b>問題</b> $D=\{|x|+|y|\le1\}$ のとき、$\displaystyle\iint_D(x^2+y^2)\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>対称性で第1象限の4倍。さらに $x$ と $y$ を入れかえても同じなので、$\iint(x^2+y^2)=2\iint x^2$:
+      $$4\cdot2\int_0^1x^2\Bigl(\int_0^{1-x}dy\Bigr)dx=8\int_0^1x^2(1-x)\,dx=8\Bigl(\frac13-\frac14\Bigr)=\frac23.$$</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="q4-2"><div class="label">練習 [4]-2(過去問 2025年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2025.html#q4-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [4](3) と同じ「内側が楽に積分できる順番」を選ぶ問題。</p>
+      <p><b>問題</b> $D=\{0\lt x\le1,\ 0\le y\le x^2\}$ のとき、$\displaystyle\iint_De^{y/x^2}\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$y$ から先に:$\int_0^{x^2}e^{y/x^2}\,dy=\bigl[x^2e^{y/x^2}\bigr]_0^{x^2}=x^2(e-1)$。よって $\int_0^1x^2(e-1)\,dx=\dfrac{e-1}3$。</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s10" data-need="Y">10. 重積分の応用:平均値と重心 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.5〜p.6</span></h2>
+    <h3>10.1 平均値(ノート p.5)</h3>
+    <div data-need="Y" class="box def">
+      <div class="label">平均値(ノート p.5) <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$f(x,y)$($(x,y)\in D$)の<b>平均値</b>を
+      $$\mu=\frac{\iint_Df(x,y)\,dxdy}{\iint_Ddxdy}$$
+      と定める。分母は $D$ の面積(第8節。正確には $\iint_D\chi_D\,dxdy$)。</p>
+    </div>
+    <p data-need="C">ノートの図のように、グラフの下の立体を「ならして」、同じ体積で高さが一定の柱にしたときの高さが $\mu$ です。体積 = 底面積 × 高さ なので、高さ = 体積 ÷ 底面積。</p>
+    <div data-need="Y" class="box ex">
+      <div class="label">例 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$D=[0,1]\times[0,1]$ で $f=x^2+y^2$ の平均値:$\iint_D(x^2+y^2)\,dxdy=\int_0^1\Bigl(x^2+\frac13\Bigr)dx=\frac23$、面積 $1$ なので $\mu=\frac23$。正方形の中の点の「原点からの距離の2乗」の平均は $\frac23$ です。</p>
+    </div>
+
+    <h3>10.2 重心(ノート p.6)</h3>
+    <p data-need="Y">板 $D$ に、場所によって変わる<b>密度</b> $\rho(x,y)$(単位面積あたりの質量)が与えられているとします。</p>
+    <div data-need="Y" class="box def">
+      <div class="label">質量と重心(ノート p.6) <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$D$ の<b>質量</b>は $\displaystyle\iint_D\rho(x,y)\,dxdy$。<b>重心</b>の座標は
+      $$x_G=\frac{\iint_Dx\,\rho(x,y)\,dxdy}{\iint_D\rho(x,y)\,dxdy},\qquad y_G=\frac{\iint_Dy\,\rho(x,y)\,dxdy}{\iint_D\rho(x,y)\,dxdy}.$$</p>
+    </div>
+    <p data-need="C"><b>どこから来るか(ノートの青字):</b>重心は「重みつきの平均」です。数直線の上の点 $x_1,x_2$ に質量 $m_1,m_2$ の玉があるとき、重心は
+    $$x_G=\frac{m_1x_1+m_2x_2}{m_1+m_2}=\frac{\sum m_ix_i}{\sum m_i}.$$
+    「$x_1$ には $1\,\mathrm{kg}$ の玉が $m_1$ 個ある」と考えると、全部の玉の位置の平均です。板の場合は、小さな長方形 $K_{ij}$ の質量が $\rho\times(\text{面積})$ なので、和が重積分になります。</p>
+    <p data-need="Y">密度が一定($\rho=1$)なら、$x_G=\dfrac{\iint_Dx\,dxdy}{(D\text{ の面積})}$ で、これは「$x$ 座標の平均値」(10.1)です。</p>
+    <figure data-need="Y" class="fig">
+      <svg viewBox="0 0 720 295" width="720" role="img" aria-label="図形の重心"><line x1="55" y1="240" x2="311.6" y2="240" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="320,240 311,244.4 311,235.6" style="fill:var(--muted)"/><line x1="70" y1="255" x2="70" y2="28.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="70,20 74.4,29 65.6,29" style="fill:var(--muted)"/><polygon points="70,240 180,140 290,40 290,40 288.2,43.3 286.3,46.6 284.5,49.9 282.7,53.1 280.8,56.3 279,59.5 277.2,62.7 275.3,65.8 273.5,68.9 271.7,71.9 269.8,75 268,78 266.2,81 264.3,83.9 262.5,86.9 260.7,89.8 258.8,92.7 257,95.5 255.2,98.3 253.3,101.1 251.5,103.9 249.7,106.6 247.8,109.3 246,112 244.2,114.7 242.3,117.3 240.5,119.9 238.7,122.4 236.8,125 235,127.5 233.2,130 231.3,132.4 229.5,134.9 227.7,137.3 225.8,139.7 224,142 222.2,144.3 220.3,146.6 218.5,148.9 216.7,151.1 214.8,153.3 213,155.5 211.2,157.7 209.3,159.8 207.5,161.9 205.7,163.9 203.8,166 202,168 200.2,170 198.3,171.9 196.5,173.9 194.7,175.8 192.8,177.7 191,179.5 189.2,181.3 187.3,183.1 185.5,184.9 183.7,186.6 181.8,188.3 180,190 178.2,191.7 176.3,193.3 174.5,194.9 172.7,196.4 170.8,198 169,199.5 167.2,201 165.3,202.4 163.5,203.9 161.7,205.3 159.8,206.7 158,208 156.2,209.3 154.3,210.6 152.5,211.9 150.7,213.1 148.8,214.3 147,215.5 145.2,216.7 143.3,217.8 141.5,218.9 139.7,219.9 137.8,221 136,222 134.2,223 132.3,223.9 130.5,224.9 128.7,225.8 126.8,226.7 125,227.5 123.2,228.3 121.3,229.1 119.5,229.9 117.7,230.6 115.8,231.3 114,232 112.2,232.7 110.3,233.3 108.5,233.9 106.7,234.4 104.8,235 103,235.5 101.2,236 99.3,236.4 97.5,236.9 95.7,237.3 93.8,237.7 92,238 90.2,238.3 88.3,238.6 86.5,238.9 84.7,239.1 82.8,239.3 81,239.5 79.2,239.7 77.3,239.8 75.5,239.9 73.7,239.9 71.8,240 70,240" style="fill:var(--accent);fill-opacity:.22;stroke:var(--accent);stroke-width:2"/><circle cx="180" cy="160" r="5.5" style="fill:var(--thm)"/><text class="tt" x="170" y="150" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end;fill:var(--thm)">G (1/2, 2/5)</text><text class="tm" x="162.4" y="116" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">y = x</text><text class="tm" x="235" y="166" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">y = x²</text><text class="t" x="290" y="258" style="text-anchor:middle">1</text><text class="t" x="62" y="45" style="text-anchor:end">1</text><text class="tm" x="180" y="280" style="text-anchor:middle">例 D:放物線と直線の間</text><line x1="395" y1="240" x2="666.6" y2="240" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="675,240 666,244.4 666,235.6" style="fill:var(--muted)"/><line x1="530" y1="255" x2="530" y2="43.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="530,35 534.4,44 525.6,44" style="fill:var(--muted)"/><polygon points="650,240 649.9,232.9 649.6,225.9 649.2,218.8 648.5,211.8 647.7,204.9 646.7,198 645.5,191.1 644.1,184.4 642.6,177.7 640.9,171.1 639,164.6 636.9,158.3 634.7,152 632.3,146 629.8,140 627.1,134.2 624.2,128.6 621.2,123.1 618.1,117.8 614.9,112.7 611.5,107.8 607.9,103.1 604.3,98.6 600.5,94.4 596.7,90.3 592.7,86.5 588.6,83 584.5,79.6 580.2,76.5 575.9,73.7 571.5,71.1 567.1,68.8 562.6,66.8 558,65 553.4,63.5 548.8,62.2 544.1,61.2 539.4,60.6 534.7,60.1 530,60 525.3,60.1 520.6,60.6 515.9,61.2 511.2,62.2 506.6,63.5 502,65 497.4,66.8 492.9,68.8 488.5,71.1 484.1,73.7 479.8,76.5 475.5,79.6 471.4,83 467.3,86.5 463.3,90.3 459.5,94.4 455.7,98.6 452.1,103.1 448.5,107.8 445.1,112.7 441.9,117.8 438.8,123.1 435.8,128.6 432.9,134.2 430.2,140 427.7,146 425.3,152 423.1,158.3 421,164.6 419.1,171.1 417.4,177.7 415.9,184.4 414.5,191.1 413.3,198 412.3,204.9 411.5,211.8 410.8,218.8 410.4,225.9 410.1,232.9 410,240" style="fill:var(--accent);fill-opacity:.22;stroke:var(--accent);stroke-width:2"/><circle cx="530" cy="163.6" r="5.5" style="fill:var(--thm)"/><text class="tt" x="540" y="155.6" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">G (0, 4/(3π))</text><text class="t" x="410" y="258" style="text-anchor:middle">−1</text><text class="t" x="650" y="258" style="text-anchor:middle">1</text><text class="tm" x="530" y="280" style="text-anchor:middle">例 F:半円板(高さの 0.42 倍)</text></svg>
+      <figcaption>密度一定の板の重心(第11節の例 D・F)。左:$y=x^2$ と $y=x$ の間。右:半円板。</figcaption>
+    </figure>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11" data-need="A">11. 具体例で練習 <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
+    <p data-need="C">小テストは計算が中心なので、累次積分の型をひととおり練習します。どれも、第9節の手順(図 → 外側の範囲 → 内側の範囲 → 計算)で解けます。答えは、すべて数値計算で確かめました。</p>
+
+    <div data-need="A" class="box supp">
+      <div class="label">例 A:長方形(両方の順で):$\displaystyle\iint_{[0,1]\times[0,2]}(x+y^2)\,dxdy$ <span class="need need-a">必須</span></div>
+      <p><b>$y$ から先:</b>$\displaystyle\int_0^1\Bigl[xy+\frac{y^3}3\Bigr]_{y=0}^{2}dx=\int_0^1\Bigl(2x+\frac83\Bigr)dx=1+\frac83=\frac{11}3$。</p>
+      <p><b>$x$ から先:</b>$\displaystyle\int_0^2\Bigl[\frac{x^2}2+xy^2\Bigr]_{x=0}^{1}dy=\int_0^2\Bigl(\frac12+y^2\Bigr)dy=1+\frac83=\frac{11}3$。</p>
+      <p>長方形なら、端を入れかえるだけで、どちらの順でも計算できます。</p>
+    </div>
+
+    <div data-need="A" class="box supp">
+      <div class="label">例 B:三角形(両方の順で):$\displaystyle\iint_Dxy\,dxdy$、$D=\{0\le y\le x\le1\}$ <span class="need need-a">必須</span></div>
+      <p><b>縦に切る($x$ を止めて $0\le y\le x$):</b>$\displaystyle\int_0^1x\Bigl[\frac{y^2}2\Bigr]_0^xdx=\int_0^1\frac{x^3}2\,dx=\frac18$。</p>
+      <p><b>横に切る($y$ を止めて $y\le x\le1$):</b>$\displaystyle\int_0^1y\Bigl[\frac{x^2}2\Bigr]_y^1dy=\int_0^1\frac{y-y^3}2\,dy=\frac12\Bigl(\frac12-\frac14\Bigr)=\frac18$。</p>
+      <p><b>よくある間違い:</b>$y$ の範囲を $0\le y\le1$ にしてしまう(正方形の上の積分 $\frac14$ になる)。三角形では、内側の範囲に必ず外側の変数が入ります。</p>
+    </div>
+
+    <div data-need="A" class="box supp">
+      <div class="label">例 C:順序交換が必要な例:$\displaystyle\int_0^1\Bigl(\int_x^1\sin(y^2)\,dy\Bigr)dx$ <span class="need need-a">必須</span></div>
+      <p>$\int\sin(y^2)\,dy$ は初等関数で書けないので、順序を交換します。範囲は $0\le x\le y\le1$(三角形)。$y$ を止めると $0\le x\le y$ なので
+      $$\int_0^1\Bigl(\int_0^y\sin(y^2)\,dx\Bigr)dy=\int_0^1y\sin(y^2)\,dy=\Bigl[-\frac12\cos(y^2)\Bigr]_0^1=\frac{1-\cos1}2\ (\approx0.2298).$$
+      (内側では $\sin(y^2)$ は定数なので、$x$ の区間の長さ $y$ がかかるだけ。その $y$ が、置換 $t=y^2$ に必要な形を作る。第9節の例題と同じしくみです。)</p>
+    </div>
+
+    <div data-need="Y" class="box supp">
+      <div class="label">例 D:曲線で囲まれた領域の面積と重心:$y=x^2$ と $y=x$ の間 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$0\le x\le1$ で $x^2\le x$ なので、$D=\{0\le x\le1,\ x^2\le y\le x\}$。</p>
+      <p><b>面積:</b>$\displaystyle\iint_D1\,dxdy=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$。(高校の「2曲線の間の面積」と同じ式になります。)</p>
+      <p><b>重心(密度一定):</b>$\displaystyle\iint_Dx\,dxdy=\int_0^1x(x-x^2)\,dx=\frac13-\frac14=\frac1{12}$、$\displaystyle\iint_Dy\,dxdy=\int_0^1\Bigl[\frac{y^2}2\Bigr]_{x^2}^xdx=\frac12\int_0^1(x^2-x^4)\,dx=\frac12\Bigl(\frac13-\frac15\Bigr)=\frac1{15}$。
+      よって $x_G=\dfrac{1/12}{1/6}=\dfrac12$、$y_G=\dfrac{1/15}{1/6}=\dfrac25$。</p>
+    </div>
+
+    <div data-need="A" class="box supp">
+      <div class="label">例 E:対称性を使う:$\displaystyle\iint_{|x|+|y|\le1}(x^2+y^2)\,dxdy$ <span class="need need-a">必須</span></div>
+      <p>領域も関数も、$x\to-x$、$y\to-y$ で変わらないので、第1象限 $\{0\le x\le1,\ 0\le y\le1-x\}$ の4倍。
+      $$4\int_0^1\Bigl(\int_0^{1-x}(x^2+y^2)\,dy\Bigr)dx=4\int_0^1\Bigl(x^2(1-x)+\frac{(1-x)^3}3\Bigr)dx=4\Bigl(\frac1{12}+\frac1{12}\Bigr)=\frac23.$$
+      ($\int_0^1x^2(1-x)\,dx=\frac13-\frac14=\frac1{12}$、$\int_0^1\frac{(1-x)^3}3dx=\frac13\cdot\frac14=\frac1{12}$。)</p>
+    </div>
+
+    <div data-need="Y" class="box supp">
+      <div class="label">例 F:半円板の重心:$D=\{x^2+y^2\le1,\ y\ge0\}$(密度一定) <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>左右対称なので $x_G=0$。$D=\{-1\le x\le1,\ 0\le y\le\sqrt{1-x^2}\}$ なので
+      $$\iint_Dy\,dxdy=\int_{-1}^1\Bigl[\frac{y^2}2\Bigr]_0^{\sqrt{1-x^2}}dx=\int_{-1}^1\frac{1-x^2}2\,dx=\frac23.$$
+      面積は半円の $\frac\pi2$ なので、$y_G=\dfrac{2/3}{\pi/2}=\dfrac4{3\pi}\approx0.424$。半径の半分($0.5$)より少し下にあるのは、下のほうが幅が広く、質量が多いからです。</p>
+    </div>
+
+    <div data-need="Y" class="box supp">
+      <div class="label">例 G:密度が一定でない板の重心:三角形 $D=\{0\le y\le x\le1\}$、$\rho=x$ <span class="need need-y">範囲内・過去問なし</span></div>
+      <p><b>質量:</b>$\displaystyle\iint_Dx\,dxdy=\int_0^1x\cdot x\,dx=\frac13$。</p>
+      <p><b>重心:</b>$\displaystyle\iint_Dx\cdot x\,dxdy=\int_0^1x^2\cdot x\,dx=\frac14$、$\displaystyle\iint_Dy\cdot x\,dxdy=\frac18$(例 B)。よって $x_G=\dfrac{1/4}{1/3}=\dfrac34$、$y_G=\dfrac{1/8}{1/3}=\dfrac38$。</p>
+      <p>密度一定なら三角形の重心は頂点の平均 $(\frac23,\frac13)$ ですが、右側ほど重い($\rho=x$)ので、重心が右に寄りました。</p>
+    </div>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12" data-need="B">12. まとめ <span class="need need-b">必要</span></h2>
+    <ul data-need="B">
+      <li><b>重積分の定義:</b>長方形 $K$ を小さな長方形 $K_{ij}$ に分け、上限和 $S_\Delta=\sum M_{ij}\cdot(\text{面積})$、下限和 $s_\Delta=\sum m_{ij}\cdot(\text{面積})$。$\inf S_\Delta=\sup s_\Delta$ のとき積分可能で、その値が $\iint_Kf\,dxdy$。</li>
+      <li><b>連続なら積分可能</b>(一様連続で $M_{ij}-m_{ij}\lt\varepsilon$ にでき、$S_\Delta-s_\Delta\lt\varepsilon\times(\text{面積})$)。不連続な点の集まりの面積が $0$ でもよい。</li>
+      <li><b>意味:</b>$f\ge0$ なら、グラフの下の立体の体積(重積分で体積を定義する)。</li>
+      <li><b>累次積分:</b>$\displaystyle\iint_Kf=\int_c^d\Bigl(\int_a^bf\,dx\Bigr)dy=\int_a^b\Bigl(\int_c^df\,dy\Bigr)dx$。内側では、もう一方の変数を定数とみる。</li>
+      <li><b>一般の領域:</b>$\iint_Df=\iint_Kf\chi_D$。$f=1$ なら面積。縦線領域なら $\displaystyle\int_a^b\Bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f\,dy\Bigr)dx$。</li>
+      <li><b>順序交換:</b>図を描き、もう一方の向きで切ったときの範囲を読み直す。内側が積分できないときの切り札($\int_0^1\int_y^1y^2e^{x^2}dxdy=\frac16$)。</li>
+      <li><b>応用:</b>平均値 $\mu=\frac{\iint_Df}{\iint_D1}$、重心 $x_G=\frac{\iint_Dx\rho}{\iint_D\rho}$、$y_G=\frac{\iint_Dy\rho}{\iint_D\rho}$(重みつきの平均)。</li>
+    </ul>
+
+    <!-- ===================== 13 ===================== -->
+    <h2 id="s13" data-need="X">13. この回のノートについてのメモ <span class="need need-x">不要</span></h2>
+    <p data-need="X">ノートは手書きの iPad ノート(6ページ)で、ページ番号がありません。PDF の順に p.1〜p.6 と数えました。ファイル名に「(仮)」とあり、ほかの回より容量が小さいですが、内容は最後(重心)までそろっています。ノートの画像は、このサイトには載せていません。黄色の枠、基礎の枠、図(ノートの図を描き直したもの以外)、第3節の表、第11節の例は、Claude が書き足したものです。数値は、すべて数値計算で確かめました。</p>
+    <ul data-need="X">
+      <li><b>12/8 とのつながり。</b>これまでの回は前回の最後のページの書き写しから始まっていましたが、この回は新しい章「2変数関数の積分」から始まります。12/8(広義積分・ガンマ関数)の次の授業として、この回を第9回としました。</li>
+      <li><b>p.1「$f(x,y)$ は長方形、領域 $K$ は有界とする」。</b>文脈から、「$f(x,y)$ は有界、領域 $K$ は長方形とする」の意味と読みました(上限・下限を考えるには $f$ が有界である必要があり、$K$ は長方形として定義されている)。</li>
+      <li><b>p.1〜p.2 の添字。</b>小さな長方形の $y$ の範囲が「$y_{i-1}\le y\le y_i$」と、$x$ と同じ添字 $i$ で書かれていますが、$y_{j-1}\le y\le y_j$ と読みました($M_{ij}$ の $j$)。</li>
+      <li><b>p.3 の定理の式。</b>「$\int_K f(x,y)\,dxdy=\int_c^d\bigl(\int_a^bf(x)\,dx\bigr)dy$」の $f(x)$ は、$f(x,y)$ の書き誤りと判断しました。</li>
+      <li><b>p.4 の例題の答え。</b>ノートの最後は、書き直しで「$=2(\frac43)$」を消して「$=\frac23$」と読める形になっていますが、正しくは $2\cdot\frac43=\frac83$ です(逆の順での計算と、数値計算で確かめました)。本文は $\frac83$ にしました。</li>
+      <li><b>p.5 の縦線領域の式。</b>「$=\int_a^b\bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dx\bigr)dy$」となっていますが、内側は $y$ の積分、外側は $x$ の積分なので、$\int_a^b\bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\bigr)dx$ に直しました。</li>
+      <li><b>p.5 の例題の答え。</b>ノートは「$=1$」で終わっていますが、直前の式 $\frac16\bigl([te^t]_0^1-\int_0^1e^tdt\bigr)$ を計算すると $\frac16$ です(数値計算でも確かめました)。「$\frac16$」の書きかけと判断しました。</li>
+      <li><b>p.2 の余白の証明。</b>一様連続を使う証明のメモ($v_{ij}=M_{ij}-m_{ij}$、$w_{ij}=$面積)を、第4節で文章にしました。「$|M_{ij}-m_{ij}|\lt\varepsilon$」は、分割の網目を十分細かくとったときの話です。</li>
+      <li><b>p.6 の下半分。</b>青字で、$x$ を含む $3\times3$ 行列の余因子と逆行列の計算(「$x\ne0$ のとき」「$x=0$ のとき逆行列なし」)が書かれています。微積の内容ではないので(線形代数のメモと思われます)、このページには入れていません。</li>
+      <li><b>まだ扱っていないこと。</b>変数変換(極座標 $x=r\cos\theta$、$y=r\sin\theta$ とヤコビアン)、広義重積分、曲面積は、この回では扱われていません。過去問の 2024年度 [3](2)・[4]・[5] は、引き続き「未習」としています。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="week-08.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の週 →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
