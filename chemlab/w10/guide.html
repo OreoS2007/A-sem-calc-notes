@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第十週 手順の解説 | 基礎化学実験 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <style>
+    .flow { list-style: none; margin: 14px 0 22px; padding: 0; }
+    .flow > li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 22px; }
+    .flow > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--accent); font-weight: 700; font-size: 1.1rem; line-height: 1; }
+    .flow .sub { display: block; color: var(--muted); font-size: .88em; margin-top: 2px; }
+    .flow .key { color: var(--thm); font-weight: 700; }
+    .cap { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: .9rem; margin: 6px 0; }
+    .goal { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+    .goal ol { margin: 4px 0 0; padding-left: 1.4em; }
+  </style>
+  <style>
+    .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
+    .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
+    .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tree .split.wide { grid-template-columns: 3fr 1fr; }
+    .tree .br { border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px; }
+    .tree .tag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 5px; padding: 0 7px; margin-bottom: 4px; }
+    .tree .tag.p { background: #7a5c2e; color: #fff; } .tree .tag.f { background: #2e6a8a; color: #fff; }
+    .tree .ok { font-weight: 700; color: var(--thm); }
+    .tree .sub { display: block; color: var(--muted); font-size: .86em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    main.note p, main.note li, main.note .box { overflow-wrap: anywhere; }
+    main.note { overflow-x: clip; }
+    .tscroll { position: relative; }
+    .sw { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: -1px; border: 1px solid #0003; margin-right: 3px; }
+    @media (max-width: 640px) { .tree .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">基礎化学実験</a><a href="index.html">第十週</a><a href="prep.html">予習ノート</a><a href="guide.html">手順の解説</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第十週(第二回)手順の解説:グリニャール反応の各操作と、その意図</h1>
+    <div class="meta">基礎化学実験 実験2(テキスト p.23〜36)。①〜⑰ は実際にやる順の番号で、<a href="prep.html#flow">予習ノートのフローチャート</a> と同じです(テキストには番号はありません)。</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#big">全体の流れ:いま何をしているのか</a></li>
+        <li><a href="#a">A. 装置の組立て(①〜④)</a></li>
+        <li><a href="#b">B. グリニャール試薬をつくる(⑤〜⑧)</a></li>
+        <li><a href="#c">C. CO₂ との反応と、酸での処理(⑨、⑩)</a></li>
+        <li><a href="#d">D. 抽出と精製(⑪〜⑮)</a></li>
+        <li><a href="#e">E. 赤外吸収スペクトル(⑯、⑰)</a></li>
+        <li><a href="#yield">収率が下がる原因</a></li>
+        <li><a href="#cite">式・内容の出典</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="big">全体の流れ:いま何をしているのか</h2>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>段階</th><th>安息香酸のもとは、いまどんな形か</th><th>いちばん大事なこと</th></tr>
+      <tr><td>A、B(①〜⑧)</td><td>C₆H₅Br → C₆H₅MgBr</td><td><b>水を入れない</b></td></tr>
+      <tr><td>C(⑨、⑩)</td><td>→ C₆H₅COOMgBr → C₆H₅COOH</td><td><b>少しずつ加える</b>(激しく発泡する)</td></tr>
+      <tr><td>D(⑪〜⑮)</td><td>エーテル層 → 水層 → 結晶</td><td><b>どちらの層にあるか</b>を見失わない</td></tr>
+      <tr><td>E(⑯、⑰)</td><td>乾いた粉</td><td><b>よく乾かし、よくすりつぶす</b></td></tr>
+    </table></div>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p>⑧ までは水が大敵ですが、⑩ からは水溶液(塩酸)を平気で加えます。矛盾して見えますが、水に弱いのは <b>C−Mg 結合だけ</b>です。⑨ で CO₂ と結びつけば C−C 結合に変わり、もう水では切れません。<b>「⑨ が終わるまでは水厳禁」</b>と覚えると、注意の切りかえどころが分かります。</p>
+    </div>
+
+    <h2 id="a">A. 装置の組立て(①〜④)</h2>
+    <figure class="fig">
+<svg viewBox="0 0 440 502" width="440" role="img" aria-label="反応装置の組立て"><path d="M128 62V38Q128 20 146 20L160 30" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(160,24) rotate(38)"><rect x="0" y="-8" width="48" height="18" fill="var(--muted)" fill-opacity=".35" stroke="var(--text)" stroke-width="1.6"/></g><path d="M116 62H140V72H152V160H140V172H116V160H104V72H116Z" fill="#4a90d9" fill-opacity="0.12" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M112 84L144 92L112 99L144 106L112 113L144 120L112 127L144 134L112 141L144 148" fill="none" stroke="#4a90d9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 82H80" fill="none" stroke="#4a90d9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 96H80" fill="none" stroke="#4a90d9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="74" y="80" font-size="13" text-anchor="end" fill="#4a90d9">冷却水</text><text x="74" y="98" font-size="12" text-anchor="end" fill="#4a90d9">(出入口)</text><path d="M118 172V188H102V262L122 280V312H134V280L154 262V188H138V172" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M103 224H153V262L134 279H122L103 262Z" fill="#e0b040" fill-opacity=".45"/><path d="M154 198H178V288L134 304" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M154 198H178V288L134 304" fill="none" stroke="var(--surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="112" y="284" width="32" height="9" rx="3" fill="var(--accent)"/><path d="M118 312V336C96 356 88 372 88 388Q90 412 128 412Q166 412 168 388C168 372 160 356 138 336V312Z" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M89 382H167Q168 411 128 411Q88 411 89 382Z" fill="#e0b040" fill-opacity=".45"/><rect x="117" y="401" width="22" height="7" rx="3" fill="var(--text)"/><rect x="112" y="166" width="32" height="13" rx="2" fill="var(--muted)"/><rect x="112" y="306" width="32" height="13" rx="2" fill="var(--muted)"/><rect x="70" y="418" width="116" height="28" rx="3" fill="var(--muted)" fill-opacity=".3" stroke="var(--text)" stroke-width="1.6"/><line x1="76" y1="450" x2="180" y2="486" stroke="var(--text)" stroke-width="1.6"/><line x1="180" y1="450" x2="76" y2="486" stroke="var(--text)" stroke-width="1.6"/><line x1="66" y1="490" x2="190" y2="490" stroke="var(--text)" stroke-width="3"/><line x1="204" y1="44" x2="218" y2="31" stroke="var(--muted)" stroke-width="1"/><text x="222" y="36" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">塩化カルシウム管</text><text x="222" y="53" font-size="12.5" text-anchor="start" fill="var(--muted)">外の湿気を止める</text><line x1="154" y1="116" x2="218" y2="111" stroke="var(--muted)" stroke-width="1"/><text x="222" y="116" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">ジムロート冷却器</text><text x="222" y="133" font-size="12.5" text-anchor="start" fill="var(--muted)">エーテルの蒸気を液に戻す</text><line x1="146" y1="172" x2="218" y2="167" stroke="var(--muted)" stroke-width="1"/><text x="222" y="172" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">ジョイントクランプ</text><text x="222" y="189" font-size="12.5" text-anchor="start" fill="var(--muted)">すり合わせを固定</text><line x1="180" y1="222" x2="218" y2="217" stroke="var(--muted)" stroke-width="1"/><text x="222" y="222" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">側管付き滴下漏斗</text><text x="222" y="239" font-size="12.5" text-anchor="start" fill="var(--muted)">ブロモベンゼン溶液を入れる</text><line x1="146" y1="289" x2="218" y2="283" stroke="var(--muted)" stroke-width="1"/><text x="222" y="288" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">コック</text><text x="222" y="305" font-size="12.5" text-anchor="start" fill="var(--muted)">滴下は少しずつ、還流は「開」</text><line x1="160" y1="366" x2="218" y2="353" stroke="var(--muted)" stroke-width="1"/><text x="222" y="358" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">なす型フラスコ</text><text x="222" y="375" font-size="12.5" text-anchor="start" fill="var(--muted)">Mg + エーテル + 磁気回転子</text><line x1="188" y1="432" x2="218" y2="423" stroke="var(--muted)" stroke-width="1"/><text x="222" y="428" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">マグネチックスターラー</text><text x="222" y="445" font-size="12.5" text-anchor="start" fill="var(--muted)">ダイヤル 2〜5</text><line x1="178" y1="474" x2="218" y2="471" stroke="var(--muted)" stroke-width="1"/><text x="222" y="476" font-size="14.5" text-anchor="start" fill="var(--text)" font-weight="700">ラボジャッキ</text><text x="222" y="493" font-size="12.5" text-anchor="start" fill="var(--muted)">高さを合わせる</text></svg>
+<figcaption>反応装置(テキスト 図 2・1 をもとに描き直したもの。スタンドとクランプ、フラスコ台は省略)。滴下漏斗と冷却器はクランプで固定する。</figcaption>
+</figure>
+
+    <div class="box ex">
+      <div class="label">① 器具が乾いているか確かめる</div>
+      <p><b>やること</b></p>
+      <ol><li>乾燥機から、乾いたガラス器具を取り出す。磁気回転子が濡れていれば、紙でよく拭く。</li><li>塩化カルシウム管の中を見る。溶けて固まり、詰まっていたら教員に申し出る。</li><li>詰め替えるとき(基本操作 2・1):古い脱脂綿を捨て、古い塩化カルシウムを水で流し、管を乾かす。新しい脱脂綿、塩化カルシウム、脱脂綿の順に詰める。脱脂綿は、空気が通るように軽く詰める。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>グリニャール試薬の C は、水の H とすぐに反応してベンゼンになる。$$\begin{aligned}&\mathrm{C_6H_5MgBr} + \mathrm{H_2O} \\&\longrightarrow \mathrm{C_6H_6} + \mathrm{Mg(OH)Br}\end{aligned}$$</li><li>試薬は最大で 19.1 mmol しかできない。水 19.1 mmol は $19.1\times10^{-3}\times18.0=0.34$ g、<b>約 7 滴</b>(1 滴 0.05 mL として)。器具に残った水滴だけで、収量が大きく減る(導出)。これが課題 2・1 の考え方。</li><li>塩化カルシウムは、水蒸気を吸う乾燥剤。<b>詰まっていると装置が密閉され</b>、加熱したときに圧力が上がって危ない。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">② なす型フラスコに Mg、エーテル、磁気回転子を入れる</div>
+      <p><b>やること</b></p>
+      <ol><li>Mg 0.5 g、エーテル 10 mL、磁気回転子を入れる。</li><li>クランプで固定した滴下漏斗の下にしっかり差し込み、ジョイントクランプで留める。</li><li>ラボジャッキでスターラーの高さを合わせ、フラスコ台で下から支える。電気コードや冷却水のホースを、ジャッキに挟まない。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li><b>なぜエーテルか</b>:エーテルには、反応してしまう O−H がない。さらに、O 原子が Mg に電子を貸して(配位して)、グリニャール試薬を溶けた状態で安定にする(配位の話は補足)。</li><li>使うエーテルは、乾燥剤(モレキュラーシーブ)で水を除いたもの(脚注 *4)。取るピペットも乾いたものを使う。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">③ ブロモベンゼン溶液を滴下漏斗に入れる</div>
+      <p><b>やること</b></p>
+      <ol><li>コックが緩んでいないか確かめ、<b>横にひねって閉じる</b>。</li><li>ブロモベンゼン 3 g を三角フラスコに量り取る。<b>実際の質量を記録する</b>。</li><li>エーテル約 4 mL を加えて溶かし、漏斗を使って滴下漏斗に移す。</li><li>三角フラスコを約 0.5 mL のエーテルですすいで移す。これを 2 回。漏斗も約 0.5 mL で洗い込む。</li><li>上に冷却器を差し込み、ジョイントクランプで留める。冷却器の上には塩化カルシウム管をつける(図 2・1)。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>すすぐのは、器具の壁に残ったブロモベンゼンも全部使うため。理論量は、<b>量ったブロモベンゼンがすべて反応する</b>として計算するので、残すとその分だけ収率が下がる。</li><li>コックが閉じていないと、入れた液がそのままフラスコに落ち、⑤ の「1/3 で止める」ができない。</li></ul>
+      <p><b>うまくいかないとき</b> コックから漏れるときは、留めねじを締め直す(脚注 *6)。直らなければ教員に聞く。漏斗が濡れていないかも、使う前に見ておく。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">④ 冷却水を流し、かくはんを始める</div>
+      <p><b>やること</b></p>
+      <ol><li>冷却器と滴下漏斗の間、滴下漏斗とフラスコの間に、すき間がないか見る。</li><li>冷却水をゆっくり流す。</li><li>スターラーをダイヤル 2〜5 で回す。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>すき間があると、エーテルの蒸気が漏れ(引火の危険)、湿気も入る。</li><li>反応が始まると自然に沸騰するので、<b>滴下の前に</b>冷却水を流しておく。</li></ul>
+      
+    </div>
+
+    <h2 id="b">B. グリニャール試薬をつくる(⑤〜⑧)</h2>
+
+    <div class="box ex">
+      <div class="label">⑤ 1/3 だけ滴下して、反応が始まるのを待つ</div>
+      <p><b>やること</b></p>
+      <ol><li>ブロモベンゼン溶液を、ゆっくり 1/3 ぐらい滴下して、<b>止める</b>。時刻を記録する。</li><li>かくはんしたまま待つ。始まるまで 10〜15 分かかる。</li></ol>
+      <p><b>見えること、起こること</b> 始まると液が<b>濁る</b>。さらに進むと、反応熱で<b>エーテルが自然に沸騰し、還流する</b>。色は、茶色から黒っぽい濁りになることが多い(補足)。$$\begin{aligned}&\mathrm{C_6H_5Br} + \mathrm{Mg} \\&\longrightarrow \mathrm{C_6H_5MgBr}\end{aligned}$$</p>
+      <p><b>なぜ</b></p>
+      <ul><li><b>すぐに始まらないのはなぜか</b>:反応は Mg の表面で起こるが、表面は酸化膜(MgO)で覆われている。膜のすき間から始まり、きれいな Mg が出てくると速くなる(補足)。</li><li><b>1/3 で止めるのはなぜか</b>:始まる前に全部入れると、始まったとたんに全量が一気に反応し、発熱が抑えられなくなる。原料を少なくしておくことが安全装置になる。</li></ul>
+      <p><b>うまくいかないとき</b> 下の表で判断する。</p>
+    </div>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>フラスコの様子</th><th>判断</th><th>すること</th></tr>
+      <tr><td>濁り、小さな泡が出て、フラスコが温かい</td><td>順調</td><td>落ち着いて還流しているのを見てから ⑥ へ</td></tr>
+      <tr><td>激しく沸騰し、エーテルが半分以下になりそう</td><td>発熱が強すぎる</td><td>フラスコをまわりから<b>氷水で冷やす</b>。滴下は止めたまま</td></tr>
+      <tr><td>10 分たっても変化がない</td><td>始まっていない</td><td><b>教員に申し出る</b>。残りを滴下してはいけない。ヨウ素を少し加えると始まりやすくなる</td></tr>
+    </table></div>
+    <p class="meta">ヨウ素が効くのは、Mg と反応して表面を荒らし、酸化膜のない新しい Mg を出すためと考えられる(補足)。</p>
+
+    <div class="box ex">
+      <div class="label">⑥ 残りをゆっくり全部滴下する</div>
+      <p><b>やること</b></p>
+      <ol><li><b>反応が始まったのを確かめてから</b>、残りをゆっくり滴下する。</li><li>還流が激しくなったら、滴下を止めて待つ。</li></ol>
+      <p><b>見えること、起こること</b> 還流が続く。Mg が少しずつ減っていく。</p>
+      <p><b>なぜ</b></p>
+      <ul><li>滴下の速さが、発熱の速さを決める。コックは「反応の火加減」。</li><li>一度に濃くすると、できた試薬がブロモベンゼンと反応して、ビフェニル C₆H₅−C₆H₅ ができる副反応も増える(補足)。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑦ コックを開けて、10 分加熱還流する</div>
+      <p><b>やること</b></p>
+      <ol><li>滴下が終わったら、<b>コックを開いたままにする</b>。</li><li>フラスコ台を外し、ステンレス容器に約 45 ℃ の湯(実験室の水道の温水)を入れて、フラスコをつける。</li><li>かくはんしながら 10 分。</li></ol>
+      <p><b>見えること、起こること</b> エーテルが沸騰し、冷却器から滴が落ち続ける。10 分後も、<b>Mg が少し残る</b>(予習問題 2・2)。</p>
+      <p><b>なぜ</b></p>
+      <ul><li><b>コックを開けるのはなぜか</b>:蒸気は側管を通って上がり、冷却器で液になって<b>滴下漏斗の中に落ちる</b>。コックが閉じていると、エーテルが漏斗にたまる一方で、フラスコのエーテルが減ってしまう。</li><li><b>45 ℃ なのはなぜか</b>:エーテルの沸点は 34 ℃。10 ℃ ほど高い湯で十分に沸騰する。火は使わない(引火する)。</li><li>10 分の加熱は、残ったブロモベンゼンを最後まで反応させるため。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑧ 冷やして、装置を外す</div>
+      <p><b>やること</b></p>
+      <ol><li>湯浴を外し、室温まで冷やす。</li><li>冷却水を止め、滴下漏斗と冷却器を外す。</li><li>残った Mg の様子と、液の色を記録する。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>熱いまま開けると、エーテルの蒸気が一気に出る。</li><li>装置を外すと、空気中の湿気に触れる。<b>ドライアイスを用意してから外し、すぐ ⑨ に進む</b>(補足)。</li></ul>
+      
+    </div>
+
+    <h2 id="c">C. CO₂ との反応と、酸での処理(⑨、⑩)</h2>
+
+    <div class="box ex">
+      <div class="label">⑨ ドライアイスを 1 粒ずつ加える</div>
+      <p><b>やること</b></p>
+      <ol><li>かくはんしながら、約 5 mm 角の小片をピンセットで 1 粒ずつ、ゆっくり加える。</li><li>発熱がおさまり、<b>フラスコが手で冷たく感じられたら</b>やめる。</li></ol>
+      <p><b>見えること、起こること</b> 激しく発泡し、フラスコが温かくなる。やがて発熱が止まり、冷えてくる。$$\begin{aligned}&\mathrm{C_6H_5MgBr} + \mathrm{CO_2} \\&\longrightarrow \mathrm{C_6H_5COOMgBr}\end{aligned}$$</p>
+      <p><b>なぜ</b></p>
+      <ul><li>CO₂ の C は、2 つの O に電子を引かれて電子が足りない。そこを、電子の豊富な $\mathrm{C^{\delta-}}$ が攻撃して、<b>新しい C−C 結合</b>ができる。この実験の中心の反応。</li><li><b>「冷たくなったら終わり」なのはなぜか</b>:反応中は、反応熱がドライアイスの冷却に勝つので温かい。試薬がなくなると熱が出なくなり、冷却だけが残る。温度が終点の合図になる。</li><li><b>何粒いるか</b>:必要な CO₂ は 19.1 mmol = 0.84 g。5 mm 角 1 粒は約 0.2 g なので、最低 4〜5 粒。気体で逃げる分があるので、実際はもっといる(導出。ドライアイスの密度を 1.56 g/cm³ とした)。</li><li>1 粒ずつなのは、まとめて入れると発泡で液が噴き出すため。フラスコに<b>栓をしない</b>。</li></ul>
+      <p><b>うまくいかないとき</b> ドライアイスに霜がついていたら、落としてから使う。霜は水なので、試薬をこわす(補足)。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑩ 氷浴で冷やしながら、6 M 塩酸 15 mL を少しずつ加える</div>
+      <p><b>やること</b></p>
+      <ol><li>フラスコを氷浴につけ、よくかきまぜる。</li><li>6 M 塩酸 15 mL を、<b>少しずつ</b>加える。</li><li>発泡がおさまったら、エーテル 10 mL を加えてかきまぜる。</li><li>フラスコの壁の固体が<b>すべて溶けるまで</b>、十分にかくはんする。</li></ol>
+      <p><b>見えること、起こること</b> 発泡したあと、水層(下)とエーテル層(上)に分かれる。$$\begin{aligned}&\mathrm{C_6H_5COOMgBr} + \mathrm{H^+} \\&\longrightarrow \mathrm{C_6H_5COOH} + \mathrm{Mg^{2+}} + \mathrm{Br^-}\end{aligned}$$残った Mg も溶けて、水素が出る。$$\begin{aligned}&\mathrm{Mg} + 2\,\mathrm{H^+} \\&\longrightarrow \mathrm{Mg^{2+}} + \mathrm{H_2}\uparrow\end{aligned}$$</p>
+      <p><b>なぜ</b></p>
+      <ul><li>強い酸で、塩を<b>安息香酸の形に戻す</b>。電荷がなくなり、エーテルに溶けるようになる。</li><li>15 mL は、H⁺ 90 mmol。必要なのは、塩に約 19 mmol、残った Mg に約 3 mmol なので十分に余る。<b>確実に酸性にして、Mg の化合物もすべて水に溶かす</b>ための量(導出)。</li><li>エーテルを足すのは、反応中や発泡で蒸発した分を補い、安息香酸を全部溶かすため。壁の固体は安息香酸かもしれないので、残すと損になる。</li><li>水素とエーテルの蒸気が出る。火気厳禁のまま、ドラフトの中で行う。</li></ul>
+      <p><b>うまくいかないとき</b> 泡がせり上がってきたら、塩酸を止めて、おさまるのを待つ。</p>
+    </div>
+
+    <h2 id="d">D. 抽出と精製(⑪〜⑮)</h2>
+    <figure class="fig">
+<svg viewBox="0 0 440 442" width="440" role="img" aria-label="抽出の3段階で、何がどちらの層にあるか"><path d="M32 72Q34 48 60 38H80Q106 48 108 72Z" fill="#e0b040" fill-opacity=".45"/><path d="M32 72H108Q104 102 75 118H65Q36 102 32 72Z" fill="#4a90d9" fill-opacity=".4"/><path d="M60 20V38Q32 48 32 72Q36 102 65 118V142M80 20V38Q108 48 108 72Q104 102 75 118V142" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><line x1="32" y1="72" x2="108" y2="72" stroke="var(--text)" stroke-width="1.2"/><rect x="58" y="12" width="24" height="10" rx="2" fill="var(--muted)"/><rect x="54" y="122" width="32" height="7" rx="3" fill="var(--accent)"/><text x="130" y="24" font-size="15" text-anchor="start" fill="var(--accent)" font-weight="700">⑫ 塩酸酸性で振る</text><text x="130" y="48" font-size="13" text-anchor="start" fill="var(--muted)">上:エーテル層</text><text x="130" y="67" font-size="14" text-anchor="start" fill="var(--text)" font-weight="700">安息香酸 C₆H₅COOH</text><text x="130" y="85" font-size="13" text-anchor="start" fill="var(--text)">中性の有機物(C₆H₅Br、ベンゼンなど)</text><text x="130" y="106" font-size="13" text-anchor="start" fill="var(--muted)">下:水層 → 廃液タンクへ</text><text x="130" y="125" font-size="14" text-anchor="start" fill="var(--text)">Mg²⁺、Br⁻、Cl⁻、余った HCl</text><text x="130" y="143" font-size="13" text-anchor="start" fill="var(--text)"></text><line x1="20" y1="156" x2="420" y2="156" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><path d="M32 236Q34 212 60 202H80Q106 212 108 236Z" fill="#e0b040" fill-opacity=".45"/><path d="M32 236H108Q104 266 75 282H65Q36 266 32 236Z" fill="#4a90d9" fill-opacity=".4"/><path d="M60 184V202Q32 212 32 236Q36 266 65 282V306M80 184V202Q108 212 108 236Q104 266 75 282V306" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><line x1="32" y1="236" x2="108" y2="236" stroke="var(--text)" stroke-width="1.2"/><rect x="58" y="176" width="24" height="10" rx="2" fill="var(--muted)"/><rect x="54" y="286" width="32" height="7" rx="3" fill="var(--accent)"/><text x="130" y="188" font-size="15" text-anchor="start" fill="var(--accent)" font-weight="700">⑬ 1 M NaOH 10 mL で振る(2 回)</text><text x="130" y="212" font-size="13" text-anchor="start" fill="var(--muted)">上:エーテル層</text><text x="130" y="231" font-size="14" text-anchor="start" fill="var(--text)">中性の有機物だけが残る</text><text x="130" y="249" font-size="13" text-anchor="start" fill="var(--text)">→ エーテル回収瓶へ</text><text x="130" y="270" font-size="13" text-anchor="start" fill="var(--muted)">下:水層 → ビーカーに集める</text><text x="130" y="289" font-size="14" text-anchor="start" fill="var(--text)" font-weight="700">安息香酸イオン C₆H₅COO⁻</text><text x="130" y="307" font-size="13" text-anchor="start" fill="var(--text)"></text><line x1="20" y1="320" x2="420" y2="320" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><path d="M36 372H104V428H36Z" fill="#4a90d9" fill-opacity=".4"/><path d="M32 344H36V428H104V344H108" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="42" y="417" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(36 46 420)"/><rect x="54" y="420" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(18 58 423)"/><rect x="66" y="415" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(0 70 418)"/><rect x="78" y="420" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(45 82 423)"/><rect x="90" y="417" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(27 94 420)"/><rect x="60" y="408" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(9 64 411)"/><rect x="74" y="407" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(9 78 410)"/><rect x="48" y="407" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(27 52 410)"/><rect x="84" y="408" width="9" height="5" fill="#fff" stroke="var(--text)" stroke-width=".8" transform="rotate(36 88 411)"/><text x="130" y="352" font-size="15" text-anchor="start" fill="var(--accent)" font-weight="700">⑭ 集めた水層に 6 M 塩酸 4 mL</text><text x="130" y="376" font-size="14" text-anchor="start" fill="var(--text)" font-weight="700">安息香酸の白い結晶が出る</text><text x="130" y="396" font-size="13" text-anchor="start" fill="var(--text)">(水に溶けにくい形に戻る)</text><text x="130" y="418" font-size="13" text-anchor="start" fill="var(--text)">NaCl は水に残る</text></svg>
+<figcaption>どの段階で、何がどこにあるか。黄色がエーテル層、青が水層。エーテル(密度約 0.71 g/cm³)は水より軽いので、いつも上。</figcaption>
+</figure>
+    <div class="box basic">
+      <div class="label">なぜ pH で層を移れるのか</div>
+      <p>安息香酸の酸解離は $\mathrm{C_6H_5COOH}\rightleftharpoons\mathrm{C_6H_5COO^-}+\mathrm{H^+}$、$\mathrm{p}K_\mathrm{a}\approx4.2$(一般的な値)です。イオンと分子の比は</p>
+      $$\frac{[\mathrm{C_6H_5COO^-}]}{[\mathrm{C_6H_5COOH}]}=10^{\,\mathrm{pH}-\mathrm{p}K_\mathrm{a}}$$
+      <p>で決まります(導出。<a href="../w6/prep.html">実験 7</a> で使った関係)。pH 1 なら約 1/1600 でほぼ全部が分子、pH 12 なら約 $6\times10^7$ 倍でほぼ全部がイオンです。</p>
+      <p><b>直感:</b> 酸と塩基は「行き先を切りかえるスイッチ」。スイッチがあるのは COOH をもつ安息香酸だけなので、ベンゼンやブロモベンゼンはエーテルに取り残される。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑪ 分液漏斗に移す</div>
+      <p><b>やること</b></p>
+      <ol><li>分液漏斗の<b>コックを閉じる</b>。下にビーカーを置いておくと、漏れても回収できる(補足)。</li><li>漏斗を使って、反応液を上の口から入れる。</li><li>フラスコを約 0.5 mL のエーテルで洗って移す。これを 3 回。漏斗も約 0.5 mL で洗う。</li><li>栓をする。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>③ と同じく、壁に残った安息香酸も移すため。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑫ 振って、下の水層を捨てる(1 回目の分離)</div>
+      <p><b>やること</b></p>
+      <ol><li>栓の溝と、口の通気孔を<b>ずらして閉じる</b>。</li><li>栓を手で押さえて逆さにし、コックを開けて<b>ガスを抜く</b>。足は人のいない方へ向ける。</li><li>コックを閉じ、ときどきガス抜きをしながら 2 分間よく振る。最後にもう一度ガスを抜く。</li><li>スタンドに立て、<b>通気孔を開ける</b>(または栓を抜く)。2 層に分かれるまで待つ。</li><li>コックを静かに開き、下の水層をビーカーに受ける。</li></ol>
+      <p><b>見えること、起こること</b> 下の水層には Mg²⁺ などの塩、上のエーテル層には安息香酸と中性の有機物。</p>
+      <p><b>なぜ</b></p>
+      <ul><li><b>ガス抜き</b>:エーテルは手の温かさでも気化し、中の圧力が上がる。抜かないと、栓が飛んで液が噴き出す。</li><li><b>通気孔を開けて流す</b>:閉じたままだと、液が減った分だけ中の圧力が下がり、液が落ちなくなる。</li><li>振るのは、2 つの層の触れ合う面を増やして、早く移すため。</li></ul>
+      <p><b>うまくいかないとき</b> 上の層まで流してしまったら、ビーカーの液を分液漏斗に戻してやり直す(脚注 *11)。<b>だから、水層は確かめてから捨てる</b>。捨てる先は、廃液タンク(白色・大、K 分類)。ビーカーは洗っておく。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑬ 1 M NaOH 10 mL で 2 回抽出する</div>
+      <p><b>やること</b></p>
+      <ol><li>エーテル層が残った分液漏斗に、1 M NaOH 10 mL を入れる。</li><li>⑫ と同じように、ガス抜きしながらよく振り、静置する。</li><li>下の水層を、<b>きれいなビーカー</b>に集める。</li><li>もう一度 1 M NaOH 10 mL を入れてくり返し、同じビーカーに集める。</li></ol>
+      <p><b>見えること、起こること</b> 安息香酸が、イオンになって<b>水層に移る</b>。$$\begin{aligned}&\mathrm{C_6H_5COOH} + \mathrm{OH^-} \\&\longrightarrow \mathrm{C_6H_5COO^-} + \mathrm{H_2O}\end{aligned}$$</p>
+      <p><b>なぜ</b></p>
+      <ul><li><b>⑫ と逆で、今度は水層が大事</b>。⑫ で水層を捨てた流れで、捨てないように注意。</li><li><b>なぜ 2 回か</b>:1 回分の NaOH は 10 mmol。安息香酸は最大 19.1 mmol なので、1 回では足りない。2 回で 20 mmol になり、ようやく全部を中和できる(導出)。</li><li>中和熱で温まり、エーテルの蒸気が増える。最初の一振りのあとは、すぐにガスを抜く。</li><li>中性の有機物(未反応のブロモベンゼン、ベンゼン、ビフェニルなど)はエーテルに残る。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑭ 6 M 塩酸 4 mL で、結晶にする</div>
+      <p><b>やること</b></p>
+      <ol><li>集めた水層に 6 M 塩酸 4 mL を加え、ガラス棒でよくかき混ぜる。</li></ol>
+      <p><b>見えること、起こること</b> <b>白色の結晶</b>が一気に出る。$$\begin{aligned}&\mathrm{C_6H_5COO^-} + \mathrm{H^+} \\&\longrightarrow \mathrm{C_6H_5COOH}\downarrow\end{aligned}$$</p>
+      <p><b>なぜ</b></p>
+      <ul><li>安息香酸は、分子の形では水に溶けにくい(25 ℃ で約 3.4 g/L、一般的な値)。</li><li>4 mL は、H⁺ 24 mmol。使った NaOH は 20 mmol なので、4 mmol 余って、<b>液は確実に酸性</b>(約 0.17 M、pH 1 以下)になる(導出)。</li><li>水に溶けたまま残る量も見積もれる。液は約 24 mL なので、約 0.08 g が水に溶けたまま失われる(導出)。</li></ul>
+      <p><b>うまくいかないとき</b> 結晶が少ないときは、よくかき混ぜてから、pH 試験紙などで酸性か確かめてよいか教員に聞く。酸性でなければ、塩酸が足りない(補足)。</p>
+    </div>
+    <div class="box supp">
+      <div class="label">再結晶しなくても純度が高い理由(課題 2・2 の考え方)</div>
+      <p>不純物は、どこかの段階で必ず安息香酸と別れています。</p>
+      <div class="tscroll"><table class="cmp">
+        <tr><th>不純物</th><th>どこで除かれるか</th></tr>
+        <tr><td>Mg²⁺ などの塩、塩酸</td><td>⑫ の水層(捨てる)</td></tr>
+        <tr><td>ブロモベンゼン、ベンゼン、ビフェニルなど中性の有機物</td><td>⑬ のエーテル層(残る)</td></tr>
+        <tr><td>NaCl、余った塩酸</td><td>⑮ の濾液(水に溶けている)</td></tr>
+      </table></div>
+      <p>「酸性ではエーテルに溶け、塩基性では水に溶け、酸性に戻すと固体になる」という 3 つの条件をすべて満たすのは、この中で安息香酸だけです。</p>
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑮ 吸引濾過して乾かし、収量を量る</div>
+      <p><b>やること</b></p>
+      <ol><li>ブフナー漏斗と耐圧瓶で吸引濾過する(操作は実験 1 の基本操作 1・1 と、p.16 の注 *7)。</li><li>ミクロスパーテルでかき取り、濾紙に挟んで水を取る。濾紙を 2、3 回交換する。</li><li>質量を量り、収率を求める。残ったエーテルは、エーテル回収瓶へ。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>濡れたまま量ると、水の分だけ重くなり、収率が実際より高く出る。<b>100 % を超えたら、乾燥不足を疑う</b>。</li><li>計算の例:<mark>1.40 g</mark> 得られたら、$1.40\div2.33\times100=60$ %(黄色は想像上の値。実測値に差し替える)。</li></ul>
+      
+    </div>
+
+    <h2 id="e">E. 赤外吸収スペクトル(⑯、⑰)</h2>
+
+    <div class="box ex">
+      <div class="label">⑯ 試料を乾かし、すりつぶして、ペーストにする</div>
+      <p><b>やること</b></p>
+      <ol><li>エタノールを染み込ませた脱脂綿で、乳鉢と乳棒を拭いて乾かす。</li><li>安息香酸をミクロスパーテル 3 杯分、素焼板の上に取り、へらでこすりつけてつぶす。</li><li>乳鉢に移し、よくすりつぶす。こびりついたら削り落として、またすりつぶす。</li><li>流動パラフィン(ヌジョール)を <b>1 滴</b>加え、均一なペーストになるまで練る。</li></ol>
+      
+      <p><b>なぜ</b></p>
+      <ul><li>素焼板は小さな穴が水を吸う。水が残ると、水の O−H の吸収(3400 cm⁻¹ 付近など)が重なる。</li><li><b>すりつぶすのはなぜか</b>:粒が大きいと、赤外線が散乱して光が通らず、きれいなスペクトルにならない。</li><li><b>流動パラフィンはなぜ要るか</b>:粒のすき間の空気を埋めて、散乱を減らす(補足)。流動パラフィンは C−H と C−C だけの油なので、吸収の本数が少なく、邪魔になりにくい。</li></ul>
+      
+    </div>
+
+    <div class="box ex">
+      <div class="label">⑰ フィルムに塗って測る</div>
+      <p><b>やること</b></p>
+      <ol><li>5×10 cm のポリエチレンフィルムに、0.5×2.5 cm に均一に塗る。</li><li>気泡が入らないように半分に折り、平らに伸ばして、試料ホルダーに挟む。</li><li>分光計で測定する(方法は、備え付けの説明ファイル)。</li><li>乳鉢と乳棒を拭いてきれいにする。スペクトルは、終了報告のときに見せる。</li></ol>
+      <p><b>見えること、起こること</b> 安息香酸(図 2・4)と、フィルムと流動パラフィン(図 2・5)の<b>重ね合わせ</b>になる。吸収は、下向きのピーク。</p>
+      <p><b>なぜ</b></p>
+      <ul><li>ガラスは赤外線を吸収するので使えない。</li><li>測定中に装置が何回か止まるのは、回折格子やフィルターの切り替え。故障ではない(テキスト p.36)。</li></ul>
+      <p><b>うまくいかないとき</b> 厚く塗りすぎると、ピークの底がつぶれて位置が読めない。薄く均一に塗り直す(補足)。</p>
+    </div>
+    <h3>スペクトルの読み方(課題 2・3 の準備)</h3>
+    <figure class="fig">
+<svg viewBox="0 0 440 230" width="440" role="img" aria-label="安息香酸と流動パラフィンの赤外吸収の位置"><rect x="94" y="78" width="35" height="42" fill="var(--ex)" fill-opacity=".45"/><text x="111.5" y="68" font-size="12.5" text-anchor="middle" fill="var(--text)">O–H(幅広い)</text><rect x="217.68571428571428" y="78" width="6" height="42" fill="var(--ex)"/><text x="223.68571428571428" y="72" font-size="12.5" text-anchor="start" fill="var(--text)" transform="rotate(-48 223.68571428571428 72)">1690 C=O</text><rect x="235.9714285714286" y="78" width="6" height="42" fill="var(--ex)"/><text x="241.9714285714286" y="72" font-size="12.5" text-anchor="start" fill="var(--text)" transform="rotate(-48 241.9714285714286 72)">1590 C=C</text><rect x="264.3142857142857" y="78" width="6" height="42" fill="var(--ex)"/><rect x="287.1714285714286" y="78" width="6" height="42" fill="var(--ex)"/><text x="293.1714285714286" y="72" font-size="12.5" text-anchor="start" fill="var(--text)" transform="rotate(-48 293.1714285714286 72)">1310 C–O</text><rect x="356.65714285714284" y="78" width="6" height="42" fill="var(--ex)"/><text x="362.65714285714284" y="72" font-size="12.5" text-anchor="start" fill="var(--text)" transform="rotate(-48 362.65714285714284 72)">930 O–H 変角</text><rect x="396.88571428571424" y="78" width="6" height="42" fill="var(--ex)"/><text x="402.88571428571424" y="72" font-size="12.5" text-anchor="start" fill="var(--text)" transform="rotate(-48 402.88571428571424 72)">710 C–H</text><text x="24" y="20" font-size="14" text-anchor="start" fill="var(--ex)" font-weight="700">安息香酸</text><rect x="96.8" y="140" width="7.700000000000003" height="36" fill="#d9534f"/><rect x="259.74285714285713" y="140" width="6" height="36" fill="#d9534f"/><rect x="275.2857142857143" y="140" width="6" height="36" fill="#d9534f"/><rect x="395.0571428571428" y="140" width="6" height="36" fill="#d9534f"/><text x="255.42857142857144" y="163" font-size="11.5" text-anchor="end" fill="#d9534f" font-weight="700">流動パラフィンなど</text><line x1="24" y1="184" x2="420" y2="184" stroke="var(--text)" stroke-width="1.6"/><line x1="24" y1="184" x2="24" y2="190" stroke="var(--text)" stroke-width="1.6"/><text x="24" y="205" font-size="12.5" text-anchor="middle" fill="var(--text)">4000</text><line x1="94" y1="184" x2="94" y2="190" stroke="var(--text)" stroke-width="1.6"/><text x="94" y="205" font-size="12.5" text-anchor="middle" fill="var(--text)">3000</text><line x1="164" y1="184" x2="164" y2="190" stroke="var(--text)" stroke-width="1.6"/><text x="164" y="205" font-size="12.5" text-anchor="middle" fill="var(--text)">2000</text><line x1="237.14285714285714" y1="184" x2="237.14285714285714" y2="190" stroke="var(--text)" stroke-width="1.6"/><text x="237.14285714285714" y="205" font-size="12.5" text-anchor="middle" fill="var(--text)">1600</text><line x1="310.2857142857143" y1="184" x2="310.2857142857143" y2="190" stroke="var(--text)" stroke-width="1.6"/><text x="310.2857142857143" y="205" font-size="12.5" text-anchor="middle" fill="var(--text)">1200</text><line x1="383.42857142857144" y1="184" x2="383.42857142857144" y2="190" stroke="var(--text)" stroke-width="1.6"/><text x="383.42857142857144" y="205" font-size="12.5" text-anchor="middle" fill="var(--text)">800</text><text x="222" y="224" font-size="12" text-anchor="middle" fill="var(--muted)">波数 / cm⁻¹(2000 で目盛りの間隔が変わる)</text></svg>
+<figcaption>吸収の位置。緑が安息香酸、赤が流動パラフィンとフィルム。赤と重なるところは、安息香酸のピークとして丸をつけない。</figcaption>
+</figure>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>波数 / cm⁻¹(およそ)</th><th>何の振動か(図 2・10)</th><th>見分け方</th></tr>
+      <tr><td>2500〜3000</td><td>O−H 伸縮(カルボン酸)</td><td>とても幅が広い。2900 付近は流動パラフィンと重なるので、2500〜2700 の裾を見る</td></tr>
+      <tr><td>1690</td><td>C=O 伸縮</td><td>強くて目立つ。<b>安息香酸の決め手</b></td></tr>
+      <tr><td>1580〜1600</td><td>C=C 伸縮(フェニル基)</td><td>2 本並んだ細いピーク</td></tr>
+      <tr><td>1290〜1330</td><td>C−O 伸縮</td><td>強い 2 本</td></tr>
+      <tr><td>930</td><td>O−H 変角(カルボン酸)</td><td>やや幅広い</td></tr>
+      <tr><td>710</td><td>C−H 変角(ベンゼン環)</td><td>強い。フィルムの 720 と近いので注意</td></tr>
+      <tr><td>2850〜2960、1460、1375、720</td><td>流動パラフィン、フィルムの C−H</td><td>安息香酸のものとして数えない</td></tr>
+    </table></div>
+    <p class="meta">波数は、図 2・4、図 2・5 から読んだおよその値。報告書には、自分のスペクトルを目盛りの 1/10 まで読んだ値を書く。</p>
+    <div class="box supp">
+      <div class="label">補足:O−H の吸収が幅広く、低い波数に出る理由</div>
+      <p>固体の安息香酸は、2 分子が向かい合い、COOH どうしが<b>水素結合</b>で結びついています。H が相手の O にも引かれるので、O−H の結合は弱くなります。(2・7)式で $k$ が小さくなるので、波数が下がります。水素結合の強さは一定でないため、幅も広がります。C=O が 1690 cm⁻¹ と低めなのも、水素結合とベンゼン環の影響です。</p>
+    </div>
+
+    <h2 id="yield">収率が下がる原因</h2>
+    <p>報告書の考察では、自分の実験で実際に起きたことと結びつけて選びます。</p>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>段階</th><th>原因</th><th>手がかり</th></tr>
+      <tr><td>①〜⑧</td><td>水が入り、試薬がベンゼンになった</td><td>器具が濡れていた、反応が始まりにくかった</td></tr>
+      <tr><td>⑤〜⑦</td><td>反応が最後まで進まなかった。ビフェニルができた</td><td>Mg が予想の 0.04 g より多く残った</td></tr>
+      <tr><td>⑨</td><td>CO₂ が足りない、湿気に触れた</td><td>冷える前にやめた、ドライアイスに霜がついていた</td></tr>
+      <tr><td>⑩〜⑬</td><td>固体が溶け残った、水層を取り残した、噴き出した</td><td>壁の固体、層の境目を多めに残した</td></tr>
+      <tr><td>⑭、⑮</td><td>水に溶けたまま失われた(約 0.08 g)、濾紙やスパーテルについた</td><td>濾液の量、器具に残った結晶</td></tr>
+    </table></div>
+
+    <h2 id="cite">式・内容の出典</h2>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>式・内容</th><th>出典</th></tr>
+      <tr><td>試薬の量、温度、時間、操作の順、注意、廃液の分類</td><td>テキスト p.24〜29(2・4 節と脚注 *3〜*16)</td></tr>
+      <tr><td>グリニャール試薬の生成、分極と求核性、CO₂ との反応の流れ</td><td>テキスト p.23〜24(2・2、2・3 節)</td></tr>
+      <tr><td>還流の説明</td><td>テキスト p.30(2・5 節 1)</td></tr>
+      <tr><td>波数の式(2・7)、特性吸収帯(図 2・10)、スペクトル(図 2・4、2・5)、セルの材料</td><td>テキスト p.29〜36</td></tr>
+      <tr><td>理論量 2.33 g、残る Mg、水 0.34 g、CO₂ の必要量、H⁺ と OH⁻ の物質量、⑭ の pH と水に残る安息香酸</td><td>導出(テキストの量からの計算)</td></tr>
+      <tr><td>水との反応式、⑩、⑬、⑭ の反応式、イオンと分子の比の式</td><td>補足、導出(一般的な化学の知識)</td></tr>
+      <tr><td>安息香酸の pKa と溶解度、エーテルとドライアイスの密度</td><td>補足(一般的な値)</td></tr>
+      <tr><td>酸化膜とヨウ素の働き、エーテルの配位、ビフェニルの副生、O−H の水素結合</td><td>補足(一般的な有機化学の知識)</td></tr>
+    </table></div>
+
+    <nav class="pager">
+      <a href="prep.html">← 予習ノート</a>
+      <a href="index.html">第十週(第二回)</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

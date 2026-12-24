@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第十週(第二回) 実験予習ノート | 基礎化学実験 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <style>
+    .flow { list-style: none; margin: 14px 0 22px; padding: 0; }
+    .flow > li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 22px; }
+    .flow > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--accent); font-weight: 700; font-size: 1.1rem; line-height: 1; }
+    .flow .sub { display: block; color: var(--muted); font-size: .88em; margin-top: 2px; }
+    .flow .key { color: var(--thm); font-weight: 700; }
+    .cap { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: .9rem; margin: 6px 0; }
+    .goal { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+    .goal ol { margin: 4px 0 0; padding-left: 1.4em; }
+  </style>
+  <style>
+    .tree { margin: 10px 0 22px; }
+    figure.qtree { margin: 10px 0 6px; }
+    figure.qtree svg { display: block; margin: 0 auto; }
+    .tsteps { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 0 0 22px; font-size: .94rem; }
+    .tsteps p { margin: 4px 0; }
+    .tsteps ul { list-style: none; padding: 0; margin: 4px 0; }
+    .tsteps li { margin: 3px 0; padding-left: 1.4em; text-indent: -1.4em; }
+    .tree .node { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    .tree .arrow { text-align: center; color: var(--accent); font-weight: 700; line-height: 1.6; }
+    .tree .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tree .split.wide { grid-template-columns: 3fr 1fr; }
+    .tree .br { border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px; }
+    .tree .tag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 5px; padding: 0 7px; margin-bottom: 4px; }
+    .tree .tag.p { background: #7a5c2e; color: #fff; } .tree .tag.f { background: #2e6a8a; color: #fff; }
+    .tree .ok { font-weight: 700; color: var(--thm); }
+    .tree .sub { display: block; color: var(--muted); font-size: .86em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    main.note p, main.note li, main.note .box { overflow-wrap: anywhere; }
+    main.note { overflow-x: clip; }
+    .tscroll { position: relative; }
+    .sw { display: inline-block; width: .9em; height: .9em; border-radius: 3px; vertical-align: -1px; border: 1px solid #0003; margin-right: 3px; }
+    @media (max-width: 640px) { .tree .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">基礎化学実験</a><a href="index.html">第十週</a><a href="prep.html">予習ノート</a><a href="guide.html">手順の解説</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第十週(第二回)実験予習ノート:グリニャール反応(安息香酸の合成)</h1>
+    <div class="meta">基礎化学実験 実験2(テキスト p.23〜36)。各操作の理由と、うまくいかないときの対処は <a href="guide.html">手順の解説</a></div>
+
+    <h2>目的</h2>
+    <div class="goal">
+      <p>グリニャール反応で<b>炭素−炭素結合をつくり</b>、ブロモベンゼンから炭素が 1 個増えた安息香酸を合成する。<b>分液漏斗による抽出</b>で精製し、<b>赤外吸収スペクトル</b>で安息香酸であることを確かめる(テキスト 2・1 節)。</p>
+    </div>
+    <figure class="fig">
+<svg viewBox="0 0 440 268" width="440" role="img" aria-label="ブロモベンゼンから安息香酸までの反応の流れ"><path d="M75.0 42.0L95.8 54.0L95.8 78.0L75.0 90.0L54.2 78.0L54.2 54.0Z" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="75" cy="66" r="14" fill="none" stroke="var(--text)" stroke-width="1.3"/><line x1="75" y1="42" x2="75" y2="28" stroke="var(--text)" stroke-width="1.6"/><text x="75" y="23" font-size="15" text-anchor="middle" fill="var(--text)" font-weight="700">Br</text><text x="75" y="110" font-size="13" text-anchor="middle" fill="var(--text)">ブロモベンゼン</text><line x1="135" y1="66" x2="281" y2="66" stroke="var(--accent)" stroke-width="2"/><path d="M276 61L285 66L276 71" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="210" y="58" font-size="14" text-anchor="middle" fill="var(--accent)" font-weight="700">Mg</text><text x="210" y="85" font-size="12" text-anchor="middle" fill="var(--muted)">エーテル中(水は禁物)</text><path d="M345.0 42.0L365.8 54.0L365.8 78.0L345.0 90.0L324.2 78.0L324.2 54.0Z" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="345" cy="66" r="14" fill="none" stroke="var(--text)" stroke-width="1.3"/><line x1="345" y1="42" x2="345" y2="28" stroke="var(--text)" stroke-width="1.6"/><text x="345" y="23" font-size="15" text-anchor="middle" fill="#8e5bd0" font-weight="700">MgBr</text><text x="345" y="110" font-size="13" text-anchor="middle" fill="var(--text)">グリニャール試薬</text><text x="420" y="138" font-size="18" text-anchor="middle" fill="var(--accent)" font-weight="700">↓</text><text x="405" y="138" font-size="14" text-anchor="end" fill="var(--accent)" font-weight="700">CO₂(ドライアイス)</text><path d="M345.0 184.0L365.8 196.0L365.8 220.0L345.0 232.0L324.2 220.0L324.2 196.0Z" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="345" cy="208" r="14" fill="none" stroke="var(--text)" stroke-width="1.3"/><line x1="345" y1="184" x2="345" y2="170" stroke="var(--text)" stroke-width="1.6"/><text x="345" y="165" font-size="15" text-anchor="middle" fill="var(--text)" font-weight="700">COOMgBr</text><text x="345" y="252" font-size="13" text-anchor="middle" fill="var(--text)">塩(中間体)</text><line x1="285" y1="208" x2="139" y2="208" stroke="var(--accent)" stroke-width="2"/><path d="M144 203L135 208L144 213" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="210" y="200" font-size="14" text-anchor="middle" fill="var(--accent)" font-weight="700">H₃O⁺</text><text x="210" y="227" font-size="12" text-anchor="middle" fill="var(--muted)">6 M 塩酸</text><path d="M75.0 184.0L95.8 196.0L95.8 220.0L75.0 232.0L54.2 220.0L54.2 196.0Z" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="75" cy="208" r="14" fill="none" stroke="var(--text)" stroke-width="1.3"/><line x1="75" y1="184" x2="75" y2="170" stroke="var(--text)" stroke-width="1.6"/><text x="75" y="165" font-size="15" text-anchor="middle" fill="var(--thm)" font-weight="700">COOH</text><text x="75" y="252" font-size="13" text-anchor="middle" fill="var(--text)">安息香酸</text></svg>
+<figcaption>反応の流れ(テキスト 2・2 節の式を描き直したもの)。CO₂ の炭素が、ベンゼン環に新しくつく。</figcaption>
+</figure>
+
+    <h2 id="key">この実験のキー概念</h2>
+    <div class="box basic">
+      <div class="label">キー概念 1 グリニャール試薬</div>
+      <p>$\mathrm{RX}+\mathrm{Mg}\to\mathrm{ RMgX}$。Mg は C より電気陰性度が小さいので、結合は $\mathrm{C^{\delta-}-Mg^{\delta+}}$ と分極する。この C は<b>電子が豊富</b>で、CO₂ の C のような電子の足りない原子を攻撃し、C−C 結合をつくる(高い求核性)。</p>
+      <p><b>直感:</b> ふつう C は電子を「取られる側」。Mg をつけると「与える側」に変わる。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">キー概念 2 水が禁物な理由</div>
+      <p>グリニャール試薬は、水の H とも反応してベンゼンになる:$\mathrm{C_6H_5MgBr}+\mathrm{H_2O}\to\mathrm{C_6H_6}+\mathrm{Mg(OH)Br}$。こうなると CO₂ とは反応しない。水 0.34 g(約 7 滴)で全部だめになる計算(導出)。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">キー概念 3 還流</div>
+      <p>蒸発した溶媒を冷却器で液に戻し、もとの容器に返す操作。エーテル(沸点 34 ℃)を失わずに、沸騰させたまま反応を続けられる。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">キー概念 4 酸と塩基で層を移す抽出</div>
+      <p>安息香酸は、酸性では $\mathrm{C_6H_5COOH}$(エーテルに溶ける)、塩基性では $\mathrm{C_6H_5COO^-}$(水に溶ける)。<b>pH を変えるだけで、安息香酸だけが層を移る</b>。ほかの物質は移らないので、分けられる。</p>
+      <p><b>直感:</b> 電荷をもつと水が好きになり、電荷を失うと油が好きになる。</p>
+    </div>
+    <div class="box basic">
+      <div class="label">キー概念 5 赤外分光</div>
+      <p>結合の振動は、決まった波数の赤外線を吸収する:$\tilde\nu=\dfrac{1}{2\pi c}\sqrt{\dfrac{k}{\mu}}$(2・7)。結合が強い($k$ が大)ほど、原子が軽い($\mu$ が小)ほど波数は大きい。C=O は 1650〜1850 cm⁻¹ に出る。</p>
+    </div>
+
+    <h2 id="yoshu">予習問題(テキスト p.27)</h2>
+    <div class="box ex">
+      <div class="label">2・1 安息香酸の理論量</div>
+      <p>ブロモベンゼン(分子量 157.0)1 mol から、安息香酸(122.1)1 mol ができる。</p>
+      $$\frac{3\ \mathrm{g}}{157.0\ \mathrm{g/mol}}=1.91\times10^{-2}\ \mathrm{mol}$$
+      $$\begin{aligned}&1.91\times10^{-2}\ \mathrm{mol}\times122.1\ \mathrm{g/mol}\\&=2.33\ \mathrm{g}\end{aligned}$$
+      <p><b>約 2.3 g</b>。当日は、実際に量ったブロモベンゼンの質量で計算し直す。収率(%) = 収量 ÷ 理論量 × 100(脚注 *13)。</p>
+    </div>
+    <div class="box ex">
+      <div class="label">2・2 マグネシウムは消えるか、残るか</div>
+      <p>Mg は $0.5\div24.3=2.06\times10^{-2}$ mol で、ブロモベンゼン $1.91\times10^{-2}$ mol より多い。反応は 1:1 なので、ブロモベンゼンがすべて反応しても <b>Mg は少し溶け残る</b>(約 $1.5\times10^{-3}$ mol、0.04 g)。</p>
+    </div>
+
+    <h2 id="flow">実験手順(フローチャート)</h2>
+    <p class="meta">番号は実際にやる順で、このサイトでつけたもの(テキストにはない)。<a href="guide.html">手順の解説</a> と同じ番号。</p>
+    <span class="cap">A. 装置の組立て(器具はすべて乾いたもの)</span>
+    <ol class="flow">
+      <li><b>①</b> 器具の乾燥と、塩化カルシウム管の詰まりを確認</li>
+      <li><b>②</b> なす型フラスコ:Mg 0.5 g + エーテル 10 mL + 磁気回転子 → 滴下漏斗の下につける</li>
+      <li><b>③</b> <span class="key">コックを閉じる</span> → ブロモベンゼン 3 g + エーテル約 4 mL を滴下漏斗へ(三角フラスコを約 0.5 mL で 2 回、漏斗を約 0.5 mL で洗い込む)</li>
+      <li><b>④</b> 冷却器をつける → すき間を確認 → 冷却水 → かくはん(ダイヤル 2〜5)</li>
+    </ol>
+    <span class="cap">B. グリニャール試薬をつくる</span>
+    <ol class="flow">
+      <li><b>⑤</b> 約 1/3 を滴下して<span class="key">止め、待つ</span>(10〜15 分)→ 濁る → 自然に還流<span class="sub">エーテルが半分以下になりそうなら氷水で冷やす。10 分たっても変化なし → 教員へ(ヨウ素)</span></li>
+      <li><b>⑥</b> 残りをゆっくり全部滴下</li>
+      <li><b>⑦</b> <span class="key">コックを開け</span>、約 45 ℃ の湯浴で 10 分加熱還流</li>
+      <li><b>⑧</b> 室温まで冷やす → 冷却水を止める → 滴下漏斗と冷却器を外す</li>
+    </ol>
+    <span class="cap">C. CO₂ と反応させ、酸で処理する</span>
+    <ol class="flow">
+      <li><b>⑨</b> ドライアイス(約 5 mm 角)を 1 粒ずつ、発熱がおさまり、フラスコが冷たくなるまで</li>
+      <li><b>⑩</b> 氷浴で 6 M 塩酸 15 mL を<span class="key">少しずつ</span> → 発泡がおさまったらエーテル 10 mL → 固体が全部溶けるまでかくはん</li>
+    </ol>
+    <span class="cap">D. 抽出</span>
+    <ol class="flow">
+      <li><b>⑪</b> 分液漏斗(コックを閉じる)へ移す。フラスコを約 0.5 mL のエーテルで 3 回、漏斗も約 0.5 mL で洗い込む</li>
+      <li><b>⑫</b> ガス抜きしながら 2 分振る → 静置 → 下の水層を捨てる<span class="sub">安息香酸は<b>エーテル層</b></span></li>
+      <li><b>⑬</b> 1 M NaOH 10 mL で振る → 下の水層をきれいなビーカーへ。もう 1 回くり返す<span class="sub">安息香酸は<b>水層</b></span></li>
+      <li><b>⑭</b> 集めた水層に 6 M 塩酸 4 mL → 白色結晶</li>
+      <li><b>⑮</b> 吸引濾過 → 濾紙に挟んで乾かす(2、3 回交換)→ 収量、収率</li>
+    </ol>
+    <span class="cap">E. 赤外吸収スペクトル</span>
+    <ol class="flow">
+      <li><b>⑯</b> ミクロスパーテル 3 杯分を素焼板で乾かす → 乳鉢でよくすりつぶす → 流動パラフィン 1 滴でペースト状に</li>
+      <li><b>⑰</b> ポリエチレンフィルム(5×10 cm)に 0.5×2.5 cm に塗る → 気泡を入れずに半分に折る → 測定</li>
+    </ol>
+
+    <h2>安全と記録</h2>
+    <ul>
+      <li><b>火気厳禁</b>。エーテルは引火しやすい。瓶のふたはすぐ閉め、ドラフトの中で扱う。</li>
+      <li>ドライアイスはピンセットで。塩酸は一気に入れない。分液漏斗の足は、ガス抜きのとき人のいない方へ向ける。</li>
+      <li>記録するもの:量った質量、滴下を始めた時刻、濁り始めた時刻、色、発熱、発泡の強さ、残った Mg、結晶の量。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="index.html">← 第十週(第二回)</a>
+      <a href="guide.html">手順の解説 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
