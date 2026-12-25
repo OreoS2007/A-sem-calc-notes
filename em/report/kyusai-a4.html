@@ -86,9 +86,9 @@
 <div class="blk s">カエルが安定に浮く理由</div>
 <div class="blk p">カエルの大部分は水で、反磁性体(磁化率 $\chi\lt0$)である。その磁気モーメントは $\bm{m}=\chi V\bm{B}/\mu_0$ と磁場に応じて変わる($V$ は体積)ので、「$\bm{m}$ が一定」という定理の前提が成り立たない。誘導されたモーメントのエネルギーは $-\bm{m}\cdot\bm{B}/2$ なので、</div>
 <div class="blk k"><span>$\displaystyle U=\frac{|\chi|V}{2\mu_0}|\bm{B}|^2+Mgz$</span></div>
-<div class="blk p">$\Delta B_i=0$ を使うと</div>
-<div class="blk m"><span>$\displaystyle \Delta|\bm{B}|^2=2\sum_{i=x,y,z}|\nabla B_i|^2\geq0$</span></div>
-<div class="blk p">なので、$|\bm{B}|^2$ は調和関数ではなく、極小をもつことができる。したがって $U$ も極小をもつことができ、強い磁石で適切な磁場を作れば、カエルはそこで安定に浮く。</div>
+<div class="blk p">となる。$\Delta(Mgz)=0$ と $\Delta B_i=0$ を使うと</div>
+<div class="blk m"><span>$\displaystyle \Delta U=\frac{|\chi|V}{2\mu_0}\Delta|\bm{B}|^2=\frac{|\chi|V}{\mu_0}\sum_{i=x,y,z}|\nabla B_i|^2\geq0$</span></div>
+<div class="blk p">なので、$U$ は調和関数ではなくなり、極小をもつことが禁じられない。実際、強い磁石で適切な磁場を作ると $U$ が極小になる点ができ、カエルはそこで安定に浮く。逆に常磁性体($\chi\gt0$)では $\Delta U\leq0$ となるので、$U$ は極小をもてず、安定に浮かない。</div>
 <div class="blk h"><span>[3] 増え続ける電流が作る誘導電場</span></div>
 <div class="blk f"><svg viewBox="0 0 520 190" width="520" role="img" aria-label="導線と、長方形の経路"><line x1="80" y1="175" x2="80" y2="25" style="stroke:var(--thm);stroke-width:2.2"/><polygon points="80,15 84.5,25 75.5,25" style="fill:var(--thm)"/><text class="t" x="92" y="24">I = c t</text><text class="t" x="60" y="24">z</text><path d="M 190 45 L 390 45 L 390 145 L 190 145 Z" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><line x1="280" y1="45" x2="291" y2="45" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="300,45 291,49.1 291,41" style="fill:var(--accent)"/><line x1="300" y1="145" x2="289" y2="145" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="280,145 289,141 289,149.1" style="fill:var(--accent)"/><line x1="190" y1="105" x2="190" y2="94" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="190,85 194.1,94 186,94" style="fill:var(--accent)"/><line x1="390" y1="85" x2="390" y2="96" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="390,105 386,96 394.1,96" style="fill:var(--accent)"/><text class="t" x="190" y="168" style="text-anchor:middle">s = ℓ₀</text><text class="t" x="390" y="168" style="text-anchor:middle">s = ℓ</text><text class="tj" x="402" y="100">高さ h</text><circle cx="240" cy="95" r="8" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><line x1="235" y1="90" x2="245" y2="100" style="stroke:var(--muted);stroke-width:1.4"/><line x1="235" y1="100" x2="245" y2="90" style="stroke:var(--muted);stroke-width:1.4"/><circle cx="340" cy="95" r="8" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><line x1="335" y1="90" x2="345" y2="100" style="stroke:var(--muted);stroke-width:1.4"/><line x1="335" y1="100" x2="345" y2="90" style="stroke:var(--muted);stroke-width:1.4"/><text class="t" x="290" y="100" style="text-anchor:middle">B</text></svg></div>
 <div class="blk p">導線からの距離を $s$ とする。電流の変化は遅いので、磁場は各時刻の電流が作る静磁場 $B=\mu_0I/2\pi s$ とみなせる(準定常近似)。対称性から、誘導電場は導線に平行で、$s$ だけで決まる。図の経路にファラデーの法則を使うと</div>
@@ -96,7 +96,7 @@
 <div class="blk p">$E(\ell_0)=E_0$ なので、大きさは次の式の絶対値で、$\ell\to\infty$ で発散する。</div>
 <div class="blk k"><span>$\displaystyle E(\ell)=E_0+\frac{\mu_0c}{2\pi}\ln\frac{\ell}{\ell_0}$</span></div>
 <div class="blk s">奇妙な結果になった理由</div>
-<div class="blk p">準定常近似を、それが成り立たない遠方まで使ったからである。この近似は、電流の変化がすべての場所に瞬時に伝わるとみなすが、実際には光の速さ $c_0$ でしか伝わらない。電流が $t=0$ に流れ始めたとすると、変化が伝わっているのは導線から $c_0t$ 以内だけで、その外の誘導電場は $0$ である。近似が使えるのは $\ell\ll c_0t$ の範囲なので、$c$ がどれほど小さくても、十分遠方では成り立たない。</div>
+<div class="blk p">上の解がすべての場所で成り立つのは、無限に長い導線の電流が、無限の過去から増え続けている場合に限られる。現実の電流はある時刻に流れ始め、その変化は光の速さ $c_0$ でしか伝わらない。電流が $t=0$ に流れ始めたとすると、変化が伝わっているのは導線から $c_0t$ 以内だけで、その外の誘導電場は $0$ である。変化が瞬時に伝わるとみなす準定常近似は、$\ell\ll c_0t$ の範囲でしか使えない。$c$ がどれほど小さくても十分遠方では成り立たないのに、そこまで式を使ったので、発散が現れたのである。</div>
 <div class="blk p">また、無限に長く、帰り道のない導線という設定も現実的ではない。実際の回路は閉じているので、遠方では行きと帰りの電流の効果が打ち消し合う。</div>
     </div></div></div>
   <script>
