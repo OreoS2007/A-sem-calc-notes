@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>救済レポート(A4 用紙の見本) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}','\\bm':'\\boldsymbol{#1}','\\rot':'\\operatorname{rot}','\\grad':'\\operatorname{grad}','\\dvg':'\\operatorname{div}','\\pd':'\\frac{\\partial #1}{\\partial #2}'}});window.__navReady&&window.__navReady()"></script>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mynerve&family=Zen+Kurenaido&display=swap">
+  <style>
+    @page { size: A4; margin: 0; }
+    #a4 { margin: 20px 0; }
+    #a4 .sheet { --surface: #fffefb; --text: #23262e; --muted: #23262e; --accent: #23262e; --thm: #23262e; --ex: #23262e;
+      position: relative; width: 210mm; height: 297mm; margin: 0 auto 24px; background: #fffefb; color: #23262e; box-shadow: 0 2px 14px rgba(0,0,0,.35); overflow: hidden;
+      font: 17.5px/8mm "Zen Kurenaido", "Klee One", "Yu Gothic UI", sans-serif; box-sizing: border-box; }
+    #a4 .rules { position: absolute; left: 14mm; right: 12mm; top: 25mm; height: 256mm; border-top: 1px solid #93a7bd;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8mm - 1px), #b9c7d6 calc(8mm - 1px), #b9c7d6 8mm); }
+    #a4 .name { position: absolute; left: 14mm; right: 12mm; top: 12mm; display: flex; gap: 8mm; }
+    #a4 .name span:last-child { margin-left: auto; }
+    #a4 .body { position: absolute; left: 18mm; right: 15mm; top: 25mm; height: 256mm; }
+    #a4 .no { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 15px; }
+    #a4 .blk { margin: 0; box-sizing: border-box; transform-origin: 0 50%; }
+    #a4 .p { padding: 1px 0 0; text-align: justify; }
+    #a4 .h { font-size: 21px; } #a4 .h span { border-bottom: 2px solid #23262e; padding-bottom: 1px; }
+    #a4 .s::before { content: "○ "; } #a4 .s { font-size: 18.5px; }
+    #a4 .m, #a4 .k { display: flex; align-items: center; padding-left: 14mm; }
+    #a4 .k > span { border: 1.6px solid #23262e; border-radius: 5px 9px 6px 10px; padding: 3px 12px; line-height: normal; }
+    #a4 .m > span { line-height: normal; }
+    #a4 .f { display: flex; align-items: center; justify-content: center; } #a4 .f svg { max-width: none; background: none; border: 0; border-radius: 0; filter: url(#wob); }
+    #a4 svg text { font-family: "Mynerve", "Zen Kurenaido", sans-serif !important; font-style: normal !important; font-weight: 400 !important; }
+    #a4 .katex .gx { font-family: "Zen Kurenaido", KaTeX_Math, serif; }
+    #a4 .name i { display: inline-block; width: 34mm; }
+    #a4 .katex { font-size: 1.02em; color: inherit; }
+    #a4 .m .katex, #a4 .k .katex { font-size: 1.08em; }
+    #a4 .katex .mathnormal, #a4 .katex .mathrm, #a4 .katex .mathit, #a4 .katex .mord, #a4 .katex .mop, #a4 .katex .boldsymbol { font-family: "Mynerve", KaTeX_Main, "Zen Kurenaido", serif; font-style: normal; }
+    #a4 .katex .op-symbol { font-family: KaTeX_Size1; } #a4 .katex .op-symbol.large-op { font-family: KaTeX_Size2; }
+    #a4 .katex .delimsizing.size1 { font-family: KaTeX_Size1; } #a4 .katex .delimsizing.size2 { font-family: KaTeX_Size2; } #a4 .katex .delimsizing.size3 { font-family: KaTeX_Size3; } #a4 .katex .delimsizing.size4 { font-family: KaTeX_Size4; }
+    #a4 .katex .boldsymbol { font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; margin: 0; } main.note { max-width: none; margin: 0; padding: 0; }
+      .site-header, footer, .pager, .nav-return, .screen { display: none !important; }
+      main.note > h1, main.note > .meta { display: none; }
+      #a4 { margin: 0; zoom: 1 !important; } #a4 .sheet { margin: 0; box-shadow: none; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; } #a4 .sheet:last-child { break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">電磁気学</a><a href="../basics.html">基礎のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>救済レポートを A4 のレポート用紙に書いた見本</h1>
+    <div class="meta">電磁気学(東京大学 教養学部 秋学期)／救済レポート [1]〜[3]</div>
+
+    <p class="screen">模範解答を、A4 の罫線つきレポート用紙に手書きするとどう見えるかの見本です。このページをブラウザで印刷すると、用紙の部分だけが A4 で出ます。</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></svg>
+    <div id="a4"><div class="sheet" style="height:auto" id="src-wrap"><div class="body" id="src" style="position:relative;left:0;top:0;margin:0 15mm 0 18mm;height:auto">
+<div class="blk h"><span>[1] 一様な電場の中の接地導体球</span></div>
+<div class="blk f"><svg viewBox="0 0 520 190" width="520" role="img" aria-label="一様な電場の中の接地導体球"><line x1="40" y1="180" x2="40" y2="20" style="stroke:var(--ex);stroke-width:1.5"/><polygon points="40,12 43.6,20 36.4,20" style="fill:var(--ex)"/><line x1="260" y1="180" x2="260" y2="20" style="stroke:var(--ex);stroke-width:1.5"/><polygon points="260,12 263.6,20 256.4,20" style="fill:var(--ex)"/><path d="M 95 180 C 95 158, 124 160, 124 149" style="fill:none;stroke:var(--ex);stroke-width:1.5"/><path d="M 124 41 C 124 30, 95 32, 95 20" style="fill:none;stroke:var(--ex);stroke-width:1.5"/><line x1="95" y1="22" x2="95" y2="20" style="stroke:var(--ex);stroke-width:1.5"/><polygon points="95,12 98.6,20 91.4,20" style="fill:var(--ex)"/><path d="M 205 180 C 205 158, 176 160, 176 149" style="fill:none;stroke:var(--ex);stroke-width:1.5"/><path d="M 176 41 C 176 30, 205 32, 205 20" style="fill:none;stroke:var(--ex);stroke-width:1.5"/><line x1="205" y1="22" x2="205" y2="20" style="stroke:var(--ex);stroke-width:1.5"/><polygon points="205,12 208.6,20 201.4,20" style="fill:var(--ex)"/><circle cx="150" cy="95" r="60" style="fill:var(--surface);stroke:var(--muted);stroke-width:1.8"/><text class="tt" x="113.25392032400259" y="70.69597931263952" style="text-anchor:middle">+</text><text class="ta" x="113.25392032400259" y="129.3040206873605" style="text-anchor:middle">−</text><text class="tt" x="129.60746426147477" y="57.6544632085863" style="text-anchor:middle">+</text><text class="ta" x="129.60746426147477" y="142.3455367914137" style="text-anchor:middle">−</text><text class="tt" x="150" y="53" style="text-anchor:middle">+</text><text class="ta" x="150" y="147" style="text-anchor:middle">−</text><text class="tt" x="170.39253573852523" y="57.6544632085863" style="text-anchor:middle">+</text><text class="ta" x="170.39253573852523" y="142.3455367914137" style="text-anchor:middle">−</text><text class="tt" x="186.7460796759974" y="70.69597931263952" style="text-anchor:middle">+</text><text class="ta" x="186.7460796759974" y="129.3040206873605" style="text-anchor:middle">−</text><line x1="150" y1="95" x2="188" y2="68" style="stroke:var(--muted);stroke-width:1.3"/><text class="t" x="160" y="78">a</text><text class="t" x="130" y="100" style="text-anchor:middle">φ=0</text><text class="tj" x="280" y="30">一様電場 E</text><line x1="400" y1="150" x2="400" y2="48" style="stroke:var(--muted);stroke-width:1.5"/><polygon points="400,40 403.6,48 396.4,48" style="fill:var(--muted)"/><text class="t" x="410" y="48">z</text><line x1="400" y1="150" x2="460" y2="70" style="stroke:var(--muted);stroke-width:1.5"/><circle cx="460" cy="70" r="3.5" style="fill:var(--thm)"/><text class="t" x="440" y="118">r</text><path d="M 400 115 Q 412 113 421 122" style="fill:none;stroke:var(--muted);stroke-width:1.2"/><text class="t" x="408" y="106">θ</text><text class="t" x="385" y="164">O</text></svg></div>
+<div class="blk s">設定と条件</div>
+<div class="blk p">原点からの距離を $r$、$z$ 軸からの角を $\theta$、球の外の電位を $\phi$ とする。$\phi$ が満たす条件は次の3つである。</div>
+<div class="blk p">① 球の外には電荷がないので、$\Delta\phi=0$。</div>
+<div class="blk p">② 導体球は等電位で、接地されているので、$r=a$ で $\phi=0$。</div>
+<div class="blk p">③ 球から十分離れると、もとの一様な電場に戻る。$E$ の向きは $z$ 軸の正の向きなので</div>
+<div class="blk m"><span>$\displaystyle \phi\ \to\ -Er\cos\theta+V_0\quad(r\to\infty)$</span></div>
+<div class="blk p">ここで $V_0$ は定数で、球を置く前の原点の電位を表す。</div>
+<div class="blk s">電位を求める</div>
+<div class="blk p">定数、$1/r$(点電荷)、$r\cos\theta$(一様電場)、$\cos\theta/r^2$(電気双極子)は、どれも $r\gt0$ でラプラス方程式を満たす。そこで、球に誘導された電荷の効果を点電荷と双極子で表せると予想して</div>
+<div class="blk m"><span>$\displaystyle \phi=-Er\cos\theta+V_0+\frac{A\cos\theta}{r^2}+\frac{B}{r}$</span></div>
+<div class="blk p">と置く。これは①と③を満たす。②から、すべての $\theta$ について</div>
+<div class="blk m"><span>$\displaystyle \left(-Ea+\frac{A}{a^2}\right)\cos\theta+\left(V_0+\frac{B}{a}\right)=0$</span></div>
+<div class="blk p">でなければならないので、$A=Ea^3$、$B=-aV_0$ と決まり、</div>
+<div class="blk k"><span>$\displaystyle \phi=-E\left(r-\frac{a^3}{r^2}\right)\cos\theta+V_0\left(1-\frac ar\right)$</span></div>
+<div class="blk p">$V_0$ を決めれば、解はこれだけである。もし解が2つあれば、その差は調和関数で、球面上でも無限遠でも $0$ になる。調和関数の最大値と最小値は境界でとるので、差はどこでも $0$ である。</div>
+<div class="blk s">表面電荷密度</div>
+<div class="blk p">導体の中の電場は $0$ なので、ガウスの法則から、表面の電場と電荷密度の関係は $\sigma=\varepsilon_0E_r$ である。よって</div>
+<div class="blk m"><span>$\displaystyle \sigma=-\varepsilon_0\left.\frac{\partial\phi}{\partial r}\right|_{r=a}=\varepsilon_0\left[E\left(1+\frac{2a^3}{r^3}\right)\cos\theta-\frac{aV_0}{r^2}\right]_{r=a}$</span></div>
+<div class="blk k"><span>$\displaystyle \sigma=3\varepsilon_0E\cos\theta-\frac{\varepsilon_0V_0}{a}$</span></div>
+<div class="blk p">$\cos\theta$ の項は球面全体で積分すると $0$ なので、球の全電荷は</div>
+<div class="blk m"><span>$\displaystyle Q=4\pi a^2\cdot\left(-\frac{\varepsilon_0V_0}{a}\right)=-4\pi\varepsilon_0aV_0$</span></div>
+<div class="blk s">解が一意に定まらない理由と、置くべき条件</div>
+<div class="blk p">答えに、問題文から決まらない定数 $V_0$ が残った。ふつうは「無限遠で $\phi=0$」として電位の基準を決めるが、一様な電場の電位 $-Er\cos\theta$ は無限遠で発散するので、この条件を使えない。問題文は電場だけを与えていて、接地した地面の電位と、もとの電場の電位との関係を与えていないのである。</div>
+<div class="blk p">物理的には、$V_0$ は球を置く前の原点と地面の電位差である。$V_0\neq0$ なら、球を接地したときに地面から電荷が流れ込み、球は $Q\neq0$ に帯電する。</div>
+<div class="blk p">そこで「球を置く前の原点の電位は、地面の電位に等しい($V_0=0$)」という条件を置く。これは「球の全電荷が $0$」と同じことである。このとき解は一意に決まり、</div>
+<div class="blk k"><span>$\displaystyle \sigma=3\varepsilon_0E\cos\theta$</span></div>
+<div class="blk p">となる。球の上側に正、下側に負の電荷が現れる。</div>
+<div class="blk h"><span>[2] アーンショーの定理とカエルの磁気浮上</span></div>
+<div class="blk s">安定なつり合いとは</div>
+<div class="blk p">物体の位置エネルギーを $U$ とすると、力は $-\nabla U$ である。どの向きに少しずれても元の位置に戻るためには、つり合いの点で $U$ が極小でなければならない。</div>
+<div class="blk s">電場のアーンショーの定理</div>
+<div class="blk p">定理:静電場だけで、点電荷を安定につり合わせることはできない。</div>
+<div class="blk p">証明:電荷 $q$ の位置エネルギーは $U=q\phi$ である。$q$ のある場所にはほかの電荷がないので、$\Delta\phi=0$、つまり $\Delta U=0$ である。このような関数(調和関数)の値は、まわりの球面上の平均に等しい。もし $U$ が極小なら、その値はまわりの平均より小さくなるので、これに反する。よって $U$ は極小をもたない。</div>
+<div class="blk f"><svg viewBox="0 0 520 150" width="520" role="img" aria-label="U の断面。ある向きで谷なら、別の向きでは山になる"><path d="M 40 40 Q 120 170 200 40" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><circle cx="120" cy="97" r="5" style="fill:var(--thm)"/><text class="tj" x="120" y="138" style="text-anchor:middle">ある向き:谷(戻る)</text><path d="M 310 120 Q 390 -10 470 120" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><circle cx="390" cy="48" r="5" style="fill:var(--thm)"/><text class="tj" x="390" y="138" style="text-anchor:middle">別の向き:山(離れていく)</text></svg></div>
+<div class="blk s">磁場のアーンショーの定理</div>
+<div class="blk p">定理:大きさと向きが一定の磁気モーメント $\bm{m}$ を、静磁場だけで安定につり合わせることはできない。</div>
+<div class="blk p">証明:位置エネルギーは $U=-\bm{m}\cdot\bm{B}$ である。物体のある場所に外からの電流はないので、$\nabla\cdot\bm{B}=0$、$\nabla\times\bm{B}=\bm{0}$ であり、</div>
+<div class="blk m"><span>$\displaystyle \Delta\bm{B}=\nabla(\nabla\cdot\bm{B})-\nabla\times(\nabla\times\bm{B})=\bm{0}$</span></div>
+<div class="blk p">となる。$\bm{B}$ の各成分が調和関数で $\bm{m}$ は一定なので、$U$ も調和関数で、極小をもたない。重力の位置エネルギー $Mgz$ を加えても、$\Delta(Mgz)=0$ なので結論は変わらない。</div>
+<div class="blk s">カエルが安定に浮く理由</div>
+<div class="blk p">カエルの体の大部分は水で、水は反磁性体(磁化率 $\chi\lt0$)である。体積 $V$ のカエルの磁気モーメントは一定ではなく、</div>
+<div class="blk m"><span>$\displaystyle \bm{m}=\frac{\chi V}{\mu_0}\bm{B}$</span></div>
+<div class="blk p">のように、その場所の磁場に応じて変わる。つまり、定理の「$\bm{m}$ が一定」という前提が成り立たない。磁場によって生じたモーメントの位置エネルギーは $-\frac12\bm{m}\cdot\bm{B}$ なので、重力も含めて</div>
+<div class="blk k"><span>$\displaystyle U=\frac{|\chi|V}{2\mu_0}|\bm{B}|^2+Mgz$</span></div>
+<div class="blk p">となる。ここで $\Delta B_i=0$ を使うと、</div>
+<div class="blk m"><span>$\displaystyle \Delta|\bm{B}|^2=2\sum_{i=x,y,z}|\nabla B_i|^2\ \geq\ 0$</span></div>
+<div class="blk p">である。よって $|\bm{B}|^2$ は極大をもてないが、極小はもつことができ、$U$ も極小をもちうる。だから反磁性体は安定に浮くことができる。逆に常磁性体($\chi\gt0$)では $|\bm{B}|^2$ の極大が必要になるので、静磁場では安定に浮かない。</div>
+<div class="blk s">実際に安定になる場所</div>
+<div class="blk p">縦に置いたコイルの中心軸上の磁場を $B(z)$、軸からの距離を $s$ とすると、軸の近くでは</div>
+<div class="blk m"><span>$\displaystyle |\bm{B}|^2\approx B^2+s^2\left(\frac{B'^2}{4}-\frac{BB''}{2}\right)$</span></div>
+<div class="blk p">となる。$U$ が極小になる条件は、上下方向が $B'^2+BB''\gt0$、水平方向が $B'^2\gt2BB''$ である。コイルの上端の近くでは $B''\approx0$ なので、両方が成り立つ。また、重力とのつり合い $\partial U/\partial z=0$ から</div>
+<div class="blk m"><span>$\displaystyle |BB'|=\frac{\mu_0\rho g}{|\chi|}\approx\frac{(4\pi\times10^{-7})(10^3)(9.8)}{9\times10^{-6}}\approx1.4\times10^3\ \mathrm{T^2/m}$</span></div>
+<div class="blk p">が必要である($\rho$ は水の密度)。$10\ \mathrm{T}$ をこえる強い電磁石を使えば、これを実現できる。</div>
+<div class="blk h"><span>[3] 増え続ける電流が作る誘導電場</span></div>
+<div class="blk f"><svg viewBox="0 0 520 190" width="520" role="img" aria-label="導線と、長方形の経路"><line x1="80" y1="175" x2="80" y2="25" style="stroke:var(--thm);stroke-width:2.2"/><polygon points="80,15 84.5,25 75.5,25" style="fill:var(--thm)"/><text class="t" x="92" y="24">I = c t</text><text class="t" x="60" y="24">z</text><path d="M 190 45 L 390 45 L 390 145 L 190 145 Z" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><line x1="280" y1="45" x2="291" y2="45" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="300,45 291,49.1 291,41" style="fill:var(--accent)"/><line x1="300" y1="145" x2="289" y2="145" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="280,145 289,141 289,149.1" style="fill:var(--accent)"/><line x1="190" y1="105" x2="190" y2="94" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="190,85 194.1,94 186,94" style="fill:var(--accent)"/><line x1="390" y1="85" x2="390" y2="96" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="390,105 386,96 394.1,96" style="fill:var(--accent)"/><text class="t" x="190" y="168" style="text-anchor:middle">s = ℓ₀</text><text class="t" x="390" y="168" style="text-anchor:middle">s = ℓ</text><text class="tj" x="402" y="100">高さ h</text><circle cx="240" cy="95" r="8" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><line x1="235" y1="90" x2="245" y2="100" style="stroke:var(--muted);stroke-width:1.4"/><line x1="235" y1="100" x2="245" y2="90" style="stroke:var(--muted);stroke-width:1.4"/><circle cx="340" cy="95" r="8" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><line x1="335" y1="90" x2="345" y2="100" style="stroke:var(--muted);stroke-width:1.4"/><line x1="335" y1="100" x2="345" y2="90" style="stroke:var(--muted);stroke-width:1.4"/><text class="t" x="290" y="100" style="text-anchor:middle">B</text></svg></div>
+<div class="blk s">誘導電場を求める</div>
+<div class="blk p">問題文の $c$ と区別するため、光の速さを $c_0$ と書く。導線からの距離を $s$ とする。電流の変化は十分ゆっくりなので、各時刻の磁場は、その時刻の電流が作る静磁場と同じとみなす(準定常近似)。磁場は導線を回る向きで、</div>
+<div class="blk m"><span>$\displaystyle B=\frac{\mu_0I(t)}{2\pi s}$</span></div>
+<div class="blk p">対称性から、電場は $s$ だけで決まる。電荷がないので外向きの成分は $0$、導線を中心とする円を貫く磁束がないので回る向きの成分も $0$ である。よって $z$ 成分 $E(s)$ だけを考えればよい。</div>
+<div class="blk p">図の長方形の経路にファラデーの法則を使う。横の辺は電場と垂直なので、縦の辺だけが残り、</div>
+<div class="blk m"><span>$\displaystyle h\left[E(\ell_0)-E(\ell)\right]=-\frac{d}{dt}\int_{\ell_0}^{\ell}\frac{\mu_0ct}{2\pi s}\,h\,ds=-\frac{\mu_0ch}{2\pi}\ln\frac{\ell}{\ell_0}$</span></div>
+<div class="blk p">$E(\ell_0)=E_0$ なので、</div>
+<div class="blk k"><span>$\displaystyle E(\ell)=E_0+\frac{\mu_0c}{2\pi}\ln\frac{\ell}{\ell_0}$</span></div>
+<div class="blk p">大きさはこの絶対値である。$\ell\to\infty$ とすると、$\ln \ell$ に比例して発散する。</div>
+<div class="blk s">奇妙な結果になった理由</div>
+<div class="blk p">原因は、準定常近似を、それが成り立たない遠方まで使ったことである。準定常近似は「電流の変化が、すべての場所の磁場に瞬時に伝わる」とみなす近似である。実際には、変化は光の速さ $c_0$ でしか伝わらない。</div>
+<div class="blk p">たとえば、電流が時刻 $t=0$ に流れ始めたとする。時刻 $t$ に変化が伝わっているのは、導線から $c_0t$ 以内だけである。近似が使えるのは $\ell\ll c_0t$ の範囲で、$c$ がどれほど小さくても、十分遠方では必ず成り立たなくなる。</div>
+<div class="blk p">伝わる時間の遅れを入れて(遅延ポテンシャルを使って)計算すると、$s\lt c_0t$ では</div>
+<div class="blk m"><span>$\displaystyle E(s)=-\frac{\mu_0c}{2\pi}\ln\frac{c_0t+\sqrt{c_0^2t^2-s^2}}{s}$</span></div>
+<div class="blk p">となり、$s\gt c_0t$ では $E=0$ となる。導線に近い $s\ll c_0t$ では</div>
+<div class="blk m"><span>$\displaystyle E(s)\approx\frac{\mu_0c}{2\pi}\ln\frac{s}{2c_0t}$</span></div>
+<div class="blk p">となって、上で求めた対数の形と一致する。一方、遠方では $0$ になり、発散は起こらない。</div>
+<div class="blk p">また、無限に長く、帰り道のない導線という設定も現実的ではない。実際の回路は閉じているので、遠方では行きと帰りの電流の効果が打ち消し合い、誘導電場は小さくなる。</div>
+    </div></div></div>
+  <script>
+  (function () {
+    var root = document.getElementById('a4'), src = document.getElementById('src');
+    function sheet(no) {
+      var d = document.createElement('div'); d.className = 'sheet';
+      d.innerHTML = '<div class="name">' + (no === 1 ? '<span>電磁気学 救済レポート</span><span>学籍番号<i></i>氏名<i></i></span>' : '<span></span><span></span>') + '</div><div class="rules"></div><div class="body"></div><div class="no">' + no + '</div>';
+      root.appendChild(d); return d.querySelector('.body');
+    }
+    function lay() {
+      var L = 8 * 96 / 25.4, LINES = 32, no = 1, used = 0, blks = [].slice.call(src.children);
+      // 手書きフォントで読みにくい文字(V、Q、q、χ)だけ、別のフォントにする
+      [].forEach.call(src.querySelectorAll('.katex-html span'), function (e) { if (!e.children.length && /[VQqχ]/.test(e.textContent)) e.innerHTML = e.textContent.replace(/[VQqχ]/g, '<span class="gx">$&</span>'); });
+      var body = sheet(no), seed = 7;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; }
+      function next() { body = sheet(++no); used = 0; }
+      var lines = blks.map(function (b) {
+        body.appendChild(b);
+        var c = b.className, big = /blk [mkf]/.test(c), h = (big ? b.firstElementChild : b).getBoundingClientRect().height;
+        var k = big ? Math.ceil((h + 3) / L) : Math.max(1, Math.round(h / L));
+        b.style.height = k * L + 'px'; src.appendChild(b); return k;
+      });
+      blks.forEach(function (b, i) {
+        var c = b.className, need = lines[i], gap = 0;
+        if (used && / h$/.test(c)) gap = 1;
+        var j = i; while (/ [hsf]$/.test(blks[j].className) && blks[j + 1]) need += lines[++j]; // 見出しをページの最後に残さない
+        if (blks[i + 1] && / [mk]$/.test(blks[i + 1].className) && / p$/.test(c) && lines[i] === 1) need += lines[i + 1];
+        if (used + gap + need > LINES) { next(); gap = 0; }
+        if (gap) { b.style.marginTop = gap * L + 'px'; }
+        b.style.transform = 'rotate(' + (rnd() * 0.22).toFixed(3) + 'deg) translateX(' + (rnd() * 3).toFixed(1) + 'px)';
+        body.appendChild(b); used += gap + lines[i];
+      });
+      document.getElementById('src-wrap').remove(); fit(); window.addEventListener('resize', fit); root.setAttribute('data-ready', no);
+    }
+    function fit() { root.style.zoom = 1; var w = root.parentElement.clientWidth, s = 210 * 96 / 25.4; var cs = getComputedStyle(root.parentElement); w -= parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); root.style.zoom = Math.min(1, w / s); }
+    window.addEventListener('load', function () {
+      var t = ['400 17px "Zen Kurenaido"', '400 17px "Mynerve"'].map(function (f) { return document.fonts.load(f, src.textContent).catch(function () {}); });
+      Promise.race([Promise.all(t), new Promise(function (r) { setTimeout(r, 6000); })]).then(function () { return document.fonts.ready; }).then(lay);
+    });
+  })();
+  </script>
+
+    <nav class="pager" data-fixed>
+      <a href="kyusai-answer.html">← 模範解答</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次 →</span>
+    </nav>
+
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
