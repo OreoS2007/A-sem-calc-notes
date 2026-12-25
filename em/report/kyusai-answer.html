@@ -51,16 +51,21 @@
     <h2 id="q2">[2] アーンショーの定理とカエルの磁気浮上</h2>
     <p>物体が安定につり合うには、その点で位置エネルギー $U$ が極小でなければならない。</p>
     <h3>アーンショーの定理</h3>
-    <p>電場:静電場だけで、点電荷を安定につり合わせることはできない。電荷 $q$ では $U=q\phi$ で、その場所にほかの電荷はないので $\Delta U=q\Delta\phi=0$ となる。このような関数(調和関数)の値は、まわりの球面上の平均に等しいので、極小をもたない。</p>
-    <p>磁場:大きさと向きが一定の磁気モーメント $\bm{m}$ を、静磁場だけで安定につり合わせることはできない。電流のない場所では $\nabla\cdot\bm{B}=0$、$\nabla\times\bm{B}=\bm{0}$ なので</p>
+    <p>静電場や静磁場だけで、電荷や磁石を安定に浮かせておくことはできない。力がつり合う点は作れても、少しずれると必ずどこかの向きへ逃げてしまう。</p>
+    <p>静電場:電荷 $q$ では $U=q\phi$ で、その場所にほかの電荷はないので $\Delta U=q\Delta\phi=0$ となる。このような関数の値は、まわりの球面上の平均に等しいので、極小をもたない。ある向きで谷なら、別の向きでは山になる。</p>
+    <p>静磁場:磁気モーメント $\bm{m}$ の磁石では $U=-\bm{m}\cdot\bm{B}$ である。電流や磁石のない場所では $\nabla\cdot\bm{B}=0$、$\nabla\times\bm{B}=\bm{0}$ なので</p>
     <p>$$\Delta\bm{B}=\nabla(\nabla\cdot\bm{B})-\nabla\times(\nabla\times\bm{B})=\bm{0}$$</p>
-    <p>となり、$U=-\bm{m}\cdot\bm{B}$ も調和関数である。重力の $Mgz$ を加えても調和関数のままなので、極小をもたない。</p>
+    <p>$\bm{m}$ の大きさと向きが一定なら $\Delta U=-\bm{m}\cdot\Delta\bm{B}=0$ となり、やはり極小をもたない。重力の $Mgz$ を加えても、$\Delta(Mgz)=0$ なので結論は変わらない。</p>
     <h3>カエルが安定に浮く理由</h3>
-    <p>カエルの大部分は水で、反磁性体(磁化率 $\chi\lt0$)である。その磁気モーメントは $\bm{m}=\chi V\bm{B}/\mu_0$ と磁場に応じて変わる($V$ は体積)ので、「$\bm{m}$ が一定」という定理の前提が成り立たない。誘導されたモーメントのエネルギーは $-\bm{m}\cdot\bm{B}/2$ なので、</p>
-    <p>$$\boxed{\;U=\frac{|\chi|V}{2\mu_0}|\bm{B}|^2+Mgz\;}$$</p>
-    <p>となる。$\Delta(Mgz)=0$ と $\Delta B_i=0$ を使うと</p>
+    <p>カエルの大部分は水で、弱い反磁性体(磁化率 $\chi\approx-9\times10^{-6}$)である。その磁気モーメントは一定ではなく、外の磁場によって逆向きに誘導され、$\bm{m}=\chi V\bm{B}/\mu_0$ となる($V$ は体積)。だから定理の前提が当てはまらない。$\bm{m}$ が $\bm{B}$ に比例して増えるので、エネルギーには $1/2$ が付き、</p>
+    <p>$$\boxed{\;U=-\frac{\chi V}{2\mu_0}|\bm{B}|^2+Mgz=\frac{|\chi|V}{2\mu_0}|\bm{B}|^2+Mgz\;}$$</p>
+    <p>となる。カエルは磁場の弱いほうへ押される。$\Delta B_i=0$ を使うと</p>
     <p>$$\Delta U=\frac{|\chi|V}{2\mu_0}\Delta|\bm{B}|^2=\frac{|\chi|V}{\mu_0}\sum_{i=x,y,z}|\nabla B_i|^2\geq0$$</p>
-    <p>なので、$U$ は調和関数ではなくなり、極小をもつことが禁じられない。実際、強い磁石で適切な磁場を作ると $U$ が極小になる点ができ、カエルはそこで安定に浮く。逆に常磁性体($\chi\gt0$)では $\Delta U\leq0$ となるので、$U$ は極小をもてず、安定に浮かない。</p>
+    <p>なので、$U$ は極小をもつことができる。逆に常磁性体($\chi\gt0$)では $\Delta U\leq0$ となり、安定には浮かない。</p>
+    <p>ただし、これは必要条件にすぎない。縦に置いたコイルの中心軸上の磁場を $B(z)$ とすると、実際に安定に浮く条件は次の3つである($\rho$ は水の密度)。</p>
+    <p>つり合い:$|\chi|B|B'|/\mu_0=\rho g$($B$ は上に向かって減少)</p>
+    <p>上下に安定:$B'^2+BB''\gt0$、水平に安定:$B'^2-2BB''\gt0$</p>
+    <p>コイルの上端付近の $B''=0$ となる点の近くでは、下の2つが同時に成り立つ。そこでつり合うように電流を調整すれば、カエルは安定に浮く。$|\chi|$ が小さいので、つり合いには $B|B'|\approx1400\ \mathrm{T^2/m}$ という強い磁場が必要である。</p>
     <h2 id="q3">[3] 増え続ける電流が作る誘導電場</h2>
     <figure class="fig">
       <svg viewBox="0 0 520 190" width="520" role="img" aria-label="導線と、長方形の経路"><line x1="80" y1="175" x2="80" y2="25" style="stroke:var(--thm);stroke-width:2.2"/><polygon points="80,15 84.5,25 75.5,25" style="fill:var(--thm)"/><text class="t" x="92" y="24">I = c t</text><text class="t" x="60" y="24">z</text><path d="M 190 45 L 390 45 L 390 145 L 190 145 Z" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><line x1="280" y1="45" x2="291" y2="45" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="300,45 291,49.1 291,41" style="fill:var(--accent)"/><line x1="300" y1="145" x2="289" y2="145" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="280,145 289,141 289,149.1" style="fill:var(--accent)"/><line x1="190" y1="105" x2="190" y2="94" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="190,85 194.1,94 186,94" style="fill:var(--accent)"/><line x1="390" y1="85" x2="390" y2="96" style="stroke:var(--accent);stroke-width:1.8"/><polygon points="390,105 386,96 394.1,96" style="fill:var(--accent)"/><text class="t" x="190" y="168" style="text-anchor:middle">s = ℓ₀</text><text class="t" x="390" y="168" style="text-anchor:middle">s = ℓ</text><text class="tj" x="402" y="100">高さ h</text><circle cx="240" cy="95" r="8" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><line x1="235" y1="90" x2="245" y2="100" style="stroke:var(--muted);stroke-width:1.4"/><line x1="235" y1="100" x2="245" y2="90" style="stroke:var(--muted);stroke-width:1.4"/><circle cx="340" cy="95" r="8" style="fill:none;stroke:var(--muted);stroke-width:1.4"/><line x1="335" y1="90" x2="345" y2="100" style="stroke:var(--muted);stroke-width:1.4"/><line x1="335" y1="100" x2="345" y2="90" style="stroke:var(--muted);stroke-width:1.4"/><text class="t" x="290" y="100" style="text-anchor:middle">B</text></svg>
@@ -76,23 +81,27 @@
     <h2 id="check">自分の答案との確認ポイント</h2>
     <ul>
       <li><b>[1]</b> $3\varepsilon_0E\cos\theta$ を導けたか。定数 $V_0$(または全電荷 $Q$)が決まらないことを指摘し、置いた条件を書いたか。</li>
-      <li><b>[2]</b> 「$U$ が調和関数なので極小がない」と示したか。カエルでは磁気モーメントが磁場に応じて変わるので、定理の前提が成り立たないと書いたか。</li>
+      <li><b>[2]</b> 「$U$ が調和関数なので極小がない」と示したか。カエルでは磁気モーメントが磁場に応じて変わるので、定理の前提が成り立たないと書いたか。$\Delta U\geq0$ だけでは安定とは言い切れず、つり合いと安定の条件も必要だと触れられていれば、なおよい。</li>
       <li><b>[3]</b> 対数の式を導けたか。発散の原因として、電流の変化は光の速さでしか伝わらず、遠方では準定常近似が使えないことを挙げたか。設定(無限に長い導線、増え続ける電流)が現実的でないことにも触れたか。</li>
     </ul>
     <p>この3点を押さえていれば、議論の中心は書けています。下の「発展」は、より詳しく知りたいときのための内容です。</p>
     <h2 id="q4">発展:レポートでは省いた内容</h2>
     <h3>[1] 解が1つしかないことの証明</h3>
     <p>$V_0$ を決めたとき、もし解が2つあれば、その差は調和関数で、球面上でも無限遠でも $0$ になる。調和関数の最大値と最小値は境界でとるので、差はどこでも $0$ である。</p>
-    <h3>[2] カエルが実際に安定になる場所と、必要な磁場</h3>
+    <h3>[2] 安定の条件と、必要な磁場の導き方</h3>
     <figure class="fig">
       <svg viewBox="0 0 520 150" width="520" role="img" aria-label="U の断面。ある向きで谷なら、別の向きでは山になる"><path d="M 40 40 Q 120 170 200 40" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><circle cx="120" cy="97" r="5" style="fill:var(--thm)"/><text class="tj" x="120" y="138" style="text-anchor:middle">ある向き:谷(戻る)</text><path d="M 310 120 Q 390 -10 470 120" style="fill:none;stroke:var(--accent);stroke-width:1.8"/><circle cx="390" cy="48" r="5" style="fill:var(--thm)"/><text class="tj" x="390" y="138" style="text-anchor:middle">別の向き:山(離れていく)</text></svg>
       <figcaption>調和関数の断面。ある向きで谷なら、別の向きでは山になる</figcaption>
     </figure>
-    <p>$\Delta U\geq0$ は「極小が禁じられない」ことを示すだけなので、実際に極小になることを具体的な磁場で確かめる。縦に置いたコイルの中心軸上の磁場を $B(z)$、軸からの距離を $s$ とすると、軸の近くでは</p>
+    <p>縦に置いたコイルの中心軸上の磁場を $B(z)$、軸からの距離を $s$ とする。$\nabla\cdot\bm{B}=0$ と $\nabla\times\bm{B}=\bm{0}$ から、軸の近くでは</p>
     <p>$$|\bm{B}|^2\approx B^2+s^2\left(\frac{B'^2}{4}-\frac{BB''}{2}\right)$$</p>
-    <p>$U$ が極小になる条件は、上下方向が $B'^2+BB''\gt0$、水平方向が $B'^2\gt2BB''$ である。コイルの上端の近くでは $B''\approx0$ なので、両方が成り立つ。重力とのつり合い $\partial U/\partial z=0$ から必要な磁場は</p>
-    <p>$$|BB'|=\frac{\mu_0\rho g}{|\chi|}\approx\frac{(4\pi\times10^{-7})(10^3)(9.8)}{9\times10^{-6}}\approx1.4\times10^3\ \mathrm{T^2/m}$$</p>
-    <p>($\rho$ は水の密度)で、$10\ \mathrm{T}$ をこえる強い電磁石を使えば実現できる。</p>
+    <p>となる。$U$ が上下方向に谷になる条件は $(B^2)''=2(B'^2+BB'')\gt0$、水平方向に谷になる条件は $s^2$ の係数が正、つまり $B'^2-2BB''\gt0$ である。重力とのつり合い $\partial U/\partial z=0$ から、必要な磁場は</p>
+    <p>$$B|B'|=\frac{\mu_0\rho g}{|\chi|}\approx\frac{(4\pi\times10^{-7})(10^3)(9.8)}{9\times10^{-6}}\approx1.4\times10^3\ \mathrm{T^2/m}$$</p>
+    <p>となる。カエルを浮かせた実験では、約 $16\ \mathrm{T}$ の強い電磁石が使われた。磁気の力は体の各部分にほぼ体積に比例して働き、重力をその場で打ち消すので、糸でつるすのとは違って、カエルは全身でほぼ無重力に近い状態になる。</p>
+    <h3>[2] ほかにも、定理の前提を外して浮かせる例がある</h3>
+    <p>超伝導体:磁場を追い出したり、磁束を固定(ピン止め)したりするので、磁気モーメントが一定ではない。</p>
+    <p>回転するコマ(レビトロン):静止しておらず、ジャイロ効果で向きが保たれる。</p>
+    <p>電磁石の制御(常電導リニアなど):磁場が一定ではなく、位置を測りながら電流を調整する。</p>
     <h3>[2] 磁石が自由に回れる場合</h3>
     <p>磁気モーメントの大きさ $m$ が一定で、向きがいつも磁場にそろう場合は $U=-m|\bm{B}|+Mgz$ となる。ある点での $\bm{B}$ の向きの単位ベクトルを $\bm{n}$ とすると、$\bm{n}\cdot\bm{B}$ は調和関数なので、まわりの球面上の平均はその点の値 $|\bm{B}|$ に等しい。まわりではつねに $|\bm{B}|\geq\bm{n}\cdot\bm{B}$ だから、$|\bm{B}|$ の平均はその点の値以上になる。したがって $U$ の平均はその点の値以下で、$U$ は極小をもてない。磁石が磁場の向きに回れるとしても、安定には浮かない。</p>
     <h3>[3] 伝わる時間の遅れを入れた答え</h3>
