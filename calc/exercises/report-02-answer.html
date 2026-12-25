@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>中間レポート課題2 回答 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+  <style>
+    /* A4 用紙 2 枚に収まる答案。画面では用紙の形で見せ、印刷するとそのまま A4 になる */
+    .sheet { box-sizing: border-box; width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto 28px; padding: 14mm 16mm 12mm;
+             background: #fff; color: #111; box-shadow: 0 2px 10px rgba(0,0,0,.25); font-size: 10.2pt; line-height: 1.5; }
+    .sheet .katex { color: #111; }
+    .sheet h1 { font-size: 13pt; margin: 0 0 6px; color: #111; }
+    .sheet h2 { font-size: 11.5pt; margin: 12px 0 3px; border: none; padding: 0; color: #111; }
+    .sheet h3 { font-size: 10.5pt; margin: 8px 0 2px; color: #111; }
+    .sheet p { margin: 3px 0; }
+    .sheet .katex-display { margin: .45em 0; }
+    .sheet .head { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #555; padding-bottom: 6px; margin-bottom: 4px; }
+    .sheet .fill { display: inline-block; min-width: 10em; border-bottom: 1px solid #555; }
+    .sheet .pg { text-align: right; font-size: 9pt; color: #555; margin-bottom: 4px; }
+    .site-note { font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
+    @media (max-width: 800px) { .sheet { min-height: 0; padding: 18px 14px; font-size: 10pt; } }
+    @page { size: A4; margin: 0; }
+    @media print {
+      .site-header, footer, .site-note, nav.pager, .nav-return { display: none !important; }
+      body { background: #fff; }
+      main { padding: 0 !important; max-width: none !important; }
+      .sheet { width: 210mm; height: 297mm; min-height: 0; margin: 0; box-shadow: none; overflow: hidden; break-after: page; }
+      .sheet:last-of-type { break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">微積</a><a href="../basics.html">春学期のまとめ</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <p class="site-note">提出用の回答です。A4 用紙 2 枚に手で書き写せる分量にしてあり、1 枚目に 1・2、2 枚目に 3・4 を書きます(印刷すると、そのまま A4 2 枚になり、このサイトのヘッダーなどは消えます)。</p>
+
+    <!-- ===================== 1 枚目 ===================== -->
+    <section class="sheet">
+      <div class="pg">1 / 2</div>
+      <h1>微分積分学 Aセメスター 中間レポート課題2</h1>
+      <div class="head">
+        <span>学籍番号 <span class="fill">&nbsp;</span></span>
+        <span>氏名 <span class="fill">&nbsp;</span></span>
+      </div>
+
+      <h2>1.</h2>
+      <p>以下，$C$ は積分定数とする．</p>
+
+      <h3>(1)</h3>
+      <p>$x^4-1=(x^2-1)(x^2+1)$，$(x^2+1)-(x^2-1)=2$ より
+      $$\frac1{x^4-1}=\frac12\Bigl(\frac1{x^2-1}-\frac1{x^2+1}\Bigr),\qquad \frac1{x^2-1}=\frac12\Bigl(\frac1{x-1}-\frac1{x+1}\Bigr).$$
+      よって
+      $$\int\frac{dx}{x^4-1}=\frac14\bigl(\log|x-1|-\log|x+1|\bigr)-\frac12\arctan x+C=\frac14\log\left|\frac{x-1}{x+1}\right|-\frac12\arctan x+C.$$</p>
+
+      <h3>(2)</h3>
+      <p>$x=\sin\theta$ $\bigl(-\frac\pi2\le\theta\le\frac\pi2\bigr)$ とおくと，$dx=\cos\theta\,d\theta$，$\cos\theta\ge0$ より $\sqrt{1-x^2}=\cos\theta$．よって
+      $$\int x^2\sqrt{1-x^2}\,dx=\int\sin^2\theta\cos^2\theta\,d\theta=\int\frac{\sin^22\theta}4\,d\theta=\int\frac{1-\cos4\theta}8\,d\theta=\frac\theta8-\frac{\sin4\theta}{32}+C.$$
+      ここで $\sin4\theta=2\sin2\theta\cos2\theta=4\sin\theta\cos\theta\,(1-2\sin^2\theta)=4x\sqrt{1-x^2}\,(1-2x^2)$，$\theta=\arcsin x$ なので
+      $$\int x^2\sqrt{1-x^2}\,dx=\frac18\arcsin x+\frac18x(2x^2-1)\sqrt{1-x^2}+C.$$</p>
+
+      <h3>(3)</h3>
+      <p>$t=\tan\dfrac x2$ とおくと
+      $$\cos x=\frac{1-t^2}{1+t^2},\qquad dx=\frac{2}{1+t^2}\,dt,\qquad 1+2\cos x=\frac{3-t^2}{1+t^2}.$$
+      よって，$\dfrac2{3-t^2}=\dfrac1{\sqrt3}\Bigl(\dfrac1{\sqrt3-t}+\dfrac1{\sqrt3+t}\Bigr)$ を用いて
+      $$\int\frac{dx}{1+2\cos x}=\int\frac{2}{3-t^2}\,dt=\frac1{\sqrt3}\log\left|\frac{\sqrt3+t}{\sqrt3-t}\right|+C=\frac1{\sqrt3}\log\left|\frac{\sqrt3+\tan\frac x2}{\sqrt3-\tan\frac x2}\right|+C.$$
+      (ただし，$1+2\cos x\ne0$ かつ $\cos\frac x2\ne0$ となる各区間で考える．)</p>
+
+      <h2>2.</h2>
+      <p>$y=a\cosh\dfrac xa$ より，合成関数の微分により $y'=a\cdot\dfrac1a\sinh\dfrac xa=\sinh\dfrac xa$．
+      $1+\sinh^2u=\cosh^2u$ かつ $\cosh u\gt0$ なので，$\sqrt{1+y'^2}=\cosh\dfrac xa$．曲線の長さの公式より，求める長さ $L$ は
+      $$L=\int_0^b\sqrt{1+y'^2}\,dx=\int_0^b\cosh\frac xa\,dx=\Bigl[a\sinh\frac xa\Bigr]_0^b=a\sinh\frac ba\ \Bigl(=\frac a2\bigl(e^{b/a}-e^{-b/a}\bigr)\Bigr).$$</p>
+    </section>
+
+    <!-- ===================== 2 枚目 ===================== -->
+    <section class="sheet">
+      <div class="pg">2 / 2</div>
+
+      <h2>3.</h2>
+      <p>$f(x)=\dfrac{\log x}{1-x}$ とおく．$f$ は $(0,1)$ で連続で，$f(x)\le0$ である．両端 $x=0$，$x=1$ の近くを調べる．</p>
+      <p><b>$x=1$ の近く．</b>$\log 1=0$ と $(\log x)'=\dfrac1x$ より
+      $$\lim_{x\to1-0}f(x)=-\lim_{x\to1-0}\frac{\log x-\log1}{x-1}=-1.$$
+      よって $f(1)=-1$ と定めれば $f$ は $\bigl[\frac12,1\bigr]$ で連続であり，$\displaystyle\int_{1/2}^1f(x)\,dx$ は通常の定積分として存在する．</p>
+      <p><b>$x=0$ の近く．</b>$0\lt x\le\frac12$ では $1-x\ge\frac12$，$-\log x\gt0$ なので
+      $$0\le-f(x)=\frac{-\log x}{1-x}\le-2\log x.$$
+      また，$0\lt\varepsilon\lt\frac12$ に対し
+      $$\int_\varepsilon^{1/2}(-\log x)\,dx=\Bigl[x-x\log x\Bigr]_\varepsilon^{1/2}=\frac12+\frac12\log2-\varepsilon+\varepsilon\log\varepsilon$$
+      であり，$\displaystyle\lim_{\varepsilon\to+0}\varepsilon\log\varepsilon=0$ より，これは $\varepsilon\to+0$ で $\frac12+\frac12\log2$ に収束する．よって $\displaystyle\int_0^{1/2}(-2\log x)\,dx$ は収束し，比較判定法により $\displaystyle\int_0^{1/2}\bigl(-f(x)\bigr)\,dx$ も収束する．</p>
+      <p>以上より，広義積分 $\displaystyle\int_0^1\frac{\log x}{1-x}\,dx$ は<b>収束する</b>．</p>
+
+      <h2>4.</h2>
+      <p>$g(x)=\dfrac{\sin x}x$ とおく．$\displaystyle\lim_{x\to0}g(x)=1$ なので，$g(0)=1$ と定めれば $g$ は $[0,1]$ で連続であり，$\displaystyle\int_0^1g(x)\,dx$ は通常の定積分として存在する．</p>
+      <p><b>収束すること．</b>$R\gt1$ に対し，部分積分により
+      $$\int_1^R\frac{\sin x}x\,dx=\Bigl[-\frac{\cos x}x\Bigr]_1^R-\int_1^R\frac{\cos x}{x^2}\,dx=\cos1-\frac{\cos R}R-\int_1^R\frac{\cos x}{x^2}\,dx.$$
+      $\Bigl|\dfrac{\cos R}R\Bigr|\le\dfrac1R\to0$ $(R\to\infty)$．また $\Bigl|\dfrac{\cos x}{x^2}\Bigr|\le\dfrac1{x^2}$ で，$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$ は収束するから，比較判定法により $\displaystyle\int_1^\infty\frac{\cos x}{x^2}\,dx$ は絶対収束し，したがって収束する．よって $R\to\infty$ で右辺は収束し，$\displaystyle\int_0^\infty\frac{\sin x}x\,dx$ は<b>収束する</b>．</p>
+      <p><b>絶対収束しないこと．</b>整数 $k\ge0$ について，$k\pi\le x\le(k+1)\pi$ では $0\lt x\le(k+1)\pi$ なので $\dfrac{|\sin x|}x\ge\dfrac{|\sin x|}{(k+1)\pi}$．また $\displaystyle\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=\int_0^\pi\sin x\,dx=2$．よって，自然数 $n$ に対し
+      $$\int_0^{n\pi}\frac{|\sin x|}x\,dx=\sum_{k=0}^{n-1}\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}x\,dx\ge\sum_{k=0}^{n-1}\frac{2}{(k+1)\pi}=\frac2\pi\sum_{k=1}^n\frac1k.$$
+      調和級数 $\displaystyle\sum_{k=1}^\infty\frac1k$ は発散するので，右辺は $n\to\infty$ で $+\infty$ に発散する．$\dfrac{|\sin x|}x\ge0$ より $\displaystyle\int_0^R\frac{|\sin x|}x\,dx$ は $R$ について単調増加であるから，$R\to\infty$ で $+\infty$ に発散する．すなわち $\displaystyle\int_0^\infty\frac{\sin x}x\,dx$ は<b>絶対収束しない</b>．</p>
+    </section>
+
+    <nav class="pager">
+      <a href="report-01-answer.html">← 中間レポート課題1(回答)</a>
+      <a href="../index.html">微積の一覧へ</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
