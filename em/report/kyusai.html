@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>救済レポート(2026年度)の解説 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}','\\bm':'\\boldsymbol{#1}','\\rot':'\\operatorname{rot}','\\grad':'\\operatorname{grad}','\\dvg':'\\operatorname{div}','\\pd':'\\frac{\\partial #1}{\\partial #2}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">電磁気学</a><a href="../basics.html">基礎のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>救済レポート(2026年度)の解説</h1>
+    <div class="meta">電磁気学(東京大学 教養学部 秋学期)／救済レポート [1]〜[3] を解くための解説(提出用の答案ではありません)</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">3問の全体像</a></li>
+        <li><a href="#s1">問題 [1]:一様な電場の中の接地導体球</a></li>
+        <li><a href="#s2">問題 [2]:アーンショーの定理と、カエルの磁気浮上</a></li>
+        <li><a href="#s3">問題 [3]:増え続ける電流の作る誘導電場</a></li>
+        <li><a href="#s4">このページについてのメモ</a></li>
+      </ol>
+    </nav>
+
+    <div class="box warn"><div class="label">このページの使い方(必ず読んでください)</div>
+      <p>このページは、救済レポートの3問を<b>解いて理解するための解説</b>です。課題の「レポートの作成方法について」には、<b>問題を解くときは AI ツールを使ってよいが、最終的なレポートは自分の頭で理解したことを自分の言葉で書き、その作成には AI を使ってはならない</b>、とあります。そのため、このページには「そのまま写して提出する答案」は載せていません。解説で理解したうえで、各問の最後の「レポートに書くべき論点」を見ながら、自分の言葉でレポートを書いてください。</p>
+      <p>レポートの水準は「同じ1年生の友人が読んで、完璧に理解できるように」です。このページの説明の順番(設定 → 方針 → 計算 → 意味)は、そのままレポートの組み立ての参考になります。</p>
+    </div>
+
+    <h2 id="s0">0. 3問の全体像</h2>
+    <p>3問とも、「教科書どおりに計算すると答えは出るが、<b>その答えの前提を疑う</b>」タイプの問題です。どの問題も「答え」だけでなく「議論」の部分が大事です。</p>
+    <ul>
+      <li><b>[1]</b> 一様な電場の中の接地導体球:ラプラス方程式を解いて表面電荷密度を求める(鏡像法の発展)。答えが一つに決まらない理由は、<b>無限遠での境界条件</b>(一様な電場の電位は無限遠で発散する)。</li>
+      <li><b>[2]</b> アーンショーの定理:静電場・静磁場だけでは、物体を安定に浮かせられない。カエルが浮くのは、カエル(水)が<b>反磁性体</b>で、定理の前提(物体の電荷・磁気モーメントが場によらない)が成り立たないから。</li>
+      <li><b>[3]</b> 増え続ける電流の作る誘導電場:ファラデーの法則で計算すると、距離の対数で増え、無限遠で発散する。原因は、<b>準定常近似</b>(場が瞬時に伝わるとみなす近似)を、光が届かないほど遠くまで使ったこと(と、無限に長い導線・終わりのない電流という理想化)。</li>
+    </ul>
+
+    <h2 id="s1">1. 問題 [1]:一様な電場の中の接地導体球</h2>
+    <div class="box ex"><div class="label">問題(要約)</div>
+      <p>$z$ 軸の正の向きに大きさ $E$ の一様な電場がある。原点を中心とする半径 $a$ の接地された導体球を置いた。球の表面電荷密度を求めよ。また、このままでは解が一意に定まらない。どのような条件を置けば一意になるかも議論せよ。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 300" width="640" role="img" aria-label="一様な電場の中に置いた接地導体球"><line x1="140" y1="285" x2="140" y2="18" style="stroke:var(--ex);stroke-width:1.6"/><line x1="140" y1="40" x2="140" y2="32" style="stroke:var(--ex);stroke-width:1.6"/><polygon points="140,24 143.6,32 136.4,32" style="fill:var(--ex)"/><line x1="200" y1="285" x2="200" y2="18" style="stroke:var(--ex);stroke-width:1.6"/><line x1="200" y1="40" x2="200" y2="32" style="stroke:var(--ex);stroke-width:1.6"/><polygon points="200,24 203.6,32 196.4,32" style="fill:var(--ex)"/><path d="M 260 285 C 260 220, 290 210, 294.8 213" style="fill:none;stroke:var(--ex);stroke-width:1.6"/><path d="M 294.8 87 C 290 90, 260 80, 260 18" style="fill:none;stroke:var(--ex);stroke-width:1.6"/><line x1="260" y1="40" x2="260" y2="32" style="stroke:var(--ex);stroke-width:1.6"/><polygon points="260,24 263.6,32 256.4,32" style="fill:var(--ex)"/><path d="M 380 285 C 380 220, 350 210, 345.2 213" style="fill:none;stroke:var(--ex);stroke-width:1.6"/><path d="M 345.2 87 C 350 90, 380 80, 380 18" style="fill:none;stroke:var(--ex);stroke-width:1.6"/><line x1="380" y1="40" x2="380" y2="32" style="stroke:var(--ex);stroke-width:1.6"/><polygon points="380,24 383.6,32 376.4,32" style="fill:var(--ex)"/><line x1="440" y1="285" x2="440" y2="18" style="stroke:var(--ex);stroke-width:1.6"/><line x1="440" y1="40" x2="440" y2="32" style="stroke:var(--ex);stroke-width:1.6"/><polygon points="440,24 443.6,32 436.4,32" style="fill:var(--ex)"/><line x1="500" y1="285" x2="500" y2="18" style="stroke:var(--ex);stroke-width:1.6"/><line x1="500" y1="40" x2="500" y2="32" style="stroke:var(--ex);stroke-width:1.6"/><polygon points="500,24 503.6,32 496.4,32" style="fill:var(--ex)"/><circle cx="320" cy="150" r="70" style="fill:var(--surface);stroke:var(--muted);stroke-width:2.4"/><text class="tt" x="271.4356054993223" y="119.46108129405218">+</text><text class="ta" x="272.4356054993223" y="190.53891870594782">−</text><text class="tt" x="291.26862687029916" y="103.64477452956211">+</text><text class="ta" x="292.26862687029916" y="206.3552254704379">−</text><text class="tt" x="316" y="98">+</text><text class="ta" x="317" y="212">−</text><text class="tt" x="340.73137312970084" y="103.64477452956211">+</text><text class="ta" x="341.73137312970084" y="206.3552254704379">−</text><text class="tt" x="360.5643945006777" y="119.46108129405218">+</text><text class="ta" x="361.5643945006777" y="190.53891870594782">−</text><text class="tm" x="320" y="155" style="text-anchor:middle">導体球(φ = 0)</text><text class="tj" x="515" y="60">一様な電場 E</text><line x1="560" y1="150" x2="560" y2="99" style="stroke:var(--thm);stroke-width:2.4"/><polygon points="560,90 564.1,99 556,99" style="fill:var(--thm)"/><text class="t" x="570" y="125">z</text><text class="tt" x="398" y="86">北極側に +</text><text class="ta" x="398" y="222">南極側に −</text></svg>
+      <figcaption>図1 [1] の状況。電気力線(緑)は導体の表面に垂直に出入りするように曲がり、球の上側(北極側)に正の電荷、下側に負の電荷が誘導されます($Q=0$ の場合)。</figcaption>
+    </figure>
+    <h3 id="s1-1">1.1 使う道具</h3>
+    <div class="box basic"><div class="label">基礎:導体とラプラス方程式、解の一意性 <a class="xref-link" href="../weeks/week-04.html#s5-2" data-xref>→ 第4回 5.2</a> <a class="xref-link" href="../weeks/week-02.html#s4-3" data-xref>→ 第2回 4.3</a></div>
+      <p>① 導体の中では電場が 0、導体全体が同じ電位。<b>接地</b>とは、導体を地面(電位の基準)につないで、その電位を 0 にすること(地面との間で電荷が自由に出入りする)。<br>
+      ② 導体の外(電荷のない所)では、電位 $\phi$ はラプラス方程式 $\Delta\phi=0$ を満たす。<br>
+      ③ 導体の表面の電荷密度は $\sigma=\varepsilon_0E_n$($E_n$ は表面から外向きの電場の成分)。球なら $\sigma=-\varepsilon_0\left.\frac{\partial\phi}{\partial r}\right|_{r=a}$。<br>
+      ④ <b>解の一意性</b>:領域の境界全体で $\phi$ の値が決まっていれば、ラプラス方程式の解はただ一つ(ディリクレ問題)。だから、条件を満たす解を一つ見つければ、それが答え(鏡像法と同じ考え方)。</p>
+      <p><b>直感:</b> 境界の値をすべて決めたシャボン膜の形は、一通りしかない。</p>
+    </div>
+    <div class="box basic"><div class="label">基礎:極座標と、$r\cos\theta$ の形の調和関数 <a class="xref-link" href="../weeks/week-04.html#s6-4" data-xref>→ 第4回 6.4 例 4.2(接地された導体球)</a></div>
+      <p>原点からの距離 $r$ と、$z$ 軸からの角 $\theta$ を使う($z=r\cos\theta$)。次の3つはどれも、原点以外でラプラス方程式を満たします:
+      $$1,\qquad \frac1r\ (\text{点電荷}),\qquad r\cos\theta=z\ (\text{一様な電場}),\qquad \frac{\cos\theta}{r^2}=\frac{z}{r^3}\ (\text{電気双極子}).$$
+      $\frac{z}{r^3}$ は、原点に置いた $z$ の向きの電気双極子 $\bm{p}$ の電位 $\frac{\bm{p}\cdot\bm{r}}{4\pi\varepsilon_0r^3}$ の形です(第4回 4. 多重極展開)。</p>
+      <p><b>直感:</b> 一様な電場は「無限に遠くにある、巨大な正負の電荷の組」が作る場。球の中に誘導される電荷は、遠くから見ると「小さな双極子」に見える。</p>
+    </div>
+
+    <h3 id="s1-2">1.2 解き方:形を予想して、境界条件を合わせる</h3>
+    <ol>
+      <li><b>球がないときの電位</b>:一様な電場 $E\bm{e}_z$ の電位は $-Ez+V_0$。ここで $V_0$ は定数(球がないときの、原点での電位)。<b>この $V_0$ が、問題文からは決まらない</b>のが、後で効いてきます。</li>
+      <li><b>球の外の電位の形</b>:球から十分遠くでは、元の電位 $-Ez+V_0$ に戻るはず。球に誘導される電荷の影響として、双極子の項 $\frac{\cos\theta}{r^2}$ と、点電荷の項 $\frac1r$ を足して
+      $$\phi(r,\theta)=-Er\cos\theta+V_0+\frac{A\cos\theta}{r^2}+\frac{B}{r}$$
+      と置く(どの項もラプラス方程式を満たすので、和も満たす)。</li>
+      <li><b>境界条件(接地)</b>:$r=a$ で、すべての $\theta$ について $\phi=0$。
+      $$\Bigl(-Ea+\frac{A}{a^2}\Bigr)\cos\theta+\Bigl(V_0+\frac Ba\Bigr)=0$$
+      が $\theta$ によらず成り立つので、$\cos\theta$ の係数と定数がそれぞれ 0:$A=Ea^3$、$B=-V_0a$。</li>
+      <li><b>解</b>:$$\phi(r,\theta)=-E\cos\theta\Bigl(r-\frac{a^3}{r^2}\Bigr)+V_0\Bigl(1-\frac ar\Bigr)\qquad(r\ge a).$$
+      これはラプラス方程式と、球面・無限遠の両方の条件を満たすので、一意性から、これが答えです。</li>
+      <li><b>表面電荷密度</b>:$\frac{\partial\phi}{\partial r}=-E\cos\theta\Bigl(1+\frac{2a^3}{r^3}\Bigr)+\frac{V_0a}{r^2}$。$r=a$ を入れて $\sigma=-\varepsilon_0\frac{\partial\phi}{\partial r}$:
+      $$\boxed{\ \sigma(\theta)=3\varepsilon_0E\cos\theta-\frac{\varepsilon_0V_0}{a}\ }$$</li>
+      <li><b>球の全電荷</b>:$\cos\theta$ の項は球面で積分すると 0 なので、$Q=\int\sigma\,dS=-\frac{\varepsilon_0V_0}{a}\cdot4\pi a^2=-4\pi\varepsilon_0aV_0$。</li>
+    </ol>
+    <div class="box supp"><div class="label">確かめ</div>
+      <p>・$V_0=0$ なら $\sigma=3\varepsilon_0E\cos\theta$:北極($\theta=0$)で最大の正、南極で負、赤道で 0。電気力線が球の下側(負の電荷)に入り、上側(正の電荷)から出ていく(図1)のと合っています。<br>
+      ・表面の電場の大きさは、北極で $3E$:元の電場の<b>3倍</b>に強まる。導体の角や出っ張りで電場が強まる(避雷針)ことの、一番簡単な例です。<br>
+      ・次元:$\varepsilon_0E$ は $\mathrm{C/m^2}$(平行板で $\sigma=\varepsilon_0E$)。$\varepsilon_0V_0/a$ も同じ次元。</p>
+    </div>
+
+    <h3 id="s1-3">1.3 なぜ解が一意に定まらないのか</h3>
+    <p>答えに、問題文で決まらない定数 $V_0$ が残りました。$V_0$ を変えると、球の全電荷 $Q=-4\pi\varepsilon_0aV_0$ が変わり、表面電荷密度に一様な分 $-\varepsilon_0V_0/a$ が足されます。<b>どの $V_0$ でも、「一様な電場の中に接地導体球がある」という問題文の条件をすべて満たしています</b>。</p>
+    <div class="box thm"><div class="label">原因:無限遠での境界条件が決まっていない</div>
+      <p>一意性の定理は、「領域の境界<b>全体</b>で電位が決まっている」ことを前提にしています。この問題の領域(球の外)の境界は、球面と<b>無限遠</b>です。ふつうの問題では無限遠で $\phi\to0$ としますが、一様な電場の電位 $-Ez$ は無限遠で発散するので、この条件が使えません。代わりに「無限遠で $\phi\to-Ez+(\text{定数})$」としか言えず、その定数 $V_0$(= 接地の基準である地面と、電場を作っている遠くの電荷との電位の関係)が決まらない。だから解が一つに定まらないのです。</p>
+      <p>暗黙の物理的仮定は、「<b>球を置く前の、球の中心の位置の電位が、地面の電位(0)に等しい</b>」($V_0=0$)ということ。これを置けば、解は $\sigma=3\varepsilon_0E\cos\theta$ に一意に決まります。</p>
+    </div>
+    <div class="box intuit"><div class="label">直感で理解する:地面との電位の差が、球に電荷を流し込む</div>
+      <p>一様な電場は、たとえば遠くに置いた巨大な平行板コンデンサーで作れます。上の極板の電位を $+V$、下の極板を $-V$ にして、接地の導線をつなぐ地面がちょうど真ん中の電位 0 なら、球の中心の位置の電位も 0($V_0=0$)。でも、地面がどちらかの極板寄りの電位だと、球の位置の電位は地面と違い、接地した瞬間に地面から電荷が流れ込んで、球は正味の電荷 $Q$ をもちます。「接地」と「一様な電場」だけでは、<b>地面と電場の源の電位の関係</b>が分からないのです。</p>
+    </div>
+    <h3 id="s1-4">1.4 一意にする条件の、いくつかの言い方</h3>
+    <ul>
+      <li><b>(a)</b> 球を置く前の、原点の電位が接地の電位に等しい:$V_0=0$。</li>
+      <li><b>(b)</b> 球の全電荷が 0:$Q=0$(例えば、接地を外した中性の導体球と同じ)。(a) と同じ条件になります。対称性から自然な選び方です:$V_0\ne0$ だと、$z\to-z$ の反転と電場の向きの反転を同時に行う対称性(電荷の符号を入れ替えると元に戻る)が破れます。</li>
+      <li><b>(c)</b> もっと現実的に:電場を作る電荷(極板など)を有限の位置に置き、それらと地面の電位を具体的に決める。すると境界がすべて有限になり、一意性の定理がそのまま使えます。そのうえで極板を無限に遠ざける極限をとれば、極板の電位の決め方によって $V_0$ が決まります。</li>
+    </ul>
+    <p>どの条件でも、一般の答えは $\sigma=3\varepsilon_0E\cos\theta+\frac{Q}{4\pi a^2}$ と書けます(一様な電場による部分と、全電荷 $Q$ が球面に一様に広がった部分の和)。</p>
+    <div class="box note-box"><div class="label">レポートに書くべき論点([1])</div>
+      <ul>
+        <li>導体・接地の意味と、表面電荷密度 $\sigma=\varepsilon_0E_n$ の根拠。</li>
+        <li>電位の形をどう予想したか(元の一様な電場 + 双極子 + 点電荷)と、それぞれがラプラス方程式を満たすこと。</li>
+        <li>境界条件から係数を決める計算と、一意性の定理を使って「これが唯一の解」と言える理由。</li>
+        <li>結果 $\sigma=3\varepsilon_0E\cos\theta-\varepsilon_0V_0/a$ と、その物理的な意味(北極で正、南極で負、表面の電場は最大 $3E$)。</li>
+        <li>解が一意でない理由(無限遠の境界条件、$V_0$ の不定性)と、一意にする条件(1.4 のどれか、またはいくつか)。</li>
+        <li>図(電気力線と誘導電荷)。友人が読む前提なので、記号($\theta$ の測り方など)の定義を最初に書く。</li>
+      </ul>
+    </div>
+
+    <h2 id="s2">2. 問題 [2]:アーンショーの定理と、カエルの磁気浮上</h2>
+    <div class="box ex"><div class="label">問題(要約)</div>
+      <p>電場および磁場のアーンショーの定理について解説せよ。2000年のイグ・ノーベル物理学賞に選ばれたカエルの磁気浮上が、なぜアーンショーの定理があるにもかかわらず安定に実現しているのか論ぜよ。</p>
+    </div>
+    <h3 id="s2-1">2.1 使う道具</h3>
+    <div class="box basic"><div class="label">基礎:調和関数と最大値原理 <a class="xref-link" href="../weeks/week-02.html#s4-2" data-xref>→ 第2回 4.2</a></div>
+      <p>ラプラス方程式 $\Delta f=0$ を満たす関数(調和関数)は、領域の<b>内部で最大値も最小値もとらない</b>(極大・極小をもたない)。最大・最小は境界でだけとる。理由は「調和関数の値は、まわりの球面上の平均に等しい」(平均値の性質)から:極小の点があれば、その値はまわりの平均より小さく、平均に等しいことに反する。</p>
+      <p><b>直感:</b> ピンと張ったシャボン膜には、枠より低いくぼみも、枠より高い山もできない。</p>
+    </div>
+    <div class="box basic"><div class="label">基礎:安定なつり合い</div>
+      <p>物体の位置エネルギーを $U(\bm{r})$ とすると、力は $\bm{F}=-\nabla U$。つり合いの点($\nabla U=\bm{0}$)が<b>安定</b>なのは、そこが $U$ の<b>極小</b>のとき:どの向きに少しずれても $U$ が増え、元に戻す力がはたらく。極小でない(どこかの向きに下り坂がある)と、その向きにずれたとき、ずれが大きくなる(不安定)。</p>
+    </div>
+    <h3 id="s2-2">2.2 電場のアーンショーの定理</h3>
+    <div class="box thm"><div class="label">定理(静電場)</div>
+      <p><b>静電場の中で、点電荷を安定につり合わせることはできない。</b>(より一般に、静電気の力だけで互いに引き合う・反発し合う電荷の集まりは、安定な静止状態をもたない。1842年、アーンショー。)</p>
+    </div>
+    <p><b>証明</b>:電荷 $q$ の位置エネルギーは $U=q\phi$。$q$ のいる場所には(ほかの)電荷がないので、ガウスの法則から $\Delta\phi=-\rho/\varepsilon_0=0$。よって $U$ は調和関数で、最大値原理から極小をもたない。だから安定なつり合いの点はない。</p>
+    <p>力で言い換えると:安定なら、つり合いの点のまわりのどこでも、力が点に向かって内向きのはず。すると、その点を囲む小さな球面で力の流束 $\oint\bm{F}\cdot d\bm{S}$ が負になる。ところが $\bm{F}=q\bm{E}$ で、中に電荷がないのでガウスの法則から流束は 0。矛盾。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 230" width="640" role="img" aria-label="ポテンシャルの鞍点:どこかの向きには必ず下り坂がある"><path d="M 60 70 Q 170 200 280 70" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><text class="tj" x="170" y="30" style="text-anchor:middle">x の向きの断面:谷(安定)</text><circle cx="170" cy="135" r="6" style="fill:var(--thm)"/><path d="M 360 190 Q 470 60 580 190" style="fill:none;stroke:var(--accent);stroke-width:2.4"/><text class="tj" x="470" y="30" style="text-anchor:middle">z の向きの断面:山(不安定)</text><circle cx="470" cy="125" r="6" style="fill:var(--thm)"/><text class="tm" x="320" y="220" style="text-anchor:middle">調和関数(ラプラス方程式の解)の停留点は、必ずこのような鞍点</text></svg>
+      <figcaption>図2 アーンショーの定理の中身。$\Delta U=\partial_x^2U+\partial_y^2U+\partial_z^2U=0$ なので、ある向きで谷($\partial^2U\gt0$)なら、別のどこかの向きでは必ず山($\partial^2U\lt0$)になり、すべての向きで谷にはなれません。</figcaption>
+    </figure>
+    <div class="box intuit"><div class="label">直感で理解する:電気力線は「すき間なく」は閉じ込められない</div>
+      <p>正電荷を一点に閉じ込めるには、まわりのすべての向きから、その点に向かう電場(電気力線が点に吸い込まれる)が必要です。でも電気力線が吸い込まれる場所には、負の電荷がなければいけない。電荷のない空間では、電気力線は湧き出しも吸い込みもしないので、どこかの向きには必ず「抜け道」ができてしまいます。</p>
+    </div>
+    <h3 id="s2-3">2.3 磁場のアーンショーの定理</h3>
+    <div class="box thm"><div class="label">定理(静磁場)</div>
+      <p><b>静磁場の中で、向きの決まった磁気モーメント(永久磁石)を、磁気の力と重力だけで安定に浮かせることはできない。</b>(静電場・静磁場・重力をどう組み合わせても、大きさと向きが場によらない電荷・磁気モーメントからなる物体は、安定に浮かない。)</p>
+    </div>
+    <p><b>証明</b>:磁気モーメント $\bm{m}$ の位置エネルギーは $U=-\bm{m}\cdot\bm{B}$。物体のいる場所には電流がないので、$\nabla\cdot\bm{B}=0$、$\nabla\times\bm{B}=\bm{0}$。すると
+    $$\Delta\bm{B}=\nabla(\nabla\cdot\bm{B})-\nabla\times(\nabla\times\bm{B})=\bm{0}$$
+    で、$\bm{B}$ の各成分は調和関数。$\bm{m}$ が一定なら $U=-(m_xB_x+m_yB_y+m_zB_z)$ も調和関数。重力の位置エネルギー $Mgz$ も $\Delta(Mgz)=0$。よって全体の $U$ は調和関数で、極小をもたない。</p>
+    <div class="box supp"><div class="label">補足:定理の前提を、はっきりさせておく</div>
+      <p>証明で使った前提は、<b>① 場が時間変化しない、② 物体の電荷・磁気モーメントが一定(場に応じて変わらない)、③ 物体のある場所に場の源(電荷・電流)がない</b>、の3つです。逆に言えば、どれかを破れば浮かせられます。<br>
+      ・① を破る:交流の磁場、位置を見て電流を調整するフィードバック制御(リニアモーターカーの一部、磁気浮上の地球儀)。<br>
+      ・② を破る:場に応じて磁化が変わる物体。<b>反磁性体</b>(カエル、水、超伝導体)。<br>
+      ・回転(こま)の角運動量で姿勢を保つ「レビトロン」も、② の前提(向きが自由に変わる磁石が安定に向きを保つ)が、ジャイロ効果で変わる例です。</p>
+    </div>
+    <h3 id="s2-4">2.4 カエルが浮く理由:反磁性体は「磁場の弱い所」に向かう</h3>
+    <div class="box basic"><div class="label">基礎:磁性体と磁化率 <a class="xref-link" href="../weeks/week-07.html#s6" data-xref>→ 第7回 6. 磁性体</a></div>
+      <p>物質は、磁場をかけると磁化する。磁化 $\bm{M}=\chi\bm{H}\approx\frac{\chi}{\mu_0}\bm{B}$($|\chi|\ll1$)。$\chi\gt0$ を<b>常磁性</b>(磁場の向きに磁化、磁石に引かれる)、$\chi\lt0$ を<b>反磁性</b>(磁場と逆向きに磁化、磁石に反発する)という。水は $\chi\approx-9\times10^{-6}$ の反磁性体で、生き物の体はほとんど水なので、カエルも反磁性体。</p>
+    </div>
+    <ol>
+      <li><b>反磁性体の位置エネルギー</b>:体積 $V$ の物体の磁気モーメントは $\bm{m}=\bm{M}V=\frac{\chi V}{\mu_0}\bm{B}$ で、<b>場に比例して変わる</b>(定理の前提 ② が破れている)。磁化を作るのに必要な分を考えると、位置エネルギーは $-\frac12\bm{m}\cdot\bm{B}$(誘導された双極子なので $\frac12$ が付く、第7回 7. のエネルギーと同じ)。
+      $$U=-\frac{\chi V}{2\mu_0}|\bm{B}|^2+Mgz=\frac{|\chi|V}{2\mu_0}|\bm{B}|^2+Mgz\qquad(\chi\lt0).$$
+      反磁性体は、<b>$|\bm{B}|^2$ の小さい所(磁場の弱い所)</b>に向かう。</li>
+      <li><b>$|\bm{B}|^2$ は極小をもてる</b>:各成分 $B_i$ が調和関数でも、その2乗の和は調和関数ではない。
+      $$\Delta(B_i^2)=2B_i\Delta B_i+2|\nabla B_i|^2=2|\nabla B_i|^2\ge0$$
+      なので $\Delta|\bm{B}|^2\ge0$。最大値原理の議論から、$|\bm{B}|^2$ は<b>極大はもてないが、極小はもてる</b>。だから $U$ に極小(安定なつり合い)があってよく、アーンショーの定理の結論は当てはまりません。</li>
+      <li><b>常磁性体では浮かない</b>:$\chi\gt0$ なら $U=-\frac{\chi V}{2\mu_0}|\bm{B}|^2+Mgz$ で、$|\bm{B}|^2$ の<b>極大</b>が必要。でも $|\bm{B}|^2$ は極大をもてないので、常磁性体(や永久磁石)は浮かせられない。<b>安定に浮かせられるのは反磁性体だけ</b>です(ブラウンベックの定理、1939年)。</li>
+    </ol>
+    <h3 id="s2-5">2.5 どれくらいの磁場が必要か</h3>
+    <p>上向きの磁気の力が重力とつり合う条件は、$-\frac{\partial U}{\partial z}=0$ から
+    $$\frac{|\chi|V}{2\mu_0}\frac{\partial|\bm{B}|^2}{\partial z}=-\rho Vg\quad\Longrightarrow\quad\Bigl|B\frac{\partial B}{\partial z}\Bigr|=\frac{\mu_0\rho g}{|\chi|}.$$
+    水($\rho=1.0\times10^3\ \mathrm{kg/m^3}$、$|\chi|=9.0\times10^{-6}$)なら
+    $$\frac{(4\pi\times10^{-7})(1.0\times10^3)(9.8)}{9.0\times10^{-6}}\approx1.4\times10^3\ \mathrm{T^2/m}.$$
+    たとえば $B\approx10\ \mathrm{T}$ なら、磁場が 1 cm あたり約 1.4 T 変化する、強くて急な磁場が必要です。2000年のイグ・ノーベル賞の実験(ガイムとベリー)では、最大 16 T ほどの強力な電磁石(ビッター型)の、縦の穴の出口付近(磁場が上に向かって弱くなる所)でカエルを浮かせました。</p>
+    <div class="box intuit"><div class="label">直感で理解する:磁場の「谷」に、ボールのように収まる</div>
+      <p>反磁性体にとって $|\bm{B}|^2$ は「高さ」のようなもので、物体は磁場の弱い所へ転がっていきます。コイルの出口の上では、中心軸の上ほど(横から見て)磁場が弱い「谷」ができ、上下方向は、磁場の勾配による上向きの力と重力がつり合う。だから上下にも左右にも、ずれると元に戻る、安定な位置があるのです。永久磁石どうしでは、この「谷」が作れません。</p>
+    </div>
+    <div class="box note-box"><div class="label">レポートに書くべき論点([2])</div>
+      <ul>
+        <li>安定なつり合い = 位置エネルギーの極小、の説明。</li>
+        <li>電場の定理:$U=q\phi$、$\Delta\phi=0$(電荷のない所)、最大値原理(またはガウスの法則と力の流束)による証明。</li>
+        <li>磁場の定理:$U=-\bm{m}\cdot\bm{B}$、$\Delta\bm{B}=\bm{0}$ と、重力を含めても極小がないこと。</li>
+        <li>定理の前提(静的、電荷・磁気モーメントが一定、源がない所)をはっきり書くこと。</li>
+        <li>カエル = 反磁性体($\chi\lt0$)、$U\propto+|\bm{B}|^2$、$\Delta|\bm{B}|^2\ge0$ なので極小がありうる、という論理。前提 ② が破れていることを明記する。</li>
+        <li>(あるとよい)常磁性体は浮かないこと、必要な $B\,\partial B/\partial z$ の見積もり、ほかの回避の方法(超伝導体、フィードバック、回転)。</li>
+      </ul>
+    </div>
+
+    <h2 id="s3">3. 問題 [3]:増え続ける電流の作る誘導電場</h2>
+    <div class="box ex"><div class="label">問題(要約)</div>
+      <p>$z$ 軸上の無限に長い導線に、電流 $I(t)=ct$ が流れる($c$ は十分小さく、変化はゆっくり)。$z$ 軸からの距離 $l_0$ の点の電場を $E_0$ とする。距離 $l$ の点の誘導電場の大きさを求めよ。その値は距離とともに大きくなり、無限遠で発散する。なぜこんな奇妙な結果になるのか論ぜよ。</p>
+    </div>
+    <div class="box note-box"><div class="label">記号の注意</div>
+      <p>問題文では $c$ が「電流の増える速さ」なので、このページでは<b>光の速さを $c_0$</b> と書きます($\varepsilon_0\mu_0=1/c_0^2$)。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 270" width="640" role="img" aria-label="無限に長い導線と、長方形の経路"><line x1="120" y1="20" x2="120" y2="250" style="stroke:var(--thm);stroke-width:4"/><line x1="120" y1="140" x2="120" y2="71" style="stroke:var(--thm);stroke-width:2.8"/><polygon points="120,60 125,71 115.1,71" style="fill:var(--thm)"/><text class="tt" x="130" y="40">I(t) = ct</text><text class="tm" x="85" y="260">z 軸</text><path d="M 260 70 L 480 70 L 480 200 L 260 200 Z" style="fill:none;stroke:var(--accent);stroke-width:2"/><line x1="370" y1="70" x2="391" y2="70" style="stroke:var(--accent);stroke-width:2"/><polygon points="400,70 391,74.1 391,66" style="fill:var(--accent)"/><line x1="370" y1="200" x2="349" y2="200" style="stroke:var(--accent);stroke-width:2"/><polygon points="340,200 349,196 349,204.1" style="fill:var(--accent)"/><line x1="260" y1="150" x2="260" y2="119" style="stroke:var(--accent);stroke-width:2"/><polygon points="260,110 264.1,119 256,119" style="fill:var(--accent)"/><line x1="480" y1="110" x2="480" y2="141" style="stroke:var(--accent);stroke-width:2"/><polygon points="480,150 476,141 484.1,141" style="fill:var(--accent)"/><text class="t" x="240" y="225">ℓ₀</text><text class="t" x="476" y="225">ℓ</text><text class="tm" x="500" y="140">高さ h</text><text class="tt" x="300" y="145">⊗</text><text class="tt" x="360" y="145">⊗</text><text class="tt" x="420" y="145">⊗</text><text class="tm" x="300" y="175">磁場 B は紙面の奥へ</text><line x1="232" y1="180" x2="232" y2="99" style="stroke:var(--ex);stroke-width:2"/><polygon points="232,90 236.1,99 228,99" style="fill:var(--ex)"/><text class="t" x="196" y="100">E₀</text><line x1="510" y1="190" x2="510" y2="69" style="stroke:var(--ex);stroke-width:2.6"/><polygon points="510,60 514.1,69 506,69" style="fill:var(--ex)"/><text class="t" x="520" y="70">E(ℓ)</text></svg>
+      <figcaption>図3 [3] の状況。導線を含む面の上の長方形の経路(高さ $h$)を考えます。導線の作る磁場は経路の面を貫く向き(導線の右側では紙面の奥向き)なので、電流が増えると磁束が増え、ファラデーの法則で経路に沿った起電力が生じます。</figcaption>
+    </figure>
+    <h3 id="s3-1">3.1 使う道具</h3>
+    <div class="box basic"><div class="label">基礎:直線電流の磁場と、ファラデーの法則 <a class="xref-link" href="../weeks/week-05.html#s4-6" data-xref>→ 第5回 例 5.2</a> <a class="xref-link" href="../weeks/week-09.html#s3" data-xref>→ 第9回 3. 電磁誘導</a></div>
+      <p>① 無限に長い直線電流 $I$ は、導線のまわりを回る向き(右ねじ)に $B=\frac{\mu_0I}{2\pi s}$ の磁場を作る($s$ は導線からの距離。アンペールの法則)。<br>
+      ② ファラデーの法則:$\nabla\times\bm{E}=-\frac{\partial\bm{B}}{\partial t}$。積分形では、閉じた経路 $C$ と、それを縁とする面 $S$ について $\oint_C\bm{E}\cdot d\bm{l}=-\frac{d}{dt}\int_S\bm{B}\cdot d\bm{S}$。<br>
+      ③ 電流がゆっくり変わるときは、各瞬間の磁場を、その瞬間の電流で静磁場と同じように計算してよい(<b>準定常近似</b>)。</p>
+      <p><b>直感:</b> 磁束が変わると、その周りを電場がぐるっと回ろうとする(誘導起電力)。</p>
+    </div>
+    <div class="box basic"><div class="label">基礎:準定常近似と、遅延 <a class="xref-link" href="../weeks/week-09.html#s6" data-xref>→ 第9回 6. 準定常近似とジェフィメンコ方程式</a></div>
+      <p>電磁場の変化は光の速さ $c_0$ で伝わる。距離 $l$ の点の場は、時間 $l/c_0$ だけ前の電流で決まる(遅延)。準定常近似は、この遅れを無視する近似で、<b>電流が変化する時間 $T$ の間に光が進む距離 $c_0T$ より、ずっと近い所</b>でだけ正しい。</p>
+    </div>
+    <h3 id="s3-2">3.2 誘導電場の向き</h3>
+    <ul>
+      <li>電場は、導線を軸とした回転と、$z$ 方向の平行移動で変わらない(対称性)ので、成分は距離 $s$ だけの関数。</li>
+      <li><b>$s$ 方向の成分(導線から外向き)</b>:電荷がないので、同軸の円筒でのガウスの法則から 0。</li>
+      <li><b>導線のまわりを回る成分</b>:半径 $s$ の円で $\oint\bm{E}\cdot d\bm{l}=-\frac{d\Phi}{dt}$ を考えると、磁場は円周の向きなので、円の面を貫く磁束は 0。よって 0。</li>
+      <li>残るのは <b>$z$ 成分 $E_z(s)$</b>(導線に平行)だけ。</li>
+    </ul>
+    <h3 id="s3-3">3.3 計算:長方形の経路でファラデーの法則</h3>
+    <p>図3のように、導線を含む面の上に、$s=l_0$ と $s=l$ の2辺(長さ $h$)をもつ長方形の経路をとります。</p>
+    <ol>
+      <li><b>経路に沿った電場の積分</b>:横の辺では電場が経路に垂直($E$ は $z$ 向き)なので寄与なし。縦の2辺から、$\oint\bm{E}\cdot d\bm{l}=h\bigl(E_z(l_0)-E_z(l)\bigr)$(図の矢印の向きに回る:$s=l_0$ の辺を上へ、$s=l$ の辺を下へ)。</li>
+      <li><b>貫く磁束</b>:この回り方の向きに右ねじを回すと、面の向きは紙面の奥向きで、磁場の向きと同じ。$$\Phi=\int_{l_0}^{l}\frac{\mu_0I}{2\pi s}h\,ds=\frac{\mu_0Ih}{2\pi}\ln\frac{l}{l_0}.$$</li>
+      <li><b>ファラデーの法則</b>:$h\bigl(E_z(l_0)-E_z(l)\bigr)=-\frac{d\Phi}{dt}=-\frac{\mu_0h}{2\pi}\frac{dI}{dt}\ln\frac{l}{l_0}$。$\frac{dI}{dt}=c$ なので
+      $$\boxed{\ E_z(l)=E_0+\frac{\mu_0c}{2\pi}\ln\frac{l}{l_0}\ }\qquad(E_0=E_z(l_0)).$$
+      大きさは $|E(l)|=\Bigl|E_0+\frac{\mu_0c}{2\pi}\ln\frac{l}{l_0}\Bigr|$。</li>
+    </ol>
+    <div class="box supp"><div class="label">確かめ:微分形でも同じ</div>
+      <p>$\bm{E}=E_z(s)\bm{e}_z$ の回転の、導線のまわりを回る成分は $-\frac{dE_z}{ds}$。磁場は同じ向きに $\frac{\mu_0I}{2\pi s}$ なので、$\nabla\times\bm{E}=-\partial_t\bm{B}$ から $\frac{dE_z}{ds}=\frac{\mu_0c}{2\pi s}$。積分すると上の答え。ベクトルポテンシャル $A_z=-\frac{\mu_0I}{2\pi}\ln s+(\text{定数})$ から $E_z=-\partial_tA_z$ としても同じ形になります。</p>
+      <p><b>なぜ $E_0$ が必要か</b>:ファラデーの法則は電場の「回転」しか決めないので、2点の差しか分からない。基準の値として $E_0$ が与えられているのです([1] の $V_0$ と似た事情)。</p>
+    </div>
+    <div class="box intuit"><div class="label">直感で理解する:電流の増加を妨げる向き</div>
+      <p>導線の近くほど $E_z$ が小さい($-z$ 寄り)ということは、導線のそばでは電流と逆向きの電場がかかり、電流の増加を妨げる(レンツの法則)。その「反作用」の電場と、遠くの電場との差が、間を貫く磁束の増え方で決まります。</p>
+    </div>
+    <h3 id="s3-4">3.4 なぜ無限遠で発散するのか</h3>
+    <p>$\ln l\to\infty$ なので、$l\to\infty$ で $E_z$ は(ゆっくりだが)限りなく大きくなります。導線から遠いほど電場が強いのは、明らかに物理的におかしい。原因は2つの理想化にあります。</p>
+    <div class="box thm"><div class="label">原因1(本質):準定常近似を、使えない遠くまで使った</div>
+      <p>準定常近似は、「電流の変化が、瞬時に空間全体の場に伝わる」とみなす近似です。でも実際には、変化は光の速さ $c_0$ でしか伝わりません。電流が $I=ct$ で増え始めて時間 $t$ がたったとき、電流の変化を「知っている」のは導線から $c_0t$ 以内の範囲だけで、それより遠くには、まだ誘導電場は届いていない。「$c$ が小さい(ゆっくり変わる)」という条件は、<b>近くの点についてだけ</b>準定常近似を正当化するもので、どんなにゆっくりでも、$l\gtrsim c_0t$ の遠方では近似が破れます。距離 $l$ の点で、準定常近似が使える条件は $l\ll c_0\times(\text{電流が変化する時間の目安 } I/\dot I=t)$。</p>
+    </div>
+    <div class="box supp"><div class="label">補足:遅延を入れた正確な答え</div>
+      <p>時刻 $t=0$ に電流が 0 から $I=ct$ で増え始めたとして、遅延ポテンシャル(第9回のジェフィメンコ方程式と同じ考え方)で正確に計算すると
+      $$E_z(s,t)=\begin{cases}-\dfrac{\mu_0c}{2\pi}\ln\dfrac{c_0t+\sqrt{c_0^2t^2-s^2}}{s}&(s\lt c_0t)\\[2mm]0&(s\gt c_0t)\end{cases}$$
+      となります(ベクトルポテンシャル $A_z=\frac{\mu_0c}{2\pi c_0}\Bigl[c_0t\ln\frac{c_0t+\sqrt{c_0^2t^2-s^2}}{s}-\sqrt{c_0^2t^2-s^2}\Bigr]$ を $t$ で微分する)。$s\ll c_0t$ では $\sqrt{c_0^2t^2-s^2}\approx c_0t$ なので
+      $$E_z\approx-\frac{\mu_0c}{2\pi}\ln\frac{2c_0t}{s}=\frac{\mu_0c}{2\pi}\ln s-\frac{\mu_0c}{2\pi}\ln(2c_0t),$$
+      準定常近似の答え($\ln s$ に比例)と一致します。一方、$s$ が $c_0t$ に近づくと電場は 0 に戻り、その外では 0。発散は起こりません(図4)。準定常近似は、この式の「$\ln(2c_0t)$ の部分」、つまり光が届く範囲の端を、無限遠に追いやってしまったのです。</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 260" width="640" role="img" aria-label="誘導電場の、導線からの距離による変化"><line x1="70" y1="225" x2="600" y2="225" style="stroke:var(--muted);stroke-width:1.6"/><line x1="70" y1="225" x2="70" y2="20" style="stroke:var(--muted);stroke-width:1.6"/><text class="t" x="604" y="230">ℓ</text><text class="t" x="62" y="30" style="text-anchor:end">E</text><line x1="70" y1="70.57500370211892" x2="590" y2="70.57500370211892" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4"/><text class="tm" x="62" y="75.57500370211892" style="text-anchor:end">0</text><path d="M 73.7 220.0 L 77.4 198.4 L 81.1 185.7 L 84.9 176.7 L 88.6 169.8 L 92.3 164.1 L 96.0 159.3 L 99.7 155.1 L 103.4 151.4 L 107.1 148.1 L 110.9 145.2 L 114.6 142.4 L 118.3 139.9 L 122.0 137.6 L 125.7 135.5 L 129.4 133.5 L 133.1 131.6 L 136.9 129.8 L 140.6 128.1 L 144.3 126.5 L 148.0 125.0 L 151.7 123.5 L 155.4 122.1 L 159.1 120.8 L 162.9 119.5 L 166.6 118.3 L 170.3 117.1 L 174.0 116.0 L 177.7 114.9 L 181.4 113.8 L 185.1 112.8 L 188.9 111.8 L 192.6 110.9 L 196.3 109.9 L 200.0 109.0 L 203.7 108.2 L 207.4 107.3 L 211.1 106.5 L 214.9 105.7 L 218.6 104.9 L 222.3 104.1 L 226.0 103.3 L 229.7 102.6 L 233.4 101.9 L 237.1 101.2 L 240.9 100.5 L 244.6 99.8 L 248.3 99.2 L 252.0 98.5 L 255.7 97.9 L 259.4 97.3 L 263.1 96.7 L 266.9 96.1 L 270.6 95.5 L 274.3 94.9 L 278.0 94.4 L 281.7 93.8 L 285.4 93.3 L 289.1 92.7 L 292.9 92.2 L 296.6 91.7 L 300.3 91.2 L 304.0 90.7 L 307.7 90.2 L 311.4 89.7 L 315.1 89.2 L 318.9 88.8 L 322.6 88.3 L 326.3 87.8 L 330.0 87.4 L 333.7 87.0 L 337.4 86.5 L 341.1 86.1 L 344.9 85.7 L 348.6 85.2 L 352.3 84.8 L 356.0 84.4 L 359.7 84.0 L 363.4 83.6 L 367.1 83.2 L 370.9 82.8 L 374.6 82.5 L 378.3 82.1 L 382.0 81.7 L 385.7 81.3 L 389.4 81.0 L 393.1 80.6 L 396.9 80.3 L 400.6 79.9 L 404.3 79.6 L 408.0 79.2 L 411.7 78.9 L 415.4 78.5 L 419.1 78.2 L 422.9 77.9 L 426.6 77.5 L 430.3 77.2 L 434.0 76.9 L 437.7 76.6 L 441.4 76.3 L 445.1 76.0 L 448.9 75.6 L 452.6 75.3 L 456.3 75.0 L 460.0 74.7 L 463.7 74.4 L 467.4 74.2 L 471.1 73.9 L 474.9 73.6 L 478.6 73.3 L 482.3 73.0 L 486.0 72.7 L 489.7 72.5 L 493.4 72.2 L 497.1 71.9 L 500.9 71.6 L 504.6 71.4 L 508.3 71.1 L 512.0 70.8 L 515.7 70.6 L 519.4 70.3 L 523.1 70.1 L 526.9 69.8 L 530.6 69.6 L 534.3 69.3 L 538.0 69.1 L 541.7 68.8 L 545.4 68.6 L 549.1 68.3 L 552.9 68.1 L 556.6 67.8 L 560.3 67.6 L 564.0 67.4 L 567.7 67.1 L 571.4 66.9 L 575.1 66.7 L 578.9 66.4 L 582.6 66.2 L 586.3 66.0 L 590.0 65.8 " style="fill:none;stroke:var(--thm);stroke-width:2.4;stroke-dasharray:7 5"/><path d="M 73.7 220.0 L 77.4 198.4 L 81.1 185.7 L 84.9 176.7 L 88.6 169.7 L 92.3 164.0 L 96.0 159.2 L 99.7 155.0 L 103.4 151.2 L 107.1 147.9 L 110.9 144.9 L 114.6 142.1 L 118.3 139.6 L 122.0 137.2 L 125.7 135.0 L 129.4 132.9 L 133.1 130.9 L 136.9 129.1 L 140.6 127.3 L 144.3 125.6 L 148.0 124.0 L 151.7 122.4 L 155.4 120.9 L 159.1 119.5 L 162.9 118.1 L 166.6 116.7 L 170.3 115.4 L 174.0 114.1 L 177.7 112.9 L 181.4 111.7 L 185.1 110.5 L 188.9 109.3 L 192.6 108.2 L 196.3 107.1 L 200.0 106.0 L 203.7 104.9 L 207.4 103.8 L 211.1 102.7 L 214.9 101.7 L 218.6 100.6 L 222.3 99.6 L 226.0 98.5 L 229.7 97.5 L 233.4 96.4 L 237.1 95.4 L 240.9 94.3 L 244.6 93.3 L 248.3 92.2 L 252.0 91.1 L 255.7 90.0 L 259.4 88.9 L 263.1 87.7 L 266.9 86.4 L 270.6 85.2 L 274.3 83.8 L 278.0 82.3 L 281.7 80.7 L 285.4 78.7 L 289.1 76.3 L 292.9 70.6 L 296.6 70.6 L 300.3 70.6 L 304.0 70.6 L 307.7 70.6 L 311.4 70.6 L 315.1 70.6 L 318.9 70.6 L 322.6 70.6 L 326.3 70.6 L 330.0 70.6 L 333.7 70.6 L 337.4 70.6 L 341.1 70.6 L 344.9 70.6 L 348.6 70.6 L 352.3 70.6 L 356.0 70.6 L 359.7 70.6 L 363.4 70.6 L 367.1 70.6 L 370.9 70.6 L 374.6 70.6 L 378.3 70.6 L 382.0 70.6 L 385.7 70.6 L 389.4 70.6 L 393.1 70.6 L 396.9 70.6 L 400.6 70.6 L 404.3 70.6 L 408.0 70.6 L 411.7 70.6 L 415.4 70.6 L 419.1 70.6 L 422.9 70.6 L 426.6 70.6 L 430.3 70.6 L 434.0 70.6 L 437.7 70.6 L 441.4 70.6 L 445.1 70.6 L 448.9 70.6 L 452.6 70.6 L 456.3 70.6 L 460.0 70.6 L 463.7 70.6 L 467.4 70.6 L 471.1 70.6 L 474.9 70.6 L 478.6 70.6 L 482.3 70.6 L 486.0 70.6 L 489.7 70.6 L 493.4 70.6 L 497.1 70.6 L 500.9 70.6 L 504.6 70.6 L 508.3 70.6 L 512.0 70.6 L 515.7 70.6 L 519.4 70.6 L 523.1 70.6 L 526.9 70.6 L 530.6 70.6 L 534.3 70.6 L 538.0 70.6 L 541.7 70.6 L 545.4 70.6 L 549.1 70.6 L 552.9 70.6 L 556.6 70.6 L 560.3 70.6 L 564.0 70.6 L 567.7 70.6 L 571.4 70.6 L 575.1 70.6 L 578.9 70.6 L 582.6 70.6 L 586.3 70.6 L 590.0 70.6 " style="fill:none;stroke:var(--accent);stroke-width:2.6"/><line x1="292.85714285714283" y1="225" x2="292.85714285714283" y2="30" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/><text class="tm" x="292.85714285714283" y="248" style="text-anchor:middle">ℓ = c₀t(光の届く限界)</text><text class="tt" x="332.85714285714283" y="42.484616523728874">準定常近似:増え続ける</text><text class="ta" x="332.85714285714283" y="115.57500370211892">遅延を入れた答え:外では 0</text><text class="tm" x="90" y="205">導線の近くでは、2つはほぼ重なる</text></svg>
+      <figcaption>図4 誘導電場($z$ 成分)の、導線からの距離による変化(時刻 $t$ を決めたときの形)。橙の点線が準定常近似の答え $\frac{\mu_0c}{2\pi}\ln\frac{\ell}{2c_0t}$ で、$\ln\ell$ に比例して増え続けます。青の実線が、光の速さで伝わる遅れ(遅延)を入れた正確な答えで、$\ell=c_0t$ で 0 になり、その外には電場がありません。$\ell\ll c_0t$ では、2つはほとんど重なります。</figcaption>
+    </figure>
+    <div class="box thm"><div class="label">原因2:無限に長い導線、帰り道のない電流、終わりのない増加という理想化</div>
+      <p>・<b>無限に長い直線電流</b>の磁場は $1/s$ でしか弱まらず、磁束 $\int\frac{ds}{s}=\ln s$ が距離とともに限りなく増える(無限に長い線電荷の電位が $\ln s$ で発散するのと同じ事情)。<br>
+      ・現実の回路では、電流は必ず<b>戻り道</b>をもつ(閉じた回路)。行きと帰りの電流の磁場は、遠くでは打ち消し合い、遠方の磁場は $1/s^2$ 以上の速さで弱まるので、磁束も誘導電場も有限になります。<br>
+      ・$I=ct$ が<b>過去も未来も永遠に</b>続くとすると、電流もエネルギーも無限大になり、そもそも物理的でない。有限の時刻に始まったとすれば、上の補足のように、光の届く範囲が自然に有限になります。</p>
+    </div>
+    <div class="box intuit"><div class="label">直感で理解する:「知らせ」が届く範囲</div>
+      <p>池に石を投げると、波紋は有限の速さで広がり、まだ波紋の届いていない所の水面は静かです。電流の変化も同じで、変化の「知らせ」が届いていない遠方には、誘導電場はありません。準定常近似は「知らせが一瞬で池全体に届く」と仮定するので、池が無限に広いと、無限に遠い所まで影響が積み重なって、おかしな答えが出るのです。</p>
+    </div>
+    <div class="box note-box"><div class="label">レポートに書くべき論点([3])</div>
+      <ul>
+        <li>記号の整理($c$ と光の速さの区別)と、準定常近似で磁場を $\frac{\mu_0I}{2\pi s}$ とすること。</li>
+        <li>対称性とガウスの法則・ファラデーの法則から、誘導電場が $z$ 成分だけになること。</li>
+        <li>長方形の経路のとり方、向きの約束、磁束の計算、結果 $E(l)=E_0+\frac{\mu_0c}{2\pi}\ln\frac{l}{l_0}$。</li>
+        <li>$E_0$ が与えられている理由(ファラデーの法則は差しか決めない)。</li>
+        <li>発散の原因:準定常近似が $l\gtrsim c_0t$ で破れること(光の速さで伝わる遅延)。できれば遅延を入れた答えとの比較。</li>
+        <li>無限に長い導線・戻り道のない電流・永遠に増える電流という理想化が、発散を助長していること。</li>
+      </ul>
+    </div>
+
+    <h2 id="s4">4. このページについてのメモ</h2>
+    <ul>
+      <li>問題文の記号 $c$(電流の増える速さ)と、光の速さを区別するため、光の速さを $c_0$ と書きました。</li>
+      <li>[3] の「誘導電場の大きさ」は、$z$ 成分 $E_z$(符号つき)で求め、大きさはその絶対値としました。$E_0$ は $z$ 成分の値として扱っています。</li>
+      <li>[2] の数値(水の磁化率 $-9.0\times10^{-6}$、必要な $B\,\partial B/\partial z\approx1.4\times10^3\ \mathrm{T^2/m}$)は計算で確かめました。</li>
+      <li>このページは解説です。課題の規定どおり、レポートは自分の言葉で書いてください。</li>
+    </ul>
+
+    <nav class="pager" data-fixed>
+      <a href="../weeks/week-14.html">← 第14回</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次 →</span>
+    </nav>
+
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
