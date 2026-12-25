@@ -94,8 +94,7 @@
       $$\lim_{x\to1-0}f(x)=-\lim_{x\to1-0}\frac{\log x-\log1}{x-1}=-1.$$
       よって $f(1)=-1$ と定めれば $f$ は $\bigl[\frac12,1\bigr]$ で連続であり，$\displaystyle\int_{1/2}^1f(x)\,dx$ は通常の定積分として存在する．</p>
       <p><b>$x=0$ の近く．</b>$0\lt x\le\frac12$ では $1-x\ge\frac12$，$-\log x\gt0$ なので
-      $$0\le-f(x)=\frac{-\log x}{1-x}\le-2\log x.$$
-      また，$0\lt\varepsilon\lt\frac12$ に対し
+ $\displaystyle 0\le-f(x)=\frac{-\log x}{1-x}\le-2\log x$．また，$0\lt\varepsilon\lt\frac12$ に対し
       $$\int_\varepsilon^{1/2}(-\log x)\,dx=\Bigl[x-x\log x\Bigr]_\varepsilon^{1/2}=\frac12+\frac12\log2-\varepsilon+\varepsilon\log\varepsilon$$
       であり，$\displaystyle\lim_{\varepsilon\to+0}\varepsilon\log\varepsilon=0$ より，これは $\varepsilon\to+0$ で $\frac12+\frac12\log2$ に収束する．よって $\displaystyle\int_0^{1/2}(-2\log x)\,dx$ は収束し，比較判定法により $\displaystyle\int_0^{1/2}\bigl(-f(x)\bigr)\,dx$ も収束する．</p>
       <p>以上より，広義積分 $\displaystyle\int_0^1\frac{\log x}{1-x}\,dx$ は<b>収束する</b>．</p>
@@ -107,7 +106,7 @@
       $\Bigl|\dfrac{\cos R}R\Bigr|\le\dfrac1R\to0$ $(R\to\infty)$．また $\Bigl|\dfrac{\cos x}{x^2}\Bigr|\le\dfrac1{x^2}$ で，$\displaystyle\int_1^\infty\frac{dx}{x^2}=1$ は収束するから，比較判定法により $\displaystyle\int_1^\infty\frac{\cos x}{x^2}\,dx$ は絶対収束し，したがって収束する．よって $R\to\infty$ で右辺は収束し，$\displaystyle\int_0^\infty\frac{\sin x}x\,dx$ は<b>収束する</b>．</p>
       <p><b>絶対収束しないこと．</b>整数 $k\ge0$ について，$k\pi\le x\le(k+1)\pi$ では $0\lt x\le(k+1)\pi$ なので $\dfrac{|\sin x|}x\ge\dfrac{|\sin x|}{(k+1)\pi}$．また $\displaystyle\int_{k\pi}^{(k+1)\pi}|\sin x|\,dx=\int_0^\pi\sin x\,dx=2$．よって，自然数 $n$ に対し
       $$\int_0^{n\pi}\frac{|\sin x|}x\,dx=\sum_{k=0}^{n-1}\int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}x\,dx\ge\sum_{k=0}^{n-1}\frac{2}{(k+1)\pi}=\frac2\pi\sum_{k=1}^n\frac1k.$$
-      調和級数 $\displaystyle\sum_{k=1}^\infty\frac1k$ は発散するので，右辺は $n\to\infty$ で $+\infty$ に発散する．$\dfrac{|\sin x|}x\ge0$ より $\displaystyle\int_0^R\frac{|\sin x|}x\,dx$ は $R$ について単調増加であるから，$R\to\infty$ で $+\infty$ に発散する．すなわち $\displaystyle\int_0^\infty\frac{\sin x}x\,dx$ は<b>絶対収束しない</b>．</p>
+      $\dfrac1k\ge\displaystyle\int_k^{k+1}\frac{dx}x$ より $\displaystyle\sum_{k=1}^n\frac1k\ge\int_1^{n+1}\frac{dx}x=\log(n+1)$ なので，右辺は $n\to\infty$ で $+\infty$ に発散する．$\dfrac{|\sin x|}x\ge0$ より $\displaystyle\int_0^R\frac{|\sin x|}x\,dx$ は $R$ について単調増加であるから，$R\to\infty$ で $+\infty$ に発散する．すなわち $\displaystyle\int_0^\infty\frac{\sin x}x\,dx$ は<b>絶対収束しない</b>．</p>
     </section>
 
     <nav class="pager">
