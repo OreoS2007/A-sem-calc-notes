@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第11回 看護理工学でつくる新たな創傷ケア | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    main.note .tscroll table.cmp td, main.note .tscroll table.cmp th { vertical-align: top; }
+    svg .bx  { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+    svg .bx2 { fill: #f59a4c33; stroke: #f59a4c; stroke-width: 1.4; }
+    svg .bx3 { fill: #e0525233; stroke: #e05252; stroke-width: 1.4; }
+    svg .tb  { fill: var(--text); font-size: 14px; font-weight: 700; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+  </style>
+  <script defer src="../../assets/nav.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">看護学概論Ⅱ</a><a href="../../calc/index.html">微積</a><a href="../../linalg/index.html">線形代数</a><a href="../../em/index.html">電磁気学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../structchem/index.html">構造化学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第11回:看護理工学でつくる新たな創傷ケア ― 感染の一歩手前で、細菌叢を制御する</h1>
+    <div class="meta">看護学概論Ⅱ(東京大学 前期課程)／2026年12月24日(木)／講義スライド(配布 PDF。p.N はスライド右下の番号)</div>
+
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の要点</a></li>
+        <li><a href="#s1">1. 細菌叢と、その調べ方</a>(p.11–17)</li>
+        <li><a href="#s2">2. 傷が治らないのはなぜか</a>(p.19–24)</li>
+        <li><a href="#s3">3. 研究①:感染の一歩手前で、細菌叢を制御する</a>(p.25–36)</li>
+        <li><a href="#s4">4. 研究②:尿道カテーテルの閉塞</a>(p.38–48)</li>
+        <li><a href="#s5">5. 看護理工学の進め方</a>(p.8、p.50)</li>
+        <li><a href="#s6">キー概念の一覧</a></li>
+        <li><a href="#s7">レポート課題</a>(p.52)</li>
+      </ol>
+    </nav>
+
+    <h2 id="s0">0. この回の要点</h2>
+    <p>講師は、老年看護学/創傷看護学分野の國光先生です。学部2年の実習で、手術の傷が開いて再入院した患者を受け持ち、「傷が治らないことは、こんなにも負担になるのか」と感じたことが、研究のきっかけの1つです(p.6)。</p>
+    <div class="box thm">
+      <div class="label">一言でいうと</div>
+      <ul>
+        <li>傷の治りは、特定の悪い菌がいるかどうかだけでなく、<b>細菌叢(細菌の集まり)の組成</b>に左右される。</li>
+        <li>だから、感染予防の考え方を「<b>細菌の排除</b>」から「<b>細菌叢との共生</b>」へ変える。</li>
+        <li>看護理工学は、技術の使い道を探すのではなく、<b>臨床の困りごと(ニーズ)から出発する</b>。まず、見えていないものを<b>評価できるようにする</b>。</li>
+      </ul>
+    </div>
+
+    <h2 id="s1">1. 細菌叢と、その調べ方(p.11–17)</h2>
+    <ul>
+      <li><b>細菌叢</b>:特定の環境にすむ、多様な細菌の集まり。腸、口、皮膚など、部位ごとに組成が違う。</li>
+      <li>ヒトの体の細菌は約38兆個で、ヒトの細胞(約30兆個)より少し多い。重さは約 0.2 kg(体重70 kg の成人男性での推定)。</li>
+      <li><b>調べ方</b>:<b>次世代シーケンサー(NGS)</b>で細菌の DNA の配列を読み、データベースと照合する。すべての細菌がもつ <b>16S rRNA 遺伝子</b>の、種類によって違う部分(可変領域)を見る。</li>
+      <li><b>培養との違い</b>(治りの遅い傷 51 例):NGS では 145 属が見つかったが、好気培養では 14 属だけ。<b>「培養で陰性」は「細菌がいない」ではない</b>(p.15)。</li>
+      <li>炎症性腸疾患や歯周炎など、多くの病気で、患者と健康な人の細菌叢が違うと報告されている。治療も「菌を死滅させる」から「よい細菌叢に作り替え、共生する」へ変わりつつある。</li>
+    </ul>
+
+    <h2 id="s2">2. 傷が治らないのはなぜか(p.19–24)</h2>
+    <p>寝る、動く、歩く、排泄するといった日常生活が妨げられると、褥瘡(床ずれ)、スキン-テア(皮膚が裂ける傷)、失禁関連皮膚炎などが起こります。在宅の褥瘡患者では、12か月以内に治ったのは 50% で、治らない場合の医療費は 2.4 倍でした(p.20)。その原因の1つが<b>創傷感染</b>です。</p>
+    <figure class="fig">
+      <svg viewBox="0 0 660 214" width="660" role="img" aria-label="宿主と細菌の関係の4段階">
+        <rect class="bx3" x="10" y="8"   width="150" height="42" rx="8"/><text class="tb" x="85" y="34"  text-anchor="middle">感染</text>
+        <rect class="bx2" x="10" y="60"  width="150" height="42" rx="8"/><text class="tb" x="85" y="86"  text-anchor="middle">臨界的定着</text>
+        <rect class="bx"  x="10" y="112" width="150" height="42" rx="8"/><text class="tb" x="85" y="138" text-anchor="middle">定着</text>
+        <rect class="bx"  x="10" y="164" width="150" height="42" rx="8"/><text class="tb" x="85" y="190" text-anchor="middle">汚染</text>
+        <text class="tm" x="180" y="34">赤み・熱・腫れ・痛みがはっきり出る。傷が悪化する</text>
+        <text class="tm" x="180" y="78">見た目に感染の徴候はないのに、炎症が長引き、治りが遅れる</text>
+        <text class="tm" x="180" y="97">= この講義の「感染の一歩手前」</text>
+        <text class="tm" x="180" y="164">下から上へ、細菌の負荷が体の免疫より優勢になっていく</text>
+      </svg>
+      <figcaption>図1:傷における、体と細菌の関係(p.21 を描き直したもの)。</figcaption>
+    </figure>
+    <ul>
+      <li>褥瘡患者の 32.0% に創傷感染が起こる。感染した褥瘡は、菌血症や死亡のリスクの上昇と関連する(p.22)。<b>早い段階での予防</b>が重要。</li>
+      <li><b>バイオフィルム</b>:細菌がくっついて作る集団。まわりの多糖が、白血球や消毒薬へのバリアになる(歯垢や排水溝のぬめりも同じ)。治りにくい傷の 60〜90% にある。</li>
+      <li>しかし、<b>デブリードマン</b>(悪くなった組織を取り除く処置)や抗菌薬を使っても、細菌叢が変わらず、治りが遅いままのことがある。量だけでなく、<b>組成</b>を評価する必要がある(p.24)。</li>
+    </ul>
+
+    <h2 id="s3">3. 研究①:感染の一歩手前で、細菌叢を制御する(p.25–36)</h2>
+    <p>傷の細菌叢は人によって違い、<b>全患者に共通する「悪い細菌叢」はありません</b>(p.26)。そこで、他人と比べるのをやめ、<b>同じ患者の、傷のまわりの皮膚</b>と比べました。</p>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>段階</th><th>したこと</th><th>分かったこと</th></tr>
+      <tr><td><b>みつける</b>(p.28)</td><td>褥瘡の患者で、傷の細菌叢と、まわりの皮膚の細菌叢を比べた</td><td>臨界的定着の傷では、皮膚の常在細菌叢から外れていた(<b>ディスバイオシス</b>)</td></tr>
+      <tr><td><b>わかる</b>(p.29–32)</td><td>ラットの傷に、乱れた細菌叢を移植した</td><td>治りが遅れ、炎症が強く、炎症を抑える<b>制御性T細胞(Treg)</b>が少なかった。常在細菌叢でも、Treg を抑えると治りが遅れた</td></tr>
+      <tr><td><b>つくる</b>(p.34–35)</td><td>傷からしみ出る液(滲出液)のアミノ酸を測った</td><td>治りつつある傷では、傷と皮膚の細菌叢が似ているほど、アルギニン/チロシン比が大きかった。目印(バイオマーカー)の候補になる</td></tr>
+    </table></div>
+    <div class="box def"><div class="label">なぜ「目印」が要るのか</div><p>細菌叢の特定には 2〜3日かかります。でも、毎日の傷のケアでは、<b>30秒ほどで</b>結果を知りたい(p.34)。だから、その場で測れる別のもので、ディスバイオシスを見つけようとしています(<b>ポイントオブケア検査</b>)。</p></div>
+
+    <h2 id="s4">4. 研究②:尿道カテーテルの閉塞(p.38–48)</h2>
+    <ul>
+      <li><b>困りごと</b>:尿道カテーテル(膀胱に入れる管)を長く使うと、管が詰まる。12か月で 34% の患者が、少なくとも1回経験する。進むと尿路感染症や腎不全につながる。今は管を交換するしかなく、<b>有効な予防策の報告がない</b>(p.40)。</li>
+      <li><b>しくみ</b>(p.41):<b>ウレアーゼ産生菌</b>(<i>Proteus mirabilis</i> など)が尿素をアンモニアに変える → 尿がアルカリ性になる → 結石ができる → バイオフィルムとともに管をふさぐ。</li>
+      <li><b>調査</b>:療養型病院の 65歳以上の患者で、交換したカテーテルの先端を調べた(閉塞 23、非閉塞 54)。<b>閉塞群にはウレアーゼ産生菌が有意に多かった</b>(p.44)。</li>
+      <li>付着物の成分によって、細菌叢が違う可能性も見えた。ただし、成分のせいか個人差のせいかは、まだ分からない。症例を増やし、尿の成分も含めて調べる段階(p.46–48)。</li>
+    </ul>
+    <p>ほかにも、シーツと傷の間の細菌の伝播、はちみつ療法の効く人と効かない人、放射線療法による皮膚炎などを、細菌叢から調べています(p.38)。</p>
+
+    <h2 id="s5">5. 看護理工学の進め方(p.8、p.50)</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 660 92" width="660" role="img" aria-label="看護理工学の5段階">
+        <rect class="bx2" x="6" y="8" width="112" height="44" rx="8"/><text class="tb" x="62" y="35" text-anchor="middle">みつける</text><text class="tm" x="62" y="76" text-anchor="middle">ニーズの抽出</text>
+        <line class="arr" x1="119" y1="30" x2="129" y2="30"/><polygon class="arrh" points="136,30 128,25 128,35"/>
+        <rect class="bx" x="138" y="8" width="112" height="44" rx="8"/><text class="tb" x="194" y="35" text-anchor="middle">わかる</text><text class="tm" x="194" y="76" text-anchor="middle">しくみの解明</text>
+        <line class="arr" x1="251" y1="30" x2="261" y2="30"/><polygon class="arrh" points="268,30 260,25 260,35"/>
+        <rect class="bx" x="270" y="8" width="112" height="44" rx="8"/><text class="tb" x="326" y="35" text-anchor="middle">つくる</text><text class="tm" x="326" y="76" text-anchor="middle">技術の開発</text>
+        <line class="arr" x1="383" y1="30" x2="393" y2="30"/><polygon class="arrh" points="400,30 392,25 392,35"/>
+        <rect class="bx" x="402" y="8" width="112" height="44" rx="8"/><text class="tb" x="458" y="35" text-anchor="middle">つかう</text><text class="tm" x="458" y="76" text-anchor="middle">評価・標準化</text>
+        <line class="arr" x1="515" y1="30" x2="525" y2="30"/><polygon class="arrh" points="532,30 524,25 524,35"/>
+        <rect class="bx" x="534" y="8" width="112" height="44" rx="8"/><text class="tb" x="590" y="35" text-anchor="middle">ひろげる</text><text class="tm" x="590" y="76" text-anchor="middle">教育・普及</text>
+      </svg>
+      <figcaption>図2:看護理工学のプロセス(p.8 を描き直したもの)。ひろげた先で、また新しいニーズを見つける。</figcaption>
+    </figure>
+    <p>分野を超えて組む<b>チームサイエンス</b>と、「<b>ないならつくる</b>」という社会実装がキーワードです。論文で終わらせず、特許、製品、人材育成につなげます。同じ流れは<a href="week-07.html">第7回</a>の創傷ケアの開発でも出てきました。</p>
+
+    <h2 id="s6">キー概念の一覧</h2>
+    <div class="tscroll"><table class="cmp">
+      <tr><th>概念</th><th>ひとことで</th></tr>
+      <tr><td>細菌叢(フローラ)</td><td>特定の環境にすむ、多様な細菌の集まり</td></tr>
+      <tr><td>次世代シーケンサー(NGS)</td><td>DNA の配列を、速く、安く、大量に読む装置</td></tr>
+      <tr><td>16S rRNA 解析</td><td>すべての細菌がもつ遺伝子の違いから、種類を特定する方法</td></tr>
+      <tr><td>臨界的定着</td><td>見た目に感染の徴候はないが、治りが遅れている状態</td></tr>
+      <tr><td>バイオフィルム</td><td>細菌がくっついて作る集団。薬や白血球が効きにくい</td></tr>
+      <tr><td>ディスバイオシス</td><td>細菌叢のバランスが、正常な状態から崩れること</td></tr>
+      <tr><td>制御性T細胞(Treg)</td><td>過剰な炎症を抑える免疫細胞</td></tr>
+      <tr><td>バイオマーカー</td><td>体の状態を知る目印になる、測れる物質</td></tr>
+      <tr><td>ポイントオブケア検査</td><td>ケアの現場で、その場ですぐ結果が出る検査</td></tr>
+      <tr><td>ウレアーゼ産生菌</td><td>尿素をアンモニアに変え、尿をアルカリ性にする菌</td></tr>
+    </table></div>
+
+    <h2 id="s7">レポート課題(p.52)</h2>
+    <div class="box def">
+      <div class="label">課題</div>
+      <p>健康・医療に関連する「<b>困りごと</b>」をひとつ挙げる(例:安楽を妨げる症状や疾患、病院の診療で我慢していること)。講義で挙げた症状、自分の経験、第7回で選んだもの、のどれでもよい。</p>
+      <ol>
+        <li>その困りごとは、<b>何を評価できていないこと</b>によって解決できていないと思うか。</li>
+        <li>それは、<b>どのような方法で評価できる</b>と思うか。</li>
+      </ol>
+      <p>文献を参考にした場合は明記する。生成AIを使った場合は、サービス名とプロンプトを記載する。提出期限はスライドに書かれていない。</p>
+    </div>
+
+    <h2>この回のノートについてのメモ</h2>
+    <p>p.20 の「非治癒 12300ポンド(約2240万円)」は、治癒の「5140ポンド(約95万円)」と比べると桁が合わず、約224万円の誤記と考えられます。p.12、p.16、p.45 には、スライド番号が印刷されていません。配布用では、写真や一部の図が抜かれています。</p>
+
+    <nav class="pager">
+      <a href="week-10.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の週 →</span>
+    </nav>
+
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
