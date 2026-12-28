@@ -40,7 +40,7 @@
         <tr><td><a href="#p2">[2]</a></td><td>$\int_0^1x\,dx$ をリーマン積分の定義で計算</td><td>第5回 3.・5.・11.(上限和・下限和、リーマン積分の定義)</td><td><a href="../weeks/week-05.html#kk25-p2" data-xref>第5回の節 11. の最後</a></td></tr>
         <tr><td><a href="#p3">[3]</a></td><td>$f(x)=e^x+\int_1^2xf(x)\,dx$ を満たす $f$</td><td>第6回 10.・11.(定積分の計算)<br>部分積分</td><td><a href="../weeks/week-06.html#kk25-p3" data-xref>第6回の節 11. の最後</a></td></tr>
         <tr><td><a href="#p4">[4]</a></td><td>重積分の計算(正方形・菱形・三角形)</td><td>第9回 6.・9.<br>道具:累次積分、対称性</td><td><a href="../weeks/week-09.html#kk25-p4" data-xref>第9回の節 9. の最後</a></td></tr>
-        <tr><td><a href="#p5">[5]</a></td><td>$\int_0^\infty\frac{\sin x}x\,dx$ と $\int_0^\infty\frac{|\sin x|}x\,dx$</td><td>第8回 6.・8.〜10.(広義積分の収束)<br>値の計算は重積分(未習)</td><td><a href="../weeks/week-08.html#kk25-p5" data-xref>第8回の節 10. の最後</a></td></tr>
+        <tr><td><a href="#p5">[5]</a></td><td>$\int_0^\infty\frac{\sin x}x\,dx$ と $\int_0^\infty\frac{|\sin x|}x\,dx$</td><td>第8回 6.・8.〜10.(広義積分の収束)<br>値の計算は広義重積分(未習)</td><td><a href="../weeks/week-08.html#kk25-p5" data-xref>第8回の節 10. の最後</a></td></tr>
       </tbody>
     </table></div>
 
@@ -462,7 +462,7 @@
         <li>第8回 8.:<a href="../weeks/week-08.html#s8" data-xref>比較判定法、絶対収束 ⟹ 収束、発散の判定</a>(この問題の中心)</li>
         <li>第8回 9.・10.:<a href="../weeks/week-08.html#s9" data-xref>$\int_1^\infty\frac{dx}{x^\lambda}$ の収束・発散</a>、<a href="../weeks/week-08.html#s10" data-xref>収束の判定法</a></li>
         <li>部分積分:<a href="../weeks/week-08.html#w-subst8" data-xref>第8回 1.1</a></li>
-        <li>(1) の値 $\frac\pi2$ の計算は、重積分(<b>【未習】</b>)の順序交換を使う。</li>
+        <li>(1) の値 $\frac\pi2$ の計算は、広義重積分(<b>【未習】</b>)の順序交換を使う。</li>
       </ul>
       <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-08.html#kk25-p5" data-xref>第8回の節 10. の最後</a>。</p>
       <p><b>ほかの年度の似た問題:</b><a href="kakomon-2024.html#p4" data-xref>2024年度 [4]</a>:どちらも、$\int_1^\infty\frac{dx}{x^\lambda}$ との比較で広義積分の収束を判定する(第8回 9.)。</p>
@@ -510,7 +510,7 @@
       <p><b>② $\int_1^\infty$ の収束。</b>部分積分($\sin x=(-\cos x)'$)より、$R\gt1$ で
       $$\int_1^R\frac{\sin x}x\,dx=\Bigl[-\frac{\cos x}x\Bigr]_1^R-\int_1^R\frac{\cos x}{x^2}\,dx=\cos1-\frac{\cos R}R-\int_1^R\frac{\cos x}{x^2}\,dx.$$
       $R\to\infty$ で $\bigl|\frac{\cos R}R\bigr|\le\frac1R\to0$。また $\bigl|\frac{\cos x}{x^2}\bigr|\le\frac1{x^2}$ で $\int_1^\infty\frac{dx}{x^2}$ は収束するので、比較判定法より $\int_1^\infty\frac{\cos x}{x^2}\,dx$ は(絶対)収束。よって $\int_1^R\frac{\sin x}x\,dx$ は $R\to\infty$ で収束し、① と合わせて $\int_0^\infty\frac{\sin x}x\,dx$ は収束する。</p>
-      <p><b>③ 値の計算。</b>$x\gt0$ で $\frac1x=\int_0^\infty e^{-xt}\,dt$ なので、積分の順序を交換すると(重積分。<b>【未習】</b>)
+      <p><b>③ 値の計算。</b>$x\gt0$ で $\frac1x=\int_0^\infty e^{-xt}\,dt$ なので、積分の順序を交換すると(広義重積分。<b>【未習】</b>)
       $$\int_0^R\frac{\sin x}x\,dx=\int_0^\infty\Bigl(\int_0^Re^{-xt}\sin x\,dx\Bigr)dt=\int_0^\infty\frac{1-e^{-Rt}(t\sin R+\cos R)}{1+t^2}\,dt.$$
       (内側は、部分積分を2回して $\int_0^Re^{-xt}\sin x\,dx=\frac{1-e^{-Rt}(t\sin R+\cos R)}{1+t^2}$。)右辺の第1項は $\int_0^\infty\frac{dt}{1+t^2}=\frac\pi2$。第2項は $\bigl|\frac{e^{-Rt}(t\sin R+\cos R)}{1+t^2}\bigr|\le e^{-Rt}(t+1)$ で、$\int_0^\infty e^{-Rt}(t+1)\,dt=\frac1{R^2}+\frac1R\to0$。よって
       $$\int_0^\infty\frac{\sin x}x\,dx=\frac\pi2.$$</p>
@@ -571,7 +571,7 @@
     <h2 id="memo">このページについてのメモ</h2>
     <ul>
       <li>問題用紙の写真には、前の持ち主による書き込み(○や印)があります。印刷された問題文だけを問題とみなしました。</li>
-      <li>[4] は、第8回(12/8)の時点で授業でまだ扱っていない内容です。授業で扱われたら、ノートへの抜粋をその回に移します。</li>
+      <li>[4](重積分)は第9回(12/15)で扱われたので、ノートへの抜粋は第9回に置いています。</li>
       <li>すべての答えは、数値計算で確かめました([4] は2重の数値積分、[5](1) は $0$ から $2000\pi$ までの数値積分)。</li>
     </ul>
 

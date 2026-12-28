@@ -93,6 +93,7 @@
             <li><a href="#arcfunc">逆三角関数と双曲線関数</a></li>
             <li><a href="#poly">複素数と多項式:代数学の基本定理と割り算</a></li>
             <li><a href="#series">無限級数とべき級数:$e^x,\sin x,\cos x$ のテイラー展開</a></li>
+            <li><a href="#polar">極座標と、行列式が表す面積</a></li>
           </ol></li>
       </ol>
     </nav>
@@ -500,7 +501,7 @@
     <p>$f(x,y)=\sqrt{|xy|}$。$x$ 軸上($y=0$)でも $y$ 軸上でも $f=0$ なので、$f_x(0,0)=f_y(0,0)=0$ です。もし全微分可能なら、$A=B=0$ で $r(h,k)=f(h,k)=\sqrt{|hk|}$。ところが
     $$\frac{r(h,k)}{\sqrt{h^2+k^2}}=\frac{\sqrt{|hk|}}{\sqrt{h^2+k^2}}$$
     は、$h=k$ に沿って近づくと $\dfrac1{\sqrt2}$、軸に沿って近づくと $0$ で、極限が存在しません。したがって全微分可能ではありません。「$x$ 方向と $y$ 方向だけ見た偏微分」では、<b>斜めの方向の様子</b>までは分からない、ということです。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-chain" data-xref>1.7 連鎖律の前提</a><a href="weeks/week-01.html#s6" data-xref>6. 証明②(平均値の定理)</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-chain" data-xref>1.7 連鎖律の前提</a><a href="weeks/week-01.html#s6" data-xref>6. 証明②(平均値の定理)</a><a href="weeks/week-10.html#w-total10" data-xref>第10回 1.5 1次式での近似</a></p>
 
     <!-- ===================== i: 連鎖律 ===================== -->
     <h2 id="chain">i. 連鎖律(合成関数の微分)</h2>
@@ -568,7 +569,7 @@
     <h3 id="chain3">3変数の場合</h3>
     <p>$f(x,y,z)$ で $x=x(t),y=y(t),z=z(t)$ のとき、道が3本になるだけで:
     $$\frac{d}{dt}f(x(t),y(t),z(t))=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}+\frac{\partial f}{\partial z}\frac{dz}{dt}.$$</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-chain" data-xref>1.7 連鎖律</a><a href="weeks/week-01.html#s7" data-xref>7. 連鎖律で公式を出す</a><a href="weeks/week-01.html#s10" data-xref>10. 3変数の連鎖律</a><a href="weeks/week-02.html#w-chain" data-xref>第2回 1.5 連鎖律</a><a href="exercises/report-01.html#p2" data-xref>レポート課題1 問2</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-chain" data-xref>1.7 連鎖律</a><a href="weeks/week-01.html#s7" data-xref>7. 連鎖律で公式を出す</a><a href="weeks/week-01.html#s10" data-xref>10. 3変数の連鎖律</a><a href="weeks/week-02.html#w-chain" data-xref>第2回 1.5 連鎖律</a><a href="exercises/report-01.html#p2" data-xref>レポート課題1 問2</a><a href="weeks/week-10.html#w-jac10" data-xref>第10回 1.6 ヤコビ行列</a></p>
 
     <!-- ===================== j: 2変数の平均値の定理 ===================== -->
     <h2 id="mvt2">j. 2変数の平均値の定理</h2>
@@ -1373,7 +1374,7 @@
       <p><b>置換積分は「物差しの取りかえ」:</b>$x$ の目盛りの代わりに $t$ の目盛りで測ると、目盛り1つ分が $\varphi'(t)$ 倍に伸び縮みしているので、その分を $dx=\varphi'(t)\,dt$ でかけて補正します。</p>
       <p><b>部分積分は「積の微分を、片方ずつ引き受ける」:</b>$fg$ の変化は「$f$ の変化 × $g$」と「$f$ × $g$ の変化」の和です。積分したい $f'g$ は前半だけなので、全体 $fg$ から後半 $\int fg'$ を引けばよい、ということです。微分すると簡単になるもの($\log x$、$x$)を $g$ に選ぶのがこつです。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-05.html#w-antideriv" data-xref>第5回 1.1 原始関数と不定積分</a><a href="weeks/week-06.html#w-antideriv6" data-xref>第6回 1.4 原始関数</a><a href="weeks/week-07.html#w-subst" data-xref>第7回 1.1 置換積分と部分積分</a><a href="weeks/week-08.html#w-subst8" data-xref>第8回 1.1 置換積分と部分積分</a><a href="exercises/kakomon-2024.html#p2" data-xref>過去問 [2] 置換積分による定積分</a><a href="exercises/kakomon-2025.html#p3" data-xref>過去問 2025 [3] 部分積分と、積分を含む関数</a><a href="weeks/week-09.html#w-subst9" data-xref>第9回 1.5 置換積分と部分積分</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-05.html#w-antideriv" data-xref>第5回 1.1 原始関数と不定積分</a><a href="weeks/week-06.html#w-antideriv6" data-xref>第6回 1.4 原始関数</a><a href="weeks/week-07.html#w-subst" data-xref>第7回 1.1 置換積分と部分積分</a><a href="weeks/week-08.html#w-subst8" data-xref>第8回 1.1 置換積分と部分積分</a><a href="exercises/kakomon-2024.html#p2" data-xref>過去問 [2] 置換積分による定積分</a><a href="exercises/kakomon-2025.html#p3" data-xref>過去問 2025 [3] 部分積分と、積分を含む関数</a><a href="weeks/week-09.html#w-subst9" data-xref>第9回 1.5 置換積分と部分積分</a><a href="weeks/week-10.html#w-subst10" data-xref>第10回 1.3 置換積分</a></p>
 
     <!-- ===================== ac: 逆三角関数・双曲線関数 ===================== -->
     <h2 id="arcfunc">ac. 逆三角関数と双曲線関数</h2>
@@ -1504,6 +1505,56 @@
       <p>なぜ一致するのか:剰余項にある $n!$ は、どんな $c^n$ よりも速く大きくなるからです($n!$ は $1\cdot2\cdot3\cdots n$ と、かける数自体が大きくなっていく)。</p>
     </div>
     <p class="used-in">この回で使う場所:<a href="weeks/week-08.html#w-series" data-xref>第8回 1.3 べき級数とテイラー展開</a><a href="weeks/week-08.html#s5" data-xref>第8回 5. オイラーの公式</a><a href="weeks/week-08.html#s11" data-xref>第8回 11. ガンマ関数</a><a href="exercises/kakomon-2025.html#p5" data-xref>過去問 2025 [5] 広義積分の収束(調和級数)</a></p>
+
+    <!-- ===================== af: 極座標 ===================== -->
+    <h2 id="polar">af. 極座標と、行列式が表す面積</h2>
+
+    <h3>極座標とは</h3>
+    <div class="box def">
+      <div class="label">定義(極座標)</div>
+      <p>平面の点 $(x,y)$ を、原点からの距離 $r\ge0$ と、$x$ 軸の正の向きから反時計回りに測った角 $\theta$ で表す:
+      $$x=r\cos\theta,\qquad y=r\sin\theta.$$</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 680 260" width="680" role="img" aria-label="極座標"><line x1="40" y1="215" x2="303.6" y2="215" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="312,215 303,219.4 303,210.6" style="fill:var(--muted)"/><line x1="80" y1="247" x2="80" y2="39.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="80,31 84.4,40 75.6,40" style="fill:var(--muted)"/><text class="t" x="318" y="220">x</text><text class="t" x="88" y="39">y</text><line x1="214.6" y1="101.6" x2="214.6" y2="215" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="214.6" y1="101.6" x2="80" y2="101.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="80" y1="215" x2="214.6" y2="101.6" style="stroke:var(--accent);stroke-width:2.6"/><circle cx="214.6" cy="101.6" r="5" style="fill:var(--thm)"/><polyline points="123.2,215 123.2,214 123.2,213 123.1,212 123,211 122.9,210 122.8,209 122.6,208 122.4,207 122.3,206 122,205 121.8,204 121.5,203.1 121.2,202.1 120.9,201.1 120.6,200.2 120.2,199.2 119.8,198.3 119.4,197.4 119,196.5 118.6,195.6 118.1,194.7 117.6,193.8 117.1,192.9 116.6,192.1 116.1,191.2 115.5,190.4 114.9,189.5 114.3,188.7 113.7,187.9 113,187.2" style="fill:none;stroke:var(--thm);stroke-width:2"/><text class="tt" x="134.1" y="201.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">θ</text><text class="tt" x="141.9" y="143.1" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--accent)">r</text><text class="t" x="224.6" y="93.6" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">P (x, y)</text><text class="tm" x="214.6" y="235" style="text-anchor:middle">r cos θ</text><text class="tm" x="72" y="106.6" style="text-anchor:end">r sin θ</text><text class="tt" x="370" y="70" style="fill:var(--accent)">r:原点からの距離(r ≥ 0)</text><text class="tt" x="370" y="96" style="fill:var(--thm)">θ:x 軸の正の向きから測った角</text><text class="tj" x="370" y="134">x = r cos θ, y = r sin θ</text><text class="tj" x="370" y="160">x² + y² = r²</text><text class="tm" x="370" y="196">1周は 0 ≤ θ ≤ 2π</text></svg>
+      <figcaption>$r$ は距離、$\theta$ は方角。直角三角形の底辺が $r\cos\theta$、高さが $r\sin\theta$。</figcaption>
+    </figure>
+    <p><b>$(r,\theta)$ から $(x,y)$ へ:</b>式に代入するだけです。$r=2,\ \theta=\frac\pi6$ なら $x=2\cdot\frac{\sqrt3}2=\sqrt3$、$y=2\cdot\frac12=1$。</p>
+    <p><b>$(x,y)$ から $(r,\theta)$ へ:</b>$r=\sqrt{x^2+y^2}$ で距離を出し、$\cos\theta=\frac xr,\ \sin\theta=\frac yr$ の両方をみたす $\theta$ を選びます。$(-1,1)$ なら $r=\sqrt2$、$\cos\theta=-\frac1{\sqrt2},\ \sin\theta=\frac1{\sqrt2}$ なので $\theta=\frac{3\pi}4$。$\tan\theta=\frac yx=-1$ だけで決めると、$-\frac\pi4$(反対向きの点 $(1,-1)$)と区別できないので、象限を確かめます。</p>
+    <p><b>注意:</b>$\theta$ は $2\pi$ の整数倍だけずらしても同じ点を表すので、範囲を $0\le\theta\lt2\pi$ などと決めて使います。原点では $r=0$ で、$\theta$ は決まりません。</p>
+    <table class="cmp">
+      <thead><tr><th>図形</th><th>$x,y$ の式</th><th>極座標の式</th></tr></thead>
+      <tbody>
+        <tr><td>原点中心、半径 $a$ の円板</td><td>$x^2+y^2\le a^2$</td><td>$0\le r\le a$</td></tr>
+        <tr><td>円環</td><td>$a^2\le x^2+y^2\le b^2$</td><td>$a\le r\le b$</td></tr>
+        <tr><td>第1象限</td><td>$x\ge0,\ y\ge0$</td><td>$0\le\theta\le\frac\pi2$</td></tr>
+        <tr><td>中心 $(a,0)$、半径 $a$ の円板</td><td>$x^2+y^2\le2ax$</td><td>$0\le r\le2a\cos\theta$</td></tr>
+      </tbody>
+    </table>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p><b>レーダーの画面:</b> 船のレーダーは、「方角と距離」で相手の位置を示します。これが極座標です。自分のまわりにぐるりと同じように広がるもの(円、波紋、電灯の明るさ)は、縦横で表すより、方角と距離で表すほうがずっと簡単です。</p>
+    </div>
+
+    <h3 id="polar-det">$2\times2$ の行列式は、平行四辺形の面積</h3>
+    <div class="box thm">
+      <div class="label">事実</div>
+      <p>$\vec p=(a,c),\ \vec q=(b,d)$ を2辺とする平行四辺形の面積は $|ad-bc|=\left|\det\begin{pmatrix}a&b\\c&d\end{pmatrix}\right|$。</p>
+    </div>
+    <div class="box proof">
+      <div class="label">理由</div>
+      <p>$\vec p,\vec q$ のなす角を $\alpha$ とすると、面積は「底辺 × 高さ」$=|\vec p||\vec q|\sin\alpha$。2乗して、$\vec p\cdot\vec q=|\vec p||\vec q|\cos\alpha$ を使うと
+      $$(\text{面積})^2=|\vec p|^2|\vec q|^2(1-\cos^2\alpha)=|\vec p|^2|\vec q|^2-(\vec p\cdot\vec q)^2=(a^2+c^2)(b^2+d^2)-(ab+cd)^2.$$
+      展開すると $a^2d^2+b^2c^2-2abcd=(ad-bc)^2$。よって面積は $|ad-bc|$。</p>
+    </div>
+    <p><b>例:</b>$\vec p=(2,1),\ \vec q=(1,2)$ なら $|2\cdot2-1\cdot1|=3$。$\vec p=(1,2),\ \vec q=(2,4)$(平行)なら $|1\cdot4-2\cdot2|=0$ で、つぶれて面積が $0$。</p>
+    <p><b>面積の倍率:</b>行列 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ をかけると、$(1,0)$ は第1列 $\vec p$ に、$(0,1)$ は第2列 $\vec q$ にうつるので、1辺 $1$ の正方形は $\vec p,\vec q$ の平行四辺形にうつります。だから、どんな図形の面積も $|ad-bc|$ 倍になります(図形を小さな正方形に分けて考えればよい)。</p>
+    <div class="box intuit">
+      <div class="label">直感で理解する</div>
+      <p><b>ゴムの板:</b> 行列をかけるのは、方眼を描いたゴムの板を、まっすぐ引き伸ばしたり、ずらしたりすることです。ます目はどれも同じ平行四辺形になり、面積はどこでも同じ割合で変わります。その割合が $|\det|$ です。</p>
+      <p><b>どこでも同じでない場合:</b> 極座標のように曲がった変換では、場所ごとに伸び方が違います。それでも、ごく狭い範囲では行列(ヤコビ行列)で近似できるので、その場所での倍率が、ヤコビ行列の行列式の絶対値になります。極座標では $r$ 倍です。</p>
+    </div>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-10.html#w-polar10" data-xref>第10回 1.1 極座標</a><a href="weeks/week-10.html#w-det10" data-xref>第10回 1.7 行列式と面積</a><a href="weeks/week-10.html#s9" data-xref>第10回 9. 変数変換の公式</a><a href="exercises/kakomon-2024.html#p3" data-xref>過去問 2024 [3] 重積分</a><a href="exercises/kakomon-2024.html#p4" data-xref>過去問 2024 [4] 広義重積分</a></p>
 
     <p style="margin-top:48px;color:var(--muted);font-size:.9rem">このページは、新しい回で春学期の内容が必要になるたびに、トピックを追加していきます。</p>
     <!--END-->

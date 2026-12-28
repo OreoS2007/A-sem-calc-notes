@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>第10回 重積分の変数変換(極座標・ガウス積分・ヤコビ行列式) | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}','\\N':'\\mathbb{N}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">微積</a><a href="../basics.html">春学期のまとめ</a><a href="../../linalg/index.html">線形代数</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第10回:重積分の変数変換(極座標・ガウス積分・ヤコビ行列式)</h1>
+    <div class="meta">微分積分学②(東京大学 教養学部 秋学期)／2026年12月22日(火)／ノート p.1〜p.9(ページ番号がないため、PDF の順に数えています)</div>
+
+    <div class="box note-box need-legend">
+      <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
+      <p>微分積分学演習の小テスト(2024年12月17日(火)・2025年12月16日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\R^2$ の集合が開集合か閉集合か ／ [2] 定積分の計算(置換積分) ／ [3] 重積分 ／ [4] 広義重積分 ／ [5] 曲面積。<br>2025年度:[1] $x^2$ は一様連続か ／ [2] $\int_0^1x\,dx$ をリーマン積分の定義で ／ [3] 積分を含む関数の決定 ／ [4] 重積分 ／ [5] 広義積分の収束($\frac{\sin x}x$)。<br>曲面積は、第10回の時点では授業でまだ扱っていない内容です(解説ページで一から説明しています)。</p>
+      <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
+      <p>過去問は計算と「判定して理由を付ける」問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました。陰関数の定理・ラグランジュの未定乗数法(第1〜4回)は、2024・2025年度の小テストには出ていないので「範囲内・過去問なし」です(出題される年もありうるので、飛ばしすぎないこと)。</p>
+      <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
+      <script>(function(){var r=document.documentElement,k='calc-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
+    </div>
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s1">準備:この回で使う基礎</a> <span class="need need-a">必須</span>
+          <div class="sub">極座標／累次積分／置換積分／広義積分／全微分(1次式での近似)／ヤコビ行列／行列式と面積</div></li>
+        <li><a href="#s2">なぜ変数を変えるのか:円板の上の積分(p.1)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s3">小さな扇形の面積(p.2)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s4">極座標での重積分の公式と、その証明(p.2〜p.3)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s5">極座標で表した図形の面積(p.4)</a> <span class="need need-y">範囲内・過去問なし</span></li>
+        <li><a href="#s6">例題:放物面の下の体積(p.5)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s7">ガウス積分(p.5〜p.6)</a></li>
+        <li><a href="#s8">一般の座標変換:小さな長方形の行き先(p.7〜p.8)</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s9">ヤコビ行列式と、変数変換の公式(p.8〜p.9)</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s10">具体例で練習</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s11">まとめ</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s12">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0" data-need="B">0. この回の全体像 <span class="need need-b">必要</span> <span class="page-tag">ノート p.1〜p.9</span></h2>
+    <p data-need="C">第9回では、重積分を<b>累次積分</b>(1変数の積分を2回)で計算しました。ところが、領域が<b>円板</b>だと、端に $\sqrt{1-y^2}$ が出てきて、計算が急に面倒になります。この回は、<b>変数を取りかえて、領域を長方形に直す</b>方法を学びます。1変数の置換積分の、2変数版です。</p>
+    <div data-need="B" class="box thm">
+      <div class="label">この回のゴール <span class="need need-b">必要</span></div>
+      <p>① <b>極座標:</b>$x=r\cos\theta,\ y=r\sin\theta$ とおくと
+      $$\iint_Df(x,y)\,dxdy=\iint_Ef(r\cos\theta,r\sin\theta)\,r\,drd\theta.$$
+      <b>$r$ がかかる</b>のを忘れない。$E$ は、$D$ に対応する $(r,\theta)$ の範囲。</p>
+      <p>② <b>面積:</b>$0\le r\le f(\theta)$、$\alpha\le\theta\le\beta$ の図形の面積は $\displaystyle\frac12\int_\alpha^\beta f(\theta)^2\,d\theta$。</p>
+      <p>③ <b>ガウス積分:</b>$\displaystyle\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi$。</p>
+      <p>④ <b>一般の変数変換:</b>$x=\varphi_1(u,v),\ y=\varphi_2(u,v)$ なら
+      $$\iint_Df(x,y)\,dxdy=\iint_Ef(\varphi_1(u,v),\varphi_2(u,v))\left|\frac{\partial(x,y)}{\partial(u,v)}\right|dudv,\qquad \frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}.$$
+      $\frac{\partial(x,y)}{\partial(u,v)}$ が<b>ヤコビ行列式</b>。その絶対値は「面積が何倍になるか」を表す。</p>
+    </div>
+    <p data-need="C">小テスト(実質の期末試験)の過去問では、2024年度 [3](2) が①そのもの、[4] が④($u=x+y$、$v=x-y$)です。第6節と第9節の最後に、その場で解ける形で載せました。</p>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1" data-need="A">1. 準備:この回で使う基礎 <span class="need need-a">必須</span></h2>
+    <p data-need="C">この回で使う道具を、先に並べておきます。くわしい説明は「→ 詳しい解説」から、春学期のまとめのページに飛べます。</p>
+
+    <h3 id="w-polar10" data-need="A">1.1 極座標 <span class="need need-a">必須</span></h3>
+    <div data-need="A" class="box basic">
+      <div class="label">基礎:極座標 $(r,\theta)$ <span class="need need-a">必須</span> <a class="xref-link" href="../basics.html#polar" data-xref>→ 詳しい解説</a></div>
+      <p>平面の点を、縦横の位置 $(x,y)$ の代わりに、<b>原点からの距離 $r\ (\ge0)$</b> と、<b>$x$ 軸の正の向きから測った角 $\theta$</b> で表すのが極座標です。
+      $$x=r\cos\theta,\qquad y=r\sin\theta,\qquad x^2+y^2=r^2.$$
+      最後の式は $r^2\cos^2\theta+r^2\sin^2\theta=r^2$ から出ます。1周は $0\le\theta\le2\pi$(または $-\pi\le\theta\le\pi$)。</p>
+      <p><b>例:</b>点 $(1,1)$ は $r=\sqrt2,\ \theta=\frac\pi4$。点 $(0,2)$ は $r=2,\ \theta=\frac\pi2$。円 $x^2+y^2=9$ は、極座標ではただ1つの式 $r=3$。</p>
+      <p><b>図形の書きかえ:</b>円板 $x^2+y^2\le a^2$ → $0\le r\le a,\ 0\le\theta\le2\pi$。上半分($y\ge0$)なら $0\le\theta\le\pi$。第1象限の部分なら $0\le\theta\le\frac\pi2$。</p>
+      <p><b>直感:</b> 「東に 3km、北に 4km」と言う代わりに、「あの方角に 5km」と言うのが極座標です。灯台のレーダーのように、中心のまわりに丸い対称性があるものに向いています。</p>
+    </div>
+    <figure data-need="C" class="fig"><svg viewBox="0 0 680 260" width="680" role="img" aria-label="極座標"><line x1="40" y1="215" x2="303.6" y2="215" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="312,215 303,219.4 303,210.6" style="fill:var(--muted)"/><line x1="80" y1="247" x2="80" y2="39.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="80,31 84.4,40 75.6,40" style="fill:var(--muted)"/><text class="t" x="318" y="220">x</text><text class="t" x="88" y="39">y</text><line x1="214.6" y1="101.6" x2="214.6" y2="215" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="214.6" y1="101.6" x2="80" y2="101.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="80" y1="215" x2="214.6" y2="101.6" style="stroke:var(--accent);stroke-width:2.6"/><circle cx="214.6" cy="101.6" r="5" style="fill:var(--thm)"/><polyline points="123.2,215 123.2,214 123.2,213 123.1,212 123,211 122.9,210 122.8,209 122.6,208 122.4,207 122.3,206 122,205 121.8,204 121.5,203.1 121.2,202.1 120.9,201.1 120.6,200.2 120.2,199.2 119.8,198.3 119.4,197.4 119,196.5 118.6,195.6 118.1,194.7 117.6,193.8 117.1,192.9 116.6,192.1 116.1,191.2 115.5,190.4 114.9,189.5 114.3,188.7 113.7,187.9 113,187.2" style="fill:none;stroke:var(--thm);stroke-width:2"/><text class="tt" x="134.1" y="201.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">θ</text><text class="tt" x="141.9" y="143.1" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--accent)">r</text><text class="t" x="224.6" y="93.6" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">P (x, y)</text><text class="tm" x="214.6" y="235" style="text-anchor:middle">r cos θ</text><text class="tm" x="72" y="106.6" style="text-anchor:end">r sin θ</text><text class="tt" x="370" y="70" style="fill:var(--accent)">r:原点からの距離(r ≥ 0)</text><text class="tt" x="370" y="96" style="fill:var(--thm)">θ:x 軸の正の向きから測った角</text><text class="tj" x="370" y="134">x = r cos θ, y = r sin θ</text><text class="tj" x="370" y="160">x² + y² = r²</text><text class="tm" x="370" y="196">1周は 0 ≤ θ ≤ 2π</text></svg><figcaption>極座標。距離 $r$ と角 $\theta$ で点の位置を表す。</figcaption></figure>
+
+    <h3 id="w-iter10" data-need="B">1.2 累次積分(第9回の復習) <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:累次積分 <span class="need need-b">必要</span> <a class="xref-link" href="week-09.html#s9" data-xref>→ 第9回 9.</a></div>
+      <p>$D=\{a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$ の上の重積分は、$x$ を止めて $y$ で積分し、その結果を $x$ で積分する:
+      $$\iint_Df\,dxdy=\int_a^b\Bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\Bigr)dx.$$</p>
+      <p><b>長方形の上で $g(x)h(y)$ の形なら、積に分かれる:</b>$\displaystyle\iint_{[a,b]\times[c,d]}g(x)h(y)\,dxdy=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy$。内側の積分で $g(x)$ は定数なので外に出せるからです。極座標にすると領域が長方形になることが多く、この性質がよく効きます(ガウス積分でも使います)。</p>
+      <p><b>例:</b>$\displaystyle\int_0^{2\pi}\!\!\int_0^1r^3\,drd\theta=\int_0^{2\pi}d\theta\cdot\int_0^1r^3\,dr=2\pi\cdot\frac14=\frac\pi2$。</p>
+      <p><b>直感:</b> 立体を薄切りにして、切り口の面積に厚みをかけて足す、のが累次積分です。</p>
+    </div>
+
+    <h3 id="w-subst10" data-need="B">1.3 置換積分と、$\cos^2\theta$ の積分 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:置換積分 <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#antideriv" data-xref>→ 詳しい解説</a></div>
+      <p>$x=g(t)$ とおくと $dx=g'(t)\,dt$ で、$\displaystyle\int_a^bf(x)\,dx=\int_\alpha^\beta f(g(t))\,g'(t)\,dt$($a=g(\alpha),\ b=g(\beta)$)。$g'(t)$ は「$t$ を少し動かすと、$x$ がその何倍動くか」という<b>長さの倍率</b>です。この回では、これが<b>面積の倍率</b>に変わります。</p>
+      <p><b>この回でくり返し使う形:</b>$\displaystyle\int re^{-r^2}\,dr=-\frac12e^{-r^2}$(右辺を微分すると $-\frac12\cdot(-2r)e^{-r^2}=re^{-r^2}$)。</p>
+      <p><b>三角関数:</b>$\cos^2\theta=\frac{1+\cos2\theta}2$、$\sin^2\theta=\frac{1-\cos2\theta}2$ なので、1周の積分は $\displaystyle\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\sin^2\theta\,d\theta=\pi$。また $\displaystyle\int_0^{2\pi}\cos\theta\,d\theta=0$。</p>
+      <p><b>直感:</b> $\cos^2\theta$ と $\sin^2\theta$ は、足して $1$ で、1周では同じだけ現れるので、平均はどちらも $\frac12$。だから積分は $2\pi\times\frac12=\pi$ です。</p>
+    </div>
+
+    <h3 id="w-improper10" data-need="B">1.4 広義積分(第8回の復習) <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:無限区間の広義積分 <span class="need need-b">必要</span> <a class="xref-link" href="week-08.html#s6" data-xref>→ 第8回 6.</a></div>
+      <p>$\displaystyle\int_0^\infty f(x)\,dx=\lim_{R\to\infty}\int_0^Rf(x)\,dx$(極限があるとき収束)。まず有限の範囲で計算し、そのあと範囲を広げます。</p>
+      <p><b>例:</b>$\displaystyle\int_0^\infty xe^{-x^2}\,dx=\lim_{R\to\infty}\Bigl[-\frac12e^{-x^2}\Bigr]_0^R=\lim_{R\to\infty}\frac12(1-e^{-R^2})=\frac12$。</p>
+      <p><b>直感:</b> 右へどこまでも続く図形でも、十分速く細くなっていけば、面積の合計はある値を超えません。</p>
+    </div>
+
+    <h3 id="w-total10" data-need="C">1.5 全微分可能:1次式での近似 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:全微分可能 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#total" data-xref>→ 詳しい解説</a></div>
+      <p>$\varphi(u,v)$ が点 $(a,b)$ で<b>全微分可能</b>とは、少し動かしたときの値が、1次式でよく近似できること:
+      $$\varphi(a+h,b+k)=\varphi(a,b)+\varphi_u(a,b)\,h+\varphi_v(a,b)\,k+r(h,k),\qquad \frac{r(h,k)}{\sqrt{h^2+k^2}}\to0\ \bigl((h,k)\to(0,0)\bigr).$$
+      $r(h,k)$ は、動いた距離 $\sqrt{h^2+k^2}$ に比べてずっと小さい誤差。$\varphi$ が $C^1$ 級(偏導関数があって連続)なら、必ず全微分可能です。</p>
+      <p><b>例:</b>$\varphi=uv$ なら $\varphi(a+h,b+k)=ab+bh+ak+hk$。1次式の部分は $ab+bh+ak$、誤差は $r=hk$。$h=k=0.01$ なら誤差は $0.0001$ しかない。</p>
+      <p><b>直感:</b> 曲面を顕微鏡で拡大すると、平らな板に見えます。その板の式が1次式の部分です。</p>
+    </div>
+
+    <h3 id="w-jac10" data-need="B">1.6 ヤコビ行列 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:ヤコビ行列 <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#chain" data-xref>→ 詳しい解説</a></div>
+      <p>$x=x(u,v),\ y=y(u,v)$ の両方に1.5の近似を使うと、$(u,v)$ を $(h,k)$ だけ動かしたときの $(x,y)$ の変化は、およそ
+      $$\begin{pmatrix}\Delta x\\\Delta y\end{pmatrix}\approx\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}\begin{pmatrix}h\\k\end{pmatrix}.$$
+      この $2\times2$ の行列が<b>ヤコビ行列</b>です。<b>行が $x,y$、列が $u,v$</b>。第1列 $(x_u,y_u)$ は「$u$ だけを動かしたときに進む向きと速さ」、第2列は「$v$ だけを動かしたとき」です。</p>
+      <p><b>例(極座標):</b>$x=r\cos\theta,\ y=r\sin\theta$ なら、$\begin{pmatrix}x_r&x_\theta\\y_r&y_\theta\end{pmatrix}=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}$。第1列は長さ $1$、第2列は長さ $r$ で、互いに垂直です。</p>
+      <p><b>直感:</b> どんなに曲がった変換でも、ごく狭い範囲だけ見れば「行列をかけるだけの変換」に見える。その行列がヤコビ行列です。</p>
+    </div>
+
+    <h3 id="w-det10" data-need="C">1.7 行列式は、平行四辺形の面積 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:$2\times2$ の行列式と面積 <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#polar-det" data-xref>→ 詳しい解説</a></div>
+      <p>$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$。この行列の2つの列 $\vec p=(a,c)$、$\vec q=(b,d)$ を2辺とする平行四辺形の面積は、
+      $$|ad-bc|=\left|\det\begin{pmatrix}a&b\\c&d\end{pmatrix}\right|.$$</p>
+      <p>1辺が $1$ の正方形に行列をかけると、この平行四辺形になります。だから $|\det|$ は<b>「行列をかけると、面積が何倍になるか」</b>を表します。もとが $h\times k$ の長方形なら、面積は $|\det|\,hk$。</p>
+      <p><b>例:</b>$\begin{pmatrix}2&0\\0&3\end{pmatrix}$ は横に2倍、縦に3倍するので、面積は $6$ 倍。$\det=6$ と合っています。回転 $\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$ は $\det=\cos^2t+\sin^2t=1$ で、面積は変わりません。</p>
+      <p><b>直感:</b> ゴムの板に描いた方眼を引き伸ばすと、どのます目も同じ割合で広がります。その割合が $|\det|$ です。負のときは板を裏返しているだけなので、面積では絶対値をとります。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2" data-need="B">2. なぜ変数を変えるのか:円板の上の積分 <span class="need need-b">必要</span> <span class="page-tag">ノート p.1</span></h2>
+    <p data-need="C">ノートの最初の例は、第9回と同じ放物面 $f(x,y)=2-x^2-y^2$ です。ただし今度は、領域が<b>円板</b> $D=\{(x,y)\mid x^2+y^2\le1\}$ です。</p>
+    <p data-need="C">第9回のやり方(累次積分)なら、$y$ を止めると $x$ は $-\sqrt{1-y^2}$ から $\sqrt{1-y^2}$ まで動くので、
+    $$I=\iint_D(2-x^2-y^2)\,dxdy=\int_{-1}^1\Bigl(\int_{-\sqrt{1-y^2}}^{\sqrt{1-y^2}}(2-x^2-y^2)\,dx\Bigr)dy.$$</p>
+    <details data-need="X"><summary>このまま計算すると、どれくらい大変か <span class="need need-x">不要</span></summary>
+      <div class="box proof" data-need="X"><div class="label">累次積分での計算 <span class="need need-x">不要</span></div>
+      <p>$s=\sqrt{1-y^2}$ とおくと、内側は $\Bigl[(2-y^2)x-\frac{x^3}3\Bigr]_{-s}^{s}=2(2-y^2)s-\frac23s^3$。$2-y^2=1+s^2$ なので $2s+\frac43s^3$。よって $I=\int_{-1}^1\bigl(2\sqrt{1-y^2}+\frac43(1-y^2)^{3/2}\bigr)dy$。$y=\sin t$ とおくと
+      $$I=\int_{-\pi/2}^{\pi/2}\Bigl(2\cos^2t+\frac43\cos^4t\Bigr)dt=2\cdot\frac\pi2+\frac43\cdot\frac{3\pi}8=\pi+\frac\pi2=\frac{3\pi}2.$$
+      できますが、根号と $\cos^4t$ の積分が必要です。</p></div>
+    </details>
+    <p data-need="C">ここで、ノートの着眼点です。<b>$f$ も $D$ も、原点のまわりに回転しても変わらない</b>($f=2-(x^2+y^2)$ は原点からの距離だけで決まり、$D$ は円板)。だったら、横と縦で切るより、<b>円と半径で切る</b>ほうが自然です。つまり、極座標 $x=r\cos\theta,\ y=r\sin\theta$ を使います。</p>
+    <figure data-need="C" class="fig"><svg viewBox="0 0 720 315" width="720" role="img" aria-label="円板の切り方"><circle cx="170" cy="150" r="100" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="40" y1="150" x2="296.6" y2="150" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="305,150 296,154.4 296,145.6" style="fill:var(--muted)"/><line x1="170" y1="275" x2="170" y2="28.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="170,20 174.4,29 165.6,29" style="fill:var(--muted)"/><text class="t" x="311" y="155">x</text><text class="t" x="178" y="28">y</text><line x1="86.5" y1="95" x2="253.5" y2="95" style="stroke:var(--thm);stroke-width:4"/><circle cx="86.5" cy="95" r="4" style="fill:var(--thm)"/><circle cx="253.5" cy="95" r="4" style="fill:var(--thm)"/><line x1="253.5" y1="95" x2="253.5" y2="150" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="86.5" y1="95" x2="86.5" y2="150" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="tm" x="251.5" y="170" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">√(1−y²)</text><text class="tm" x="88.5" y="170" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">−√(1−y²)</text><text class="tt" x="178" y="86" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">y</text><text class="tm" x="170" y="300" style="text-anchor:middle">横に切る:端が √ の式になる</text><circle cx="520" cy="150" r="100" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><circle cx="520" cy="150" r="25" style="fill:none;stroke:var(--accent);stroke-width:1"/><circle cx="520" cy="150" r="50" style="fill:none;stroke:var(--accent);stroke-width:1"/><circle cx="520" cy="150" r="75" style="fill:none;stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="620" y2="150" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="606.6" y2="100" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="570" y2="63.4" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="520" y2="50" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="470" y2="63.4" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="433.4" y2="100" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="420" y2="150" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="433.4" y2="200" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="470" y2="236.6" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="520" y2="250" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="570" y2="236.6" style="stroke:var(--accent);stroke-width:1"/><line x1="520" y1="150" x2="606.6" y2="200" style="stroke:var(--accent);stroke-width:1"/><polygon points="563.3,125 563,124.4 562.6,123.9 562.3,123.3 561.9,122.8 561.6,122.2 561.2,121.7 560.8,121.1 560.5,120.6 560.1,120.1 559.7,119.6 559.3,119 558.9,118.5 558.4,118 558,117.5 557.6,117 557.2,116.5 556.7,116.1 556.3,115.6 555.8,115.1 555.4,114.6 554.9,114.2 554.4,113.7 553.9,113.3 553.5,112.8 553,112.4 552.5,112 552,111.6 551.5,111.1 551,110.7 550.4,110.3 549.9,109.9 549.4,109.5 548.9,109.2 548.3,108.8 547.8,108.4 547.2,108.1 546.7,107.7 546.1,107.4 545.6,107 545,106.7 557.5,85 558.3,85.5 559.2,86.1 560,86.6 560.8,87.1 561.7,87.6 562.5,88.2 563.3,88.8 564.1,89.3 564.9,89.9 565.7,90.5 566.4,91.1 567.2,91.7 568,92.3 568.7,93 569.5,93.6 570.2,94.3 570.9,94.9 571.6,95.6 572.3,96.3 573,97 573.7,97.7 574.4,98.4 575.1,99.1 575.7,99.8 576.4,100.5 577,101.3 577.7,102 578.3,102.8 578.9,103.6 579.5,104.3 580.1,105.1 580.7,105.9 581.2,106.7 581.8,107.5 582.4,108.3 582.9,109.2 583.4,110 583.9,110.8 584.5,111.7 585,112.5" style="fill:var(--thm);fill-opacity:.5;stroke:var(--thm);stroke-width:1.6"/><line x1="390" y1="150" x2="646.6" y2="150" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="655,150 646,154.4 646,145.6" style="fill:var(--muted)"/><line x1="520" y1="275" x2="520" y2="28.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="520,20 524.4,29 515.6,29" style="fill:var(--muted)"/><text class="t" x="661" y="155">x</text><text class="t" x="528" y="28">y</text><text class="tm" x="520" y="300" style="text-anchor:middle">円と半径で切る:端は 0 〜 1、0 〜 2π</text></svg><figcaption>左:$y$ を止めて横に切ると、端が $\pm\sqrt{1-y^2}$ になる。右:円と半径で切ると、$0\le r\le1$、$0\le\theta\le2\pi$ と、端がただの数になる。</figcaption></figure>
+    <p data-need="B">$(r,\theta)$ で見ると、円板 $D$ は<b>長方形</b> $E=\{(r,\theta)\mid0\le r\le1,\ 0\le\theta\le2\pi\}$ になり、関数は $f=2-r^2$ と簡単になります。残る疑問は1つ:<b>$dxdy$ は、$dr\,d\theta$ の何になるのか?</b></p>
+    <div data-need="C" class="box intuit"><div class="label">直感で理解する:$dxdy=drd\theta$ ではない <span class="need need-c">参考</span></div>
+      <p>試しに $f=1$ で考えます。円板の面積は $\pi$ のはず。ところが $\int_0^{2\pi}\int_0^11\,drd\theta=2\pi$ となり、合いません。長方形 $E$ の面積 $2\pi$ と、円板の面積 $\pi$ は違うからです。</p>
+      <p>ピザを思い浮かべてください。同じ角度 $\Delta\theta$ でも、中心の近くの切れ端は細く、耳の近くは幅が広い。だから、<b>外側ほど重みを大きくして</b>足さないといけません。その重みが $r$ です:$\int_0^{2\pi}\int_0^1r\,drd\theta=2\pi\cdot\frac12=\pi$ ✓。</p>
+    </div>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3" data-need="C">3. 小さな扇形の面積 <span class="need need-c">参考</span> <span class="page-tag">ノート p.2</span></h2>
+    <p data-need="C">$(\theta,r)$ の平面で、長方形 $E$ を小さな長方形 $[\theta_{i-1},\theta_i]\times[r_{j-1},r_j]$ に分けます。これを $x=r\cos\theta,\ y=r\sin\theta$ で $xy$ 平面にうつすと、図のような<b>小さな扇形の切れ端</b> $\Delta_{ij}$ になります。</p>
+    <figure data-need="C" class="fig"><svg viewBox="0 0 720 300" width="720" role="img" aria-label="長方形が小さな扇形にうつる"><line x1="54" y1="230" x2="286.1" y2="230" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="294.5,230 285.5,234.4 285.5,225.6" style="fill:var(--muted)"/><line x1="80" y1="251" x2="80" y2="42.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="80,34 84.4,43 75.6,43" style="fill:var(--muted)"/><text class="t" x="300.5" y="235">θ</text><text class="t" x="88" y="42">r</text><polygon points="138.5,125 203.5,125 203.5,76 138.5,76" style="fill:var(--thm);fill-opacity:.5;stroke:var(--thm);stroke-width:1.6"/><line x1="138.5" y1="230" x2="138.5" y2="125" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="203.5" y1="230" x2="203.5" y2="125" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="80" y1="125" x2="138.5" y2="125" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="80" y1="76" x2="138.5" y2="76" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="138.5" y="250" style="text-anchor:middle">θᵢ₋₁</text><text class="t" x="203.5" y="250" style="text-anchor:middle">θᵢ</text><text class="t" x="72" y="130" style="text-anchor:end">rⱼ₋₁</text><text class="t" x="72" y="81" style="text-anchor:end">rⱼ</text><text class="tj" x="177.5" y="285" style="text-anchor:middle">面積 Δr Δθ</text><line x1="318" y1="130" x2="363.6" y2="130" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="372,130 363,134.4 363,125.6" style="fill:var(--muted)"/><text class="tm" x="345" y="112" style="text-anchor:middle">x = r cos θ</text><text class="tm" x="345" y="156" style="text-anchor:middle">y = r sin θ</text><line x1="413" y1="230" x2="659.6" y2="230" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="668,230 659,234.4 659,225.6" style="fill:var(--muted)"/><line x1="430" y1="247" x2="430" y2="42.9" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="430,34.5 434.4,43.5 425.6,43.5" style="fill:var(--muted)"/><text class="t" x="674" y="235">x</text><text class="t" x="438" y="42.5">y</text><line x1="430" y1="230" x2="621.3" y2="137.6" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="430" y1="230" x2="553.6" y2="57.1" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><polygon points="544.8,174.5 544.1,173.1 543.4,171.7 542.6,170.3 541.9,168.9 541.1,167.5 540.3,166.1 539.5,164.7 538.7,163.4 537.9,162 537,160.7 536.1,159.3 535.2,158 534.3,156.7 533.4,155.4 532.5,154.1 531.5,152.8 530.5,151.6 529.5,150.3 528.5,149.1 527.5,147.9 526.5,146.6 525.4,145.5 524.4,144.3 523.3,143.1 522.2,141.9 521.1,140.8 520,139.7 518.8,138.5 517.7,137.4 516.5,136.3 515.3,135.3 514.1,134.2 512.9,133.2 511.7,132.1 510.5,131.1 509.3,130.1 508,129.1 506.7,128.2 505.5,127.2 504.2,126.3 538.8,77.9 540.7,79.3 542.5,80.7 544.4,82.1 546.2,83.5 548.1,85 549.9,86.5 551.7,88 553.4,89.5 555.2,91.1 556.9,92.6 558.6,94.2 560.3,95.9 562,97.5 563.6,99.2 565.2,100.8 566.8,102.5 568.4,104.3 570,106 571.5,107.8 573,109.5 574.5,111.3 576,113.1 577.4,115 578.9,116.8 580.3,118.7 581.7,120.6 583,122.5 584.3,124.4 585.6,126.3 586.9,128.3 588.2,130.3 589.4,132.3 590.6,134.3 591.8,136.3 593,138.3 594.1,140.3 595.2,142.4 596.3,144.5 597.4,146.6 598.4,148.7" style="fill:var(--thm);fill-opacity:.5;stroke:var(--thm);stroke-width:1.6"/><text class="t" x="633" y="137.9" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">θᵢ₋₁</text><text class="t" x="560.6" y="52.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">θᵢ</text><text class="tt" x="550.3" y="133.7" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">Δᵢⱼ</text><text class="tm" x="546.8" y="193.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">rⱼ₋₁</text><text class="tm" x="608.4" y="167.7" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">rⱼ</text><text class="tj" x="532" y="285" style="text-anchor:middle">面積 ≈ rⱼ Δr Δθ</text></svg><figcaption>左の小さな長方形(面積 $\Delta r\Delta\theta$)は、右の扇形の切れ端 $\Delta_{ij}$ にうつる(ノートの図にならって、左は横軸を $\theta$、縦軸を $r$ にしています)。</figcaption></figure>
+    <p data-need="C"><b>だいたいの面積。</b>切れ端は、ほとんど長方形です。半径方向の辺の長さは $r_j-r_{j-1}$。円周方向の辺は、半径 $r_j$、角度 $\theta_i-\theta_{i-1}$ の弧なので、長さ $r_j(\theta_i-\theta_{i-1})$(弧の長さ = 半径 × 角)。よって
+    $$\Delta_{ij}\text{ の面積}\approx r_j\,(r_j-r_{j-1})(\theta_i-\theta_{i-1})=r_j\,\Delta r\,\Delta\theta.$$</p>
+    <p data-need="X"><b>正確な面積。</b>半径 $r$、角 $\Delta\theta$ の扇形の面積は $\frac12r^2\Delta\theta$(円の面積 $\pi r^2$ の $\frac{\Delta\theta}{2\pi}$ 倍)。大きい扇形から小さい扇形を引くと
+    $$w_{ij}=\frac12\bigl(r_j^2-r_{j-1}^2\bigr)(\theta_i-\theta_{i-1})=\frac{r_j+r_{j-1}}2\,(r_j-r_{j-1})(\theta_i-\theta_{i-1}).$$</p>
+    <div data-need="X" class="box ex"><div class="label">数で確かめる <span class="need need-x">不要</span></div>
+      <p>$r_{j-1}=1,\ r_j=1.1,\ \Delta\theta=0.1$ なら、正確な面積は $\frac{1+1.1}2\times0.1\times0.1=0.0105$、だいたいの面積は $1.1\times0.1\times0.1=0.011$。差は $0.0005$。もっと細かく $r_j=1.01,\ \Delta\theta=0.01$ にすると、$0.0001005$ と $0.000101$ で、差は $0.0000005$。面積そのものが $\frac1{100}$ 倍になる間に、差は $\frac1{1000}$ 倍になりました。<b>差のほうが速く小さくなる</b>ので、極限では無視できます。</p>
+    </div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4" data-need="A">4. 極座標での重積分の公式と、その証明 <span class="need need-a">必須</span> <span class="page-tag">ノート p.2〜p.3</span></h2>
+    <div data-need="A" class="box thm"><div class="label">定理(極座標への変数変換) <span class="need need-a">必須</span></div>
+      <p>$x=r\cos\theta,\ y=r\sin\theta$ によって、$(r,\theta)$ の領域 $E$ が $xy$ 平面の領域 $D$ に対応し、$f$ が $D$ で連続なら
+      $$\iint_Df(x,y)\,dxdy=\iint_Ef(r\cos\theta,\,r\sin\theta)\,r\,drd\theta.$$</p>
+    </div>
+    <p data-need="A"><b>覚え方:</b>$dxdy$ を $r\,drd\theta$ に置きかえる。やることは3つです。① 領域を $r,\theta$ の範囲に直す。② $f$ の中の $x,y$ を $r\cos\theta,r\sin\theta$ に直す($x^2+y^2$ は $r^2$)。③ <b>$r$ をかける</b>。</p>
+    <div data-need="X" class="box proof"><div class="label">証明(ノート p.3) <span class="need need-x">不要</span></div>
+      <p>$xy$ 平面の領域 $D$ を、切れ端 $\Delta_{ij}$(面積 $w_{ij}$)に分けて考えます。$f$ は連続なので、各切れ端の中の1点での値を使った和 $\sum f(r_j\cos\theta_i,r_j\sin\theta_i)\,w_{ij}$ は、分割を細かくすると $\iint_Df\,dxdy$ に近づきます。</p>
+      <p>ここで、$w_{ij}$ を簡単な $\tilde w_{ij}=r_j\,\Delta r\,\Delta\theta$($\Delta r=r_j-r_{j-1}$、$\Delta\theta=\theta_i-\theta_{i-1}$)に取りかえたときの誤差を調べます。
+      $$w_{ij}-\tilde w_{ij}=\Bigl(\frac{r_j+r_{j-1}}2-r_j\Bigr)\Delta r\,\Delta\theta=-\frac12(\Delta r)^2\,\Delta\theta.$$</p>
+      <p>$|f|\le M$ とし、分割の幅をどれも $\delta$ 以下にすると、和全体の誤差は
+      $$\Bigl|\sum f\cdot(w_{ij}-\tilde w_{ij})\Bigr|\le\sum\frac M2(\Delta r)^2\Delta\theta\le\frac{M\delta}2\sum\Delta r\,\Delta\theta.$$
+      最後の和 $\sum\Delta r\Delta\theta$ は $E$ の面積(一定の値)なので、$\delta\to0$ で誤差は $0$ に近づきます。</p>
+      <p>したがって $\iint_Df\,dxdy$ は、$\sum f(r_j\cos\theta_i,r_j\sin\theta_i)\,r_j\,\Delta r\,\Delta\theta$ の極限にも等しい。これは、$(r,\theta)$ の関数 $f(r\cos\theta,r\sin\theta)\,r$ を $E$ の上で積分するときの和なので、極限は $\iint_Ef(r\cos\theta,r\sin\theta)\,r\,drd\theta$ です。$\square$</p>
+    </div>
+    <p data-need="X">第2節の例($f=2-x^2-y^2$、半径1の円板)で、2つの和が本当に同じ値に近づくかを、数値で見てみます。$r$ と $\theta$ をそれぞれ $n$ 等分しました。</p>
+    <div class="need-wrap" data-need="X"><table class="cmp">
+      <thead><tr><th>$n$</th><th>$\sum f\,\tilde w_{ij}$($r_j\Delta r\Delta\theta$ を使う)</th><th>$\sum f\,w_{ij}$(正確な面積)</th><th>差</th></tr></thead>
+      <tbody>
+        <tr><td>4</td><td>5.3996</td><td>4.1970</td><td>1.2026</td></tr>
+        <tr><td>16</td><td>4.9026</td><td>4.5816</td><td>0.3210</td></tr>
+        <tr><td>64</td><td>4.7611</td><td>4.6797</td><td>0.0814</td></tr>
+        <tr><td>極限</td><td>4.7124</td><td>4.7124</td><td>0</td></tr>
+      </tbody>
+    </table></div><!--need-wrap-->
+    <div data-need="A" class="box ex"><div class="label">第2節の例の答え <span class="need need-a">必須</span></div>
+      <p>$$I=\int_0^{2\pi}\Bigl(\int_0^1(2-r^2)\,r\,dr\Bigr)d\theta=2\pi\int_0^1(2r-r^3)\,dr=2\pi\Bigl[r^2-\frac{r^4}4\Bigr]_0^1=2\pi\cdot\frac34=\frac{3\pi}2\ (\approx4.7124).$$
+      累次積分での答え $\frac{3\pi}2$ と一致し、計算は1行で済みました。</p>
+    </div>
+    <div data-need="C" class="box note-box"><div class="label">細かい注意:$r=0$ と $\theta=0,2\pi$ の重なり <span class="need need-c">参考</span></div>
+      <p>$r=0$ では、$\theta$ が何であっても原点になり、$\theta=0$ と $\theta=2\pi$ は同じ半直線です。つまり $E$ と $D$ は、端のところで1対1ではありません。しかし、重なっているのは点と線分だけで、面積は $0$ なので、積分の値には影響しません。</p>
+    </div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5" data-need="Y">5. 極座標で表した図形の面積 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">ノート p.4</span></h2>
+    <p data-need="Y">図形 $D$ が、極座標で $\alpha\le\theta\le\beta,\ 0\le r\le f(\theta)$($f$ は連続で $f\ge0$)と表されるとします。面積は $\iint_D1\,dxdy$ なので(第9回 8.)、極座標に直して
+    $$S=\iint_Ddxdy=\iint_Er\,drd\theta=\int_\alpha^\beta\Bigl(\int_0^{f(\theta)}r\,dr\Bigr)d\theta=\int_\alpha^\beta\Bigl[\frac{r^2}2\Bigr]_0^{f(\theta)}d\theta.$$</p>
+    <div data-need="Y" class="box thm"><div class="label">公式(極座標での面積) <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$$S=\frac12\int_\alpha^\beta f(\theta)^2\,d\theta.$$</p>
+    </div>
+    <figure data-need="Y" class="fig"><svg viewBox="0 0 720 305" width="720" role="img" aria-label="極座標で表した図形の面積"><line x1="40.8" y1="230" x2="275.6" y2="230" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="284,230 275,234.4 275,225.6" style="fill:var(--muted)"/><line x1="60" y1="249.2" x2="60" y2="38.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="60,30 64.4,39 55.6,39" style="fill:var(--muted)"/><text class="t" x="290" y="235">x</text><text class="t" x="68" y="38">y</text><polygon points="60,230 238.9,154.4 238,153.4 237.2,152.5 236.3,151.5 235.4,150.6 234.4,149.7 233.5,148.9 232.5,148 231.5,147.2 230.4,146.4 229.4,145.6 228.3,144.8 227.2,144 226,143.3 224.9,142.6 223.7,141.9 222.6,141.2 221.4,140.5 220.2,139.9 218.9,139.3 217.7,138.7 216.4,138.1 215.2,137.5 213.9,137 212.6,136.4 211.3,135.9 210,135.4 208.7,135 207.4,134.5 206,134.1 204.7,133.6 203.4,133.2 202,132.8 200.7,132.5 199.3,132.1 198,131.8 196.6,131.4 195.3,131.1 193.9,130.8 192.6,130.5 191.3,130.2 189.9,129.9 188.6,129.7 187.3,129.4 186,129.2 184.6,128.9 183.3,128.7 182.1,128.5 180.8,128.3 179.5,128.1 178.2,127.9 177,127.7 175.7,127.5 174.5,127.3 173.3,127.1 172.1,126.9 170.9,126.7 169.7,126.5 168.5,126.3 167.4,126.1 166.2,125.9 165.1,125.7 164,125.5 162.9,125.3 161.9,125.1 160.8,124.9 159.8,124.7 158.7,124.4 157.7,124.2 156.7,124 155.8,123.7 154.8,123.4 153.9,123.1 152.9,122.9 152,122.6 151.1,122.2 150.3,121.9 149.4,121.6 148.6,121.2 147.7,120.8 146.9,120.5 146.1,120.1 145.4,119.6 144.6,119.2 143.8,118.7 143.1,118.3 142.4,117.8 141.7,117.3 141,116.8 140.3,116.2 139.6,115.7 139,115.1 138.3,114.5 137.7,113.8 137.1,113.2 136.5,112.6 135.8,111.9 135.3,111.2 134.7,110.5 134.1,109.7 133.5,109 132.9,108.2 132.4,107.4 131.8,106.6 131.3,105.7 130.7,104.9 130.2,104 129.7,103.1 129.1,102.2 128.6,101.3 128.1,100.3 127.5,99.4 127,98.4 126.5,97.4 125.9,96.4 125.4,95.4 124.8,94.3 124.3,93.3 123.8,92.2 123.2,91.1 122.6,90" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><polygon points="60,230 172.8,127 158.5,124.4" style="fill:var(--thm);fill-opacity:.5;stroke:var(--thm);stroke-width:1.6"/><polyline points="108,230 108,229 108,228.1 107.9,227.1 107.8,226.2 107.8,225.2 107.7,224.3 107.5,223.3 107.4,222.4 107.2,221.4 107,220.5 106.8,219.5 106.6,218.6 106.4,217.7 106.1,216.7 105.9,215.8 105.6,214.9 105.3,214 104.9,213.1 104.6,212.2 104.2,211.3" style="fill:none;stroke:var(--text);stroke-width:1.3"/><polyline points="92,230 92,228.8 91.9,227.5 91.8,226.3 91.6,225.1 91.4,223.9 91.2,222.7 90.9,221.5 90.5,220.3 90.1,219.2 89.7,218 89.2,216.9 88.7,215.8 88.1,214.7 87.5,213.6 86.9,212.6 86.2,211.6 85.4,210.6 84.7,209.6 83.9,208.7 83,207.8 82.2,206.9 81.3,206.1 80.3,205.3 79.4,204.5 78.4,203.8 77.4,203.1 76.3,202.5 75.3,201.9 74.2,201.3 73.1,200.8" style="fill:none;stroke:var(--text);stroke-width:1.3"/><text class="t" x="119.6" y="222.9" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">α</text><text class="t" x="54.9" y="195.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">β</text><text class="tm" x="231.7" y="123.6" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">r = f(θ)</text><text class="tt" x="167.1" y="163.9" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">D</text><line x1="392" y1="230" x2="634.1" y2="230" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="642.5,230 633.5,234.4 633.5,225.6" style="fill:var(--muted)"/><line x1="410" y1="246.8" x2="410" y2="42.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="410,34 414.4,43 405.6,43" style="fill:var(--muted)"/><text class="t" x="648.5" y="235">θ</text><text class="t" x="418" y="42">r</text><polygon points="470,230 470,60.1 470.9,60.4 471.9,60.8 472.8,61.2 473.8,61.6 474.7,62 475.6,62.4 476.6,62.9 477.5,63.4 478.4,63.9 479.4,64.4 480.3,65 481.3,65.5 482.2,66.1 483.1,66.7 484.1,67.3 485,67.9 485.9,68.6 486.9,69.2 487.8,69.9 488.8,70.6 489.7,71.2 490.6,71.9 491.6,72.7 492.5,73.4 493.4,74.1 494.4,74.9 495.3,75.6 496.3,76.4 497.2,77.1 498.1,77.9 499.1,78.7 500,79.4 500.9,80.2 501.9,81 502.8,81.8 503.8,82.6 504.7,83.4 505.6,84.2 506.6,84.9 507.5,85.7 508.4,86.5 509.4,87.3 510.3,88.1 511.3,88.8 512.2,89.6 513.1,90.3 514.1,91.1 515,91.8 515.9,92.6 516.9,93.3 517.8,94 518.8,94.7 519.7,95.4 520.6,96.1 521.6,96.8 522.5,97.4 523.4,98 524.4,98.7 525.3,99.3 526.3,99.9 527.2,100.4 528.1,101 529.1,101.5 530,102.1 530.9,102.6 531.9,103.1 532.8,103.5 533.8,104 534.7,104.4 535.6,104.8 536.6,105.2 537.5,105.6 538.4,105.9 539.4,106.2 540.3,106.5 541.3,106.8 542.2,107 543.1,107.3 544.1,107.5 545,107.6 545.9,107.8 546.9,107.9 547.8,108 548.8,108.1 549.7,108.2 550.6,108.2 551.6,108.2 552.5,108.2 553.4,108.1 554.4,108.1 555.3,108 556.3,107.9 557.2,107.7 558.1,107.6 559.1,107.4 560,107.2 560.9,106.9 561.9,106.7 562.8,106.4 563.8,106.1 564.7,105.8 565.6,105.4 566.6,105 567.5,104.6 568.4,104.2 569.4,103.8 570.3,103.3 571.3,102.9 572.2,102.4 573.1,101.9 574.1,101.3 575,100.8 575.9,100.2 576.9,99.6 577.8,99 578.8,98.4 579.7,97.8 580.6,97.1 581.6,96.5 582.5,95.8 582.5,230" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><polygon points="521,230 521,96.4 533,103.6 533,230" style="fill:var(--thm);fill-opacity:.5;stroke:var(--thm);stroke-width:1.6"/><text class="t" x="470" y="250" style="text-anchor:middle">α</text><text class="t" x="582.5" y="250" style="text-anchor:middle">β</text><text class="tt" x="492.5" y="160" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">E</text><text class="tm" x="590" y="62" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">r = f(θ)</text><text class="tm" x="360" y="290" style="text-anchor:middle">橙:θ を止めたときの範囲 0 ≤ r ≤ f(θ)。左の細い扇形の面積は ½ f(θ)² Δθ</text></svg><figcaption>左が $D$、右が $(\theta,r)$ 平面の $E$(ノートの図)。$\theta$ を止めると、$r$ は $0$ から $f(\theta)$ まで動く。</figcaption></figure>
+    <p data-need="C"><b>直感:</b> 細い扇形(角 $\Delta\theta$、半径 $f(\theta)$)の面積 $\frac12f(\theta)^2\Delta\theta$ を、$\theta=\alpha$ から $\beta$ まで、扇を開くように足し合わせたものです。高校で習う公式と同じですが、ここでは重積分の公式から自動的に出ました。</p>
+    <div data-need="Y" class="box ex"><div class="label">例:カージオイド(心臓形)$r=1+\cos\theta$ の面積 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$0\le\theta\le2\pi$ なので
+      $$S=\frac12\int_0^{2\pi}(1+\cos\theta)^2\,d\theta=\frac12\int_0^{2\pi}(1+2\cos\theta+\cos^2\theta)\,d\theta=\frac12(2\pi+0+\pi)=\frac{3\pi}2.$$
+      ($\int_0^{2\pi}\cos\theta\,d\theta=0$、$\int_0^{2\pi}\cos^2\theta\,d\theta=\pi$ は1.3の計算。)確かめ:$r=a$(一定)なら $\frac12\cdot2\pi a^2=\pi a^2$ で、円の面積になります ✓。</p>
+    </div>
+    <figure data-need="Y" class="fig"><svg viewBox="0 0 640 300" width="640" role="img" aria-label="カージオイド"><polygon points="300,150 299.8,142.9 299.2,135.9 298.1,128.9 296.7,122 294.8,115.2 292.6,108.6 290,102.1 287,95.7 283.7,89.6 280,83.7 276,78.1 271.6,72.7 267,67.7 262.2,62.9 257.1,58.4 251.7,54.3 246.2,50.5 240.5,47.1 234.6,44 228.6,41.4 222.6,39 216.4,37.1 210.2,35.6 204,34.4 197.8,33.6 191.6,33.2 185.5,33.1 179.4,33.4 173.5,34 167.6,35 161.9,36.3 156.4,38 151.1,39.9 145.9,42.1 141,44.5 136.3,47.2 131.8,50.1 127.6,53.2 123.7,56.5 120,60 116.6,63.6 113.5,67.3 110.7,71.1 108.1,75 105.9,79 103.9,82.9 102.2,86.9 100.8,90.9 99.6,94.8 98.7,98.7 98.1,102.5 97.7,106.2 97.5,109.8 97.5,113.4 97.8,116.7 98.2,120 98.8,123.1 99.5,126 100.4,128.8 101.4,131.4 102.4,133.8 103.6,136 104.8,138 106.1,139.9 107.4,141.6 108.7,143.1 110,144.4 111.3,145.5 112.5,146.5 113.7,147.4 114.8,148.1 115.8,148.6 116.7,149.1 117.6,149.4 118.3,149.7 118.9,149.8 119.4,149.9 119.7,150 119.9,150 120,150 119.9,150 119.7,150 119.4,150.1 118.9,150.2 118.3,150.3 117.6,150.6 116.7,150.9 115.8,151.4 114.8,151.9 113.7,152.6 112.5,153.5 111.3,154.5 110,155.6 108.7,156.9 107.4,158.4 106.1,160.1 104.8,162 103.6,164 102.4,166.2 101.4,168.6 100.4,171.2 99.5,174 98.8,176.9 98.2,180 97.8,183.3 97.5,186.6 97.5,190.2 97.7,193.8 98.1,197.5 98.7,201.3 99.6,205.2 100.8,209.1 102.2,213.1 103.9,217.1 105.9,221 108.1,225 110.7,228.9 113.5,232.7 116.6,236.4 120,240 123.7,243.5 127.6,246.8 131.8,249.9 136.3,252.8 141,255.5 145.9,257.9 151.1,260.1 156.4,262 161.9,263.7 167.6,265 173.5,266 179.4,266.6 185.5,266.9 191.6,266.8 197.8,266.4 204,265.6 210.2,264.4 216.4,262.9 222.6,261 228.6,258.6 234.6,256 240.5,252.9 246.2,249.5 251.7,245.7 257.1,241.6 262.2,237.1 267,232.3 271.6,227.3 276,221.9 280,216.3 283.7,210.4 287,204.3 290,197.9 292.6,191.4 294.8,184.8 296.7,178 298.1,171.1 299.2,164.1 299.8,157.1 300,150" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="48" y1="150" x2="336.6" y2="150" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="345,150 336,154.4 336,145.6" style="fill:var(--muted)"/><line x1="120" y1="285" x2="120" y2="23.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="120,15 124.4,24 115.6,24" style="fill:var(--muted)"/><text class="t" x="351" y="155">x</text><text class="t" x="128" y="23">y</text><line x1="120" y1="150" x2="226.4" y2="40.5" style="stroke:var(--thm);stroke-width:2.6"/><circle cx="226.4" cy="40.5" r="4.5" style="fill:var(--thm)"/><polyline points="148.8,150 148.8,148.8 148.7,147.7 148.6,146.6 148.4,145.4 148.2,144.3 148,143.2 147.7,142 147.3,140.9 147,139.9 146.5,138.8 146.1,137.7 145.5,136.7 145,135.7 144.4,134.7 143.8,133.7 143.1,132.8 142.4,131.9 141.7,131 140.9,130.2 140.1,129.3" style="fill:none;stroke:var(--thm);stroke-width:1.6"/><text class="tt" x="234.4" y="34.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">r = 1 + cos θ</text><text class="tm" x="157.3" y="139.2" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">θ</text><text class="t" x="302" y="170" style="text-anchor:middle">2</text><text class="tm" x="430" y="100">θ = 0 で r = 2(右端)</text><text class="tm" x="430" y="126">θ = π/2 で r = 1(真上)</text><text class="tm" x="430" y="152">θ = π で r = 0(原点)</text><text class="tj" x="430" y="190">面積 = 3π/2</text></svg><figcaption>カージオイド $r=1+\cos\theta$。</figcaption></figure>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6" data-need="A">6. 例題:放物面の下の体積 <span class="need need-a">必須</span> <span class="page-tag">ノート p.5</span></h2>
+    <div data-need="A" class="box ex"><div class="label">例題(ノート p.5) <span class="need need-a">必須</span></div>
+      <p>$z=1-x^2-y^2$ と $xy$ 平面で囲まれた部分の体積 $V$ を求めよ。</p>
+    </div>
+    <p data-need="A"><b>① 領域を読む。</b>立体の底は、$z\ge0$ となる範囲、つまり $1-x^2-y^2\ge0$ ⟺ $x^2+y^2\le1$。半径1の円板 $D$ です。</p>
+    <p data-need="A"><b>② 極座標に直す。</b>$D$ は $0\le r\le1,\ 0\le\theta\le2\pi$、関数は $1-r^2$、$dxdy=r\,drd\theta$。</p>
+    <div data-need="A" class="box proof"><div class="label">解答 <span class="need need-a">必須</span></div>
+      <p>$$V=\iint_D(1-x^2-y^2)\,dxdy=\int_0^{2\pi}\Bigl(\int_0^1(1-r^2)\,r\,dr\Bigr)d\theta=\int_0^{2\pi}\Bigl(\int_0^1(r-r^3)\,dr\Bigr)d\theta$$
+      $$=2\pi\Bigl[\frac{r^2}2-\frac{r^4}4\Bigr]_0^1=2\pi\cdot\frac14=\frac\pi2.$$
+      内側の積分の結果 $\frac14$ は $\theta$ によらないので、外側は $\int_0^{2\pi}d\theta=2\pi$ をかけるだけです。</p>
+    </div>
+    <figure data-need="C" class="fig"><svg viewBox="0 0 720 300" width="720" role="img" aria-label="放物面の下の体積"><polygon points="330,215 329.7,217.9 328.7,220.8 327.2,223.6 325,226.5 322.2,229.2 318.8,231.9 314.8,234.5 310.2,237 305.2,239.5 299.6,241.7 293.5,243.9 287,245.9 280,247.8 272.7,249.5 265,251 257,252.4 248.7,253.6 240.2,254.6 231.4,255.4 222.6,256 213.6,256.4 204.5,256.6 195.5,256.6 186.4,256.4 177.4,256 168.6,255.4 159.8,254.6 151.3,253.6 143,252.4 135,251 127.3,249.5 120,247.8 113,245.9 106.5,243.9 100.4,241.7 94.8,239.5 89.8,237 85.2,234.5 81.2,231.9 77.8,229.2 75,226.5 72.8,223.6 71.3,220.8 70.3,217.9 70,215 70.3,212.1 71.3,209.2 72.8,206.4 75,203.5 77.8,200.8 81.2,198.1 85.2,195.5 89.8,193 94.8,190.5 100.4,188.3 106.5,186.1 113,184.1 120,182.2 127.3,180.5 135,179 143,177.6 151.3,176.4 159.8,175.4 168.6,174.6 177.4,174 186.4,173.6 195.5,173.4 204.5,173.4 213.6,173.6 222.6,174 231.4,174.6 240.2,175.4 248.7,176.4 257,177.6 265,179 272.7,180.5 280,182.2 287,184.1 293.5,186.1 299.6,188.3 305.2,190.5 310.2,193 314.8,195.5 318.8,198.1 322.2,200.8 325,203.5 327.2,206.4 328.7,209.2 329.7,212.1 330,215" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:1.8"/><line x1="200" y1="215" x2="376.6" y2="215" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="385,215 376,219.4 376,210.6" style="fill:var(--muted)"/><line x1="200" y1="215" x2="107.1" y2="272.6" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="100,277 105.3,268.5 110,276" style="fill:var(--muted)"/><line x1="200" y1="215" x2="200" y2="33.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="200,25 204.4,34 195.6,34" style="fill:var(--muted)"/><text class="t" x="392" y="220">y</text><text class="t" x="86" y="287">x</text><text class="t" x="208" y="32">z</text><polyline points="70,215 73.3,207.6 76.5,200.4 79.8,193.3 83,186.5 86.3,179.8 89.5,173.4 92.8,167.1 96,161 99.3,155.1 102.5,149.4 105.8,143.8 109,138.5 112.3,133.3 115.5,128.4 118.8,123.6 122,119 125.3,114.6 128.5,110.4 131.8,106.3 135,102.5 138.3,98.8 141.5,95.4 144.8,92.1 148,89 151.3,86.1 154.5,83.4 157.8,80.8 161,78.5 164.3,76.3 167.5,74.4 170.8,72.6 174,71 177.3,69.6 180.5,68.4 183.8,67.3 187,66.5 190.3,65.8 193.5,65.4 196.8,65.1 200,65 203.3,65.1 206.5,65.4 209.8,65.8 213,66.5 216.3,67.3 219.5,68.4 222.8,69.6 226,71 229.3,72.6 232.5,74.4 235.8,76.3 239,78.5 242.3,80.8 245.5,83.4 248.8,86.1 252,89 255.3,92.1 258.5,95.4 261.8,98.8 265,102.5 268.3,106.3 271.5,110.4 274.8,114.6 278,119 281.3,123.6 284.5,128.4 287.8,133.3 291,138.5 294.3,143.8 297.5,149.4 300.8,155.1 304,161 307.3,167.1 310.5,173.4 313.8,179.8 317,186.5 320.3,193.3 323.5,200.4 326.8,207.6 330,215" style="fill:none;stroke:var(--ex);stroke-width:2.2"/><polyline points="245.5,83.4 245.4,84.5 244.9,85.7 244.2,86.8 243.3,87.9 242,88.9 240.5,90 238.8,91 236.8,91.9 234.6,92.8 232.2,93.7 229.5,94.4 226.7,95.2 223.8,95.8 220.7,96.3 217.4,96.8 214.1,97.2 210.6,97.5 207.1,97.8 203.6,97.9 200,97.9 196.4,97.9 192.9,97.8 189.4,97.5 185.9,97.2 182.6,96.8 179.3,96.3 176.2,95.8 173.3,95.2 170.5,94.4 167.8,93.7 165.4,92.8 163.2,91.9 161.2,91 159.5,90 158,88.9 156.7,87.9 155.8,86.8 155.1,85.7 154.6,84.5 154.5,83.4 154.6,82.2 155.1,81.1 155.8,80 156.7,78.9 158,77.8 159.5,76.8 161.2,75.8 163.2,74.8 165.4,73.9 167.8,73.1 170.5,72.3 173.3,71.6 176.2,71 179.3,70.4 182.6,69.9 185.9,69.5 189.4,69.2 192.9,69 196.4,68.9 200,68.8 203.6,68.9 207.1,69 210.6,69.2 214.1,69.5 217.4,69.9 220.7,70.4 223.8,71 226.7,71.6 229.5,72.3 232.2,73.1 234.6,73.9 236.8,74.8 238.8,75.8 240.5,76.8 242,77.8 243.3,78.9 244.2,80 244.9,81.1 245.4,82.2 245.5,83.4" style="fill:none;stroke:var(--ex);stroke-width:1.2"/><polyline points="278,119 277.8,121 277,122.9 275.8,124.8 274.2,126.7 272.1,128.6 269.5,130.3 266.5,132 263.1,133.7 259.3,135.2 255.2,136.6 250.7,138 245.8,139.2 240.8,140.3 235.4,141.2 229.8,142.1 224.1,142.7 218.2,143.3 212.2,143.7 206.1,143.9 200,144 193.9,143.9 187.8,143.7 181.8,143.3 175.9,142.7 170.2,142.1 164.6,141.2 159.2,140.3 154.2,139.2 149.3,138 144.8,136.6 140.7,135.2 136.9,133.7 133.5,132 130.5,130.3 127.9,128.6 125.8,126.7 124.2,124.8 123,122.9 122.2,121 122,119 122.2,117 123,115.1 124.2,113.2 125.8,111.3 127.9,109.4 130.5,107.7 133.5,106 136.9,104.3 140.7,102.8 144.8,101.4 149.3,100 154.2,98.8 159.2,97.7 164.6,96.8 170.2,95.9 175.9,95.3 181.8,94.7 187.8,94.3 193.9,94.1 200,94 206.1,94.1 212.2,94.3 218.2,94.7 224.1,95.3 229.8,95.9 235.4,96.8 240.8,97.7 245.8,98.8 250.7,100 255.2,101.4 259.3,102.8 263.1,104.3 266.5,106 269.5,107.7 272.1,109.4 274.2,111.3 275.8,113.2 277,115.1 277.8,117 278,119" style="fill:none;stroke:var(--ex);stroke-width:1.2"/><polyline points="306.6,165.9 306.3,168.5 305.3,171.2 303.7,173.8 301.4,176.4 298.5,178.9 295,181.3 290.9,183.7 286.2,185.9 281.1,188 275.4,190 269.2,191.8 262.7,193.5 255.7,194.9 248.4,196.3 240.8,197.4 232.9,198.3 224.9,199 216.7,199.6 208.4,199.9 200,200 191.6,199.9 183.3,199.6 175.1,199 167.1,198.3 159.2,197.4 151.6,196.3 144.3,194.9 137.3,193.5 130.8,191.8 124.6,190 118.9,188 113.8,185.9 109.1,183.7 105,181.3 101.5,178.9 98.6,176.4 96.3,173.8 94.7,171.2 93.7,168.5 93.4,165.9 93.7,163.2 94.7,160.5 96.3,157.9 98.6,155.3 101.5,152.8 105,150.4 109.1,148 113.8,145.8 118.9,143.7 124.6,141.7 130.8,139.9 137.3,138.3 144.3,136.8 151.6,135.5 159.2,134.3 167.1,133.4 175.1,132.7 183.3,132.2 191.6,131.9 200,131.7 208.4,131.9 216.7,132.2 224.9,132.7 232.9,133.4 240.8,134.3 248.4,135.5 255.7,136.8 262.7,138.3 269.2,139.9 275.4,141.7 281.1,143.7 286.2,145.8 290.9,148 295,150.4 298.5,152.8 301.4,155.3 303.7,157.9 305.3,160.5 306.3,163.2 306.6,165.9" style="fill:none;stroke:var(--ex);stroke-width:1.2"/><polygon points="278,215 277.8,216.6 277.4,218.1 276.6,219.7 275.5,221.2 274.2,222.7 272.5,224.2 270.6,225.6 268.4,227 265.9,228.4 263.1,229.7 260.1,230.9 256.9,232.1 253.4,233.2 249.7,234.2 245.8,235.2 241.8,236.1 237.6,236.9 233.2,237.6 228.7,238.2 224.1,238.7 219.4,239.2 214.6,239.5 209.8,239.8 204.9,239.9 200,240 195.1,239.9 190.2,239.8 185.4,239.5 180.6,239.2 175.9,238.7 171.3,238.2 166.8,237.6 162.4,236.9 158.2,236.1 154.2,235.2 150.3,234.2 146.6,233.2 143.1,232.1 139.9,230.9 136.9,229.7 134.1,228.4 131.6,227 129.4,225.6 127.5,224.2 125.8,222.7 124.5,221.2 123.4,219.7 122.6,218.1 122.2,216.6 122,215 122,119 122.2,120.6 122.6,122.1 123.4,123.7 124.5,125.2 125.8,126.7 127.5,128.2 129.4,129.6 131.6,131 134.1,132.4 136.9,133.7 139.9,134.9 143.1,136.1 146.6,137.2 150.3,138.2 154.2,139.2 158.2,140.1 162.4,140.9 166.8,141.6 171.3,142.2 175.9,142.7 180.6,143.2 185.4,143.5 190.2,143.8 195.1,143.9 200,144 204.9,143.9 209.8,143.8 214.6,143.5 219.4,143.2 224.1,142.7 228.7,142.2 233.2,141.6 237.6,140.9 241.8,140.1 245.8,139.2 249.7,138.2 253.4,137.2 256.9,136.1 260.1,134.9 263.1,133.7 265.9,132.4 268.4,131 270.6,129.6 272.5,128.2 274.2,126.7 275.5,125.2 276.6,123.7 277.4,122.1 277.8,120.6 278,119" style="fill:var(--thm);fill-opacity:.35;stroke:var(--thm);stroke-width:1.4"/><text class="t" x="192" y="59" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">1</text><text class="tt" x="430" y="70" style="fill:var(--ex)">緑:z = 1 − x² − y² = 1 − r²</text><text class="tt" x="430" y="94" style="fill:var(--accent)">青:底の円板 D(半径 1)</text><text class="tt" x="430" y="128" style="fill:var(--thm)">橙:半径 r の輪の上の壁</text><text class="tm" x="430" y="150">1周の長さ 2πr、高さ 1 − r²</text><text class="tm" x="430" y="170">厚み dr をかけて足すと体積</text><text class="tj" x="430" y="206">V = ∫ 2πr (1 − r²) dr = π/2</text></svg><figcaption>半径 $r$ の輪の上に、高さ $1-r^2$ の薄い壁が立っていると見る。壁の面積 $2\pi r(1-r^2)$ に厚み $dr$ をかけて足すと、体積になる。</figcaption></figure>
+    <p data-need="C"><b>確かめ:</b>底面積 $\pi$、高さ $1$ の円柱の体積は $\pi$ なので、放物面の下はちょうど半分です。同じ底と高さの円錐は $\frac\pi3$、半球は $\frac{2\pi}3$ で、$\frac\pi2$ はその間。形を思い浮かべると、もっともらしい値です。</p>
+    <div data-need="A" class="box warn"><div class="label">いちばん多い間違い:$r$ を忘れる <span class="need need-a">必須</span></div>
+      <p>$r$ を忘れると $2\pi\int_0^1(1-r^2)\,dr=\frac{4\pi}3$ となり、円柱の体積 $\pi$ より大きくなってしまいます。極座標にしたら、まず $r\,drd\theta$ と書いてしまうのが安全です。</p>
+    </div>
+
+    <!-- ===================== 7 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p3-2"><div class="label">過去問:小テスト(2024年12月17日) [3] (2) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p3" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b><b>(1) は累次積分の問題で、第9回に抜粋しています。</b>使うもの:極座標 $x^2+y^2=r^2$、$dxdy=r\,drd\theta$(4.)。この節の例題と、領域も手順も同じです。</p>
+      <p><b>問題</b> (1) の累次積分は第9回(12/15)、(2) の極座標への変数変換は第10回(12/22)で扱いました。<br>
+      次の重積分を計算せよ。ただし $a\gt0$ とする。<br>
+      (1) $\displaystyle\iint_D(x+y)^a\,dxdy$、$D=\{(x,y)\mid 0\le y\le x\le1\}$<br>
+      (2) $\displaystyle\iint_D(x^2+y^2)\,dxdy$、$D=\{(x,y)\mid x^2+y^2\le a^2\}$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(2)</b></p>
+      <p>極座標 $x=r\cos\theta$、$y=r\sin\theta$ に変換すると、$D$ は $0\le r\le a$、$0\le\theta\le2\pi$ に対応し、$x^2+y^2=r^2$、$dxdy=r\,drd\theta$。よって
+      $$\iint_D(x^2+y^2)\,dxdy=\int_0^{2\pi}\Bigl(\int_0^ar^2\cdot r\,dr\Bigr)d\theta=2\pi\cdot\frac{a^4}4=\frac{\pi a^4}2.$$</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2024.html#p3" data-xref>過去問の解説ページの [3]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r3-2"><div class="label">練習 [3]-2(過去問 2024年度 [3] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r3-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [3](2) と同じ極座標。<b>$r$ の掛け忘れ</b>と、円環の範囲を確かめる。</p>
+      <p><b>問題</b> $a\gt0$ とする。(1) $\displaystyle\iint_{x^2+y^2\le a^2}\sqrt{x^2+y^2}\,dxdy$　(2) $\displaystyle\iint_{1\le x^2+y^2\le4}\frac{dxdy}{x^2+y^2}$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>(1)</b> $\displaystyle\int_0^{2\pi}\!\!\int_0^ar\cdot r\,drd\theta=2\pi\cdot\frac{a^3}3=\frac{2\pi a^3}3$。</p>
+      <p><b>(2)</b> 円環は $1\le r\le2$、$0\le\theta\le2\pi$ に対応する。$\displaystyle\int_0^{2\pi}\!\!\int_1^2\frac1{r^2}\cdot r\,drd\theta=2\pi\log2$。</p>
+      <p>$r$ を掛け忘れると、(2) は $2\pi\cdot\frac12=\pi$ になってしまいます。答えに $\log$ が出るのは、$\frac1r$ を積分するからです。</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s7">7. ガウス積分 <span class="page-tag">ノート p.5〜p.6</span></h2>
+    <h3 id="w-gauss-disk" data-need="Y">7.1 円板の上の $e^{-x^2-y^2}$ <span class="need need-y">範囲内・過去問なし</span></h3>
+    <p data-need="Y">$D_R=\{x^2+y^2\le R^2\}$ の上で $\iint_{D_R}e^{-x^2-y^2}\,dxdy$ を求めます。$\int e^{-x^2}\,dx$ は、よく知っている関数では書けないので、累次積分では進めません。ところが極座標にすると、$r$ がかかるおかげで、積分できる形になります。</p>
+    <div data-need="Y" class="box proof"><div class="label">計算 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$$\iint_{D_R}e^{-x^2-y^2}\,dxdy=\int_0^{2\pi}\Bigl(\int_0^Re^{-r^2}\,r\,dr\Bigr)d\theta=2\pi\Bigl[-\frac12e^{-r^2}\Bigr]_0^R=2\pi\Bigl(\frac12-\frac12e^{-R^2}\Bigr)=\pi\bigl(1-e^{-R^2}\bigr).$$</p>
+    </div>
+    <p data-need="Y">$R\to\infty$ とすると $e^{-R^2}\to0$ なので、値は $\pi$ に近づきます。平面全体の上の広義積分として、$\displaystyle\iint_{\R^2}e^{-x^2-y^2}\,dxdy=\pi$ と書きます(重積分の広義積分のきちんとした扱いは、ノートでは「後で扱う」となっています)。</p>
+
+    <h3 id="w-gauss" data-need="Y">7.2 $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$ <span class="need need-y">範囲内・過去問なし</span></h3>
+    <p data-need="Y">同じ積分を、今度は<b>累次積分</b>で見ます。$J=\int_{-\infty}^\infty e^{-x^2}\,dx$ とおくと、$e^{-x^2-y^2}=e^{-x^2}\cdot e^{-y^2}$ と、$x$ だけの式と $y$ だけの式の積なので、1.2の性質から
+    $$\iint_{\R^2}e^{-x^2-y^2}\,dxdy=\int_{-\infty}^\infty e^{-x^2}\,dx\cdot\int_{-\infty}^\infty e^{-y^2}\,dy=J^2.$$
+    左辺は $\pi$ だったので $J^2=\pi$。$e^{-x^2}\gt0$ より $J\gt0$ なので、$J=\sqrt\pi$。</p>
+    <div data-need="Y" class="box thm"><div class="label">ガウス積分 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$$\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi,\qquad\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}2.$$
+      (2つ目は、$e^{-x^2}$ が左右対称なので半分。)</p>
+    </div>
+    <div data-need="X" class="box supp"><div class="label">板書にない補足:円で広げても、正方形で広げても同じになる理由 <span class="need need-x">不要</span></div>
+      <p>7.1では平面を<b>円板</b> $D_R$ で埋めつくし、7.2の $J^2$ は<b>正方形</b> $Q_R=[-R,R]\times[-R,R]$ で埋めつくしています。両者が同じ極限になることを確かめます。</p>
+      <p>$D_R\subset Q_R\subset D_{\sqrt2R}$(下の図)で、$e^{-x^2-y^2}\gt0$ なので、広い領域ほど積分は大きい:
+      $$\pi(1-e^{-R^2})\le\Bigl(\int_{-R}^Re^{-x^2}\,dx\Bigr)^2\le\pi(1-e^{-2R^2}).$$
+      $R\to\infty$ で両側とも $\pi$ に近づくので、はさみうちで真ん中も $\pi$ に近づきます。これで $J^2=\pi$ が、広義重積分の一般論を使わずに示せました。</p>
+    </div>
+    <figure data-need="X" class="fig"><svg viewBox="0 0 720 330" width="720" role="img" aria-label="円板と正方形の包含"><circle cx="180" cy="165" r="134.4" style="fill:var(--ex);fill-opacity:.12;stroke:var(--ex);stroke-width:1.8"/><rect x="85" y="70" width="190" height="190" rx="0" style="fill:var(--thm);fill-opacity:.16;stroke:var(--thm);stroke-width:1.8"/><circle cx="180" cy="165" r="95" style="fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:1.8"/><line x1="25" y1="165" x2="331.6" y2="165" style="stroke:var(--muted);stroke-width:1.2;fill:none"/><polygon points="340,165 331,169.4 331,160.6" style="fill:var(--muted)"/><line x1="180" y1="315" x2="180" y2="20.4" style="stroke:var(--muted);stroke-width:1.2;fill:none"/><polygon points="180,12 184.4,21 175.6,21" style="fill:var(--muted)"/><text class="t" x="346" y="170">x</text><text class="t" x="188" y="22">y</text><text class="t" x="270" y="183" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">R</text><text class="tm" x="309.4" y="183" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">√2 R</text><text class="tt" x="390" y="80" style="fill:var(--accent)">青:半径 R の円板 D_R</text><text class="tt" x="390" y="106" style="fill:var(--thm)">橙:正方形 [−R, R] × [−R, R]</text><text class="tt" x="390" y="132" style="fill:var(--ex)">緑:半径 √2 R の円板</text><text class="tm" x="390" y="172">青 ⊂ 橙 ⊂ 緑 で、e^(−x²−y²) &gt; 0 なので</text><text class="tm" x="390" y="194">積分の値もこの順に大きい</text><text class="tj" x="390" y="224">R → ∞ で両側が π に近づく</text></svg><figcaption>円板 $D_R$ は正方形 $Q_R$ に入り、$Q_R$ は半径 $\sqrt2R$ の円板に入る。</figcaption></figure>
+    <div data-need="C" class="box intuit"><div class="label">直感で理解する:1変数で解けないのに、2変数だと解ける <span class="need need-c">参考</span></div>
+      <p>$e^{-x^2}$ には、$xe^{-x^2}$ のように「中身の微分」がくっついていないので、置換積分ができません。2変数にして円の対称性を使うと、外側の輪ほど長い($2\pi r$)という事情から、<b>自然に $r$ がかかります</b>。それがちょうど、足りなかった「中身の微分」になります。</p>
+    </div>
+    <p data-need="C">第8回で値だけを使った $\Gamma(\frac12)=2\int_0^\infty e^{-u^2}\,du=\sqrt\pi$ は、これで証明できました(<a href="week-08.html#s11" data-xref>第8回 11. ガンマ関数</a>)。</p>
+    <div data-need="Y" class="box ex"><div class="label">例:係数がついた形 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$\displaystyle\int_{-\infty}^\infty e^{-3x^2}\,dx$ は、$t=\sqrt3\,x$($dx=\frac{dt}{\sqrt3}$)とおいて $\displaystyle\frac1{\sqrt3}\int_{-\infty}^\infty e^{-t^2}\,dt=\sqrt{\frac\pi3}$。同じように、$a\gt0$ なら $\displaystyle\int_{-\infty}^\infty e^{-ax^2}\,dx=\sqrt{\frac\pi a}$。統計の正規分布や、熱力学の分子の速さの分布に出てくる形です。</p>
+    </div>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8" data-need="C">8. 一般の座標変換:小さな長方形の行き先 <span class="need need-c">参考</span> <span class="page-tag">ノート p.7〜p.8</span></h2>
+    <p data-need="C">極座標でなくても、同じ考え方で変数を取りかえられます。$uv$ 平面の領域 $E$ と $xy$ 平面の領域 $D$ が
+    $$x=\varphi_1(u,v),\qquad y=\varphi_2(u,v)$$
+    で<b>1対1に対応</b>し、$\varphi_1,\varphi_2$ は $C^1$ 級とします。2つをまとめて $\varphi(u,v)=\begin{pmatrix}\varphi_1(u,v)\\\varphi_2(u,v)\end{pmatrix}$ と書きます。</p>
+    <p data-need="C">知りたいのは、$uv$ 平面の小さな長方形(角が $(a,b)$、横 $h$、縦 $k$)が、$xy$ 平面でどんな図形になり、<b>面積が何倍になるか</b>です。</p>
+    <figure data-need="C" class="fig"><svg viewBox="0 0 780 300" width="780" role="img" aria-label="小さな長方形の像を平行四辺形で近似"><line x1="47.5" y1="230" x2="264.1" y2="230" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="272.5,230 263.5,234.4 263.5,225.6" style="fill:var(--muted)"/><line x1="70" y1="252.5" x2="70" y2="43.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="70,35 74.4,44 65.6,44" style="fill:var(--muted)"/><text class="t" x="278.5" y="235">u</text><text class="t" x="78" y="43">v</text><polygon points="130,170 212.5,170 212.5,95 130,95" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="130" y1="230" x2="130" y2="170" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="212.5" y1="230" x2="212.5" y2="170" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="70" y1="170" x2="130" y2="170" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><line x1="70" y1="95" x2="130" y2="95" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><text class="t" x="130" y="250" style="text-anchor:middle">a</text><text class="t" x="212.5" y="250" style="text-anchor:middle">a + h</text><text class="t" x="63" y="175" style="text-anchor:end">b</text><text class="t" x="63" y="100" style="text-anchor:end">b + k</text><text class="tj" x="167.5" y="285" style="text-anchor:middle">面積 hk</text><line x1="310" y1="130" x2="353.6" y2="130" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="362,130 353,134.4 353,125.6" style="fill:var(--muted)"/><text class="tt" x="336" y="114" style="text-anchor:middle">φ</text><line x1="395" y1="230" x2="679.1" y2="230" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="687.5,230 678.5,234.4 678.5,225.6" style="fill:var(--muted)"/><line x1="410" y1="252.5" x2="410" y2="43.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="410,35 414.4,44 405.6,44" style="fill:var(--muted)"/><text class="t" x="693.5" y="235">x</text><text class="t" x="418" y="43">y</text><polygon points="503.7,161 506.2,160.3 508.7,159.5 511.3,158.7 513.8,158 516.3,157.2 518.8,156.4 521.2,155.5 523.7,154.7 526.2,153.9 528.6,153 531.1,152.2 533.5,151.3 535.9,150.4 538.3,149.5 540.7,148.6 543.1,147.7 545.5,146.8 547.9,145.8 550.2,144.9 552.6,143.9 554.9,143 557.2,142 559.6,141 561.9,140 564.2,138.9 566.5,137.9 568.7,136.9 571,135.8 573.3,134.8 575.5,133.7 575.5,133.7 576.7,131.1 578,128.4 579.3,125.8 580.6,123.2 581.9,120.5 583.3,117.9 584.7,115.3 586.1,112.6 587.6,110 589.1,107.4 590.6,104.7 592.1,102.1 593.7,99.5 595.2,96.8 596.9,94.2 598.5,91.6 600.2,88.9 601.9,86.3 603.6,83.7 605.4,81.1 607.1,78.4 609,75.8 610.8,73.2 612.7,70.5 614.6,67.9 616.5,65.3 618.4,62.6 620.4,60 622.4,57.4 624.4,54.7 624.4,54.7 621.6,56.5 618.7,58.3 615.8,60.1 612.9,61.8 610,63.5 607,65.1 604.1,66.8 601.2,68.4 598.2,70 595.2,71.6 592.3,73.1 589.3,74.6 586.3,76.1 583.3,77.6 580.3,79.1 577.2,80.5 574.2,81.9 571.1,83.2 568.1,84.6 565,85.9 562,87.2 558.9,88.4 555.8,89.7 552.7,90.9 549.5,92.1 546.4,93.3 543.3,94.4 540.1,95.5 537,96.6 533.8,97.7 533.8,97.7 532.6,99.8 531.5,101.9 530.3,104 529.2,106.1 528.1,108.2 526.9,110.3 525.8,112.4 524.7,114.5 523.7,116.7 522.6,118.8 521.5,120.9 520.5,123 519.5,125.1 518.4,127.2 517.4,129.3 516.4,131.4 515.4,133.6 514.5,135.7 513.5,137.8 512.5,139.9 511.6,142 510.7,144.1 509.8,146.2 508.9,148.3 508,150.5 507.1,152.6 506.2,154.7 505.3,156.8 504.5,158.9 503.7,161" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><polygon points="503.7,161 580.1,138.8 605,75.4 528.6,97.7" style="fill:var(--thm);fill-opacity:.22;stroke:var(--thm);stroke-width:1.6;stroke-dasharray:6 4"/><line x1="503.7" y1="161" x2="572" y2="141.1" style="stroke:var(--thm);stroke-width:2.6;fill:none"/><polygon points="580.1,138.8 572.6,145.5 570.2,137.1" style="fill:var(--thm)"/><line x1="503.7" y1="161" x2="525.5" y2="105.5" style="stroke:var(--thm);stroke-width:2.6;fill:none"/><polygon points="528.6,97.7 529.4,107.6 521.2,104.4" style="fill:var(--thm)"/><text class="tt" x="547.9" y="171.9" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle;fill:var(--thm)">h φᵤ</text><text class="tt" x="508.1" y="131.3" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end;fill:var(--thm)">k φᵥ</text><text class="tm" x="499.7" y="180" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">φ(a, b)</text><circle cx="624.4" cy="54.7" r="3.5" style="fill:var(--accent)"/><text class="tm" x="631.4" y="49.7" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">φ(a+h, b+k)</text><text class="tm" x="565" y="285" style="text-anchor:middle">青:本当の像 橙:平行四辺形で近似(面積 |det J| hk)</text></svg><figcaption>左の長方形の像(右の青)は、辺が曲がった四角形。小さければ、2本の矢印がつくる平行四辺形(橙)とほとんど同じ。$\varphi_u,\varphi_v$ は、$\varphi$ を $u,v$ で偏微分したベクトル。</figcaption></figure>
+    <p data-need="X"><b>1次式で近似する。</b>$C^1$ 級なので全微分可能で(1.5)、
+    $$\varphi_1(a+h,b+k)=\varphi_1(a,b)+\frac{\partial\varphi_1}{\partial u}(a,b)\,h+\frac{\partial\varphi_1}{\partial v}(a,b)\,k+r_1(h,k),\qquad\lim_{(h,k)\to(0,0)}\frac{r_1(h,k)}{\sqrt{h^2+k^2}}=0.$$
+    $\varphi_2$ も同じです。2つをまとめて行列で書くと
+    $$\varphi(a+h,b+k)-\varphi(a,b)=\begin{pmatrix}\dfrac{\partial\varphi_1}{\partial u}&\dfrac{\partial\varphi_1}{\partial v}\\[2mm]\dfrac{\partial\varphi_2}{\partial u}&\dfrac{\partial\varphi_2}{\partial v}\end{pmatrix}\begin{pmatrix}h\\k\end{pmatrix}+r(h,k),\qquad\frac{\|r(h,k)\|}{\sqrt{h^2+k^2}}\to0.$$</p>
+    <p data-need="C">この行列が<b>ヤコビ行列</b>(1.6)。誤差 $r$ を無視すれば、小さな長方形のうつり方は、<b>行列をかけるだけの1次変換</b>です。1次変換は長方形を平行四辺形にうつし、その面積はもとの $|\det|$ 倍(1.7)。したがって
+    $$\text{像の面積}\approx\bigl|\det(\text{ヤコビ行列})\bigr|\,hk.$$</p>
+    <div data-need="C" class="box ex"><div class="label">例:1次変換 $x=2u+v,\ y=u+2v$ <span class="need need-c">参考</span></div>
+      <p>ヤコビ行列は $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ で、行列式は $4-1=3$。正方形 $0\le u,v\le1$ は、$(0,0),(2,1),(3,3),(1,2)$ を頂点とする平行四辺形にうつり、面積はちょうど $3$。1次変換では、誤差 $r$ がなく、倍率はどこでも同じです。</p>
+    </div>
+    <figure data-need="C" class="fig"><svg viewBox="0 0 760 250" width="760" role="img" aria-label="1次変換と面積の倍率"><line x1="41.4" y1="220" x2="200.4" y2="220" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="208.8,220 199.8,224.4 199.8,215.6" style="fill:var(--muted)"/><line x1="60" y1="238.6" x2="60" y2="67.2" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="60,58.8 64.4,67.8 55.6,67.8" style="fill:var(--muted)"/><text class="t" x="214.8" y="225">u</text><text class="t" x="68" y="66.8">v</text><polygon points="60,220 122,220 122,158 60,158" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><text class="t" x="122" y="238" style="text-anchor:middle">1</text><text class="t" x="53" y="163" style="text-anchor:end">1</text><text class="tm" x="91" y="194" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">面積 1</text><line x1="240" y1="130" x2="281.6" y2="130" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="290,130 281,134.4 281,125.6" style="fill:var(--muted)"/><line x1="311.4" y1="220" x2="532.4" y2="220" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="540.8,220 531.8,224.4 531.8,215.6" style="fill:var(--muted)"/><line x1="330" y1="238.6" x2="330" y2="36.2" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="330,27.8 334.4,36.8 325.6,36.8" style="fill:var(--muted)"/><text class="t" x="546.8" y="225">x</text><text class="t" x="338" y="35.8">y</text><polygon points="330,220 454,158 516,34 392,96" style="fill:var(--thm);fill-opacity:.5;stroke:var(--thm);stroke-width:1.6"/><text class="tm" x="462" y="166" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">(2, 1)</text><text class="tm" x="386" y="92" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:end">(1, 2)</text><text class="tt" x="423" y="132" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">面積 3</text><text class="tj" x="570" y="90">x = 2u + v, y = u + 2v</text><text class="tj" x="570" y="118">det = 2·2 − 1·1 = 3</text><text class="tt" x="570" y="146" style="fill:var(--thm)">dx dy = 3 du dv</text></svg><figcaption>1次変換は、正方形を平行四辺形にうつす。面積は $|\det|=3$ 倍。</figcaption></figure>
+    <p data-need="C">一般の変換では、倍率が場所によって変わります。極座標で倍率が $r$ だった(中心から遠いほど大きかった)のが、その例です。</p>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9" data-need="A">9. ヤコビ行列式と、変数変換の公式 <span class="need need-a">必須</span> <span class="page-tag">ノート p.8〜p.9</span></h2>
+    <div data-need="A" class="box def"><div class="label">定義(ヤコビ行列式) <span class="need need-a">必須</span></div>
+      <p>ヤコビ行列の行列式を<b>ヤコビ行列式</b>(ヤコビアン)といい、次のように書きます。
+      $$\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}\dfrac{\partial x}{\partial u}&\dfrac{\partial x}{\partial v}\\[2mm]\dfrac{\partial y}{\partial u}&\dfrac{\partial y}{\partial v}\end{pmatrix}=\frac{\partial x}{\partial u}\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\frac{\partial y}{\partial u}.$$</p>
+    </div>
+    <div data-need="A" class="box thm"><div class="label">定理(重積分の変数変換) <span class="need need-a">必須</span></div>
+      <p>$x=\varphi_1(u,v),\ y=\varphi_2(u,v)$ が $C^1$ 級で、$E$ と $D$ が1対1に対応するとき、$D$ で連続な $f$ に対して
+      $$\iint_Df(x,y)\,dxdy=\iint_Ef\bigl(\varphi_1(u,v),\varphi_2(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|dudv.$$</p>
+    </div>
+    <p data-need="C"><b>なぜ成り立つか:</b>$E$ を小さな長方形に分け、1つ1つの像の面積を $\bigl|\frac{\partial(x,y)}{\partial(u,v)}\bigr|\,\Delta u\Delta v$ で置きかえて、$f$ の値をかけて足す。分割を細かくすると誤差が消えるのは、第4節の極座標の証明と同じしくみです(一般の場合の細かい評価は、ノートでも省かれています)。</p>
+    <p data-need="C"><b>1変数の置換積分と並べると:</b></p>
+    <div class="need-wrap" data-need="C"><table class="cmp">
+      <thead><tr><th></th><th>1変数</th><th>2変数</th></tr></thead>
+      <tbody>
+        <tr><td>置きかえ</td><td>$x=g(t)$</td><td>$x=\varphi_1(u,v),\ y=\varphi_2(u,v)$</td></tr>
+        <tr><td>倍率</td><td>$g'(t)$(長さの倍率)</td><td>$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$(面積の倍率)</td></tr>
+        <tr><td>範囲</td><td>区間を取りかえる</td><td>領域 $D$ を $E$ に取りかえる</td></tr>
+      </tbody>
+    </table></div><!--need-wrap-->
+    <p data-need="C">1変数では絶対値がないのに、2変数で絶対値がつくのは、1変数の $\int_a^b$ には向き($a$ から $b$ へ)があるのに対し、$\iint_D$ の $dxdy$ はただの面積(いつも正)だからです。</p>
+    <div data-need="B" class="box ex"><div class="label">確かめ:極座標(ノートの最後) <span class="need need-b">必要</span></div>
+      <p>$x=r\cos\theta,\ y=r\sin\theta$ なら
+      $$\frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}=r\cos^2\theta+r\sin^2\theta=r.$$
+      $r\ge0$ なので絶対値もそのまま $r$。扇形の面積から求めた $dxdy=r\,drd\theta$ と一致しました。</p>
+    </div>
+    <div data-need="A" class="box ex"><div class="label">例:$u=x+y,\ v=x-y$(過去問 2024 [4] の変換) <span class="need need-a">必須</span></div>
+      <p>$x,y$ について解くと $x=\frac{u+v}2,\ y=\frac{u-v}2$ なので
+      $$\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix}=-\frac14-\frac14=-\frac12,\qquad dxdy=\frac12\,dudv.$$
+      負になるのは裏返しが入っているからで、使うのは<b>絶対値</b>の $\frac12$ です。</p>
+      <p><b>解かずに求める方法:</b>逆向きの行列式 $\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}1&1\\1&-1\end{pmatrix}=-2$ の逆数をとっても、$-\frac12$ になります(「$xy$ から $uv$ で面積が2倍」なら、「$uv$ から $xy$ では $\frac12$ 倍」)。</p>
+    </div>
+    <div data-need="A" class="box warn"><div class="label">つまずきやすい点 <span class="need need-a">必須</span></div>
+      <p>① <b>どちらで微分するか。</b>$dxdy=|\,\cdot\,|\,dudv$ に使うのは、$x,y$ を $u,v$ で微分した行列式です。$u,v$ を $x,y$ で微分したほうを使ってしまうと、逆数になります。<br>
+      ② <b>絶対値を忘れる。</b>正の関数の積分が負になったら、ここを疑います。<br>
+      ③ <b>領域の取りかえを忘れる。</b>$D$ の境界の式を1本ずつ $u,v$ に書き直して、$E$ を図に描きます。</p>
+    </div>
+
+    <!-- ===================== 10 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p4"><div class="label">過去問:小テスト(2024年12月17日) [4] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p4" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:$u=x+y,\ v=x-y$ の変数変換 $dxdy=\frac12dudv$(この節)、「有界な領域で計算して $R\to\infty$」(7.)、$\int_1^\infty\frac{dt}{t^\lambda}$ の収束(第8回 9.)。</p>
+      <p><b>問題</b> 変数変換とヤコビ行列式は第10回(12/22)、最後に出てくる1変数の広義積分は第8回の内容です。<b>広義重積分は、第10回のガウス積分で「有界な領域で計算して広げる」形が出てきましたが、くわしい扱いはまだです(<b>【未習】</b>)。</b><br>
+      $a\gt3$ とする。次の広義重積分を計算せよ。
+      $$\iint_{\{(x,y)\mid x\ge0,\ y\ge0\}}\frac{|x-y|}{(1+x+y)^a}\,dxdy$$</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>① 変数変換。</b>$u=x+y$、$v=x-y$ とおくと、$x=\frac{u+v}2$、$y=\frac{u-v}2$。ヤコビアンは
+      $$\det\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}=\det\begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix}=-\frac12$$
+      なので $dxdy=\frac12\,dudv$。$x\ge0,\ y\ge0$ は $u+v\ge0,\ u-v\ge0$、すなわち $|v|\le u$。</p>
+      <p><b>② 有界な領域で計算。</b>$D_R=\{x,y\ge0,\ x+y\le R\}$ は $\{0\le u\le R,\ |v|\le u\}$ に対応するので、
+      $$\iint_{D_R}\frac{|x-y|}{(1+x+y)^a}\,dxdy=\int_0^R\frac1{(1+u)^a}\Bigl(\int_{-u}^u|v|\,dv\Bigr)\frac12\,du=\frac12\int_0^R\frac{u^2}{(1+u)^a}\,du.$$
+      ($\int_{-u}^u|v|\,dv=2\int_0^uv\,dv=u^2$。)</p>
+      <p><b>③ $R\to\infty$(1変数の広義積分)。</b>$t=1+u$ とおくと $u^2=(t-1)^2=t^2-2t+1$ なので
+      $$\frac12\int_0^\infty\frac{u^2}{(1+u)^a}\,du=\frac12\int_1^\infty\bigl(t^{2-a}-2t^{1-a}+t^{-a}\bigr)\,dt.$$
+      $a\gt3$ より $a-2,\ a-1,\ a$ はすべて $1$ より大きいので、3つの広義積分はどれも収束し(第8回 9.)、
+      $$=\frac12\Bigl(\frac1{a-3}-\frac2{a-2}+\frac1{a-1}\Bigr).$$</p>
+      <p><b>④ 通分。</b>分子は $(a-1)(a-2)-2(a-1)(a-3)+(a-2)(a-3)=(a^2-3a+2)-2(a^2-4a+3)+(a^2-5a+6)=2$。よって
+      $$\iint_{x,y\ge0}\frac{|x-y|}{(1+x+y)^a}\,dxdy=\frac12\cdot\frac2{(a-1)(a-2)(a-3)}=\frac1{(a-1)(a-2)(a-3)}.$$</p>
+      <p class="kk-tools">必要な概念・図・つまずきやすい点・確かめ・別解は、<a href="../exercises/kakomon-2024.html#p4" data-xref>過去問の解説ページの [4]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-1"><div class="label">練習 [4]-1(過去問 2024年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [4] から絶対値を外した、いちばん簡単な形。同じ変数変換で、収束の条件がどう変わるか。</p>
+      <p><b>問題</b> $a\gt2$ とする。$\displaystyle\iint_{x\ge0,\ y\ge0}\frac{dxdy}{(1+x+y)^a}$ を求めよ。また、$a\le2$ では発散する理由を述べよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$u=x+y$、$v=x-y$($dxdy=\frac12dudv$、第1象限 ⟺ $|v|\le u$)で
+      $$\int_0^\infty\frac1{(1+u)^a}\Bigl(\int_{-u}^u\frac12\,dv\Bigr)du=\int_0^\infty\frac u{(1+u)^a}\,du.$$
+      $t=1+u$ とおくと $\displaystyle\int_1^\infty(t^{1-a}-t^{-a})\,dt=\frac1{a-2}-\frac1{a-1}=\frac1{(a-1)(a-2)}$。</p>
+      <p>被積分関数は遠くで $\frac u{u^a}=\frac1{u^{a-1}}$ のように減るので、収束には $a-1\gt1$、すなわち $a\gt2$ が必要(第8回 9.)。過去問 [4] は分子に $|x-y|$(大きさ $u$ 程度)があるので、条件が1つ厳しくなって $a\gt3$ でした。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-2"><div class="label">練習 [4]-2(過去問 2024年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:同じ変数変換で、最後に<b>ガンマ関数</b>(第8回 11.)が出てくる形。</p>
+      <p><b>問題</b> $\displaystyle\iint_{x\ge0,\ y\ge0}e^{-(x+y)}\,|x-y|\,dxdy$ を求めよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$u=x+y$、$v=x-y$ で、過去問 [4] と同じく $\int_{-u}^u|v|\,dv=u^2$ なので
+      $$\frac12\int_0^\infty u^2e^{-u}\,du=\frac12\,\Gamma(3)=\frac12\cdot2!=1.$$
+      ($\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$、$\Gamma(n+1)=n!$。)$e^{-u}$ はどんな $u^n$ よりも速く減るので、収束の条件はいりません。</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s10" data-need="A">10. 具体例で練習 <span class="need need-a">必須</span></h2>
+    <p data-need="B">どの例も「① 領域を直す → ② 関数を直す → ③ ヤコビ行列式をかける → ④ 累次積分」の順に進めます。答えは、$xy$ 平面のまま細かく足し合わせる数値計算でも確かめました。</p>
+    <p data-need="B"><b>変数の選び方の目安:</b></p>
+    <div class="need-wrap" data-need="A"><table class="cmp">
+      <thead><tr><th>問題に出てくるもの</th><th>使う変換</th><th>$dxdy$</th></tr></thead>
+      <tbody>
+        <tr><td>$x^2+y^2$、円板・円環・扇形</td><td>$x=r\cos\theta,\ y=r\sin\theta$</td><td>$r\,drd\theta$</td></tr>
+        <tr><td>楕円 $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1$</td><td>$x=ar\cos\theta,\ y=br\sin\theta$</td><td>$ab\,r\,drd\theta$</td></tr>
+        <tr><td>$x+y$ と $x-y$、斜めの正方形</td><td>$u=x+y,\ v=x-y$</td><td>$\frac12\,dudv$</td></tr>
+      </tbody>
+    </table></div><!--need-wrap-->
+    <div data-need="A" class="box supp"><div class="label">例 A:四分円の上で $\displaystyle\iint_Dxy\,dxdy$、$D=\{x^2+y^2\le1,\ x\ge0,\ y\ge0\}$ <span class="need need-a">必須</span></div>
+      <p>① $0\le r\le1,\ 0\le\theta\le\frac\pi2$。② $xy=r^2\cos\theta\sin\theta$。③ $r$ をかける。
+      $$\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\cdot\int_0^1r^3\,dr=\Bigl[\frac{\sin^2\theta}2\Bigr]_0^{\pi/2}\cdot\frac14=\frac12\cdot\frac14=\frac18.$$
+      領域が長方形で、関数が「$r$ だけ × $\theta$ だけ」なので、積に分けられました。</p>
+    </div>
+    <div data-need="A" class="box supp"><div class="label">例 B:円環の上で $\displaystyle\iint_D\log(x^2+y^2)\,dxdy$、$D=\{1\le x^2+y^2\le e^2\}$ <span class="need need-a">必須</span></div>
+      <p>① $1\le r\le e,\ 0\le\theta\le2\pi$。② $\log r^2=2\log r$。③ $r$ をかけて、部分積分($r$ を積分し、$\log r$ を微分する):
+      $$2\pi\int_1^e2r\log r\,dr=2\pi\Bigl(\bigl[r^2\log r\bigr]_1^e-\int_1^er\,dr\Bigr)=2\pi\Bigl(e^2-\frac{e^2-1}2\Bigr)=\pi(e^2+1).$$</p>
+    </div>
+    <div data-need="Y" class="box supp"><div class="label">例 C:中心がずれた円 $\displaystyle\iint_D\sqrt{x^2+y^2}\,dxdy$、$D=\{x^2+y^2\le2x\}$ <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>① $x^2+y^2\le2x$ に代入すると $r^2\le2r\cos\theta$、つまり $0\le r\le2\cos\theta$。右辺が $0$ 以上でないといけないので $-\frac\pi2\le\theta\le\frac\pi2$。今度は <b>$r$ の端に $\theta$ が入る</b>ので、$r$ を先に積分します。② $\sqrt{x^2+y^2}=r$。
+      $$\int_{-\pi/2}^{\pi/2}\Bigl(\int_0^{2\cos\theta}r\cdot r\,dr\Bigr)d\theta=\int_{-\pi/2}^{\pi/2}\frac{8\cos^3\theta}3\,d\theta=\frac83\cdot\frac43=\frac{32}9.$$
+      ($\int_{-\pi/2}^{\pi/2}\cos^3\theta\,d\theta=\int_{-1}^1(1-s^2)\,ds=\frac43$、$s=\sin\theta$。)</p>
+    </div>
+    <figure data-need="Y" class="fig"><svg viewBox="0 0 720 275" width="720" role="img" aria-label="中心がずれた円"><circle cx="185" cy="140" r="105" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/><line x1="38" y1="140" x2="328.9" y2="140" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="337.3,140 328.3,144.4 328.3,135.6" style="fill:var(--muted)"/><line x1="80" y1="260.8" x2="80" y2="22.4" style="stroke:var(--muted);stroke-width:1.3;fill:none"/><polygon points="80,14 84.4,23 75.6,23" style="fill:var(--muted)"/><text class="t" x="343.3" y="145">x</text><text class="t" x="88" y="22">y</text><line x1="80" y1="140" x2="223" y2="42.1" style="stroke:var(--thm);stroke-width:3"/><circle cx="223" cy="42.1" r="4.5" style="fill:var(--thm)"/><line x1="223" y1="42.1" x2="290" y2="140" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:5 4;fill:none"/><polyline points="119.9,140 119.9,138.8 119.8,137.6 119.7,136.4 119.6,135.2 119.5,134 119.3,132.9 119,131.7 118.8,130.5 118.5,129.4 118.1,128.2 117.7,127.1 117.3,125.9 116.9,124.8 116.4,123.7 115.9,122.6 115.4,121.6 114.8,120.5 114.2,119.5 113.6,118.5 112.9,117.5" style="fill:none;stroke:var(--thm);stroke-width:1.6"/><text class="tm" x="130.2" y="129.5" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">θ</text><text class="tt" x="232" y="36.1" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;fill:var(--thm)">r = 2 cos θ</text><text class="t" x="297" y="159" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round">2</text><circle cx="185" cy="140" r="3" style="fill:var(--text)"/><text class="t" x="185" y="159" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;text-anchor:middle">1</text><text class="tj" x="410" y="90">x² + y² ≤ 2x ⟺ r² ≤ 2r cos θ</text><text class="tj" x="410" y="118">⟺ 0 ≤ r ≤ 2 cos θ</text><text class="tm" x="410" y="152">cos θ ≥ 0 なので −π/2 ≤ θ ≤ π/2</text></svg><figcaption>$D$ は、中心 $(1,0)$、半径 1 の円板($(x-1)^2+y^2\le1$)。角 $\theta$ の方向には、$r=2\cos\theta$ まで進める。</figcaption></figure>
+    <div data-need="Y" class="box supp"><div class="label">例 D:楕円の上で $\displaystyle\iint_Dx^2\,dxdy$、$D=\{\frac{x^2}4+y^2\le1\}$ <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>① $x=2r\cos\theta,\ y=r\sin\theta$ とおくと $\frac{x^2}4+y^2=r^2$ なので、$0\le r\le1,\ 0\le\theta\le2\pi$。③ ヤコビ行列式は $\det\begin{pmatrix}2\cos\theta&-2r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}=2r$。
+      $$\int_0^{2\pi}\!\!\int_0^14r^2\cos^2\theta\cdot2r\,drd\theta=8\cdot\frac14\cdot\pi=2\pi.$$
+      ついでに、面積は $\int_0^{2\pi}\int_0^12r\,drd\theta=2\pi$。一般に楕円の面積は $\pi ab$ です(円を横に $a$ 倍、縦に $b$ 倍したもの)。</p>
+    </div>
+    <div data-need="A" class="box supp"><div class="label">例 E:斜めの正方形 $\displaystyle\iint_D(x+y)^2e^{x-y}\,dxdy$、$D=\{0\le x+y\le1,\ 0\le x-y\le1\}$ <span class="need need-a">必須</span></div>
+      <p>① $u=x+y,\ v=x-y$ とおくと、$D$ は正方形 $0\le u\le1,\ 0\le v\le1$。② 関数は $u^2e^v$。③ $dxdy=\frac12dudv$(第9節)。
+      $$\frac12\int_0^1u^2\,du\cdot\int_0^1e^v\,dv=\frac12\cdot\frac13\cdot(e-1)=\frac{e-1}6.$$
+      $xy$ のまま累次積分にすると、領域を2つに分ける必要があり、ずっと面倒です。</p>
+    </div>
+    <div data-need="A" class="box supp"><div class="label">例 F:半球の体積 $\displaystyle\iint_{x^2+y^2\le1}\sqrt{1-x^2-y^2}\,dxdy$ <span class="need need-a">必須</span></div>
+      <p>$$2\pi\int_0^1\sqrt{1-r^2}\;r\,dr=2\pi\Bigl[-\frac13(1-r^2)^{3/2}\Bigr]_0^1=\frac{2\pi}3.$$
+      球の体積の公式 $\frac43\pi$ の半分になっています ✓。ここでも、かかった $r$ のおかげで置換積分ができました。</p>
+    </div>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11" data-need="B">11. まとめ <span class="need need-b">必要</span></h2>
+    <ul data-need="B">
+      <li><b>極座標:</b>$x=r\cos\theta,\ y=r\sin\theta$、$x^2+y^2=r^2$、<b>$dxdy=r\,drd\theta$</b>。円板は長方形 $0\le r\le a,\ 0\le\theta\le2\pi$ になる。</li>
+      <li><b>$r$ の理由:</b>小さな扇形の切れ端は、半径方向 $\Delta r$、円周方向 $r\Delta\theta$ の、ほぼ長方形。</li>
+      <li><b>面積:</b>$0\le r\le f(\theta)$ の図形は $\frac12\int_\alpha^\beta f(\theta)^2\,d\theta$。</li>
+      <li><b>ガウス積分:</b>$\iint e^{-x^2-y^2}=\pi$ を2通りに計算して、$\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi$。</li>
+      <li><b>一般の変換:</b>$dxdy=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|dudv$。ヤコビ行列式の絶対値は面積の倍率。極座標なら $r$、$u=x+y,v=x-y$ なら $\frac12$。</li>
+      <li><b>手順:</b>① 領域 → ② 関数 → ③ ヤコビ行列式(絶対値) → ④ 累次積分。</li>
+    </ul>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12" data-need="X">12. この回のノートについてのメモ <span class="need need-x">不要</span></h2>
+    <p data-need="X">ノートは手書きの iPad ノート(9ページ)で、ページ番号がありません。PDF の順に p.1〜p.9 と数えました。ノートの画像は、このサイトには載せていません。黄色の枠、基礎の枠、図(ノートの図を描き直したもの以外)、第4節の表、第5節のカージオイド、第10節の例は、Claude が書き足したものです。数値は、すべて数値計算で確かめました。</p>
+    <ul data-need="X">
+      <li><b>p.1 の例の答え。</b>ノートは累次積分の式を立てたところで止まっているので、答え $\frac{3\pi}2$ を第2節・第4節で補いました。</li>
+      <li><b>p.2 の図の半径。</b>内側の円弧の半径は $r_{j-1}$ と読みました。</li>
+      <li><b>p.3 の誤差の式。</b>$w_{ij}-\tilde w_{ij}$ はノートでは $\frac12(\Delta r)^2\Delta\theta$ ですが、正しくは負の符号がつきます(大きさだけを使うので、結論は変わりません)。誤差の和の $\frac12$ と、$M$ の絶対値も補いました。$f$ の2つ目の変数が $r_j\cos\theta_i$ となっているところは、$r_j\sin\theta_i$ に直しました。</li>
+      <li><b>p.5 の体積の式。</b>$r\,drd\theta$ に直したあとの積分範囲は、$D$ ではなく $E$ です。</li>
+      <li><b>p.6 の「重積分における広義積分は後で扱う」。</b>この回では、$\iint_{\R^2}$ を「円板で広げた極限」として使っています。$J^2=\pi$ の正当化は、第7節の黄色の枠で補いました。</li>
+      <li><b>p.7 の1次近似。</b>$h$ と $k$ が入れかわっていたので、$\frac{\partial\varphi_1}{\partial u}h+\frac{\partial\varphi_1}{\partial v}k$ に直しました。</li>
+      <li><b>p.9 の記号。</b>ノートでは $\frac{\partial(x,y)}{\partial(u,v)}$ が行列そのものと等しいように書かれていますが、公式の中では行列式として使われているので、行列式と定義しました。最後の極座標の例は、行列式を書いたところで終わっているので、値 $r$ を補いました。</li>
+      <li><b>まだ扱っていないこと。</b>広義重積分のきちんとした定義と、曲面積は、この回では扱われていません。過去問の 2024年度 [5](曲面積)は、引き続き「未習」としています。</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="week-09.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の週 →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>
