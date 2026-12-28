@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第10回 重複度・上三角化・対角化の計算 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第10回:重複度・上三角化・対角化の計算</h1>
+    <div class="meta">線形代数学②(東京大学 教養学部 秋学期)／板書 p.1〜p.20(板書にページ番号がないため、PDF の順に数えています)</div>
+
+    <div class="box note-box need-legend">
+      <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
+      <p>線形代数演習の小テスト(2024年12月24日(火)と 2025年12月23日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\mathbb C^2$ の基底の正規直交化 ／ [2] 対称双線形形式が内積かどうか、グラム行列とその行列式、その対角化 ／ [3] 対角化可能かの判定と対角化 ／ [4] 直交行列による上三角化(第10回)／ [5] $A^3=-A$ をみたす行列の固有値 ／ [6] 行列式の等式(ラプラス展開)。</p>
+      <p>2025年度:[1] $\mathbb C^2$ の正規直交化 ／ [2] 行列式の等式(2024年度 [6] と同じ)／ [3] 内積かどうか・グラム行列・対角化 ／ [4] 対角化可能かの判定(2問は 2024年度 [3] と同じ)／ [5] $A^4=A$ をみたす行列の固有値。<b>2年とも、ほぼ同じ型の問題が出ています。</b></p>
+      <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
+      <p>過去問は計算と「示せ」の問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました(定理の主張と使い方を覚えればよい)。例外として、授業で「期末前ばらし問題」と予告された問題(<a href="../weeks/week-09.html#s7">第9回 7.</a>)は、過去問に出ていなくても「必須」にしました。</p>
+      <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
+      <script>(function(){var r=document.documentElement,k='linalg-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
+    </div>
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s1">準備:この回で使う基礎</a>
+          <div class="sub">第9回の要点／ブロック行列の積と行列式／基底の延長と行列表示／掃き出し法で固有空間を求める</div></li>
+        <li><a href="#s2">ブロック三角行列の固有多項式</a> <span class="need need-b">必要</span>(§3.4、補題3.4.1、p.2)</li>
+        <li><a href="#s3">重複度</a> <span class="need need-b">必要</span>(定義3.4.2・系3.4.3、p.3)</li>
+        <li><a href="#s4">固有空間の次元は重複度以下</a> <span class="need need-a">必須</span>(定理3.4.4、p.4–5)</li>
+        <li><a href="#s5">行列の上三角化</a> <span class="need need-b">必要</span>(§3.5、定理3.5.1、p.6)</li>
+        <li><a href="#s6">上三角化のための2つの補題</a> <span class="need need-c">参考</span>(補題3.5.2・3.5.3、p.7–9)</li>
+        <li><a href="#s7">上三角化の証明と、実際の計算</a> <span class="need need-a">必須</span>(p.10)</li>
+        <li><a href="#s8">固有値が1つだけの行列</a> <span class="need need-a">必須</span>(定理3.5.4・系3.5.5、ジョルダン標準形、p.11–12)</li>
+        <li><a href="#s9">対角化の計算のレシピ</a> <span class="need need-a">必須</span>(§3.6、p.13–14)</li>
+        <li><a href="#s10">2×2 行列の場合</a> <span class="need need-b">必要</span>(p.14–16)</li>
+        <li><a href="#s11">3×3 行列の例</a> <span class="need need-a">必須</span>(p.17–20)</li>
+        <li><a href="#s12">具体例で練習</a> <span class="need need-a">必須</span></li>
+        <li><a href="#s13">まとめ(この回で覚えること)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s14">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0" data-need="B">0. この回の全体像 <span class="need need-b">必要</span></h2>
+    <p data-need="C">第9回で「固有方程式に重解がなければ対角化可能」と分かりました。では、<b>重解があるとき</b>はどうなるのか。この回は、その判定法、対角化できない行列でもできること(上三角化)、そして実際の計算手順をまとめます。<b>小テストの過去問に直結する回</b>です。</p>
+    <div data-need="B" class="box thm">
+      <div class="label">この回のゴール <span class="need need-b">必要</span></div>
+      <p>① 固有値 $\alpha$ の<b>重複度</b> $m_\alpha$ = 固有方程式の何重解か。いつも $\dim V_\alpha\le m_\alpha$。対角化可能なら、すべての $\alpha$ で等号(定理3.4.4)。<br>
+      ② <b>どんな</b>複素正方行列も、対角成分に固有値が並ぶ<b>上三角行列</b>と相似(定理3.5.1)。<br>
+      ③ 固有値が1つだけの行列が対角化できるのは、<b>はじめからスカラー行列</b> $\alpha I_n$ のときだけ(系3.5.5)。<br>
+      ④ 対角化の<b>レシピ</b>:固有方程式 → 固有空間 → 固有ベクトルを並べて $U$ → $U^{-1}AU=D$。</p>
+    </div>
+    <p data-need="X">紫色の枠は「基礎の復習」、黄色の枠は「板書にないが、流れを理解するために補った部分」、緑の枠は「直感で理解する」です。</p>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1">1. 準備:この回で使う基礎</h2>
+
+    <h3 id="w-eig10" data-need="B">1.1 第9回までの要点 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:対角化可能・相似・固有多項式 <span class="need need-b">必要</span> <a class="xref-link" href="week-09.html#s5" data-xref>→ 第9回 5.〜6.</a><a class="xref-link" href="week-08.html#s6" data-xref>→ 第8回 6.</a></div>
+      <p><b>対角化可能</b> $\iff$ 固有ベクトルからなる基底がある $\iff$ ある対角行列と相似。固有方程式に重解がなければ、対角化可能(系3.3.3)。</p>
+      <p><b>相似:</b>$A\approx B\iff$ ある可逆な $U$ で $UAU^{-1}=B$。「$U^{-1}AU=B$ となる可逆な $U$ がある」と言っても同じ($U$ と $U^{-1}$ の役割を入れ替えるだけ)。相似な行列どうしは、<b>固有多項式が同じ</b>(定理3.2.5)。相似の相似は相似($A\approx B$、$B\approx C$ なら $A\approx C$)。</p>
+      <p><b>$U$ の作り方:</b>$\mathbb C^n$ の基底 $\boldsymbol v_1,\dots,\boldsymbol v_n$ を列に並べて $U=(\boldsymbol v_1|\cdots|\boldsymbol v_n)$ とすると、$U^{-1}AU$ は「$A$ を、この基底で見た行列表示」。その第 $j$ 列は、$A\boldsymbol v_j$ を $\boldsymbol v_1,\dots,\boldsymbol v_n$ で書いたときの係数です。</p>
+      <p><b>直感:</b> 相似な行列は、同じ変換を別の座標軸から見たもの。だから、見る軸をうまく選んで、行列をなるべく簡単な形にしたい。これがこの章の目標です。</p>
+    </div>
+
+    <h3 id="w-block10" data-need="B">1.2 ブロック行列の積と行列式 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:ブロックに分けて計算する <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#det" data-xref>→ 行列式とブロック行列</a><a class="xref-link" href="../basics.html#matrix" data-xref>→ 行列の積</a></div>
+      <p><b>積:</b>大きさが合うように区切れば、ブロックを「数のように」掛けてよい(ただし順番は変えない):
+      $$\begin{aligned}&\left(\begin{array}{c|c}P_1&P_2\\\hline P_3&P_4\end{array}\right)\left(\begin{array}{c|c}Q_1&Q_2\\\hline Q_3&Q_4\end{array}\right)\\&=\left(\begin{array}{c|c}P_1Q_1+P_2Q_3&P_1Q_2+P_2Q_4\\\hline P_3Q_1+P_4Q_3&P_3Q_2+P_4Q_4\end{array}\right).\end{aligned}$$</p>
+      <p><b>行列式:</b>左下が零行列なら、対角ブロックの行列式の積(第5回):
+      $$\det\left(\begin{array}{c|c}P_1&P_2\\\hline O&P_4\end{array}\right)=\det P_1\cdot\det P_4.$$
+      右上の $P_2$ は、何であっても関係ない。</p>
+      <p><b>直感:</b> 左下が $O$ なら、「前半の座標だけの世界」が外に漏れないので、体積の拡大率も「前半の拡大率 × 後半の拡大率」に分かれます。</p>
+    </div>
+
+    <h3 id="w-ext10" data-need="C">1.3 基底の延長 <span class="need need-c">参考</span></h3>
+    <div data-need="C" class="box basic">
+      <div class="label">基礎:一次独立な組を基底に広げる <span class="need need-c">参考</span> <a class="xref-link" href="../basics.html#subsp" data-xref>→ 基底の延長定理</a><a class="xref-link" href="../basics.html#matrep" data-xref>→ 行列表示</a></div>
+      <p>$\dim V=n$ のとき、一次独立な $v_1,\dots,v_k$($k\lt n$)に、適当な $v_{k+1},\dots,v_n$ を付け足して、$V$ の基底にできる。理由:$k\lt n$ なら、$v_1,\dots,v_k$ では届かないベクトルが必ずあるので、それを1本足しても一次独立のまま。$n$ 本になるまでくり返す。</p>
+      <p>特に、<b>$0$ でないベクトル1本</b>は、いつも基底の1本目にできる。例:$\mathbb C^3$ で $\boldsymbol v_1=(2,1,0)$ に、標準基底から $\boldsymbol e_2,\boldsymbol e_3$ を足せば基底になる($\det(\boldsymbol v_1|\boldsymbol e_2|\boldsymbol e_3)=2\ne0$)。</p>
+      <p><b>直感:</b> すでに決めた軸はそのままにして、足りない向きの軸を1本ずつ足していけば、いつでも座標軸がそろいます。</p>
+    </div>
+
+    <h3 id="w-gauss10" data-need="B">1.4 掃き出し法で固有空間を求める <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:$(\alpha I_n-A)\boldsymbol x=\boldsymbol 0$ を解く <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#rowred" data-xref>→ 行基本変形</a><a class="xref-link" href="../basics.html#kerim" data-xref>→ 次元定理</a></div>
+      <p>行基本変形(① 2つの行を入れ替える、② 1つの行を 0 でない数倍する、③ ある行の何倍かを別の行に足す)をしても、連立方程式 $M\boldsymbol x=\boldsymbol 0$ の<b>解は変わらない</b>。だから、$M=\alpha I_n-A$ を簡単な形にしてから、方程式として読めばよい。</p>
+      <p><b>読み方:</b>たとえば $\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&0\end{pmatrix}$ まで変形できたら、$x_1-2x_3=0$、$x_2-2x_3=0$。$x_3$ は自由に選べるので $x_3=c$ とおくと、解は $c\,(2,2,1)$。解の全体が1次元の固有空間で、$(2,2,1)$ が基底。</p>
+      <p><b>次元:</b>解の空間の次元 = 自由に選べる変数の数 = $n-\operatorname{rank}(\alpha I_n-A)$。</p>
+      <p><b>検算のヒント:</b>$\alpha$ が本当に固有値なら $\det(\alpha I_n-A)=0$ なので、変形すると<b>必ず 0 だけの行が出る</b>。出なければ、固有値か変形の計算が間違っています。</p>
+      <p><b>直感:</b> 固有ベクトルは「方向」なので、長さは自由。だから、必ず「自由に選べる変数」が1つ以上残ります。</p>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2" data-need="B">2. ブロック三角行列の固有多項式 <span class="need need-b">必要</span> <span class="page-tag">板書 p.2(§3.4、補題3.4.1)</span></h2>
+    <div data-need="B" class="box thm">
+      <div class="label">補題 3.4.1 <span class="need need-b">必要</span></div>
+      <p>$A_1\in M_k(\mathbb C)$、$A_2\in M_{n-k}(\mathbb C)$、$B\in M_{k,n-k}(\mathbb C)$ として
+      $$A=\left(\begin{array}{c|c}A_1&B\\\hline O&A_2\end{array}\right)\in M_n(\mathbb C)$$
+      とするとき、$\varphi_A(t)=\varphi_{A_1}(t)\,\varphi_{A_2}(t)$。</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.2) <span class="need need-x">不要</span></div>
+      <p>$tI_n$ も同じ位置で区切ると
+      $$tI_n-A=\left(\begin{array}{c|c}tI_k-A_1&-B\\\hline O&tI_{n-k}-A_2\end{array}\right).$$
+      左下が $O$ なので、行列式は対角ブロックの行列式の積(1.2):
+      $$\begin{aligned}&\det(tI_n-A)\\&=\det(tI_k-A_1)\det(tI_{n-k}-A_2).\quad\square\end{aligned}$$</p></div>
+    <p data-need="B"><b>意味:</b>左下が $O$ なら、固有値は対角ブロックごとに別々に求めて合わせればよい。右上の $B$ は固有値に影響しません。くり返し使うと、<b>上三角行列の固有値は対角成分</b>という、よく使う事実になります。</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3" data-need="B">3. 重複度 <span class="need need-b">必要</span> <span class="page-tag">板書 p.3(定義3.4.2・系3.4.3)</span></h2>
+    <div data-need="B" class="box def">
+      <div class="label">定義 3.4.2(重複度、multiplicity) <span class="need need-b">必要</span></div>
+      <p>線形変換 $T:V\to V$ の固有多項式が
+      $$\begin{gathered}\varphi_T(t)=(t-\alpha_1)^{m_1}\cdots(t-\alpha_k)^{m_k}\\(\alpha_i\ne\alpha_j\ (i\ne j))\end{gathered}$$
+      であるとき、$m_i$ を固有値 $\alpha_i$ の<b>重複度</b>という。</p>
+    </div>
+    <p data-need="B">つまり、$\alpha_i$ が固有方程式 $\varphi_T(t)=0$ の何重解か、です。次数を比べると $m_1+\cdots+m_k=n=\dim V$。例:$\varphi(t)=(t-1)(t-2)^2$ なら、$1$ の重複度は 1、$2$ の重複度は 2。</p>
+    <div data-need="C" class="box thm">
+      <div class="label">系 3.4.3 <span class="need need-c">参考</span></div>
+      <p>$A\in M_n(\mathbb C)$ が対角行列と相似で
+      $$A\approx\begin{pmatrix}\alpha_1&&0\\&\ddots&\\0&&\alpha_n\end{pmatrix}$$
+      とすると、$\varphi_A(t)=(t-\alpha_1)\cdots(t-\alpha_n)$。よって、$\alpha_i$ の重複度は、$\alpha_1,\dots,\alpha_n$ の中で $\alpha_i$ と等しいものの個数。</p>
+    </div>
+    <p data-need="X">相似な行列は固有多項式が同じで、対角行列の固有多項式は $\det(tI-D)=\prod(t-\alpha_i)$ だからです。ここでは $\alpha_1,\dots,\alpha_n$ に<b>重複があってよい</b>ことに注意(定義3.4.2 の $\alpha_i$ とは並べ方が違います)。</p>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4" data-need="A">4. 固有空間の次元は重複度以下 <span class="need need-a">必須</span> <span class="page-tag">板書 p.4–5(定理3.4.4)</span></h2>
+    <div data-need="A" class="box thm">
+      <div class="label">定理 3.4.4 <span class="need need-a">必須</span></div>
+      <p>$\dim V=n\lt\infty$、$T:V\to V$ を線形変換、$\alpha$ を $T$ の固有値、$m_\alpha$ を $\alpha$ の重複度とする。</p>
+      <p>・$\dim V_\alpha^T\le m_\alpha$。<br>
+      ・$T$ が対角化可能なら、$\dim V_\alpha^T=m_\alpha$。</p>
+    </div>
+    <p data-need="A"><b>言いかえ:</b>重複度 $m_\alpha$ は「固有ベクトルが何本まで取れるか」の<b>上限</b>です。実際に取れる本数 $\dim V_\alpha^T$ は、それより少ないことがあります。</p>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 690 212" width="690" role="img" aria-label="固有空間の次元は重複度以下"><text class="tm" x="20" y="118">[T] =</text><path d="M76 40 Q62 116 76 192" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><path d="M320 40 Q334 116 320 192" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><rect x="84" y="46" width="110" height="68" rx="0" style="fill:var(--thm);fill-opacity:0.14;stroke:var(--thm);stroke-width:1.3"/><rect x="200" y="46" width="110" height="68" rx="0" style="fill:var(--muted);fill-opacity:0.08;stroke:var(--muted);stroke-width:1"/><rect x="84" y="120" width="110" height="66" rx="0" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3"/><rect x="200" y="120" width="110" height="66" rx="0" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:1.3"/><text class="tm" x="104" y="66" style="text-anchor:middle">α</text><text class="tm" x="139" y="85" style="text-anchor:middle">⋱</text><text class="tm" x="174" y="104" style="text-anchor:middle">α</text><text class="tm" x="255" y="85" style="text-anchor:middle">A</text><text class="tm" x="139" y="158" style="text-anchor:middle">O</text><text class="tm" x="255" y="158" style="text-anchor:middle">B</text><text class="tm" x="139" y="30" style="text-anchor:middle;fill:var(--thm)">k 列</text><text class="tm" x="255" y="30" style="text-anchor:middle">n − k 列</text><text class="tm" x="360" y="60" style="fill:var(--thm)">左の k 列:T(v<tspan baseline-shift="-25%" font-size="75%">j</tspan>) = α v<tspan baseline-shift="-25%" font-size="75%">j</tspan>(固有ベクトル)</text><text class="tm" x="360" y="92">→ φ<tspan baseline-shift="-25%" font-size="75%">T</tspan>(t) = (t − α)<tspan baseline-shift="40%" font-size="75%">k</tspan> φ<tspan baseline-shift="-25%" font-size="75%">B</tspan>(t)</text><text class="tm" x="360" y="124">根 α は、少なくとも k 重</text><text class="tm" x="360" y="156" style="fill:var(--accent)">B の中にも α が残っていれば、さらに増える</text><text class="tm" x="360" y="188" style="fill:var(--thm)">→ dim V<tspan baseline-shift="-25%" font-size="75%">α</tspan> = k ≤ 重複度</text></svg>
+      <figcaption>固有空間の基底 $v_1,\dots,v_k$ を先頭に置いて $V$ の基底に広げたときの行列表示。左上に $\alpha$ が $k$ 個並ぶので、固有多項式は $(t-\alpha)^k$ で割り切れる。</figcaption>
+    </figure>
+    <div data-need="X" class="box proof"><div class="label">証明 前半:$\dim V_\alpha^T\le m_\alpha$(板書 p.4–5) <span class="need need-x">不要</span></div>
+      <p>$k=\dim V_\alpha^T$ とし、$v_1,\dots,v_k$ を $V_\alpha^T$ の基底とする。$v_{k+1},\dots,v_n$ を付け加えて $V$ の基底にする(基底の延長、1.3)。</p>
+      <p>$T(v_j)=\alpha v_j$($1\le j\le k$)なので、この基底による $T$ の行列表示の左から $k$ 列は、$\alpha$ が斜めに並んで残りは 0:
+      $$[T]=\left(\begin{array}{c|c}\alpha I_k&A\\\hline O&B\end{array}\right).$$
+      補題3.4.1 より
+      $$\varphi_T(t)=(t-\alpha)^k\,\varphi_B(t).$$
+      よって $\alpha$ は $\varphi_T(t)=0$ の少なくとも $k$ 重解。つまり $\dim V_\alpha^T=k\le m_\alpha$。</p></div>
+    <div data-need="X" class="box proof"><div class="label">証明 後半:対角化可能なら等号(板書 p.5「3.4.3 より従う」を補ったもの) <span class="need need-x">不要</span></div>
+      <p>$T$ が対角化可能なら、固有ベクトルからなる基底 $v_1,\dots,v_n$($T(v_i)=\alpha_iv_i$)がある。系3.4.3 より、$m_\alpha$ は $\alpha_i=\alpha$ となる $i$ の個数。その $m_\alpha$ 本の $v_i$ は $V_\alpha^T$ に入り、一次独立なので $\dim V_\alpha^T\ge m_\alpha$。前半と合わせて等号。 $\square$</p></div>
+    <div data-need="A" class="box supp"><div class="label">逆も成り立つ:対角化可能の判定法(板書にない補足) <span class="need need-a">必須</span></div>
+      <p><b>すべての固有値 $\alpha$ で $\dim V_\alpha^T=m_\alpha$ なら、$T$ は対角化可能。</b>証明:$\alpha_1,\dots,\alpha_k$ を全ての固有値とする。各 $V_{\alpha_i}^T$ の基底を全部集めると、本数は $m_{\alpha_1}+\cdots+m_{\alpha_k}=n$。これらの一次結合が $0$ なら、固有値ごとにまとめて $u_1+\cdots+u_k=0$($u_i\in V_{\alpha_i}^T$)。分解の一意性(定理3.3.4 (2))から $u_i=0$、そして各 $V_{\alpha_i}^T$ の基底は一次独立なので、係数は全部 0。よって $n$ 本は一次独立で、$V$ の基底になる。</p>
+      <p>つまり
+      $$\begin{gathered}T\text{ が対角化可能}\\\Updownarrow\\\text{すべての固有値 }\alpha\text{ で }\dim V_\alpha^T=m_\alpha.\end{gathered}$$
+      固有値では $1\le\dim V_\alpha^T\le m_\alpha$ なので、<b>重複度 1 の固有値は調べなくてよい</b>。調べるのは、重複度 2 以上の固有値だけです。</p></div>
+    <figure data-need="B" class="fig">
+      <svg viewBox="0 0 690 372" width="690" role="img" aria-label="対角化の判定と計算の流れ"><rect x="170" y="10" width="340" height="44" rx="6" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:1.4"/><text class="tm" x="340" y="37" style="text-anchor:middle">1° φ(t) = 0 を解いて、固有値と重複度を求める</text><line x1="340" y1="54" x2="340" y2="73.6" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="340,82 335.6,73 344.4,73" style="fill:var(--muted)"/><rect x="210" y="84" width="260" height="40" rx="6" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1.4"/><text class="tm" x="340" y="109" style="text-anchor:middle">重解はあるか?</text><line x1="210" y1="104" x2="137.5" y2="140.2" style="stroke:var(--thm);stroke-width:2;fill:none"/><polygon points="130,144 136.1,136 140,143.9" style="fill:var(--thm)"/><text class="tm" x="126" y="116" style="text-anchor:middle;fill:var(--thm)">ない</text><line x1="470" y1="104" x2="513.4" y2="138.8" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="520,144 510.2,141.8 515.7,134.9" style="fill:var(--muted)"/><text class="tm" x="524" y="116" style="text-anchor:middle">ある</text><rect x="10" y="146" width="230" height="54" rx="6" style="fill:var(--thm);fill-opacity:0.12;stroke:var(--thm);stroke-width:1.4"/><text class="tm" x="125" y="168" style="text-anchor:middle">対角化可能</text><text class="tm" x="125" y="188" style="text-anchor:middle">(系 3.3.3)</text><rect x="360" y="146" width="320" height="54" rx="6" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted);stroke-width:1.4"/><text class="tm" x="520" y="168" style="text-anchor:middle">重解の固有値ごとに</text><text class="tm" x="520" y="188" style="text-anchor:middle">固有空間の次元 = 重複度 か?</text><line x1="440" y1="200" x2="357.7" y2="236.6" style="stroke:var(--thm);stroke-width:2;fill:none"/><polygon points="350,240 356.4,232.3 360,240.4" style="fill:var(--thm)"/><text class="tm" x="362" y="216" style="text-anchor:middle;fill:var(--thm)">すべて等しい</text><line x1="590" y1="200" x2="590" y2="231.6" style="stroke:var(--ex);stroke-width:2;fill:none"/><polygon points="590,240 585.6,231 594.4,231" style="fill:var(--ex)"/><text class="tm" x="634" y="226" style="text-anchor:middle;fill:var(--ex)">足りない</text><rect x="200" y="242" width="230" height="40" rx="6" style="fill:var(--thm);fill-opacity:0.12;stroke:var(--thm);stroke-width:1.4"/><text class="tm" x="315" y="267" style="text-anchor:middle">対角化可能</text><rect x="480" y="242" width="200" height="40" rx="6" style="fill:var(--ex);fill-opacity:0.12;stroke:var(--ex);stroke-width:1.4"/><text class="tm" x="580" y="267" style="text-anchor:middle">対角化できない</text><line x1="125" y1="200" x2="195.3" y2="305" style="stroke:var(--thm);stroke-width:2;fill:none"/><polygon points="200,312 191.3,307 198.6,302.1" style="fill:var(--thm)"/><line x1="315" y1="282" x2="315" y2="303.6" style="stroke:var(--thm);stroke-width:2;fill:none"/><polygon points="315,312 310.6,303 319.4,303" style="fill:var(--thm)"/><rect x="90" y="314" width="500" height="44" rx="6" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:1.4"/><text class="tm" x="340" y="341" style="text-anchor:middle">2° 3° 固有空間の基底を並べて U を作る → U⁻¹AU = D</text></svg>
+      <figcaption>対角化できるかの判定と、計算の流れ。重解がなければ即座に「可能」。重解があれば、その固有空間の次元だけを調べる。</figcaption>
+    </figure>
+    <div data-need="B" class="box ex"><div class="label">例:重複度は同じ 2 でも <span class="need need-b">必要</span></div>
+      <p>$\begin{pmatrix}2&0\\0&2\end{pmatrix}$ と $\begin{pmatrix}2&1\\0&2\end{pmatrix}$ は、どちらも $\varphi(t)=(t-2)^2$ で、固有値 $2$ の重複度は 2。固有空間は、前者が $\mathbb C^2$ 全体(2次元、対角化可能)、後者が $\langle(1,0)\rangle$ だけ(1次元、対角化できない)。</p></div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する <span class="need need-c">参考</span></div>
+      <p>重複度 2 の固有値は、「本来なら別々の2つの固有値が、たまたま重なった」もの。重なるとき、2本の固有ベクトルの向きが別々のまま残れば対角化でき、<b>向きまで重なって1本になってしまう</b>と、軸が足りずに対角化できません。</p>
+    </div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5" data-need="B">5. 行列の上三角化 <span class="need need-b">必要</span> <span class="page-tag">板書 p.6(§3.5、定理3.5.1)</span></h2>
+    <p data-need="C">対角化できない行列があると分かりました。では、どこまでなら<b>必ず</b>簡単にできるのか。その答えが上三角化です。(板書では「上半三角化」「上半三角行列」と呼んでいます。上三角行列と同じ意味です。)</p>
+    <div data-need="B" class="box thm">
+      <div class="label">定理 3.5.1 <span class="need need-b">必要</span></div>
+      <p>$A\in M_n(\mathbb C)$ とし
+      $$\varphi_A(t)=(t-\alpha_1)\cdots(t-\alpha_n)$$
+      とする(重解をもつ場合も考えている)。すると、$A$ は、ある
+      $$\begin{pmatrix}\alpha_1&&*\\&\ddots&\\0&&\alpha_n\end{pmatrix}$$
+      という形をした行列(上三角行列)と相似である。</p>
+    </div>
+    <p data-need="C">代数学の基本定理より、複素係数の $n$ 次式は必ず $n$ 個の1次式の積に分かれるので、仮定は<b>いつでも</b>みたされます。つまり、<b>どんな複素正方行列も上三角化できます</b>。しかも、対角に並べる固有値の順番は、自由に指定できます。</p>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:対角化より、ずっとゆるい要求 <span class="need need-c">参考</span></div>
+      <p>対角化は「$n$ 本の軸が<b>全部</b>、向きを変えない」という厳しい要求です。上三角化は「1本目の軸は向きを変えない。2本目は、1本目と2本目の作る平面から出なければよい。3本目は、3本目までの作る空間から出なければよい…」という要求。後の軸ほど自由がきくので、いつでも実現できます。</p>
+    </div>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6" data-need="C">6. 上三角化のための2つの補題 <span class="need need-c">参考</span> <span class="page-tag">板書 p.7–9(補題3.5.2・3.5.3)</span></h2>
+    <div data-need="C" class="box thm">
+      <div class="label">補題 3.5.2(1列目を片づける) <span class="need need-c">参考</span></div>
+      <p>$A\in M_n(\mathbb C)$ とし、$\alpha$ を $A$ の任意の固有値とする。ある $B\in M_{n-1}(\mathbb C)$ と $\boldsymbol w\in M_{1,n-1}(\mathbb C)$(横ベクトル)が存在して
+      $$A\approx\left(\begin{array}{c|c}\alpha&\boldsymbol w\\\hline\boldsymbol 0&B\end{array}\right).$$</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.7–8) <span class="need need-x">不要</span></div>
+      <p>$\boldsymbol v_1\in\mathbb C^n$ を、$A$ の $\alpha$ に属する固有ベクトルとする。$\boldsymbol v_1\ne\boldsymbol 0$ なので、$\boldsymbol v_2,\dots,\boldsymbol v_n$ を適当に選んで、$\boldsymbol v_1,\dots,\boldsymbol v_n$ を $\mathbb C^n$ の基底にできる。この基底で $T_A$ を行列表示すると、$A\boldsymbol v_1=\alpha\boldsymbol v_1$ だから、第1列は $(\alpha,0,\dots,0)^{\mathsf T}$。つまり、上の形になる。 $\square$</p></div>
+    <p data-need="C">2列目以降($\boldsymbol w$ と $B$)がどうなるかは、何も言っていません。「1列目だけは必ずきれいにできる」という補題です。</p>
+    <div data-need="C" class="box thm">
+      <div class="label">補題 3.5.3(対角ブロックは、別々に取りかえてよい) <span class="need need-c">参考</span></div>
+      <p>$1\le k\lt n$、$A_1,B_1\in M_k(\mathbb C)$、$A_2,B_2\in M_{n-k}(\mathbb C)$、$C\in M_{k,n-k}(\mathbb C)$ とする。$A_1\approx B_1$、$A_2\approx B_2$ ならば、ある $C'\in M_{k,n-k}(\mathbb C)$ が存在して
+      $$\left(\begin{array}{c|c}A_1&C\\\hline O&A_2\end{array}\right)\approx\left(\begin{array}{c|c}B_1&C'\\\hline O&B_2\end{array}\right).$$</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.9) <span class="need need-x">不要</span></div>
+      <p>$U_1\in GL_k(\mathbb C)$、$U_2\in GL_{n-k}(\mathbb C)$ が存在して $U_1A_1U_1^{-1}=B_1$、$U_2A_2U_2^{-1}=B_2$ となる。
+      $$\begin{gathered}U=\left(\begin{array}{c|c}U_1&O\\\hline O&U_2\end{array}\right)\\\text{とおくと}\quad U^{-1}=\left(\begin{array}{c|c}U_1^{-1}&O\\\hline O&U_2^{-1}\end{array}\right).\end{gathered}$$
+      ブロックごとに計算して(1.2)
+      $$\begin{aligned}&U\left(\begin{array}{c|c}A_1&C\\\hline O&A_2\end{array}\right)U^{-1}\\&=\left(\begin{array}{c|c}U_1A_1&U_1C\\\hline O&U_2A_2\end{array}\right)U^{-1}\\&=\left(\begin{array}{c|c}U_1A_1U_1^{-1}&U_1CU_2^{-1}\\\hline O&U_2A_2U_2^{-1}\end{array}\right)\\&=\left(\begin{array}{c|c}B_1&U_1CU_2^{-1}\\\hline O&B_2\end{array}\right).\end{aligned}$$
+      $C'=U_1CU_2^{-1}$ とすればよい。 $\square$</p></div>
+    <p data-need="C"><b>意味:</b>前半の軸だけ、後半の軸だけを、それぞれの中で取りかえても、左下の $O$ は壊れません。だから、右下のブロックを「あとからゆっくり」きれいにできます。</p>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7" data-need="A">7. 上三角化の証明と、実際の計算 <span class="need need-a">必須</span> <span class="page-tag">板書 p.10(3.5.1 の証明)</span></h2>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 660 240" width="660" role="img" aria-label="上三角化の手順"><text class="tm" x="92" y="28" style="text-anchor:middle">A</text><path d="M20 42 Q6 116 20 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><path d="M164 42 Q178 116 164 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><rect x="26" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="41" y="70" style="text-anchor:middle">*</text><rect x="60" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="75" y="70" style="text-anchor:middle">*</text><rect x="94" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="109" y="70" style="text-anchor:middle">*</text><rect x="128" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="143" y="70" style="text-anchor:middle">*</text><rect x="26" y="84" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="41" y="104" style="text-anchor:middle">*</text><rect x="60" y="84" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="75" y="104" style="text-anchor:middle">*</text><rect x="94" y="84" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="109" y="104" style="text-anchor:middle">*</text><rect x="128" y="84" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="143" y="104" style="text-anchor:middle">*</text><rect x="26" y="118" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="41" y="138" style="text-anchor:middle">*</text><rect x="60" y="118" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="75" y="138" style="text-anchor:middle">*</text><rect x="94" y="118" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="109" y="138" style="text-anchor:middle">*</text><rect x="128" y="118" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="143" y="138" style="text-anchor:middle">*</text><rect x="26" y="152" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="41" y="172" style="text-anchor:middle">*</text><rect x="60" y="152" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="75" y="172" style="text-anchor:middle">*</text><rect x="94" y="152" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="109" y="172" style="text-anchor:middle">*</text><rect x="128" y="152" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="143" y="172" style="text-anchor:middle">*</text><line x1="180" y1="116" x2="213.6" y2="116" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="222,116 213,120.4 213,111.6" style="fill:var(--muted)"/><text class="tm" x="314" y="28" style="text-anchor:middle">固有ベクトルを1本目に</text><path d="M242 42 Q228 116 242 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><path d="M386 42 Q400 116 386 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><rect x="248" y="50" width="30" height="30" rx="3" style="fill:var(--thm);fill-opacity:0.2"/><text class="tm" x="263" y="70" style="text-anchor:middle;fill:var(--thm)">α₁</text><rect x="282" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="297" y="70" style="text-anchor:middle">*</text><rect x="316" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="331" y="70" style="text-anchor:middle">*</text><rect x="350" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="365" y="70" style="text-anchor:middle">*</text><text class="tm" x="263" y="104" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="282" y="84" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="297" y="104" style="text-anchor:middle">*</text><rect x="316" y="84" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="331" y="104" style="text-anchor:middle">*</text><rect x="350" y="84" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="365" y="104" style="text-anchor:middle">*</text><text class="tm" x="263" y="138" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="282" y="118" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="297" y="138" style="text-anchor:middle">*</text><rect x="316" y="118" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="331" y="138" style="text-anchor:middle">*</text><rect x="350" y="118" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="365" y="138" style="text-anchor:middle">*</text><text class="tm" x="263" y="172" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="282" y="152" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="297" y="172" style="text-anchor:middle">*</text><rect x="316" y="152" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="331" y="172" style="text-anchor:middle">*</text><rect x="350" y="152" width="30" height="30" rx="3" style="fill:var(--accent);fill-opacity:0.2"/><text class="tm" x="365" y="172" style="text-anchor:middle">*</text><line x1="402" y1="116" x2="435.6" y2="116" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="444,116 435,120.4 435,111.6" style="fill:var(--muted)"/><text class="tm" x="536" y="28" style="text-anchor:middle">右下 B で同じことをくり返す</text><path d="M464 42 Q450 116 464 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><path d="M608 42 Q622 116 608 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/><rect x="470" y="50" width="30" height="30" rx="3" style="fill:var(--thm);fill-opacity:0.2"/><text class="tm" x="485" y="70" style="text-anchor:middle;fill:var(--thm)">α₁</text><rect x="504" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="519" y="70" style="text-anchor:middle">*</text><rect x="538" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="553" y="70" style="text-anchor:middle">*</text><rect x="572" y="50" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="587" y="70" style="text-anchor:middle">*</text><text class="tm" x="485" y="104" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="504" y="84" width="30" height="30" rx="3" style="fill:var(--thm);fill-opacity:0.2"/><text class="tm" x="519" y="104" style="text-anchor:middle;fill:var(--thm)">α₂</text><rect x="538" y="84" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="553" y="104" style="text-anchor:middle">*</text><rect x="572" y="84" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="587" y="104" style="text-anchor:middle">*</text><text class="tm" x="485" y="138" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="519" y="138" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="538" y="118" width="30" height="30" rx="3" style="fill:var(--thm);fill-opacity:0.2"/><text class="tm" x="553" y="138" style="text-anchor:middle;fill:var(--thm)">α₃</text><rect x="572" y="118" width="30" height="30" rx="3" style="fill:var(--muted);fill-opacity:0.12"/><text class="tm" x="587" y="138" style="text-anchor:middle">*</text><text class="tm" x="485" y="172" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="519" y="172" style="text-anchor:middle;fill:var(--muted)">0</text><text class="tm" x="553" y="172" style="text-anchor:middle;fill:var(--muted)">0</text><rect x="572" y="152" width="30" height="30" rx="3" style="fill:var(--thm);fill-opacity:0.2"/><text class="tm" x="587" y="172" style="text-anchor:middle;fill:var(--thm)">α₄</text><text class="tm" x="330" y="222" style="text-anchor:middle">青い部分が B(1つ小さい正方行列)。帰納法の仮定で、B は上三角にできる</text></svg>
+      <figcaption>補題3.5.2 で1列目を片づけると、右下に1つ小さい行列 $B$ が残る。$B$ にも同じことをすれば、最後まで上三角になる。</figcaption>
+    </figure>
+    <div data-need="X" class="box proof"><div class="label">定理3.5.1 の証明(板書 p.10) <span class="need need-x">不要</span></div>
+      <p>$n$ についての帰納法。$n=1$ のときは、$1\times1$ 行列 $(\alpha_1)$ がすでに上三角なので明らか。</p>
+      <p>$n-1$ のとき正しいとする。補題3.5.2 を固有値 $\alpha_1$ に使って
+      $$\begin{gathered}A\approx\left(\begin{array}{c|c}\alpha_1&\boldsymbol w\\\hline\boldsymbol 0&B\end{array}\right),\\B\in M_{n-1}(\mathbb C).\end{gathered}$$
+      相似な行列の固有多項式は等しいので、補題3.4.1 より $\varphi_A(t)=(t-\alpha_1)\varphi_B(t)$。$\varphi_A(t)=(t-\alpha_1)\cdots(t-\alpha_n)$ と比べて
+      $$\varphi_B(t)=(t-\alpha_2)\cdots(t-\alpha_n).$$
+      帰納法の仮定より
+      $$B\approx\begin{pmatrix}\alpha_2&&*\\&\ddots&\\0&&\alpha_n\end{pmatrix}.$$
+      よって、補題3.5.3($k=1$、$A_1=B_1=(\alpha_1)$)より
+      $$A\approx\left(\begin{array}{c|ccc}\alpha_1&&*&\\\hline&\alpha_2&&*\\\boldsymbol 0&&\ddots&\\&0&&\alpha_n\end{array}\right).\quad\square$$</p></div>
+    <div data-need="C" class="box ex"><div class="label">例:証明のとおりに、上三角化してみる(板書にない補足) <span class="need need-c">参考</span></div>
+      <p>$A=\begin{pmatrix}1&2&2\\0&2&1\\-1&2&2\end{pmatrix}$。$\varphi_A(t)=(t-1)(t-2)^2$ で、固有値 $2$ の固有空間は $\langle(2,1,0)\rangle$ だけ(1次元で、重複度 2 に足りない)なので、対角化はできません(<a href="../exercises/kakomon-2024.html#p3" data-xref>過去問 2024年度 [3](1)</a> の行列)。上三角化ならできます。</p>
+      <p><b>① 1列目。</b>固有ベクトル $\boldsymbol v_1=(2,1,0)$(固有値 2)に $\boldsymbol e_2,\boldsymbol e_3$ を足して基底にする。残りの2本の像を、この基底で書く:
+      $$\begin{aligned}A\boldsymbol e_2&=(2,2,2)=\boldsymbol v_1+\boldsymbol e_2+2\boldsymbol e_3,\\A\boldsymbol e_3&=(2,1,2)=\boldsymbol v_1+2\boldsymbol e_3.\end{aligned}$$
+      係数を列に並べて
+      $$\begin{gathered}A\approx\left(\begin{array}{c|cc}2&1&1\\\hline0&1&0\\0&2&2\end{array}\right),\\B=\begin{pmatrix}1&0\\2&2\end{pmatrix}.\end{gathered}$$</p>
+      <p><b>② 右下の $B$。</b>$B$ の固有値は $2,1$。$B\begin{pmatrix}0\\1\end{pmatrix}=2\begin{pmatrix}0\\1\end{pmatrix}$ なので、固有値 $2$ の固有ベクトルは $(0,1)$、つまり元の座標では $\boldsymbol e_3$。だから $\boldsymbol e_3$ を先にして、基底を $\boldsymbol v_1,\boldsymbol e_3,\boldsymbol e_2$ の順に並べ替える。</p>
+      <p><b>③ 完成。</b>①の式を、この順番で読み直すと
+      $$\begin{gathered}P=\begin{pmatrix}2&0&0\\1&0&1\\0&1&0\end{pmatrix},\\P^{-1}AP=\begin{pmatrix}2&1&1\\0&2&2\\0&0&1\end{pmatrix}.\end{gathered}$$
+      対角に固有値 $2,2,1$ が並びました(①で $1$ から始めれば、別の順番になります)。検算は $AP=P\begin{pmatrix}2&1&1\\0&2&2\\0&0&1\end{pmatrix}$ を確かめるのが楽です。</p></div>
+    <div data-need="A" class="box supp"><div class="label">直交行列(ユニタリ行列)で上三角化する(板書にない補足・過去問で必要) <span class="need need-a">必須</span></div>
+      <p>過去問では「<b>直交行列 $P$ を用いて</b>上三角化せよ」と出ています。板書の証明では、$\boldsymbol v_2,\dots,\boldsymbol v_n$ を「適当に」選びました。そこを、<b>正規直交基底になるように</b>選べばよいだけです:</p>
+      <p>① 固有ベクトル $\boldsymbol v_1$ を長さ 1 にして $\boldsymbol u_1$ とする。② $\boldsymbol u_1$ に直交する単位ベクトルを足して、正規直交基底 $\boldsymbol u_1,\dots,\boldsymbol u_n$ にする(シュミットの直交化、第2回 8.)。③ 右下の $B$ でも、$\mathbb C^{n-1}$ の正規直交基底を使って同じことをする。</p>
+      <p>正規直交基底を並べた行列は、実数なら直交行列、複素数ならユニタリ行列で、それらの積も直交行列(ユニタリ行列)。だから、全部まとめた $P$ も直交行列(ユニタリ行列)です。実行列を<b>直交行列(実数)</b>で上三角化するには、固有値がすべて実数であることが必要です。</p>
+      <p><b>計算を速くするコツ:</b>固有ベクトルが2本見つかるなら、その2本をこの順にシュミットで直交化して $\boldsymbol u_1,\boldsymbol u_2$ とすると、3次では残り1本を足すだけで、1回で終わります。</p></div>
+
+    <!-- ===================== 8 ===================== -->
+    <div data-need="A" class="box kakomon" id="kk-p4"><div class="label">過去問:小テスト(2024年12月24日) [4] <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#p4" data-xref>→ 過去問の解説</a></div>
+      <p class="kk-tools"><b>道具がそろったので、過去問を解いてみます。</b>使うもの:上三角化の考え方(5.〜7.)、固有ベクトルの求め方(第8回 5.)、シュミットの直交化(第2回 8.)。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}5&-3&6\\2&0&6\\-4&4&-1\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>① 固有値。</b>$\varphi_A(t)=\det(tI-A)=t^3-(\operatorname{tr}A)t^2+c\,t-\det A$ で、$\operatorname{tr}A=4$、$c$(2次の主小行列式の和)$=(0+6)+(-5+24)+(0-24)=1$、$\det A=-6$。よって
+      $$\varphi_A(t)=t^3-4t^2+t+6=(t+1)(t-2)(t-3).$$
+      ($t=-1$ を代入すると 0 なので $t+1$ で割れる。)固有値は $2,\ -1,\ 3$(すべて実数)。</p>
+      <p><b>② $\lambda=2$ の固有ベクトル。</b>$(A-2I)\boldsymbol x=\boldsymbol 0$:$3x_1-3x_2+6x_3=0$、$2x_1-2x_2+6x_3=0$ から $x_3=0$、$x_1=x_2$。$\boldsymbol v_1=(1,1,0)$、$\boldsymbol u_1=\dfrac1{\sqrt2}(1,1,0)$。</p>
+      <p><b>③ $\lambda=-1$ の固有ベクトルを直交化。</b>$(A+I)\boldsymbol x=\boldsymbol 0$:第3式 $-4x_1+4x_2=0$ から $x_1=x_2$、第1式 $6x_1-3x_2+6x_3=0$ から $x_3=-\frac12x_1$。$\boldsymbol v_2=(2,2,-1)$。シュミット:$(\boldsymbol v_2,\boldsymbol u_1)=\frac{4}{\sqrt2}=2\sqrt2$ なので
+      $$\boldsymbol w=\boldsymbol v_2-2\sqrt2\,\boldsymbol u_1=(2,2,-1)-(2,2,0)=(0,0,-1).$$
+      長さは 1。向きは逆にしてもよいので $\boldsymbol u_2=(0,0,1)$ とする。</p>
+      <p><b>④ 残りの1本。</b>$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル:第3成分が 0 で $(1,1,0)$ に直交するものとして $\boldsymbol u_3=\dfrac1{\sqrt2}(1,-1,0)$。</p>
+      <p><b>⑤ ${}^tPAP$ を計算。</b>$P=(\boldsymbol u_1\ \boldsymbol u_2\ \boldsymbol u_3)$ の $(i,j)$ 成分は $(A\boldsymbol u_j,\boldsymbol u_i)$:</p>
+      <ul>
+        <li>$A\boldsymbol u_1=2\boldsymbol u_1$ → 第1列 $(2,0,0)$。</li>
+        <li>$A\boldsymbol u_2=A(0,0,1)^{\mathsf T}=(6,6,-1)^{\mathsf T}=6\sqrt2\,\boldsymbol u_1-\boldsymbol u_2$ → 第2列 $(6\sqrt2,\ -1,\ 0)$。</li>
+        <li>$A\boldsymbol u_3=\frac1{\sqrt2}(8,2,-8)^{\mathsf T}$。$(A\boldsymbol u_3,\boldsymbol u_1)=\frac{8+2}{2}=5$、$(A\boldsymbol u_3,\boldsymbol u_2)=-\frac{8}{\sqrt2}=-4\sqrt2$、$(A\boldsymbol u_3,\boldsymbol u_3)=\frac{8-2}{2}=3$ → 第3列 $(5,\ -4\sqrt2,\ 3)$。</li>
+      </ul>
+      <p><b>答え</b>
+      $$P=\begin{pmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\ \frac1{\sqrt2}&0&-\frac1{\sqrt2}\\ 0&1&0\end{pmatrix},$$
+      $$P^{-1}AP={}^tPAP=\begin{pmatrix}2&6\sqrt2&5\\0&-1&-4\sqrt2\\0&0&3\end{pmatrix}.$$
+      ($P$ の列は正規直交なので、$P$ は直交行列。)</p>
+      <p class="kk-tools">必要な概念・つまずきやすい点・確かめは、<a href="../exercises/kakomon-2024.html#p4" data-xref>過去問の解説ページの [4]</a> にあります。</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-1"><div class="label">練習 [4]-1(過去問 2024年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-1" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:まず 2×2 で、上三角化の仕組みをつかむ。固有ベクトル1本と、それに直交する1本だけ。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&2\\-1&4\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p>$\varphi_A(t)=(t-1)(t-4)+2=t^2-5t+6=(t-2)(t-3)$。</p>
+      <p>$\lambda=2$:$A-2I=\begin{pmatrix}-1&2\\-1&2\end{pmatrix}$ から $x_1=2x_2$、$\boldsymbol u_1=\frac1{\sqrt5}(2,1)$。直交する単位ベクトル $\boldsymbol u_2=\frac1{\sqrt5}(-1,2)$。</p>
+      <p>$A\boldsymbol u_1=2\boldsymbol u_1$。$A\boldsymbol u_2=\frac1{\sqrt5}(3,9)$ で、$(A\boldsymbol u_2,\boldsymbol u_1)=\frac{6+9}5=3$、$(A\boldsymbol u_2,\boldsymbol u_2)=\frac{-3+18}5=3$。</p>
+      <p><b>答え</b> $P=\dfrac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}2&3\\0&3\end{pmatrix}$。(対角は固有値 $2,3$。)</p>
+      </details>
+    </div><!--kakomon-->
+    <div data-need="A" class="box kakomon renshu" id="r4-2"><div class="label">練習 [4]-2(過去問 2024年度 [4] と同じ型・オリジナル) <span class="need need-a">必須</span> <a class="xref-link" href="../exercises/kakomon-2024.html#r4-2" data-xref>→ 解説ページ</a></div>
+      <p class="kk-tools">ねらい:過去問 [4] と同じ 3×3。固有値 1 の固有ベクトル → 固有値 −1 の固有ベクトルを直交化 → 残りの1本。</p>
+      <p><b>問題</b> $A=\begin{pmatrix}1&-2&2\\-2&1&1\\-2&2&0\end{pmatrix}$ を直交行列 $P$ を用いて上三角化せよ。(固有値は $1,-1,2$ である。)</p>
+      <details class="kk-ans"><summary>解答を見る</summary>
+      <p><b>固有値 1。</b>$A-I=\begin{pmatrix}0&-2&2\\-2&0&1\\-2&2&-1\end{pmatrix}$ から $x_2=x_3$、$2x_1=x_3$。$\boldsymbol v_1=(1,2,2)$、$\|\boldsymbol v_1\|=3$、$\boldsymbol u_1=\frac13(1,2,2)$。</p>
+      <p><b>固有値 −1。</b>$A+I=\begin{pmatrix}2&-2&2\\-2&2&1\\-2&2&1\end{pmatrix}$ から $x_1-x_2+x_3=0$、$-2x_1+2x_2+x_3=0$、よって $x_3=0$、$x_1=x_2$。$\boldsymbol v_2=(1,1,0)$。<br>
+      シュミット:$(\boldsymbol v_2,\boldsymbol u_1)=\frac{1+2}3=1$、$\boldsymbol w=\boldsymbol v_2-\boldsymbol u_1=\frac13(2,1,-2)$(長さ 1)。$\boldsymbol u_2=\frac13(2,1,-2)$。</p>
+      <p><b>残り。</b>$\boldsymbol u_1,\boldsymbol u_2$ に直交する単位ベクトル $\boldsymbol u_3=\frac13(2,-2,1)$。</p>
+      <p><b>各列(座標は内積で取り出す)。</b></p>
+      <ul>
+        <li>$A\boldsymbol u_1=\boldsymbol u_1$ → 第1列 $(1,0,0)$。</li>
+        <li>$A\boldsymbol u_2=\frac13(-4,-5,-2)$。$(A\boldsymbol u_2,\boldsymbol u_1)=\frac{-4-10-4}9=-2$、$(A\boldsymbol u_2,\boldsymbol u_2)=\frac{-8-5+4}9=-1$、$(A\boldsymbol u_2,\boldsymbol u_3)=\frac{-8+10-2}9=0$ → 第2列 $(-2,-1,0)$。</li>
+        <li>$A\boldsymbol u_3=\frac13(8,-5,-8)$。同様に $\frac{8-10-16}9=-2$、$\frac{16-5+16}9=3$、$\frac{16+10-8}9=2$ → 第3列 $(-2,3,2)$。</li>
+      </ul>
+      <p><b>答え</b> $P=\dfrac13\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}$、$P^{-1}AP=\begin{pmatrix}1&-2&-2\\0&-1&3\\0&0&2\end{pmatrix}$。</p>
+      </details>
+    </div><!--kakomon-->
+    <h2 id="s8" data-need="A">8. 固有値が1つだけの行列 <span class="need need-a">必須</span> <span class="page-tag">板書 p.11–12(定理3.5.4・系3.5.5・参考)</span></h2>
+    <div data-need="C" class="box thm">
+      <div class="label">定理 3.5.4 <span class="need need-c">参考</span></div>
+      <p>対角成分がすべて同じ $\alpha$ である上三角行列
+      $$A=\begin{pmatrix}\alpha&&*\\&\ddots&\\0&&\alpha\end{pmatrix}\in M_n(\mathbb C)$$
+      が対角化可能であるための必要十分条件は、$A$ がスカラー行列 $\alpha I_n$ であること($*$ が全部 0)。</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.11) <span class="need need-x">不要</span></div>
+      <p><b>十分性:</b>$A=\alpha I_n$ なら、すでに対角行列なので明らか。</p>
+      <p><b>必要性:</b>$A$ の固有多項式は $(t-\alpha)^n$ なので、$A$ の固有値は $\alpha$ だけ。もし $A$ が対角化可能なら、対角行列の対角成分には固有値しか並ばないので、$A\approx\alpha I_n$。一方、$\alpha I_n$ と相似な行列は
+      $$U(\alpha I_n)U^{-1}=\alpha\,UU^{-1}=\alpha I_n$$
+      だけ。よって $A=\alpha I_n$。 $\square$</p></div>
+    <div data-need="B" class="box thm">
+      <div class="label">系 3.5.5(板書 p.12) <span class="need need-b">必要</span></div>
+      <p>固有値が1つしかない正方行列で対角化可能なものは、スカラー行列に限る。</p>
+    </div>
+    <div data-need="C" class="box proof"><div class="label">証明(板書 p.12) <span class="need need-c">参考</span></div>
+      <p>$A$ の固有値が $\alpha$ だけなら、定理3.5.1 より、$A$ は対角成分がすべて $\alpha$ の上三角行列 $A'$ と相似。$A$ が対角化可能なら $A'$ も対角化可能なので、定理3.5.4 より $A'=\alpha I_n$。$\alpha I_n$ と相似な行列は $\alpha I_n$ だけなので $A=\alpha I_n$。 $\square$</p></div>
+    <p data-need="A"><b>使いどころ:</b>固有多項式が $(t-\alpha)^n$ になったら、<b>固有空間を計算するまでもなく</b>「$A\ne\alpha I_n$ なので対角化できない」と答えられます。<a href="../exercises/kakomon-2024.html#p3" data-xref>過去問 2024年度 [3](2)</a>(固有多項式 $(t-2)^3$)は、これで一瞬です。</p>
+    <div data-need="X" class="box note-box">
+      <div class="label">参考(板書 p.12):ジョルダン標準形 <span class="need need-x">不要</span></div>
+      <p>対角に $\alpha$、その1つ右上に $1$ が並ぶ行列
+      $$J_n(\alpha)=\begin{pmatrix}\alpha&1&&0\\&\alpha&\ddots&\\&&\ddots&1\\0&&&\alpha\end{pmatrix}\in M_n(\mathbb C)$$
+      を<b>ジョルダン(Jordan)細胞</b>という。任意の正方行列は、ジョルダン細胞を対角に並べた
+      $$\begin{pmatrix}J_{k_1}(\alpha_1)&&0\\&\ddots&\\0&&J_{k_r}(\alpha_r)\end{pmatrix}$$
+      という形の行列と相似になる(<b>ジョルダン標準形</b>)。$\alpha_1,\dots,\alpha_r$ には同じものがあってもよい。全部の細胞の大きさが 1 のときが、対角化可能な場合です。</p>
+    </div>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9" data-need="A">9. 対角化の計算のレシピ <span class="need need-a">必須</span> <span class="page-tag">板書 p.13–14(§3.6)</span></h2>
+    <div data-need="A" class="box ex"><div class="label">問題の型(板書 p.13) <span class="need need-a">必須</span></div>
+      <p>$A\in M_n(\mathbb C)$ に対して:<br>
+      ⓪ $A$ は対角化可能か。<br>
+      ① $A$ と相似な対角行列 $D$ を求めよ。<br>
+      ② $U^{-1}AU=D$ となる $U\in GL_n(\mathbb C)$ を求めよ。</p></div>
+    <div data-need="A" class="box thm">
+      <div class="label">レシピ <span class="need need-a">必須</span></div>
+      <p><b>1°</b> 固有方程式 $\varphi_A(t)=0$ を解いて、固有値 $\alpha_1,\dots,\alpha_k$ を求める。<br>
+      <b>2°</b> $1\le i\le k$ について、連立1次方程式 $(\alpha_iI_n-A)\boldsymbol x=\boldsymbol 0$ を解いて固有空間を求め、その基底を求める。<br>
+      <b>3°</b> 集めた固有ベクトルが $n$ 本あれば、それが固有ベクトルからなる基底 $\boldsymbol v_1,\dots,\boldsymbol v_n$。$U=(\boldsymbol v_1|\cdots|\boldsymbol v_n)$ とする。</p>
+    </div>
+    <p data-need="B"><b>なぜこれでよいか:</b>$A\boldsymbol v_j=\lambda_j\boldsymbol v_j$ を横に並べると
+    $$AU=(\lambda_1\boldsymbol v_1|\cdots|\lambda_n\boldsymbol v_n)=U\operatorname{diag}(\lambda_1,\dots,\lambda_n)=UD.$$
+    $U$ は可逆(列が基底)なので、左から $U^{-1}$ を掛けて $U^{-1}AU=D$。<b>$D$ の対角成分の順番は、$U$ の列の順番と同じ</b>になります。</p>
+    <div data-need="A" class="box note-box"><div class="label">答案の要点 <span class="need need-a">必須</span></div>
+      <p>⓪ の答えは、1° で重解がなければその時点で「可能(系3.3.3)」。重解があれば、2° で求めた固有空間の次元と重複度を比べる(<a href="#s4">4.</a>)。検算は、$U^{-1}$ を求めなくても <b>$AU=UD$</b> を確かめれば十分です。</p>
+    </div>
+
+    <!-- ===================== 10 ===================== -->
+    <h2 id="s10" data-need="B">10. 2×2 行列の場合 <span class="need need-b">必要</span> <span class="page-tag">板書 p.14–16</span></h2>
+    <p data-need="C">$A\in M_2(\mathbb C)$ なら、$\varphi_A(t)=(t-\alpha)(t-\beta)$。2次方程式を解けば固有値が出て、場合は3つだけです。</p>
+    <ul data-need="B">
+      <li><b>$\alpha\ne\beta$ のとき:</b>重解がないので、必ず対角化可能。$(\alpha I_2-A)\boldsymbol x=\boldsymbol 0$ と $(\beta I_2-A)\boldsymbol y=\boldsymbol 0$ の $\boldsymbol 0$ でない解をとり、$U=(\boldsymbol x|\boldsymbol y)$ とすれば $A=U\begin{pmatrix}\alpha&0\\0&\beta\end{pmatrix}U^{-1}$。</li>
+      <li><b>$\alpha=\beta$ で、$A=\alpha I_2$ のとき:</b>すでに対角行列。</li>
+      <li><b>$\alpha=\beta$ で、$A$ がスカラー行列でないとき:</b>系3.5.5 より、対角化できない。このとき $A\approx\begin{pmatrix}\alpha&1\\0&\alpha\end{pmatrix}$ とできる(板書の注)。</li>
+    </ul>
+    <div data-need="X" class="box supp"><div class="label">板書の注の理由(板書にない補足) <span class="need need-x">不要</span></div>
+      <p>$N=A-\alpha I_2$ とおく。$\varphi_A(t)=(t-\alpha)^2$ とケーリー・ハミルトンの定理から $N^2=O$。$A\ne\alpha I_2$ なので $N\ne O$、よって $N\boldsymbol v\ne\boldsymbol 0$ となる $\boldsymbol v$ がある。$\boldsymbol p=N\boldsymbol v$ とすると
+      $$\begin{gathered}A\boldsymbol p=\alpha\boldsymbol p+N^2\boldsymbol v=\alpha\boldsymbol p,\\A\boldsymbol v=\alpha\boldsymbol v+N\boldsymbol v=\boldsymbol p+\alpha\boldsymbol v.\end{gathered}$$
+      $\boldsymbol v$ は固有ベクトルでなく($N\boldsymbol v\ne\boldsymbol 0$)、$\boldsymbol p$ は固有ベクトルなので、$\boldsymbol p,\boldsymbol v$ は一次独立。この基底での行列表示が $\begin{pmatrix}\alpha&1\\0&\alpha\end{pmatrix}$。</p></div>
+    <div data-need="Y" class="box ex"><div class="label">例(板書 p.15–16):$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ を対角化する <span class="need need-y">範囲内・過去問なし</span></div>
+      <p><b>1° 固有値。</b>
+      $$\begin{aligned}\varphi_A(t)&=\det\begin{pmatrix}t&1\\-1&t\end{pmatrix}\\&=t^2+1=(t-i)(t+i).\end{aligned}$$
+      固有値は $i,-i$。重解がないので対角化可能で、$A\approx\begin{pmatrix}i&0\\0&-i\end{pmatrix}$。</p>
+      <p><b>2° 固有値 $i$。</b>
+      $$iI_2-A=\begin{pmatrix}i&1\\-1&i\end{pmatrix}\longrightarrow\begin{pmatrix}i&1\\0&0\end{pmatrix}.$$
+      (第2行は第1行の $i$ 倍:$i\cdot(i,1)=(-1,i)$。だから、第2行から第1行の $i$ 倍を引くと 0 になる。)方程式は $ix+y=0$、つまり $y=-ix$。$x=1$ として、固有ベクトル $\begin{pmatrix}1\\-i\end{pmatrix}$。</p>
+      <p><b>固有値 $-i$。</b>
+      $$-iI_2-A=\begin{pmatrix}-i&1\\-1&-i\end{pmatrix}\longrightarrow\begin{pmatrix}-i&1\\0&0\end{pmatrix}.$$
+      $-ix+y=0$ より $y=ix$。固有ベクトル $\begin{pmatrix}1\\i\end{pmatrix}$。</p>
+      <p><b>3° まとめ。</b>$U=\begin{pmatrix}1&1\\-i&i\end{pmatrix}$ として
+      $$\begin{aligned}&\begin{pmatrix}0&-1\\1&0\end{pmatrix}\\&=\begin{pmatrix}1&1\\-i&i\end{pmatrix}\begin{pmatrix}i&0\\0&-i\end{pmatrix}\begin{pmatrix}1&1\\-i&i\end{pmatrix}^{-1}.\end{aligned}$$</p>
+      <p><b>検算:</b>$A\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}i\\1\end{pmatrix}=i\begin{pmatrix}1\\-i\end{pmatrix}$($i\cdot(-i)=1$)。合っています。</p></div>
+    <p data-need="C">$A$ は 90° 回転なので、実数の固有ベクトル(向きの変わらない矢印)はありません。複素数まで広げると、対角化できます。</p>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11" data-need="A">11. 3×3 行列の例 <span class="need need-a">必須</span> <span class="page-tag">板書 p.17–20</span></h2>
+    <div data-need="A" class="box ex"><div class="label">例(板書 p.17) <span class="need need-a">必須</span></div>
+      <p>$A=\begin{pmatrix}1&0&-2\\2&-1&-2\\-2&2&0\end{pmatrix}$ を対角化せよ。</p></div>
+    <div data-need="A" class="box proof"><div class="label">1° 固有値(板書 p.17) <span class="need need-a">必須</span></div>
+      <p>0 のある第1行で展開する。符号は $(1,1)$ 成分が $+$、$(1,3)$ 成分が $(-1)^{1+3}=+$。
+      $$\begin{aligned}\varphi_A(t)&=\det\begin{pmatrix}t-1&0&2\\-2&t+1&2\\2&-2&t\end{pmatrix}\\&=(t-1)\det\begin{pmatrix}t+1&2\\-2&t\end{pmatrix}\\&\quad+2\det\begin{pmatrix}-2&t+1\\2&-2\end{pmatrix}\\&=(t-1)\bigl((t+1)t+4\bigr)+2\bigl(4-2(t+1)\bigr)\\&=(t^3-t+4t-4)+(8-4t-4)\\&=t^3-t=t(t-1)(t+1).\end{aligned}$$
+      固有値は $0,1,-1$。重解がないので対角化可能(系3.3.3)で、$A\approx\operatorname{diag}(0,1,-1)$。</p></div>
+    <div data-need="A" class="box proof"><div class="label">2° 固有値 0 の固有ベクトル(板書 p.18) <span class="need need-a">必須</span></div>
+      <p>$(0\cdot I-A)\boldsymbol x=-A\boldsymbol x=\boldsymbol 0$ を解く。
+      $$\begin{aligned}\begin{pmatrix}-1&0&2\\-2&1&2\\2&-2&0\end{pmatrix}&\longrightarrow\begin{pmatrix}1&0&-2\\0&1&-2\\0&-2&4\end{pmatrix}\\&\longrightarrow\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&0\end{pmatrix}.\end{aligned}$$
+      (1回目:第1行を $-1$ 倍し、第2行にその 2 倍を足し、第3行からその 2 倍を引く。2回目:第3行に第2行の 2 倍を足す。)</p>
+      <p>$x_1=2x_3$、$x_2=2x_3$ なので、$x_3=1$ として固有ベクトル $\begin{pmatrix}2\\2\\1\end{pmatrix}$。</p></div>
+    <div data-need="A" class="box proof"><div class="label">2° 固有値 1 の固有ベクトル(板書 p.19) <span class="need need-a">必須</span></div>
+      <p>$$\begin{aligned}I-A&=\begin{pmatrix}0&0&2\\-2&2&2\\2&-2&1\end{pmatrix}\\&\longrightarrow\begin{pmatrix}0&0&2\\-2&2&2\\0&0&3\end{pmatrix}\\&\longrightarrow\begin{pmatrix}0&0&1\\-1&1&1\\0&0&0\end{pmatrix}\\&\longrightarrow\begin{pmatrix}1&-1&0\\0&0&1\\0&0&0\end{pmatrix}.\end{aligned}$$
+      (1回目:第3行に第2行を足す。2回目:第1行と第2行を 2 で割り、第3行を第1行で消す。3回目:第2行から第1行を引いて $-1$ 倍し、行を入れ替える。)</p>
+      <p>$x_1=x_2$、$x_3=0$ なので、固有ベクトル $\begin{pmatrix}1\\1\\0\end{pmatrix}$。</p></div>
+    <div data-need="A" class="box proof"><div class="label">2° 固有値 −1 の固有ベクトル(板書 p.20) <span class="need need-a">必須</span></div>
+      <p>$$\begin{aligned}-I-A&=\begin{pmatrix}-2&0&2\\-2&0&2\\2&-2&-1\end{pmatrix}\\&\longrightarrow\begin{pmatrix}1&0&-1\\0&0&0\\0&-2&1\end{pmatrix}\\&\longrightarrow\begin{pmatrix}1&0&-1\\0&1&-\frac12\\0&0&0\end{pmatrix}.\end{aligned}$$
+      $x_1=x_3$、$x_2=\frac12x_3$。分数を避けて $x_3=2$ とすると、固有ベクトル $\begin{pmatrix}2\\1\\2\end{pmatrix}$。</p></div>
+    <div data-need="A" class="box proof"><div class="label">3° 答え(板書 p.20) <span class="need need-a">必須</span></div>
+      <p>固有値 $0,1,-1$ の順に並べて
+      $$\begin{gathered}U=\begin{pmatrix}2&1&2\\2&1&1\\1&0&2\end{pmatrix},\\U^{-1}AU=\begin{pmatrix}0&0&0\\0&1&0\\0&0&-1\end{pmatrix}.\end{gathered}$$</p></div>
+    <div data-need="A" class="box ex"><div class="label">検算 <span class="need need-a">必須</span></div>
+      <p>$A$ に固有ベクトルを掛けてみる:
+      $$\begin{aligned}A(2,2,1)^{\mathsf T}&=(0,0,0)^{\mathsf T},\\A(1,1,0)^{\mathsf T}&=(1,1,0)^{\mathsf T},\\A(2,1,2)^{\mathsf T}&=(-2,-1,-2)^{\mathsf T}.\end{aligned}$$
+      それぞれ $0$ 倍、$1$ 倍、$-1$ 倍で、合っています。$\det U=-1\ne0$ なので $U$ は可逆。固有値の和 $0+1-1=0$ も、$\operatorname{tr}A=1-1+0=0$ と一致します。</p></div>
+    <div data-need="B" class="box warn"><div class="label">つまずきやすい点 <span class="need need-b">必要</span></div>
+      <p>① 固有値 $0$ も立派な固有値です($\det A=0$、つまり $A$ が可逆でないことを表す)。<b>固有値が $0$ なのはよいが、固有ベクトルが $\boldsymbol 0$ なのはだめ</b>。<br>
+      ② $tI-A$ を作るとき、$A$ の<b>すべての成分の符号</b>が変わる(対角以外も)。<br>
+      ③ $U$ の列の順番と、$D$ の対角の順番をそろえる。<br>
+      ④ 固有ベクトルは何倍してもよいので、答えの $U$ は1通りではありません。</p>
+    </div>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12" data-need="A">12. 具体例で練習(板書にない補足) <span class="need need-a">必須</span> <span class="page-tag">補足</span></h2>
+    <div data-need="A" class="box ex"><div class="label">問題 A:重解があっても対角化できる例 <span class="need need-a">必須</span></div>
+      <p>$A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$ が対角化可能か判定し、可能なら対角化せよ。</p></div>
+    <div data-need="A" class="box proof"><div class="label">解答 <span class="need need-a">必須</span></div>
+      <p>$\varphi_A(t)=t^3-3t-2=(t-2)(t+1)^2$。固有値は $2$(重複度 1)、$-1$(重複度 2)。重解の $-1$ を調べる:
+      $$\begin{aligned}-I-A&=\begin{pmatrix}-1&-1&-1\\-1&-1&-1\\-1&-1&-1\end{pmatrix}\\&\longrightarrow\begin{pmatrix}1&1&1\\0&0&0\\0&0&0\end{pmatrix}.\end{aligned}$$
+      方程式は $x_1+x_2+x_3=0$ の1本だけで、自由に選べる変数は2つ。$\dim V_{-1}=2$ で重複度と等しいので、<b>対角化可能</b>。基底は $(1,-1,0),(1,0,-1)$。</p>
+      <p>$2$ については、$A(1,1,1)^{\mathsf T}=(2,2,2)^{\mathsf T}$ なので $(1,1,1)$。よって
+      $$\begin{gathered}U=\begin{pmatrix}1&1&1\\1&-1&0\\1&0&-1\end{pmatrix},\\U^{-1}AU=\begin{pmatrix}2&0&0\\0&-1&0\\0&0&-1\end{pmatrix}.\end{gathered}$$</p></div>
+    <div data-need="B" class="box ex"><div class="label">問題 B:文字を含む判定 <span class="need need-b">必要</span></div>
+      <p>$A=\begin{pmatrix}1&a&0\\0&1&0\\0&0&2\end{pmatrix}$ が対角化可能となる $a\in\mathbb C$ をすべて求めよ。</p></div>
+    <div data-need="B" class="box proof"><div class="label">解答 <span class="need need-b">必要</span></div>
+      <p>上三角行列なので $\varphi_A(t)=(t-1)^2(t-2)$。重解の $1$ について $I-A=\begin{pmatrix}0&-a&0\\0&0&0\\0&0&-1\end{pmatrix}$。$a\ne0$ なら $x_2=x_3=0$ で $\dim V_1=1\lt2$、対角化できない。$a=0$ なら $x_3=0$ だけで $\dim V_1=2$、対角化可能(もともと対角行列)。答え:$a=0$ のみ。</p></div>
+    <div data-need="B" class="box ex"><div class="label">問題 C:2×2 の上三角化 <span class="need need-b">必要</span></div>
+      <p>$A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$ は対角化可能か。可能でなければ、上三角行列 $P^{-1}AP$ と $P$ を1組求めよ。</p></div>
+    <div data-need="B" class="box proof"><div class="label">解答 <span class="need need-b">必要</span></div>
+      <p>$\varphi_A(t)=t^2-4t+4=(t-2)^2$。固有値は $2$ だけで、$A\ne2I_2$ なので、系3.5.5 より対角化できない。</p>
+      <p>$2I-A=\begin{pmatrix}-1&-1\\1&1\end{pmatrix}$ より固有ベクトルは $\boldsymbol p=(1,-1)$。$\boldsymbol e_1=(1,0)$ を足して基底にすると、$A\boldsymbol e_1=(3,-1)=\boldsymbol p+2\boldsymbol e_1$。よって
+      $$\begin{gathered}P=\begin{pmatrix}1&1\\-1&0\end{pmatrix},\\P^{-1}AP=\begin{pmatrix}2&1\\0&2\end{pmatrix}.\end{gathered}$$</p></div>
+    <div data-need="C" class="box ex"><div class="label">問題 D:対角化の応用($A^n$ の計算) <span class="need need-c">参考</span></div>
+      <p>$A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ について、$A^n$($n\ge1$)を求めよ。</p></div>
+    <div data-need="C" class="box proof"><div class="label">解答 <span class="need need-c">参考</span></div>
+      <p>固有値は $5,2$、固有ベクトルは $(1,1),(1,-2)$(第8回 5.)。$U=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$、$U^{-1}=\frac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}$、$A=UDU^{-1}$。$A^n=UDU^{-1}\cdot UDU^{-1}\cdots=UD^nU^{-1}$(間の $U^{-1}U$ が消える)なので
+      $$\begin{aligned}A^n&=\begin{pmatrix}1&1\\1&-2\end{pmatrix}\begin{pmatrix}5^n&0\\0&2^n\end{pmatrix}\cdot\frac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}\\&=\frac13\begin{pmatrix}2\cdot5^n+2^n&5^n-2^n\\2\cdot5^n-2\cdot2^n&5^n+2\cdot2^n\end{pmatrix}.\end{aligned}$$
+      $n=1$ とすると $\frac13\begin{pmatrix}12&3\\6&9\end{pmatrix}=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ で、合っています。</p></div>
+
+    <!-- ===================== 13 ===================== -->
+    <h2 id="s13" data-need="B">13. まとめ(この回で覚えること) <span class="need need-b">必要</span></h2>
+    <ul data-need="B">
+      <li><b>補題3.4.1:</b>左下が $O$ のブロック行列では $\varphi_A=\varphi_{A_1}\varphi_{A_2}$。上三角行列の固有値は対角成分。</li>
+      <li><b>重複度</b> $m_\alpha$:固有方程式の何重解か。$1\le\dim V_\alpha\le m_\alpha$。</li>
+      <li><b>判定:</b>対角化可能 $\iff$ すべての固有値で $\dim V_\alpha=m_\alpha$。重複度 2 以上の固有値だけ調べる。$\dim V_\alpha=n-\operatorname{rank}(\alpha I-A)$。</li>
+      <li><b>定理3.5.1:</b>どんな複素正方行列も上三角化できる。固有ベクトルを1本目に置いて、右下の小さい行列で同じことをくり返す。直交行列で、と言われたら、シュミットで正規直交基底にする。</li>
+      <li><b>系3.5.5:</b>固有値が1つだけなら、対角化できるのは $\alpha I_n$ だけ。</li>
+      <li><b>レシピ:</b>$\varphi_A(t)=0$ → 各 $(\alpha I-A)\boldsymbol x=\boldsymbol 0$ → 固有ベクトルを並べて $U$ → $U^{-1}AU=D$。検算は $AU=UD$。</li>
+    </ul>
+
+    <!-- ===================== 14 ===================== -->
+    <h2 id="s14" data-need="X">14. この回のノートについてのメモ <span class="need need-x">不要</span></h2>
+    <p data-need="X">板書は手書きの iPad ノートで、ページ番号がありません。PDF の順に数え、表紙を p.1 としました(p.1〜p.20)。板書の画像はこのサイトには載せていません。黄色の枠・基礎の枠・直感の枠・練習問題は、Claude が書き足したものです。</p>
+    <ol data-need="X">
+      <li><b>用語:</b>板書の「上半三角化」「上半三角行列」は、過去問の言い方に合わせて「上三角化」「上三角行列」としました。</li>
+      <li><b>定理の番号の引用</b>を、内容から次のように判断して直しました:定理3.4.4 の証明(p.5)の「3.2.6」→ 補題3.4.1。定理3.5.1 の証明(p.10)の「3.4.3」→ 補題3.5.3。系3.5.5(p.12)の「3.4.1+3.4.4」→ 定理3.5.1 と定理3.5.4。2×2 の場合(p.15)の「3.4.5」→ 系3.5.5。</li>
+      <li><b>2×2 の場合</b>(p.14)の「$A=U^{-1}\begin{pmatrix}\alpha&0\\0&\beta\end{pmatrix}U$」は、$U=(\boldsymbol x|\boldsymbol y)$ とするなら $A=U\begin{pmatrix}\alpha&0\\0&\beta\end{pmatrix}U^{-1}$ です。p.16 の例の式は、後者の形で書かれています。</li>
+      <li><b>3×3 の例</b>の固有値 $0$(p.18)で「$x_1=-2x_3$」と書かれていますが、行列からは $x_1=2x_3$ です(板書の固有ベクトル $(2,2,1)$ とも合う)。</li>
+      <li><b>定理3.4.4 の後半</b>の証明は「3.4.3 より従う」だけなので、補いました。逆(次元が重複度と等しければ対角化可能)と、直交行列による上三角化は、板書にない補足です。</li>
+      <li>§3.6 の題は「対角化の計算と応用」ですが、この回の板書は計算の例までです。応用の例として、$A^n$ の計算を練習問題に入れました。</li>
+      <li>本文の例・練習問題の値は、数値計算で確かめました。</li>
+    </ol>
+
+    <nav class="pager">
+      <a href="week-09.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <span class="disabled">次の週 →</span>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

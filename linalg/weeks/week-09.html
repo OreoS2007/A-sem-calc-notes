@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第9回 固有ベクトルの一次独立性と同時対角化 | Aセメまとめノート</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/nav.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\R':'\\mathbb{R}'}});window.__navReady&&window.__navReady()"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../../index.html">Aセメまとめノート</a>
+      <span class="links"><a href="../index.html">線形代数</a><a href="../basics.html">春学期のまとめ</a><a href="../../calc/index.html">微積</a><a href="../../structchem/index.html">構造化学</a><a href="../../mech/index.html">力学A</a><a href="../../thermo/index.html">熱力学</a><a href="../../em/index.html">電磁気学</a></span>
+    </div>
+  </header>
+
+  <main class="note">
+    <h1>第9回:固有ベクトルの一次独立性と同時対角化</h1>
+    <div class="meta">線形代数学②(東京大学 教養学部 秋学期)／板書 p.1〜p.17(板書にページ番号がないため、PDF の順に数えています)</div>
+
+    <div class="box note-box need-legend">
+      <div class="label">ラベルの見方:小テスト(実質の期末試験)の過去問を解くのに、どれくらい必要か</div>
+      <p>線形代数演習の小テスト(2024年12月24日(火)と 2025年12月23日(火)、担当:榎園)の問題をもとに、<b>説明の塊(段落・枠・図)ごと</b>に、どれくらい要るかを付けました。見出しのラベルは、その節の中でいちばん高いものです。</p>
+      <p>2024年度:[1] $\mathbb C^2$ の基底の正規直交化 ／ [2] 対称双線形形式が内積かどうか、グラム行列とその行列式、その対角化 ／ [3] 対角化可能かの判定と対角化 ／ [4] 直交行列による上三角化(第10回)／ [5] $A^3=-A$ をみたす行列の固有値 ／ [6] 行列式の等式(ラプラス展開)。</p>
+      <p>2025年度:[1] $\mathbb C^2$ の正規直交化 ／ [2] 行列式の等式(2024年度 [6] と同じ)／ [3] 内積かどうか・グラム行列・対角化 ／ [4] 対角化可能かの判定(2問は 2024年度 [3] と同じ)／ [5] $A^4=A$ をみたす行列の固有値。<b>2年とも、ほぼ同じ型の問題が出ています。</b></p>
+      <p><span class="need need-a">必須</span> 過去問にそのまま出た型、答案に書く式・手順 <span class="need need-b">必要</span> 過去問を解くときに使う道具 <span class="need need-y">範囲内・過去問なし</span> 授業では扱ったが、過去問には出ていない <span class="need need-c">参考</span> 理解の助け(答案には直接使わない) <span class="need need-x">不要</span> 試験を乗り切るだけなら読まなくてよい</p>
+      <p>過去問は計算と「示せ」の問題で、定理の証明そのものは出ていません。そこで、<b>定理を導くための証明は、ほとんど「不要」か「参考」</b>にしました(定理の主張と使い方を覚えればよい)。例外として、授業で「期末前ばらし問題」と予告された問題(<a href="../weeks/week-09.html#s7">第9回 7.</a>)は、過去問に出ていなくても「必須」にしました。</p>
+      <div class="need-filter"><button type="button" data-f="all">すべて表示</button><button type="button" data-f="nox">「不要」を隠す</button><button type="button" data-f="ab">「必須」「必要」だけ</button></div>
+      <script>(function(){var r=document.documentElement,k='linalg-need-filter';function set(f){r.setAttribute('data-need-filter',f);document.querySelectorAll('.need-filter button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')===f)});try{localStorage.setItem(k,f)}catch(e){}}var f='all';try{f=localStorage.getItem(k)||'all'}catch(e){}set(f);document.querySelectorAll('.need-filter button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-f'))})})})();</script>
+    </div>
+    <nav class="toc">
+      <div class="toc-title">目次</div>
+      <ol start="0">
+        <li><a href="#s0">この回の全体像</a> <span class="need need-c">参考</span></li>
+        <li><a href="#s1">準備:この回で使う基礎</a>
+          <div class="sub">固有値・固有空間・固有多項式(第7・8回)／ヴァンデルモンドの行列式と可逆性／生成する組から基底を選ぶ／部分空間への制限</div></li>
+        <li><a href="#s2">第8回の復習</a> <span class="need need-b">必要</span>(p.2)</li>
+        <li><a href="#s3">係数の行列が可逆なら、元のベクトルに戻せる</a> <span class="need need-b">必要</span>(補題3.3.1、p.3–4)</li>
+        <li><a href="#s4">異なる固有値の固有ベクトルは一次独立</a> <span class="need need-b">必要</span>(定理3.3.2、p.5–7)</li>
+        <li><a href="#s5">固有方程式に重解がなければ対角化可能</a> <span class="need need-b">必要</span>(系3.3.3、p.7–8)</li>
+        <li><a href="#s6">対角化可能 ⇔ どのベクトルも固有ベクトルの和</a> <span class="need need-y">範囲内・過去問なし</span>(定理3.3.4、p.9–11)</li>
+        <li><a href="#s7">期末前ばらし問題 3.3.5</a> <span class="need need-a">必須</span>(p.12)</li>
+        <li><a href="#s8">部分空間に制限しても対角化可能</a> <span class="need need-y">範囲内・過去問なし</span>(定理3.3.6、p.13)</li>
+        <li><a href="#s9">同時対角化</a> <span class="need need-y">範囲内・過去問なし</span>(定義3.3.7・補題3.3.8、p.14–15)</li>
+        <li><a href="#s10">同時対角化可能 ⇔ 可換</a> <span class="need need-y">範囲内・過去問なし</span>(定理3.3.9、p.16–17)</li>
+        <li><a href="#s11">具体例で練習</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s12">まとめ(この回で覚えること)</a> <span class="need need-b">必要</span></li>
+        <li><a href="#s13">この回のノートについてのメモ</a> <span class="need need-x">不要</span></li>
+      </ol>
+    </nav>
+
+    <!-- ===================== 0 ===================== -->
+    <h2 id="s0" data-need="C">0. この回の全体像 <span class="need need-c">参考</span></h2>
+    <p data-need="C">第8回で、固有値は固有方程式 $\varphi_A(t)=0$ を解けば見つかると分かりました。この回のテーマは、<b>固有値ごとの固有ベクトルを集めると何が言えるか</b>です。出発点は「異なる固有値の固有ベクトルは、必ず一次独立」という定理3.3.2(第8回では主張だけでした)で、残りはすべてここから出てきます。</p>
+    <div data-need="C" class="box thm">
+      <div class="label">この回のゴール <span class="need need-c">参考</span></div>
+      <p>① 相異なる固有値に属する固有ベクトルは<b>一次独立</b>(定理3.3.2)。<br>
+      ② 固有方程式に<b>重解がなければ、対角化可能</b>(系3.3.3)。<br>
+      ③ $T$ が対角化可能 $\iff$ どのベクトルも、各固有空間のベクトルの和に(<b>ただ一通りに</b>)分解できる(定理3.3.4)。<br>
+      ④ <b>期末前ばらし問題</b>:$T(W)\subseteq W$ なら、$w\in W$ の固有ベクトル成分も全部 $W$ に入る(3.3.5)。<br>
+      ⑤ 2つの対角化可能な変換が<b>同時に</b>対角化できる $\iff$ <b>可換</b> $T_1T_2=T_2T_1$(定理3.3.9)。</p>
+    </div>
+    <p data-need="C">③④⑤ は「①で一次独立 → 分解が一意 → 成分が $W$ に残る → 2つの変換を順番に対角化できる」と、一本の線でつながっています。</p>
+    <p data-need="X">紫色の枠は「基礎の復習」、黄色の枠は「板書にないが、流れを理解するために補った部分」、緑の枠は「直感で理解する」です。</p>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="s1">1. 準備:この回で使う基礎</h2>
+
+    <h3 id="w-eig9" data-need="B">1.1 固有値・固有空間・固有多項式(第7・8回) <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:固有値まわりの言葉 <span class="need need-b">必要</span> <a class="xref-link" href="week-07.html#s4" data-xref>→ 第7回 4.〜5.</a><a class="xref-link" href="week-08.html#s5" data-xref>→ 第8回 5.</a></div>
+      <p><b>固有値・固有ベクトル:</b>線形変換 $T:V\to V$ について、$T(v)=\alpha v$ となる $v\ne0$ があるとき、$\alpha$ を固有値、$v$ を($\alpha$ に属する)固有ベクトルという。</p>
+      <p><b>固有空間:</b>$V_\alpha^T=\{v\in V\mid T(v)=\alpha v\}$。部分空間なので、和や定数倍をしても外に出ない。<b>固有空間には $0$ も入っているが、$0$ は固有ベクトルとは呼ばない</b>(この区別が、この回の証明で何度も効きます)。</p>
+      <p><b>対角化可能:</b>固有ベクトルだけからなる $V$ の基底があること。その基底での行列表示が対角行列になり、対角成分に固有値が並ぶ。</p>
+      <p><b>くり返し施す:</b>$T(v)=\alpha v$ なら $T^2(v)=T(\alpha v)=\alpha^2v$、一般に $T^r(v)=\alpha^rv$($r=0$ のときは $T^0=\mathrm{id}$、$\alpha^0=1$)。</p>
+      <p><b>直感:</b> 固有ベクトルの方向では、$T$ は「ただの数 $\alpha$ を掛けること」と同じです。$r$ 回施せば $\alpha^r$ 倍になります。</p>
+    </div>
+
+    <h3 id="w-vander9" data-need="B">1.2 ヴァンデルモンドの行列式と可逆性 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:ヴァンデルモンドの行列式 <span class="need need-b">必要</span> <a class="xref-link" href="week-07.html#s2" data-xref>→ 第7回 2.</a><a class="xref-link" href="../basics.html#det" data-xref>→ 行列式の性質</a></div>
+      <p>$$\det\begin{pmatrix}1&1&\cdots&1\\ \alpha_1&\alpha_2&\cdots&\alpha_n\\ \vdots&\vdots&&\vdots\\ \alpha_1^{n-1}&\alpha_2^{n-1}&\cdots&\alpha_n^{n-1}\end{pmatrix}=\prod_{1\le i\lt j\le n}(\alpha_j-\alpha_i).$$</p>
+      <p>右辺は「違う番号どうしの差」を全部掛けたもの。だから、<b>$\alpha_1,\dots,\alpha_n$ が相異なれば、どの因子も 0 でなく、行列式は 0 でない</b>。$n=2$ なら $\det\begin{pmatrix}1&1\\ \alpha_1&\alpha_2\end{pmatrix}=\alpha_2-\alpha_1$、$n=3$ なら $(\alpha_2-\alpha_1)(\alpha_3-\alpha_1)(\alpha_3-\alpha_2)$。</p>
+      <p><b>可逆性:</b>$\det A\ne0\iff A$ は逆行列 $A^{-1}$ をもつ。$A^{-1}=(b_{ij})$ と書くと、$A^{-1}A=I_n$ を成分で書いた式が
+      $$\sum_{k=1}^nb_{ik}a_{kj}=\begin{cases}1&(i=j)\\0&(i\ne j).\end{cases}$$</p>
+      <p><b>直感:</b> $\alpha_i=\alpha_j$ なら、第 $i$ 列と第 $j$ 列が同じになって行列式は 0。逆に、数が全部違えば列どうしに重なりがなく、つぶれません。</p>
+    </div>
+
+    <h3 id="w-basis9" data-need="B">1.3 一次独立・生成・基底 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:基底の作り方 <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#basis" data-xref>→ 詳しい解説</a></div>
+      <p><b>一次独立:</b>$c_1v_1+\cdots+c_nv_n=0$ となるのが $c_1=\cdots=c_n=0$ のときだけ。<b>基底:</b>$V$ を生成し、かつ一次独立な組。</p>
+      <p><b>次元と個数:</b>$\dim V=n$ のとき、$n$ 個の一次独立なベクトルは、それだけで $V$ の基底になる(生成することは自動的に従う)。</p>
+      <p><b>生成する組から基底を選ぶ:</b>$v_1,\dots,v_k$ が $V$ を生成するとき、その中から<b>いくつかを選んで</b> $V$ の基底にできる。理由:一次独立でなければ、どれか1本がほかの一次結合で書ける。その1本は捨てても、生成する範囲は変わらない。これをくり返せば、いつか一次独立になる。</p>
+      <p>例:$(1,0),(0,1),(1,1)$ は $\R^2$ を生成するが一次独立でない。$(1,1)=(1,0)+(0,1)$ を捨てると、基底 $(1,0),(0,1)$ が残る。</p>
+      <p><b>直感:</b> 生成する組は「足りているが、無駄があるかもしれない軸のセット」。無駄な軸を1本ずつ外していくと、過不足のない座標軸(基底)になります。</p>
+    </div>
+
+    <h3 id="w-restrict9" data-need="B">1.4 部分空間への制限 <span class="need need-b">必要</span></h3>
+    <div data-need="B" class="box basic">
+      <div class="label">基礎:$T(W)\subseteq W$ と制限 $T|_W$ <span class="need need-b">必要</span> <a class="xref-link" href="../basics.html#subsp" data-xref>→ 部分空間</a><a class="xref-link" href="../basics.html#linmap" data-xref>→ 線形写像</a></div>
+      <p><b>部分空間</b> $W\subseteq V$ とは、$0$ を含み、和と定数倍で外に出ない部分集合。だから、<b>$W$ の元の一次結合は、必ず $W$ に入る</b>。</p>
+      <p>$T(W)\subseteq W$ とは、「$w\in W$ なら $T(w)\in W$」、つまり $T$ を施しても $W$ の外に出ないこと。このとき、$T$ を $W$ の中だけで考えた写像
+      $$T|_W:W\to W,\qquad T|_W(w)=T(w)$$
+      ができる。これを $T$ の $W$ への<b>制限</b>という。規則は $T$ と同じで、入れてよいベクトルを $W$ の元に限っただけなので、線形です。</p>
+      <p>$T|_W$ の固有空間は、$W^{T|_W}_\alpha=\{w\in W\mid T(w)=\alpha w\}=W\cap V_\alpha^T$。</p>
+      <p><b>直感:</b> $W$ は「$T$ で動かしても出ていかない部屋」。部屋の中だけを見れば、それ自体が1つの小さな線形変換です。</p>
+    </div>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 690 285" width="690" role="img" aria-label="T で閉じた部分空間とそうでない部分空間"><text class="tm" x="160" y="24" style="text-anchor:middle;fill:var(--thm)">W = x 軸(固有ベクトルの方向):T(W) ⊆ W</text><line x1="45.6" y1="170" x2="283.2" y2="170" style="stroke:var(--muted);stroke-width:1"/><line x1="160" y1="240.4" x2="160" y2="55.6" style="stroke:var(--muted);stroke-width:1"/><line x1="94" y1="170" x2="265.6" y2="170" style="stroke:var(--accent);stroke-width:6;opacity:.25"/><line x1="160" y1="170" x2="257.2" y2="170" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="265.6,170 256.6,174.4 256.6,165.6" style="fill:var(--thm)"/><line x1="160" y1="170" x2="204.4" y2="170" style="stroke:var(--accent);stroke-width:3.4;fill:none"/><polygon points="212.8,170 203.8,174.4 203.8,165.6" style="fill:var(--accent)"/><text class="tm" x="195.2" y="189.8" style="fill:var(--accent)">w</text><text class="tm" x="252.4" y="189.8" style="fill:var(--thm)">T(w)</text><text class="tm" x="50" y="154.6" style="fill:var(--accent)">W</text><text class="tm" x="500" y="24" style="text-anchor:middle;fill:var(--ex)">W = 斜めの直線:T(W) は W からはみ出す</text><line x1="385.6" y1="170" x2="623.2" y2="170" style="stroke:var(--muted);stroke-width:1"/><line x1="500" y1="240.4" x2="500" y2="55.6" style="stroke:var(--muted);stroke-width:1"/><line x1="439.5" y1="230.5" x2="596.8" y2="73.2" style="stroke:var(--accent);stroke-width:6;opacity:.25"/><line x1="500" y1="170" x2="589.3" y2="125.4" style="stroke:var(--ex);stroke-width:3;fill:none"/><polygon points="596.8,121.6 590.7,129.6 586.8,121.7" style="fill:var(--ex)"/><line x1="500" y1="170" x2="542.5" y2="127.5" style="stroke:var(--accent);stroke-width:3.4;fill:none"/><polygon points="548.4,121.6 545.1,131.1 538.9,124.9" style="fill:var(--accent)"/><text class="tm" x="533" y="110.6" style="fill:var(--accent)">w</text><text class="tm" x="601.2" y="121.6" style="fill:var(--ex)">T(w)</text><text class="tm" x="577" y="66.6" style="fill:var(--accent)">W</text><text class="tm" x="345" y="268" style="text-anchor:middle">T は横だけ 2 倍に伸ばす変換 T(x, y) = (2x, y)(固有ベクトルの方向は、横と縦)</text></svg>
+      <figcaption>$T(x,y)=(2x,y)$ の例。左:$x$ 軸は $T$ で自分自身に移るので、$T|_W$ を考えられる。右:斜めの直線は、$T$ で外に出てしまう。</figcaption>
+    </figure>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="s2" data-need="B">2. 第8回の復習 <span class="need need-b">必要</span> <span class="page-tag">板書 p.2</span></h2>
+    <p data-need="C">$A\in M_n(\mathbb C)$ に対して、固有多項式は
+    $$\varphi_A(t)=\det(tI_n-A)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$$
+    で、最高次の係数が 1 の $n$ 次式、定数項は $a_0=(-1)^n\det A$ でした。</p>
+    <ul data-need="B">
+      <li>$\varphi_A(t)=0$ を<b>固有方程式</b>といい、$\alpha$ が $A$ の固有値 $\iff\varphi_A(\alpha)=0$(<a href="week-08.html#s5">第8回 5.</a>)。</li>
+      <li>多項式に行列を代入できる:$\varphi_A(A)=A^n+a_{n-1}A^{n-1}+\cdots+a_1A+a_0I_n$。</li>
+      <li><b>ケーリー・ハミルトンの定理:</b>$\varphi_A(A)=O_n$(<a href="week-08.html#s8">第8回 8.</a>)。</li>
+    </ul>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="s3" data-need="B">3. 係数の行列が可逆なら、元のベクトルに戻せる <span class="need need-b">必要</span> <span class="page-tag">板書 p.3–4(補題3.3.1)</span></h2>
+    <div data-need="B" class="box thm">
+      <div class="label">補題 3.3.1 <span class="need need-b">必要</span></div>
+      <p>$V$ を $\mathbb C$-ベクトル空間、$v_1,\dots,v_n\in V$、$A=(a_{ij})\in M_n(\mathbb C)$ とし、$\det A\ne0$ として $A^{-1}=(b_{ij})$ と書く。
+      $$w_i=\sum_{j=1}^na_{ij}v_j\quad(1\le i\le n)$$
+      とおくと
+      $$v_i=\sum_{k=1}^nb_{ik}w_k\quad(1\le i\le n).$$</p>
+    </div>
+    <p data-need="C"><b>何を言っているか:</b>$v$ たちを、可逆な行列 $A$ の係数で混ぜて $w$ たちを作った。このとき、逆行列の係数で混ぜ直せば、$v$ たちが復元できる。連立方程式「$\boldsymbol w=A\boldsymbol v$ なら $\boldsymbol v=A^{-1}\boldsymbol w$」の、<b>成分が数でなくベクトルになった版</b>です。</p>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.4) <span class="need need-x">不要</span></div>
+      <p>右辺に $w_k=\sum_ja_{kj}v_j$ を代入し、和の順番を入れ替えて $v_j$ ごとにまとめる:
+      $$\begin{aligned}\sum_{k=1}^nb_{ik}w_k&=\sum_{k=1}^nb_{ik}\Bigl(\sum_{j=1}^na_{kj}v_j\Bigr)\\&=\sum_{j=1}^n\Bigl(\sum_{k=1}^nb_{ik}a_{kj}\Bigr)v_j.\end{aligned}$$
+      かっこの中は $A^{-1}A=I_n$ の $(i,j)$ 成分なので、$j=i$ のとき 1、それ以外は 0。残るのは $j=i$ の項だけで、右辺は $v_i$。 $\square$</p></div>
+    <div data-need="C" class="box ex"><div class="label">例($n=2$) <span class="need need-c">参考</span></div>
+      <p>$w_1=v_1+v_2$、$w_2=2v_1+5v_2$ とする。$A=\begin{pmatrix}1&1\\2&5\end{pmatrix}$、$\det A=3$、$A^{-1}=\frac13\begin{pmatrix}5&-1\\-2&1\end{pmatrix}$。補題によれば $v_1=\frac13(5w_1-w_2)$、$v_2=\frac13(-2w_1+w_2)$。実際、$5w_1-w_2=(5-2)v_1+(5-5)v_2=3v_1$ で合っています。</p></div>
+    <p data-need="B"><b>この補題の使い道:</b>「$w_1,\dots,w_n$ が全部 $0$ なら、$v_1,\dots,v_n$ も全部 $0$」「$w_1,\dots,w_n$ が全部ある部分空間 $W$ に入るなら、$v_1,\dots,v_n$ も全部 $W$ に入る」の2つが、すぐに言えます($v_i$ は $w_k$ の一次結合だから)。前者が次の定理3.3.2、後者が前ばらし問題3.3.5 の鍵です。</p>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="s4" data-need="B">4. 異なる固有値の固有ベクトルは一次独立 <span class="need need-b">必要</span> <span class="page-tag">板書 p.5–7(定理3.3.2)</span></h2>
+    <div data-need="B" class="box thm">
+      <div class="label">定理 3.3.2 <span class="need need-b">必要</span></div>
+      <p>$V$ を $\mathbb C$-ベクトル空間、$T:V\to V$ を線形変換とする。$\alpha_1,\dots,\alpha_n$ を $T$ の固有値の一部とし、相異なる($i\ne j$ なら $\alpha_i\ne\alpha_j$)とする。$0\ne v_i\in V_{\alpha_i}^T$($1\le i\le n$)ならば、$v_1,\dots,v_n$ は一次独立である。</p>
+    </div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:倍率の違いで、成分を見分ける <span class="need need-c">参考</span></div>
+      <p>$v_1+v_2=0$ のように打ち消し合っていたとします。$T$ を施すと、$v_1$ は $\alpha_1$ 倍、$v_2$ は $\alpha_2$ 倍と<b>違う倍率</b>で伸びるので、釣り合いは崩れるはず。ところが $T(0)=0$ なので、釣り合ったままでなければならない。両立するのは、はじめから何もなかった($v_1=v_2=0$)ときだけです。</p>
+      <p>$n$ 本のときは、$T$ を1回、2回、…と施して、$n$ 個の「釣り合いの式」を集めます。式の係数の行列がヴァンデルモンド行列なので、可逆。だから全部の成分が 0 と分かります。</p>
+    </div>
+    <div data-need="C" class="box proof"><div class="label">証明(板書 p.5–7) <span class="need need-c">参考</span></div>
+      <p><b>① 出発点。</b>$\beta_1,\dots,\beta_n\in\mathbb C$ で
+      $$\beta_1v_1+\beta_2v_2+\cdots+\beta_nv_n=0$$
+      とする。$\beta_1=\cdots=\beta_n=0$ を示せばよい。</p>
+      <p><b>② $T$ を $r$ 回施す。</b>$T^r(v_i)=\alpha_i^rv_i$ で、$T^r$ は線形だから、
+      $$0=T^r\Bigl(\sum_{i=1}^n\beta_iv_i\Bigr)=\sum_{i=1}^n\alpha_i^r(\beta_iv_i)\quad(r=0,1,\dots,n-1).$$
+      ($r=0$ は ① の式そのもの。)</p>
+      <p><b>③ 補題3.3.1 の形に見る。</b>$u_i=\beta_iv_i$ とおくと、上の $n$ 個の式は「$u_1,\dots,u_n$ を、行列
+      $$A=\begin{pmatrix}1&1&\cdots&1\\ \alpha_1&\alpha_2&\cdots&\alpha_n\\ \vdots&\vdots&&\vdots\\ \alpha_1^{n-1}&\alpha_2^{n-1}&\cdots&\alpha_n^{n-1}\end{pmatrix}$$
+      の係数で混ぜたものが、全部 $0$」と読める。</p>
+      <p><b>④ $A$ は可逆。</b>ヴァンデルモンドの行列式より $\det A=\prod_{i\lt j}(\alpha_j-\alpha_i)$。$\alpha_1,\dots,\alpha_n$ は相異なるので $\det A\ne0$。</p>
+      <p><b>⑤ 元に戻す。</b>$A^{-1}=(\gamma_{ij})$ とすると、補題3.3.1($w_k=0$ の場合)より
+      $$\begin{gathered}\beta_iv_i=u_i=\sum_{k=1}^n\gamma_{ik}\cdot0=0\\(1\le i\le n).\end{gathered}$$</p>
+      <p><b>⑥ 結論。</b>$v_i\ne0$ なので $\beta_i=0$($1\le i\le n$)。よって $v_1,\dots,v_n$ は一次独立。 $\square$</p></div>
+    <div data-need="C" class="box ex"><div class="label">$n=2$ で書くと <span class="need need-c">参考</span></div>
+      <p>$\beta_1v_1+\beta_2v_2=0$(ア)に $T$ を施すと $\alpha_1\beta_1v_1+\alpha_2\beta_2v_2=0$(イ)。(イ)$-\alpha_2\times$(ア)で $(\alpha_1-\alpha_2)\beta_1v_1=0$。$\alpha_1\ne\alpha_2$、$v_1\ne0$ なので $\beta_1=0$。同様に $\beta_2=0$。上の証明は、この消去を $n$ 本いっぺんに行ったものです。</p></div>
+    <div data-need="B" class="box warn"><div class="label">つまずきやすい点 <span class="need need-b">必要</span></div>
+      <p>① $\beta_iv_i=0$ から $\beta_i=0$ と言えるのは、<b>$v_i\ne0$ だから</b>。固有ベクトルが $0$ でないという約束を、ここで使っています。<br>
+      ② <b>同じ</b>固有値の固有ベクトルどうしについては、何も言っていません(例:$v$ と $2v$ は、どちらも同じ固有値の固有ベクトルだが一次従属)。<br>
+      ③ 定理の $n$ は「選んだ固有値の個数」で、$\dim V$ とは限りません。$V$ が無限次元でも成り立ちます。</p>
+    </div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="s5" data-need="B">5. 固有方程式に重解がなければ対角化可能 <span class="need need-b">必要</span> <span class="page-tag">板書 p.7–8(約束・系3.3.3)</span></h2>
+    <p data-need="B"><b>約束(板書 p.7):</b>これからは、「$\alpha_1,\dots,\alpha_k$ を $T$ の<b>全ての固有値</b>とする」と書いたら、(1) $T$ の固有値は $\alpha_1,\dots,\alpha_k$ のどれかで、(2) $i\ne j$ なら $\alpha_i\ne\alpha_j$、とします(重複なしで、もれなく並べる)。</p>
+    <div data-need="B" class="box thm">
+      <div class="label">系 3.3.3 <span class="need need-b">必要</span></div>
+      <p>$A\in M_n(\mathbb C)$ の固有多項式が
+      $$\begin{gathered}\varphi_A(t)=(t-\alpha_1)(t-\alpha_2)\cdots(t-\alpha_n),\\\alpha_i\ne\alpha_j\ (i\ne j)\end{gathered}$$
+      となる(つまり、$\varphi_A(t)=0$ が重解をもたない)とき、$A$ は対角化可能である。</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.8) <span class="need need-x">不要</span></div>
+      <p>$1\le i\le n$ について、$v_i$ を $\alpha_i$ に属する固有ベクトルとする。固有値は相異なるので、定理3.3.2 より $v_1,\dots,v_n$ は一次独立。$\dim\mathbb C^n=n$ なので、$n$ 個の一次独立なベクトル $v_1,\dots,v_n$ は $\mathbb C^n$ の基底になる。固有ベクトルからなる基底があるので、$A$ は対角化可能。 $\square$</p></div>
+    <p data-need="B"><b>使いどころ:</b>固有多項式が $n$ 個の違う1次式に分かれた瞬間に、固有ベクトルを1本も計算しなくても「対角化可能」と答えられます。たとえば $\varphi_A(t)=(t-1)(t-2)(t-5)$ なら、それだけで可能。</p>
+    <div data-need="B" class="box warn"><div class="label">逆は成り立たない <span class="need need-b">必要</span></div>
+      <p>重解があっても、対角化できることはあります。$I_n$ は $\varphi(t)=(t-1)^n$ と重解だらけですが、はじめから対角行列です。重解があるときの判定は<a href="week-10.html#s4">第10回 4.</a> で扱います。</p>
+    </div>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="s6" data-need="Y">6. 対角化可能 ⇔ どのベクトルも固有ベクトルの和 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.9–11(定理3.3.4)</span></h2>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理 3.3.4 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$V$ を $\mathbb C$-ベクトル空間、$\dim V=n\lt\infty$、$T:V\to V$ を線形変換、$\alpha_1,\dots,\alpha_k$ を $T$ の全ての固有値とする。</p>
+      <p>(1) 次の (a)(b) は同値。<br>
+      (a) $T$ は対角化可能。<br>
+      (b) 任意の $v\in V$ に対して、$v_{\alpha_i}\in V_{\alpha_i}^T$($1\le i\le k$)が存在して $v=v_{\alpha_1}+v_{\alpha_2}+\cdots+v_{\alpha_k}$ となる。</p>
+      <p>(2) (b) の分解 $v=v_{\alpha_1}+\cdots+v_{\alpha_k}$ は一意である。</p>
+    </div>
+    <p data-need="C"><b>何を言っているか:</b>対角化可能とは「固有ベクトルが十分たくさんある」こと。(b) は、それを「どのベクトルも、固有値 $\alpha_1$ の成分、$\alpha_2$ の成分、…に分けられる」と言いかえたものです。$v_{\alpha_i}$ は $0$ でもかまいません(その固有値の成分がない、という意味)。</p>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 690 285" width="690" role="img" aria-label="固有空間の成分への分解"><line x1="26.8" y1="165" x2="271.6" y2="165" style="stroke:var(--muted);stroke-width:1"/><line x1="70" y1="265.8" x2="70" y2="21" style="stroke:var(--muted);stroke-width:1"/><line x1="26.8" y1="208.2" x2="214" y2="21" style="stroke:var(--thm);stroke-width:1.2;stroke-dasharray:6 4"/><line x1="37.6" y1="100.2" x2="120.4" y2="265.8" style="stroke:var(--ex);stroke-width:1.2;stroke-dasharray:6 4"/><line x1="178" y1="57" x2="214" y2="129" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/><line x1="106" y1="237" x2="214" y2="129" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/><line x1="70" y1="165" x2="172.1" y2="62.9" style="stroke:var(--thm);stroke-width:3;fill:none"/><polygon points="178,57 174.7,66.5 168.5,60.3" style="fill:var(--thm)"/><line x1="70" y1="165" x2="102.2" y2="229.5" style="stroke:var(--ex);stroke-width:3;fill:none"/><polygon points="106,237 98,230.9 105.9,227" style="fill:var(--ex)"/><line x1="70" y1="165" x2="205.9" y2="131" style="stroke:var(--accent);stroke-width:3.4;fill:none"/><polygon points="214,129 206.3,135.5 204.2,126.9" style="fill:var(--accent)"/><text class="tm" x="222" y="133" style="fill:var(--accent)">v = (4, 1)</text><text class="tm" x="190" y="61" style="fill:var(--thm)">(3, 3)</text><text class="tm" x="116" y="251" style="fill:var(--ex)">(1, −2)</text><text class="tm" x="330" y="40" style="fill:var(--thm)">(3, 3) の方向:固有値 5 の固有空間</text><text class="tm" x="330" y="64" style="fill:var(--ex)">(1, −2) の方向:固有値 2 の固有空間</text><text class="tm" x="330" y="104">v = (3, 3) + (1, −2) と、ただ一通りに分かれる</text><text class="tm" x="330" y="140">T を施すと、成分ごとに伸びるだけ:</text><text class="tm" x="330" y="164">T(v) = 5·(3, 3) + 2·(1, −2) = (17, 11)</text></svg>
+      <figcaption>$A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$(固有値 $5,2$)の例。$v=(4,1)$ は、2本の固有空間の成分 $(3,3)$ と $(1,-2)$ にただ一通りに分かれる。</figcaption>
+    </figure>
+    <div data-need="X" class="box proof"><div class="label">証明 (1) (a) ⇒ (b)(板書 p.10) <span class="need need-x">不要</span></div>
+      <p>$T$ が対角化可能なら、固有ベクトルからなる $V$ の基底 $v_1,\dots,v_n$ がある。任意の $v\in V$ は $v=\lambda_1v_1+\cdots+\lambda_nv_n$ と書ける。各 $v_j$ は、どれか1つの固有空間に入っているので、<b>同じ固有値のものどうしをまとめて</b>
+      $$v_{\alpha_i}=\sum_{j\,:\,v_j\in V_{\alpha_i}^T}\lambda_jv_j$$
+      とおく。$V_{\alpha_i}^T$ は部分空間なので $v_{\alpha_i}\in V_{\alpha_i}^T$。全部足せば $v=v_{\alpha_1}+\cdots+v_{\alpha_k}$。</p></div>
+    <div data-need="X" class="box proof"><div class="label">証明 (1) (b) ⇒ (a)(板書 p.10–11) <span class="need need-x">不要</span></div>
+      <p>$v_1,\dots,v_n$ を $V$ の(ふつうの)基底とする。(b) より、それぞれを
+      $$\begin{gathered}v_i=(v_i)_{\alpha_1}+(v_i)_{\alpha_2}+\cdots+(v_i)_{\alpha_k},\\(v_i)_{\alpha_j}\in V_{\alpha_j}^T\end{gathered}$$
+      と分解できる。すると、$nk$ 個のベクトル
+      $$\{(v_i)_{\alpha_j}\mid1\le i\le n,\ 1\le j\le k\}$$
+      は $V$ を生成する(これらの一次結合で $v_1,\dots,v_n$ が作れ、$v_1,\dots,v_n$ の一次結合で全部が作れるから)。</p>
+      <p>生成する組からは、不要な元を取り除いて基底を選び出せる(1.3)。残ったベクトルは一次独立なので、どれも $0$ でなく、どれかの $V_{\alpha_j}^T$ に入っているから<b>固有ベクトル</b>。よって、固有ベクトルからなる $V$ の基底ができ、$T$ は対角化可能。</p></div>
+    <div data-need="X" class="box proof"><div class="label">証明 (2)(板書 p.11「3.3.2 より明らか」を補ったもの) <span class="need need-x">不要</span></div>
+      <p>$v=\sum_iv_{\alpha_i}=\sum_iv'_{\alpha_i}$ と2通りに書けたとする。$d_i=v_{\alpha_i}-v'_{\alpha_i}$ とおくと、$d_i\in V_{\alpha_i}^T$ で
+      $$d_1+d_2+\cdots+d_k=0.$$
+      もし $0$ でない $d_i$ があれば、$0$ でないものだけを残した和も $0$ で、それは「相異なる固有値の固有ベクトルの、係数が全部 1 の一次結合が $0$」ということ。これは定理3.3.2(一次独立)に反する。よって、すべての $d_i=0$、つまり $v_{\alpha_i}=v'_{\alpha_i}$。 $\square$</p></div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:プリズムで光を分ける <span class="need need-c">参考</span></div>
+      <p>白い光をプリズムに通すと、色(波長)ごとの成分に、一通りに分かれます。$T$ が対角化可能なときは、ベクトル $v$ も「固有値」という色ごとの成分に、一通りに分かれる。$T$ を施すと、色ごとに違う倍率で強まるだけで、色が混ざることはありません:$T(v)=\alpha_1v_{\alpha_1}+\cdots+\alpha_kv_{\alpha_k}$。</p>
+      <p>対角化できない行列は、この「色分け」ができないベクトルを含みます。例:$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ の固有空間は $x$ 軸だけなので、$(0,1)$ は固有ベクトルの和で書けません。</p>
+    </div>
+    <div data-need="C" class="box supp"><div class="label">成分の取り出し方(板書にない補足) <span class="need need-c">参考</span></div>
+      <p>固有値が $\alpha_1,\alpha_2$ の2つだけなら、$v=v_{\alpha_1}+v_{\alpha_2}$ に $T-\alpha_2\mathrm{id}$ を施すと $v_{\alpha_2}$ が消えて
+      $$\begin{gathered}(T-\alpha_2\mathrm{id})(v)=(\alpha_1-\alpha_2)v_{\alpha_1},\\\text{よって}\quad v_{\alpha_1}=\frac{(T-\alpha_2\mathrm{id})(v)}{\alpha_1-\alpha_2}.\end{gathered}$$
+      図の例:$(A-2I)\begin{pmatrix}4\\1\end{pmatrix}=\begin{pmatrix}2&1\\2&1\end{pmatrix}\begin{pmatrix}4\\1\end{pmatrix}=\begin{pmatrix}9\\9\end{pmatrix}$ を $5-2=3$ で割って $(3,3)$。固有ベクトルを求めなくても、成分が計算できます。この「<b>ほかの固有値の成分を消す</b>」という考えが、次の問題でそのまま使えます。</p></div>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="s7" data-need="A">7. 期末前ばらし問題 3.3.5 <span class="need need-a">必須</span> <span class="page-tag">板書 p.12</span></h2>
+    <p data-need="A">板書で「<b>期末前ばらし問題</b>」として、枠で囲まれている問題です。期末試験に出すと予告された問題と考えられるので、<b>証明を自力で書けるようにしておいてください</b>。板書には解答がないので、ここで補います。</p>
+    <div data-need="A" class="box ex">
+      <div class="label">期末前ばらし問題 3.3.5(板書 p.12) <span class="need need-a">必須</span></div>
+      <p>$V$ を $\mathbb C$-ベクトル空間、$T:V\to V$ を $\mathbb C$-線形変換とし、部分空間 $W\subseteq V$ が $T(W)\subseteq W$ をみたすとする。$\alpha_1,\dots,\alpha_k$ を $T$ の固有値($i\ne j$ なら $\alpha_i\ne\alpha_j$)とする。$w\in W$ に対して
+      $$\begin{gathered}w=w_1+\cdots+w_k,\\w_i\in V_{\alpha_i}^T\ (1\le i\le k)\end{gathered}$$
+      となるとき、$w_1,\dots,w_k\in W$ となることを示せ。</p>
+    </div>
+    <p data-need="C"><b>何が問題か:</b>$w$ は $W$ に入っていますが、バラバラにした $w_1,\dots,w_k$ は、最初の時点では「$V$ のどこかにある」としか分かりません。一般に、和が $W$ に入っていても、各項が $W$ に入るとは限らない(例:$(1,1)$ は直線 $y=x$ の上にあるが、$(1,1)=(1,0)+(0,1)$ の各項は直線の外)。それを防いでいるのが、<b>$T(W)\subseteq W$ という条件</b>です。</p>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する:W の中の材料だけで、w₁ を作る <span class="need need-c">参考</span></div>
+      <p>$w$ が $W$ にあるなら、$T(w)$ も $T^2(w)$ も $W$ にあります。これらは
+      $$\begin{gathered}w=w_1+w_2,\\T(w)=\alpha_1w_1+\alpha_2w_2\end{gathered}$$
+      のように、<b>同じ材料を違う割合で混ぜたもの</b>。割合が違うものが2つあれば、引き算で材料を取り出せます:$T(w)-\alpha_2w=(\alpha_1-\alpha_2)w_1$。左辺は $W$ の元どうしの計算なので $W$ に入る。だから $w_1\in W$。$k$ 個のときも、$w,T(w),\dots,T^{k-1}(w)$ の $k$ 個を使って同じことをします。</p>
+    </div>
+    <div data-need="A" class="box proof"><div class="label">答案(ヴァンデルモンドの行列式を使う。板書にない補足) <span class="need need-a">必須</span></div>
+      <p>$T(W)\subseteq W$ をくり返し使うと、$w\in W$ より $T^r(w)\in W$($r=0,1,2,\dots$)。また、$w_i\in V_{\alpha_i}^T$ より $T^r(w_i)=\alpha_i^rw_i$ なので、
+      $$\begin{gathered}T^r(w)=\sum_{i=1}^k\alpha_i^rw_i\\(r=0,1,\dots,k-1).\end{gathered}$$</p>
+      <p>$k$ 次正方行列 $A=(a_{ri})$ を $a_{ri}=\alpha_i^{\,r-1}$($1\le r,i\le k$)で定めると、ヴァンデルモンドの行列式より
+      $$\det A=\prod_{1\le i\lt j\le k}(\alpha_j-\alpha_i)\ne0$$
+      ($\alpha_1,\dots,\alpha_k$ は相異なるから)。よって $A$ は可逆で、$A^{-1}=(b_{ir})$ とおく。</p>
+      <p>$T^{r-1}(w)=\sum_{i=1}^ka_{ri}w_i$($1\le r\le k$)なので、補題3.3.1 より
+      $$\begin{gathered}w_i=\sum_{r=1}^kb_{ir}T^{r-1}(w)\\(1\le i\le k).\end{gathered}$$
+      $T^{r-1}(w)\in W$ で、$W$ は部分空間だから、右辺は $W$ の元。よって $w_1,\dots,w_k\in W$。 $\square$</p></div>
+    <div data-need="A" class="box proof"><div class="label">別解(ほかの成分を消す。こちらのほうが短い) <span class="need need-a">必須</span></div>
+      <p>$i$ を固定し、$S_i=\prod_{j\ne i}(T-\alpha_j\mathrm{id}_V)$ とおく。$T(W)\subseteq W$ で $W$ は部分空間なので、$u\in W$ なら $(T-\alpha_j\mathrm{id})(u)=T(u)-\alpha_ju\in W$。これをくり返して $S_i(w)\in W$。</p>
+      <p>一方、$w_l\in V_{\alpha_l}^T$ について $(T-\alpha_j\mathrm{id})(w_l)=(\alpha_l-\alpha_j)w_l$ なので、
+      $$S_i(w_l)=\prod_{j\ne i}(\alpha_l-\alpha_j)\cdot w_l.$$
+      $l\ne i$ なら、積の中に $j=l$ の因子 $\alpha_l-\alpha_l=0$ があるので $S_i(w_l)=0$。よって
+      $$\begin{gathered}S_i(w)=S_i(w_1)+\cdots+S_i(w_k)=c_iw_i,\\c_i=\prod_{j\ne i}(\alpha_i-\alpha_j)\ne0.\end{gathered}$$
+      したがって $w_i=c_i^{-1}S_i(w)\in W$。 $\square$</p></div>
+    <div data-need="B" class="box warn"><div class="label">答案で落としやすい点 <span class="need need-b">必要</span></div>
+      <p>① <b>$T^r(w)\in W$ の理由</b>($T(W)\subseteq W$ をくり返し使う)を書く。この問題の仮定を使う場所はここです。<br>
+      ② <b>行列式が 0 でない理由</b>(固有値が相異なる)を書く。<br>
+      ③ 最後に「<b>$W$ は部分空間だから、一次結合も $W$ に入る</b>」と書く。<br>
+      ④ $V$ は有限次元とは限らず、$T$ が対角化可能とも書かれていません。「基底をとる」「対角化する」から始めると、仮定にないことを使ってしまいます。<br>
+      ⑤ $w_i=0$ の項があってもよい($0\in W$ なので結論は正しく、上の証明もそのまま通ります)。</p>
+    </div>
+    <div data-need="C" class="box ex"><div class="label">具体例での確かめ <span class="need need-c">参考</span></div>
+      <p>$V=\mathbb C^3$ で、$T=\operatorname{diag}(1,2,3)$ とする。$w=(1,1,0)$ を含み $T(W)\subseteq W$ をみたす $W$ は、$T(w)=(1,2,0)$ も含むので、$T(w)-w=(0,1,0)$ と $2w-T(w)=(1,0,0)$ も含む。この2つが、ちょうど $w$ の固有ベクトル成分 $w_2=(0,1,0)$、$w_1=(1,0,0)$ です。</p></div>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="s8" data-need="Y">8. 部分空間に制限しても対角化可能 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.13(定理3.3.6)</span></h2>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理 3.3.6 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$V$ を有限次元 $\mathbb C$-ベクトル空間、$T:V\to V$ を<b>対角化可能</b>な線形変換とし、部分空間 $W\subseteq V$ が $T(W)\subseteq W$ をみたすとする。このとき、制限 $T|_W:W\to W$ も対角化可能である。</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書 p.13) <span class="need need-x">不要</span></div>
+      <p>$\alpha_1,\dots,\alpha_k$ を $T$ の全ての固有値とする。$w\in W$ をとる。$T$ は対角化可能なので、定理3.3.4 (a)⇒(b) より
+      $$\begin{gathered}w=w_{\alpha_1}+\cdots+w_{\alpha_k},\\w_{\alpha_i}\in V_{\alpha_i}^T\end{gathered}$$
+      と書ける。前ばらし問題3.3.5 より、<b>各 $w_{\alpha_i}$ は $W$ に入る</b>。$T(w_{\alpha_i})=\alpha_iw_{\alpha_i}$ なので $w_{\alpha_i}\in W_{\alpha_i}^{T|_W}$。</p>
+      <p>つまり、$W$ の任意の元が $T|_W$ の固有空間の元の和で書けた($\alpha_i$ が $T|_W$ の固有値でないときは $w_{\alpha_i}=0$ なので、和から除いてよい)。定理3.3.4 (b)⇒(a) を $T|_W$ に使って、$T|_W$ は対角化可能。 $\square$</p></div>
+    <p data-need="C"><b>意味:</b>「全体で対角化できるなら、$T$ で閉じた部屋の中でも対角化できる」。感覚的には当然に見えますが、$V$ の固有ベクトルの基底 $v_1,\dots,v_n$ が $W$ の中にあるとは限らないので、証明が要ります。3.3.5 が、$W$ の中に固有ベクトルが十分あることを保証してくれます。</p>
+
+    <!-- ===================== 9 ===================== -->
+    <h2 id="s9" data-need="Y">9. 同時対角化 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.14–15(定義3.3.7・補題3.3.8)</span></h2>
+    <p data-need="C">ここから、2つの線形変換をいっぺんに考えます。</p>
+    <div data-need="Y" class="box def">
+      <div class="label">定義 3.3.7 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$V$ を有限次元 $\mathbb C$-ベクトル空間、$T_1,T_2:V\to V$ を対角化可能な線形変換とする。</p>
+      <p>(1) $T_1,T_2$ が<b>同時対角化可能</b>(simultaneously diagonalizable)とは、$V$ のある基底に関して、$T_1,T_2$ の行列表示が共に対角行列になること。</p>
+      <p>(2) $v\in V$ が $T_1,T_2$ の<b>同時固有ベクトル</b>とは、$v$ が $T_1$ の固有ベクトルであり、かつ $T_2$ の固有ベクトルでもあること。</p>
+    </div>
+    <p data-need="C">定義から、<b>$T_1,T_2$ が同時対角化可能 $\iff$ 同時固有ベクトルからなる $V$ の基底が存在する</b>(板書 p.14 の #)。</p>
+    <div data-need="C" class="box warn"><div class="label">「それぞれ対角化可能」とは違う <span class="need need-c">参考</span></div>
+      <p>どちらも対角化可能でも、使う基底が別々なら「同時」ではありません。<b>1つの共通の基底</b>で、両方が対角行列になることを求めています。また、同時固有ベクトルの固有値は、$T_1$ と $T_2$ で違っていてかまいません($T_1(v)=\alpha v$、$T_2(v)=\beta v$)。</p>
+    </div>
+    <div data-need="C" class="box ex"><div class="label">例:できる場合 <span class="need need-c">参考</span></div>
+      <p>$S=\begin{pmatrix}2&1\\1&2\end{pmatrix}$、$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。$(1,1)$ は $S$ で 3 倍、$X$ で 1 倍。$(1,-1)$ は $S$ で 1 倍、$X$ で $-1$ 倍。どちらも同時固有ベクトルなので、$P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ とすると
+      $$\begin{gathered}P^{-1}SP=\begin{pmatrix}3&0\\0&1\end{pmatrix},\\P^{-1}XP=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.\end{gathered}$$</p></div>
+    <div data-need="C" class="box ex"><div class="label">例:できない場合 <span class="need need-c">参考</span></div>
+      <p>$D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ と、同じ $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。$D$ の固有ベクトルは $x$ 軸・$y$ 軸の方向だけ、$X$ の固有ベクトルは $(1,1),(1,-1)$ の方向だけで、共通の方向が1つもない。それぞれは対角化可能でも、同時にはできません。</p></div>
+    <div data-need="Y" class="box thm">
+      <div class="label">補題 3.3.8(板書 p.15) <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$V$ を有限次元 $\mathbb C$-ベクトル空間、$T_1,T_2$ を $V$ の線形変換とする。次は同値。<br>
+      (a) $T_1$ と $T_2$ は同時対角化可能。<br>
+      (b) $V$ の任意の元は、有限個の $T_1,T_2$ の同時固有ベクトルの和として書ける。</p>
+    </div>
+    <div data-need="X" class="box proof"><div class="label">証明(板書は「3.3.4 と同様に示せる」。補ったもの) <span class="need need-x">不要</span></div>
+      <p><b>(a) ⇒ (b):</b>同時固有ベクトルからなる基底 $v_1,\dots,v_n$ をとると、$v=\sum\lambda_jv_j$。$\lambda_j\ne0$ の項 $\lambda_jv_j$ は、それぞれ同時固有ベクトル(固有ベクトルの 0 でない定数倍は、同じ固有値の固有ベクトル)。よって $v$ は同時固有ベクトルの和($v=0$ は 0 個の和とみる)。</p>
+      <p><b>(b) ⇒ (a):</b>$V$ の基底 $v_1,\dots,v_n$ の各元を、同時固有ベクトルの和に書く。そこに現れた同時固有ベクトル全体(有限個)は $V$ を生成するので、その中から $V$ の基底を選び出せる(1.3)。これは同時固有ベクトルからなる基底。 $\square$</p></div>
+
+    <!-- ===================== 10 ===================== -->
+    <h2 id="s10" data-need="Y">10. 同時対角化可能 ⇔ 可換 <span class="need need-y">範囲内・過去問なし</span> <span class="page-tag">板書 p.16–17(定理3.3.9)</span></h2>
+    <div data-need="Y" class="box thm">
+      <div class="label">定理 3.3.9 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$V$ を有限次元 $\mathbb C$-ベクトル空間、$T_1,T_2:V\to V$ を<b>対角化可能</b>な線形変換とする。次は同値。<br>
+      (1) $T_1$ と $T_2$ は同時対角化可能。<br>
+      (2) $T_1$ と $T_2$ は可換、すなわち $T_1\circ T_2=T_2\circ T_1$。</p>
+    </div>
+    <div data-need="C" class="box intuit">
+      <div class="label">直感で理解する <span class="need need-c">参考</span></div>
+      <p><b>(1) ⇒ (2):</b>共通の座標軸で見れば、どちらも「軸ごとに何倍かする」だけの変換。先に 3 倍して次に 5 倍しても、逆の順でも、結果は 15 倍。だから順番を入れ替えられます。</p>
+      <p><b>(2) ⇒ (1):</b>まず $T_1$ で空間を固有値ごとの「部屋」に分けます。可換だと、$T_2$ は<b>その部屋の壁を越えない</b>(下の Claim)。だから、部屋ごとに独立に $T_2$ を対角化でき、部屋の中では $T_1$ はただの定数倍なので、$T_1$ の対角化は壊れません。</p>
+    </div>
+    <figure data-need="C" class="fig">
+      <svg viewBox="0 0 690 250" width="690" role="img" aria-label="同時対角化の仕組み"><rect x="20" y="40" width="170" height="160" rx="6" style="fill:var(--muted);fill-opacity:0.08;stroke:var(--muted);stroke-width:1.4"/><text class="tm" x="105" y="28" style="text-anchor:middle">V</text><text class="tm" x="105" y="124" style="text-anchor:middle">全体</text><line x1="200" y1="120" x2="237.6" y2="120" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="246,120 237,124.4 237,115.6" style="fill:var(--muted)"/><text class="tm" x="223" y="104" style="text-anchor:middle">T₁ で</text><rect x="258" y="40" width="150" height="76" rx="6" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:1.4"/><text class="tm" x="333" y="74" style="text-anchor:middle">V<tspan baseline-shift="-25%" font-size="75%">α₁</tspan></text><text class="tm" x="333" y="98" style="text-anchor:middle">T₁ は α₁ 倍</text><rect x="258" y="124" width="150" height="76" rx="6" style="fill:var(--thm);fill-opacity:0.12;stroke:var(--thm);stroke-width:1.4"/><text class="tm" x="333" y="158" style="text-anchor:middle">V<tspan baseline-shift="-25%" font-size="75%">α₂</tspan></text><text class="tm" x="333" y="182" style="text-anchor:middle">T₁ は α₂ 倍</text><text class="tm" x="333" y="28" style="text-anchor:middle">T₁ の固有空間</text><line x1="418" y1="120" x2="455.6" y2="120" style="stroke:var(--muted);stroke-width:2;fill:none"/><polygon points="464,120 455,124.4 455,115.6" style="fill:var(--muted)"/><text class="tm" x="441" y="104" style="text-anchor:middle">T₂ で</text><rect x="476" y="40" width="98" height="76" rx="6" style="fill:var(--accent);fill-opacity:0.1;stroke:var(--accent);stroke-width:1.4"/><text class="tm" x="525" y="74" style="text-anchor:middle">T₁:α₁</text><text class="tm" x="525" y="98" style="text-anchor:middle">T₂:β₁</text><rect x="580" y="40" width="98" height="76" rx="6" style="fill:var(--accent);fill-opacity:0.24;stroke:var(--accent);stroke-width:1.4"/><text class="tm" x="629" y="74" style="text-anchor:middle">T₁:α₁</text><text class="tm" x="629" y="98" style="text-anchor:middle">T₂:β₂</text><rect x="476" y="124" width="98" height="76" rx="6" style="fill:var(--thm);fill-opacity:0.1;stroke:var(--thm);stroke-width:1.4"/><text class="tm" x="525" y="158" style="text-anchor:middle">T₁:α₂</text><text class="tm" x="525" y="182" style="text-anchor:middle">T₂:β₁</text><rect x="580" y="124" width="98" height="76" rx="6" style="fill:var(--thm);fill-opacity:0.24;stroke:var(--thm);stroke-width:1.4"/><text class="tm" x="629" y="158" style="text-anchor:middle">T₁:α₂</text><text class="tm" x="629" y="182" style="text-anchor:middle">T₂:β₂</text><text class="tm" x="579" y="28" style="text-anchor:middle">さらに T₂ の固有値で分ける</text><text class="tm" x="345" y="232" style="text-anchor:middle">可換なら T₂ は各 V の部屋の中で動く → 部屋ごとに T₂ を対角化できる</text></svg>
+      <figcaption>$V$ を $T_1$ の固有空間に分け、それぞれをさらに $T_2$ の固有値で分ける。いちばん右の小部屋のベクトルは、$T_1$ でも $T_2$ でも定数倍になる(同時固有ベクトル)。</figcaption>
+    </figure>
+    <div data-need="X" class="box proof"><div class="label">証明 (1) ⇒ (2)(板書 p.16「2つの対角行列は可換なので OK」) <span class="need need-x">不要</span></div>
+      <p>同時に対角化する基底での行列表示を $D_1=\operatorname{diag}(a_1,\dots,a_n)$、$D_2=\operatorname{diag}(b_1,\dots,b_n)$ とすると
+      $$D_1D_2=\operatorname{diag}(a_1b_1,\dots,a_nb_n)=D_2D_1.$$
+      写像の合成は行列の積に対応するので、$T_1\circ T_2=T_2\circ T_1$。</p></div>
+    <div data-need="X" class="box proof"><div class="label">証明 (2) ⇒ (1)(板書 p.16–17) <span class="need need-x">不要</span></div>
+      <p>$\alpha_1,\dots,\alpha_k$ を $T_1$ の全ての固有値、$\beta_1,\dots,\beta_l$ を $T_2$ の全ての固有値とする。</p>
+      <p><b>① $T_1$ で分ける。</b>$T_1$ は対角化可能なので、任意の $v\in V$ は、定理3.3.4 より $v=\sum_{i=1}^kv_{\alpha_i}$、$v_{\alpha_i}\in V_{\alpha_i}^{T_1}$ と書ける。</p>
+      <p><b>② Claim:$T_2(V_{\alpha_i}^{T_1})\subseteq V_{\alpha_i}^{T_1}$。</b>$v\in V_{\alpha_i}^{T_1}$ とすると、可換性から
+      $$T_1(T_2(v))=T_2(T_1(v))=T_2(\alpha_iv)=\alpha_iT_2(v).$$
+      これは「$T_2(v)$ に $T_1$ を施すと $\alpha_i$ 倍になる」、つまり $T_2(v)\in V_{\alpha_i}^{T_1}$ ということ。</p>
+      <p><b>③ 部屋の中で $T_2$ を対角化。</b>② より、$T_2$ を $V_{\alpha_i}^{T_1}$ に制限できる。$T_2$ は対角化可能だから、定理3.3.6 より $T_2|_{V_{\alpha_i}^{T_1}}$ も対角化可能。よって、定理3.3.4 より
+      $$\begin{gathered}v_{\alpha_i}=\sum_{j=1}^l(v_{\alpha_i})_{\beta_j},\\(v_{\alpha_i})_{\beta_j}\in V_{\alpha_i}^{T_1}\cap V_{\beta_j}^{T_2}.\end{gathered}$$</p>
+      <p><b>④ まとめる。</b>$v=\sum_{i,j}(v_{\alpha_i})_{\beta_j}$ で、各項は $0$ か、$T_1$($\alpha_i$ 倍)と $T_2$($\beta_j$ 倍)の同時固有ベクトル。$v$ は任意だったので、補題3.3.8 (b)⇒(a) より、$T_1,T_2$ は同時対角化可能。 $\square$</p></div>
+    <div data-need="C" class="box ex"><div class="label">固有値が重複しているときの例 <span class="need need-c">参考</span></div>
+      <p>$T_1=\begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix}$、$T_2=\begin{pmatrix}0&1&0\\1&0&0\\0&0&3\end{pmatrix}$ は可換($T_2$ は、$T_1$ が 1 倍する部屋 $\langle e_1,e_2\rangle$ と、2 倍する部屋 $\langle e_3\rangle$ を、それぞれ自分自身に移す)。</p>
+      <p>$e_1$ は $T_1$ の固有ベクトルですが、$T_2(e_1)=e_2$ なので $T_2$ の固有ベクトルではない。そこで、部屋 $\langle e_1,e_2\rangle$ の<b>中で</b>基底を選び直して $e_1+e_2$($T_2$ で 1 倍)、$e_1-e_2$($T_2$ で $-1$ 倍)とする。$T_1$ はこの部屋の全部のベクトルを 1 倍するので、選び直しても $T_1$ の固有ベクトルのまま。基底 $e_1+e_2,\ e_1-e_2,\ e_3$ で、$T_1$ は $\operatorname{diag}(1,1,2)$、$T_2$ は $\operatorname{diag}(1,-1,3)$。</p></div>
+    <div data-need="C" class="box warn"><div class="label">「対角化可能」の仮定を忘れない <span class="need need-c">参考</span></div>
+      <p>可換でも、片方が対角化できなければ、同時対角化はできません。$I_2$ と $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ は可換($I_2$ は何とでも可換)ですが、後者は対角化できないので、同時対角化もできません。</p>
+    </div>
+
+    <!-- ===================== 11 ===================== -->
+    <h2 id="s11" data-need="B">11. 具体例で練習(板書にない補足) <span class="need need-b">必要</span> <span class="page-tag">補足</span></h2>
+    <div data-need="B" class="box ex"><div class="label">問題 A:すぐに判定 <span class="need need-b">必要</span></div>
+      <p>次の行列は対角化可能か。(1) $\begin{pmatrix}1&5&-2\\0&2&7\\0&0&4\end{pmatrix}$ (2) $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$</p></div>
+    <div data-need="B" class="box proof"><div class="label">解答 <span class="need need-b">必要</span></div>
+      <p>(1) 上三角行列なので $\varphi_A(t)=(t-1)(t-2)(t-4)$。重解がないので、系3.3.3 より対角化可能。<br>
+      (2) $\varphi_A(t)=t^2+1=(t-i)(t+i)$。$i\ne-i$ で重解がないので、$\mathbb C$ 上で対角化可能(固有値が実数でないので、$\R$ 上ではできない)。</p></div>
+    <div data-need="Y" class="box ex"><div class="label">問題 B:同時対角化 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$、$B=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}$ が同時対角化可能であることを示し、$P^{-1}AP$、$P^{-1}BP$ が共に対角行列になる $P$ を求めよ。</p></div>
+    <div data-need="Y" class="box proof"><div class="label">解答 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$AB=\begin{pmatrix}1&5\\5&1\end{pmatrix}=BA$ で可換。$\varphi_A(t)=(t-3)(t+1)$、$\varphi_B(t)=(t-2)(t-4)$ はどちらも重解がないので、$A,B$ は対角化可能。よって定理3.3.9 より同時対角化可能。</p>
+      <p>$A$ の固有ベクトルは、$3$ に対して $(1,1)$、$-1$ に対して $(1,-1)$。$B(1,1)^{\mathsf T}=(2,2)^{\mathsf T}$、$B(1,-1)^{\mathsf T}=(4,-4)^{\mathsf T}$ なので、どちらも $B$ の固有ベクトルでもある。$P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ で
+      $$\begin{gathered}P^{-1}AP=\begin{pmatrix}3&0\\0&-1\end{pmatrix},\\P^{-1}BP=\begin{pmatrix}2&0\\0&4\end{pmatrix}.\end{gathered}$$</p>
+      <p>($A$ の固有空間がどちらも1次元なので、Claim から、$A$ の固有ベクトルは自動的に $B$ の固有ベクトルになります。)</p></div>
+    <div data-need="Y" class="box ex"><div class="label">問題 C:和も対角化可能か <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>$A,B\in M_n(\mathbb C)$ が対角化可能で $AB=BA$ なら、$A+B$ と $AB$ も対角化可能であることを示せ。可換でないとき、$A+B$ が対角化できない例を挙げよ。</p></div>
+    <div data-need="Y" class="box proof"><div class="label">解答 <span class="need need-y">範囲内・過去問なし</span></div>
+      <p>定理3.3.9 より、ある可逆な $P$ で $P^{-1}AP=D_1$、$P^{-1}BP=D_2$ が共に対角行列。すると $P^{-1}(A+B)P=D_1+D_2$、$P^{-1}(AB)P=(P^{-1}AP)(P^{-1}BP)=D_1D_2$ も対角行列。</p>
+      <p>可換でない例:$A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$B=\begin{pmatrix}0&1\\0&1\end{pmatrix}$。どちらも固有値が $0,1$ で重解がなく対角化可能だが、$A+B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ は対角化できない。</p></div>
+
+    <!-- ===================== 12 ===================== -->
+    <h2 id="s12" data-need="B">12. まとめ(この回で覚えること) <span class="need need-b">必要</span></h2>
+    <ul data-need="B">
+      <li><b>定理3.3.2:</b>相異なる固有値の固有ベクトルは一次独立。証明は「$T$ を $0,1,\dots,n-1$ 回施す → 係数がヴァンデルモンド行列 → 可逆だから各項が 0」。</li>
+      <li><b>系3.3.3:</b>固有方程式に重解がなければ対角化可能(逆は成り立たない)。</li>
+      <li><b>定理3.3.4:</b>対角化可能 $\iff$ どの $v$ も $v=v_{\alpha_1}+\cdots+v_{\alpha_k}$ と固有空間の成分に分解できる。分解は一意。</li>
+      <li><b>前ばらし問題3.3.5:</b>$w\in W$、$T(W)\subseteq W$ なら $w_i\in W$。$w,T(w),\dots,T^{k-1}(w)\in W$ から、ヴァンデルモンド(または $\prod_{j\ne i}(T-\alpha_j)$)で $w_i$ を取り出す。<b>証明ごと覚える。</b></li>
+      <li><b>定理3.3.6:</b>対角化可能な $T$ は、$T$ で閉じた部分空間に制限しても対角化可能。</li>
+      <li><b>定理3.3.9:</b>$T_1,T_2$ が対角化可能なとき、同時対角化可能 $\iff T_1T_2=T_2T_1$。鍵は「可換なら、$T_2$ は $T_1$ の固有空間を保つ」。</li>
+    </ul>
+
+    <!-- ===================== 13 ===================== -->
+    <h2 id="s13" data-need="X">13. この回のノートについてのメモ <span class="need need-x">不要</span></h2>
+    <p data-need="X">板書は手書きの iPad ノートで、ページ番号がありません。PDF の順に数え、表紙を p.1 としました(p.1〜p.17)。板書の画像はこのサイトには載せていません。黄色の枠・基礎の枠・直感の枠・練習問題は、Claude が書き足したものです。</p>
+    <ol data-need="X">
+      <li><b>補題3.3.1 の証明</b>(p.4)の1行目は「$\sum_kb_{ik}v_k$」と書かれていますが、$\sum_kb_{ik}w_k$ と直しました(次の行の計算と合う形)。</li>
+      <li><b>定理3.3.2 の証明</b>(p.5–7)では、和の上限や添字に $k$ と $n$ が混ざっているところがあり、$n$ にそろえました。補題3.3.1 を使う相手は $v_i$ ではなく $\beta_iv_i$ なので、$u_i=\beta_iv_i$ とおいて明記しました。</li>
+      <li><b>定理3.3.4 (2)</b>(p.9)の添字の範囲「$1\le i\le n$」は、固有値の個数 $k$ までと判断しました。証明は「3.3.2 より明らか」だけなので、補いました。(b)⇒(a) で「選び出した元が $0$ でない」ことも補いました。</li>
+      <li><b>期末前ばらし問題3.3.5</b>(p.12)の解答は、板書にありません。2通りの答案を補いました。</li>
+      <li><b>定理3.3.6 の証明</b>(p.13)と<b>定理3.3.9 の証明</b>(p.16)に「3.3.3 より」とあるのは、内容から定理3.3.4 のことと判断しました。補題3.3.8(p.15)の「3.3.3 と同様」も同じです。</li>
+      <li><b>定理3.3.9 の証明</b>(p.16)では、「(2)→(1)」と「(1)→(2)」の見出しが、書かれている内容と逆になっています(「2つの対角行列は可換」は (1)⇒(2) の証明)。本文では入れ替えました。Claim(p.17)の固有空間の記号の上付きの $T$ は、$T_1$ のことです。</li>
+      <li>本文の例・練習問題の値は、数値計算で確かめました。</li>
+    </ol>
+
+    <nav class="pager">
+      <a href="week-08.html">← 前の週</a>
+      <a href="../index.html">一覧へ</a>
+      <a href="week-10.html">次の週 →</a>
+    </nav>
+  </main>
+
+  <footer>© Aセメまとめノート</footer>
+</body>
+</html>

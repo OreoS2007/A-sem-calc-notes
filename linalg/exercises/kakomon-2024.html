@@ -28,7 +28,7 @@
       <div class="label">このページの使い方</div>
       <p>2024年度の小テスト(実質的な期末試験)の全6問を、演習の解説と同じ形で解説します。各問は、① <b>問題</b> → ② <b>該当範囲</b>(授業のどの回・どの節の内容を使うか。リンクで飛べます)→ ③ <b>この問題で問われていること</b> → ④ <b>必要な概念</b>(紫色の枠)→ ⑤ <b>解答</b>(答案にそのまま書ける形)→ ⑥ <b>確かめ・つまずきやすい点</b> の順です。</p>
       <p>各回のノートにも、その問題を解く道具がそろった位置に、赤い枠で問題と解答を抜粋しています(下の表の右の列)。ノートを読み進めながら、その場で解いてみてください。そのすぐ後には、同じ型の<b>練習問題</b>(オリジナル、橙の枠)を置いています。答えはすべて、数値計算で確かめてあります。ほかの年度:<a href="kakomon-2025.html">2025年度の解説</a>。</p>
-      <p>[4](直交行列による上三角化)は、第8回の時点では授業でまだ扱っていない内容です。使う道具はそろっているので、解き方を一から説明しています。</p>
+      <p>[4](直交行列による上三角化)の「上三角化」は、第10回で扱いました。授業では普通の可逆行列での上三角化なので、直交行列にする部分も、一から説明しています。</p>
     </div>
 
     <h2 id="scope">該当範囲の一覧</h2>
@@ -37,8 +37,8 @@
       <tbody>
         <tr><td><a href="#p1">[1]</a></td><td>$\mathbb C^2$ の基底の正規直交化</td><td><a href="../weeks/week-01.html#s7" data-xref>第1回 7. エルミート内積</a><br><a href="../weeks/week-02.html#s5" data-xref>第2回 5. 正規直交基底</a>、<a href="../weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><br><a href="../weeks/week-03.html#s3" data-xref>第3回 3. 例1</td><td><a href="../weeks/week-02.html#kk-p1" data-xref>第2回の節 8. の最後</a></td></tr>
         <tr><td><a href="#p2">[2]</a></td><td>対称双線形形式:内積かどうか・グラム行列・対角化</td><td><a href="../weeks/week-01.html#s3" data-xref>第1回 3. 内積の定義</a><br><a href="../weeks/week-01.html#s8" data-xref>第1回 8. グラム行列</a>、<a href="../weeks/week-02.html#s2" data-xref>第2回 2. グラム行列の定義</a>、<a href="../weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><br><a href="../weeks/week-04.html#s5" data-xref>第4回 5. 掃き出しによる計算</a>、<a href="../weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><br><a href="../weeks/week-07.html#s3" data-xref>第7回 3〜5. 対角化・固有値・固有空間</a>、<a href="../weeks/week-08.html#s4" data-xref>第8回 4〜5. 固有多項式と固有方程式</a></td><td><a href="../weeks/week-02.html#kk-p2-1" data-xref>第2回の節 3. の最後((1))</a><br><a href="../weeks/week-04.html#kk-p2-2" data-xref>第4回の節 7. の最後((2))</a><br><a href="../weeks/week-08.html#kk-p2-3" data-xref>第8回の節 5. の最後((3))</a></td></tr>
-        <tr><td><a href="#p3">[3]</a></td><td>対角化可能かの判定</td><td><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a><br><a href="../weeks/week-08.html#s4" data-xref>第8回 4. 固有多項式</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a><br><a href="../weeks/week-08.html#s10" data-xref>第8回 10. 具体例で練習</a></td><td><a href="../weeks/week-08.html#kk-p3" data-xref>第8回の節 5. の最後</a></td></tr>
-        <tr><td><a href="#p4">[4]</a></td><td>直交行列による上三角化(授業ではまだ扱っていない内容)</td><td>授業ではまだ扱っていない(第8回の時点)<br>道具:シュミットの直交化、固有ベクトル</td><td><a href="../weeks/week-08.html#kk-p4" data-xref>第8回の節 9. の最後</a></td></tr>
+        <tr><td><a href="#p3">[3]</a></td><td>対角化可能かの判定</td><td><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a><br><a href="../weeks/week-08.html#s4" data-xref>第8回 4. 固有多項式</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a><br><a href="../weeks/week-10.html#s4" data-xref>第10回 4. 固有空間の次元は重複度以下</a><br><a href="../weeks/week-10.html#s8" data-xref>第10回 8. 固有値が1つだけの行列</a><br><a href="../weeks/week-10.html#s9" data-xref>第10回 9. 対角化の計算のレシピ</a></td><td><a href="../weeks/week-08.html#kk-p3" data-xref>第8回の節 5. の最後</a></td></tr>
+        <tr><td><a href="#p4">[4]</a></td><td>直交行列による上三角化</td><td><a href="../weeks/week-10.html#s5" data-xref>第10回 5. 行列の上三角化</a>、<a href="../weeks/week-10.html#s7" data-xref>第10回 7. 上三角化の証明と、実際の計算</a><br>使う道具</td><td><a href="../weeks/week-10.html#kk-p4" data-xref>第10回の節 7. の最後</a></td></tr>
         <tr><td><a href="#p5">[5]</a></td><td>$A^3=-A$ を満たす行列の固有値</td><td><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a><br><a href="../weeks/week-08.html#s7" data-xref>第8回 7. 多項式に行列を代入する</a><br><a href="../weeks/week-08.html#s3" data-xref>第8回 3. 実数の基底で対角化できる条件</a></td><td><a href="../weeks/week-07.html#kk-p5" data-xref>第7回の節 4. の最後</a></td></tr>
         <tr><td><a href="#p6">[6]</a></td><td>行列式の等式(ラプラス展開)</td><td><a href="../weeks/week-05.html#s7" data-xref>第5回 7. 行に関するラプラス展開</a>、<a href="../weeks/week-05.html#s8" data-xref>第5回 8. 列に関するラプラス展開</a><br><a href="../weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列の行列式</a><br><a href="../weeks/week-06.html#s7" data-xref>第6回 7. 例</td><td><a href="../weeks/week-05.html#kk-p6" data-xref>第5回の節 9. の最後</a></td></tr>
       </tbody>
@@ -54,7 +54,7 @@
           <div class="sub">(1) 正定値の判定/(2) グラム行列と行列式/(3) 固有値・固有ベクトルで対角化</div></li>
         <li><a href="#p3">[3] 対角化可能かの判定</a>
           <div class="sub">固有多項式/重複度と固有空間の次元/(1)(2) とも対角化できない</div></li>
-        <li><a href="#p4">[4] 直交行列による上三角化(授業ではまだ扱っていない内容)</a>
+        <li><a href="#p4">[4] 直交行列による上三角化</a>
           <div class="sub">固有ベクトル+シュミットの直交化で、入れ子の部分空間を作る</div></li>
         <li><a href="#p5">[5] $A^3=-A$ を満たす行列の固有値</a>
           <div class="sub">固有ベクトルに掛けると、行列の式が数の式になる/実例で「全部取りうる」を示す</div></li>
@@ -362,7 +362,9 @@
       <ul>
         <li><a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a>:定理3.1.6(対角化可能 ⇔ 固有空間の次元の和が $n$)</li>
         <li><a href="../weeks/week-08.html#s4" data-xref>第8回 4. 固有多項式</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a>:固有値の求め方</li>
-        <li><a href="../weeks/week-08.html#s10" data-xref>第8回 10. 具体例で練習</a>:対角化できない例</li>
+        <li><a href="../weeks/week-10.html#s4" data-xref>第10回 4. 固有空間の次元は重複度以下</a>:定理3.4.4($1\le\dim W(\lambda)\le$ 重複度)と、判定法</li>
+        <li><a href="../weeks/week-10.html#s8" data-xref>第10回 8. 固有値が1つだけの行列</a>:系3.5.5(固有値が1つなら、対角化できるのはスカラー行列だけ)。(2) がこの形</li>
+        <li><a href="../weeks/week-10.html#s9" data-xref>第10回 9. 対角化の計算のレシピ</a>:計算の手順</li>
       </ul>
       <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-08.html#kk-p3" data-xref>第8回の節 5. の最後</a>。</p>
       <p><b>ほかの年度の過去問:</b><a href="kakomon-2025.html#p4" data-xref>2025年度 [4]</a>:(1)(2) は<b>まったく同じ問題</b>。</p>
@@ -419,7 +421,7 @@
     <h3>確かめ・つまずきやすい点</h3>
     <div class="box proof"><div class="label">別解((2) は一瞬で分かる)</div>
       <p>固有値が $2$ だけの行列が対角化できたとすると、$P^{-1}AP=\begin{pmatrix}2&0&0\\0&2&0\\0&0&2\end{pmatrix}=2I$。両辺に左から $P$、右から $P^{-1}$ を掛けると $A=P(2I)P^{-1}=2I$。しかし $A\ne2I$ なので矛盾。よって対角化できない。</p>
-      <p>一般に「<b>固有値が1種類だけで、スカラー行列 $\lambda I$ でない行列は、対角化できない</b>」。</p>
+      <p>一般に「<b>固有値が1種類だけで、スカラー行列 $\lambda I$ でない行列は、対角化できない</b>」(第10回 系3.5.5)。答案では、この系を引用してもかまいません。</p>
     </div>
     <div class="box ex"><div class="label">確かめ</div>
       <p>・(1):$\operatorname{tr}A=1+2+2=5=1+2+2$(固有値の和)、$\det A=4=1\cdot2\cdot2$(固有値の積)。固有ベクトルの検算:$A(1,1,-1)^{\mathsf T}=(1,1,-1)^{\mathsf T}$、$A(2,1,0)^{\mathsf T}=(4,2,0)^{\mathsf T}=2(2,1,0)^{\mathsf T}$。<br>
@@ -461,7 +463,7 @@
       </details>
     </div><!--kakomon-->
 
-    <h2 id="p4">[4] 直交行列による上三角化(授業ではまだ扱っていない内容)</h2>
+    <h2 id="p4">[4] 直交行列による上三角化</h2>
     <div class="box ex">
       <div class="label">問題 [4]</div>
       <p>次の行列 $A$ を直交行列 $P$ を用いて上三角化せよ。
@@ -471,10 +473,10 @@
     <h3>該当範囲(授業とのつながり)</h3>
     <div class="box note-box"><div class="label">この問題を解くのに使う授業の内容</div>
       <ul>
-        <li><b>授業では、まだ扱っていません</b>(第8回の時点)。今後の授業で「上三角化」を扱ったら、該当範囲を書き足します。</li>
-        <li>使う道具は、すべて扱い済み:<a href="../weeks/week-02.html#s5" data-xref>第2回 5. 正規直交基底</a>、<a href="../weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a>、<a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a></li>
+        <li><a href="../weeks/week-10.html#s5" data-xref>第10回 5. 行列の上三角化</a>、<a href="../weeks/week-10.html#s7" data-xref>第10回 7. 上三角化の証明と、実際の計算</a>:定理3.5.1(どんな複素正方行列も上三角化できる)。授業では普通の可逆行列で上三角化するので、「直交行列で」の部分は、シュミットの直交化を組み合わせる</li>
+        <li>使う道具:<a href="../weeks/week-02.html#s5" data-xref>第2回 5. 正規直交基底</a>、<a href="../weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a>、<a href="../weeks/week-07.html#s4" data-xref>第7回 4. 固有値と固有ベクトル</a>、<a href="../weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a>、<a href="../weeks/week-08.html#s5" data-xref>第8回 5. 固有方程式</a></li>
       </ul>
-      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-08.html#kk-p4" data-xref>第8回の節 9. の最後</a>。</p>
+      <p>各回のノートでは、道具がそろった位置に、この問題と解答を抜粋しています:<a href="../weeks/week-10.html#kk-p4" data-xref>第10回の節 7. の最後</a>。</p>
     </div>
 
     <h3>この問題で問われていること</h3>
@@ -534,7 +536,7 @@
       ・答えは1通りではありません。固有ベクトルを使う順番を変えると、対角の並びも上の成分も変わります(たとえば $\lambda=-1$ から始めると、対角は $-1,2,3$ で、上の成分に $\frac{14\sqrt2}{3}$ のような数が出てくる)。上の順番は、数がきれいになる選び方です。</p>
     </div>
     <div class="box note-box"><div class="label">一般の場合(参考)</div>
-      <p>固有多項式の根がすべて実数なら、どんな実正方行列も直交行列で上三角化できます(シューアの定理の実数版)。一般の手順は「固有ベクトル $\boldsymbol u_1$ を1本取り、正規直交基底に広げる → ${}^tP_1AP_1=\begin{pmatrix}\lambda_1&\ast\\0&B\end{pmatrix}$ → 小さい行列 $B$ で同じことをくり返す」という帰納法です。3次で実固有値が2つ以上取れるなら、上の「固有ベクトル2本+シュミット」が一番速い方法です。</p>
+      <p>固有多項式の根がすべて実数なら、どんな実正方行列も直交行列で上三角化できます(シューアの定理の実数版)。一般の手順は「固有ベクトル $\boldsymbol u_1$ を1本取り、正規直交基底に広げる(第10回 補題3.5.2) → ${}^tP_1AP_1=\begin{pmatrix}\lambda_1&\ast\\0&B\end{pmatrix}$ → 小さい行列 $B$ で同じことをくり返す」という帰納法です。3次で実固有値が2つ以上取れるなら、上の「固有ベクトル2本+シュミット」が一番速い方法です。</p>
     </div>
     <div class="box warn"><div class="label">つまずきやすい点</div>
       <p>① 固有ベクトルを3本とも並べただけの $P$ は、<b>直交行列にならない</b>($(1,1,0)$ と $(2,2,-1)$ は直交しない)。直交行列という条件があるので、シュミットで直交化します。<br>

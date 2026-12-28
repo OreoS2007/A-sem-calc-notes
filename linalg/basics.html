@@ -314,7 +314,7 @@
       <div class="label">直感で理解する</div>
       <p>線形写像は「比例」の一般化です。入力を2倍すれば出力も2倍、2つの入力を足して入れれば出力も足し算になる。図形で言えば、原点を動かさず、まっすぐな線をまっすぐなまま、平行な線を平行なまま写す変換(回転・拡大・せん断など)です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-linmap" data-xref>1.4 線形写像</a><a href="weeks/week-01.html#s3" data-xref>3. (抽象)内積</a><a href="exercises/ex-02.html#p2" data-xref>演習 第2回 [2] 内積を保つ写像</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-linmap" data-xref>1.4 線形写像</a><a href="weeks/week-01.html#s3" data-xref>3. (抽象)内積</a><a href="exercises/ex-02.html#p2" data-xref>演習 第2回 [2] 内積を保つ写像</a><a href="weeks/week-09.html#w-restrict9" data-xref>第9回 1.4 部分空間への制限</a></p>
 
     <!-- ===================== e: 基底 ===================== -->
     <h2 id="basis">e. 一次独立・基底・次元</h2>
@@ -366,11 +366,22 @@
       <div class="box proof"><div class="label">証明</div>
       <p>$\sum x_iv_i=\sum y_iv_i$ とすると $\sum(x_i-y_i)v_i=0$。一次独立から $x_i-y_i=0$、つまり $x_i=y_i$。逆に、表し方が一通りなら、$0=\sum0\cdot v_i$ 以外に $\sum a_iv_i=0$ となる表し方はないので、一次独立。</p></div>
     </details>
+    <h3>生成する組から基底を選ぶ</h3>
+    <div class="box thm">
+      <div class="label">定理(生成する組は基底を含む)</div>
+      <p>$V\ne\{0\}$ とし、$v_1,\dots,v_k$ が $V$ を生成するとする。このとき $V$ は有限次元で、$n=\dim V$ とすると $n\le k$。さらに、$v_1,\dots,v_k$ の中から $n$ 個を選んで、$V$ の基底にできる。</p>
+    </div>
+    <div class="box proof"><div class="label">証明</div>
+      <p>$v_1,\dots,v_k$ が一次独立なら、それが基底。一次独立でなければ、全部は 0 でない係数で $a_1v_1+\cdots+a_kv_k=0$ と書ける。$a_i\ne0$ となる $i$ を1つとると
+      $$v_i=-\frac1{a_i}\sum_{j\ne i}a_jv_j$$
+      となり、$v_i$ は残りの一次結合。だから、一次結合の中に $v_i$ が出てきても、残りで書き直せる。つまり、$v_i$ を取り除いても $V$ を生成する。個数が1つ減ったので、これをくり返すと有限回で止まり、止まったときの組が基底。 $\square$</p></div>
+    <p>例:$(1,0),(0,1),(1,1)$ は $\R^2$ を生成する。$(1,0)+(0,1)-(1,1)=0$ なので、どれか1本を捨ててよい。捨て方によって、$(1,0),(0,1)$ や $(1,0),(1,1)$ など、違う基底が残ります。</p>
+    <p>逆向きの「一次独立な組に、足りない分を<b>足して</b>基底にする」(基底の延長定理)は、<a href="#subsp">i. 部分空間</a>にあります。「多すぎれば減らす、足りなければ足す」の2つで、基底はいつでも作れます。</p>
     <div class="box intuit">
       <div class="label">直感で理解する</div>
       <p>基底は「座標軸」です。一次独立は「無駄な軸がない(どの軸も、ほかの軸の組み合わせでは作れない)」、生成するは「軸が足りている(どのベクトルにも届く)」。次元は「独立に動かせるつまみの数」です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-basis" data-xref>1.5 基底と次元</a><a href="weeks/week-01.html#s8" data-xref>8. グラム行列</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 基底</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 一次独立</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-01.html#w-basis" data-xref>1.5 基底と次元</a><a href="weeks/week-01.html#s8" data-xref>8. グラム行列</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 基底</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 一次独立</a><a href="weeks/week-09.html#w-basis9" data-xref>第9回 1.3 基底の作り方</a><a href="weeks/week-09.html#s6" data-xref>第9回 6. 固有空間への分解</a></p>
 
     <!-- ===================== f: 平面・空間の内積 ===================== -->
     <h2 id="rnip">f. 平面・空間のベクトルと内積(高校+α)</h2>
@@ -546,7 +557,7 @@
       <div class="label">直感で理解する</div>
       <p>$\R^3$ の部分空間は「原点を通る、まっすぐで平らなもの」(原点だけ、原点を通る直線、原点を通る平面、$\R^3$ 全体)です。原点を通らない平面は、0 を含まないので部分空間ではありません。和 $V_1+V_2$ は「両方を含む、いちばん小さい平らなもの」、共通部分は「両方に共通の部分」(2枚の平面なら交わりの直線)です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p3" data-xref>演習 第1回 [3] 次元公式</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-02.html#s6" data-xref>第2回 6. 部分空間への制限</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 部分空間</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p3" data-xref>演習 第1回 [3] 次元公式</a><a href="weeks/week-02.html#w-basis2" data-xref>第2回 1.3 基底と部分空間</a><a href="weeks/week-02.html#s6" data-xref>第2回 6. 部分空間への制限</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 部分空間</a><a href="weeks/week-09.html#w-restrict9" data-xref>第9回 1.4 部分空間への制限</a><a href="weeks/week-10.html#w-ext10" data-xref>第10回 1.3 基底の延長</a></p>
 
     <!-- ===================== j: 核と像 ===================== -->
     <h2 id="kerim">j. 核と像・次元定理・階数</h2>
@@ -584,7 +595,7 @@
       <div class="label">直感で理解する</div>
       <p>線形写像を「影絵」と考えます。3次元の物体に光を当てて壁に映すと、光の向きにそった方向は1点につぶれます(これが核)。壁に映った部分が像です。次元定理は「つぶれた次元 + 壁に残った次元 = 元の次元」($1+2=3$)という、次元の帳じりの式です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p2" data-xref>演習 第1回 [2] 像と核の基底</a><a href="weeks/week-06.html#w-kerim" data-xref>第6回 1.3 ランク</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 核</a><a href="weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p2" data-xref>演習 第1回 [2] 像と核の基底</a><a href="weeks/week-06.html#w-kerim" data-xref>第6回 1.3 ランク</a><a href="weeks/week-07.html#w-subsp" data-xref>第7回 1.3 核</a><a href="weeks/week-07.html#s5" data-xref>第7回 5. 固有空間</a><a href="weeks/week-10.html#w-gauss10" data-xref>第10回 1.4 固有空間の次元</a></p>
 
     <!-- ===================== k: 多項式 ===================== -->
     <h2 id="poly">k. 多項式と、その零点の個数</h2>
@@ -631,6 +642,7 @@
       <tr><td>ランク</td><td>$\operatorname{rank}A=$ 0 でない小行列式の最大次数</td><td><a href="weeks/week-06.html#s6" data-xref>第6回 6.</a></td></tr>
       <tr><td>ヴァンデルモンド</td><td>$\det(x_j^{\,i-1})=\prod_{i\lt j}(x_j-x_i)$</td><td><a href="weeks/week-07.html#s2" data-xref>第7回 2.</a></td></tr>
       <tr><td>固有多項式</td><td>$\varphi_A(t)=\det(tI_n-A)$、$\varphi_A(0)=(-1)^n\det A$、$\varphi_A(A)=O$</td><td><a href="weeks/week-08.html#s4" data-xref>第8回 4.</a>・<a href="weeks/week-08.html#s8" data-xref>8.</a></td></tr>
+      <tr><td>ブロック三角の固有多項式</td><td>$\varphi_A(t)=\varphi_{A_1}(t)\,\varphi_{A_2}(t)$(左下が $O$)</td><td><a href="weeks/week-10.html#s2" data-xref>第10回 2.</a></td></tr>
       <tr><td>積・転置</td><td>$\det(AB)=\det A\det B$、$\det A^{\mathsf T}=\det A$</td><td><a href="weeks/week-04.html#s8" data-xref>第4回 8.</a>・<a href="weeks/week-04.html#s9" data-xref>9.</a></td></tr>
     </table>
     <p>上のブロック三角行列の公式は、第4回の「サイズを下げる」公式をくり返し使うと得られます(右下のブロックを掃き出して三角にしていく)。</p>
@@ -638,7 +650,7 @@
       <div class="label">直感で理解する</div>
       <p>行列式は「その行列で、体積が何倍になるか」(向きが裏返るなら負)。積の公式は「2倍してから3倍すれば6倍」、$\det=0$ は「ぺちゃんこにつぶれて、元に戻せない(可逆でない)」ということです。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a><a href="weeks/week-08.html#w-det8" data-xref>第8回 1.2 積公式と余因子行列</a><a href="weeks/week-08.html#s6" data-xref>第8回 6. 固有多項式は基底によらない</a><a href="exercises/ex-02.html#p3" data-xref>演習 第2回 [3] ヴァンデルモンド・巡回行列式</a><a href="exercises/ex-02.html#p4" data-xref>演習 第2回 [4] 交代行列</a><a href="exercises/ex-03.html#p1" data-xref>演習 第3回 [1] 余因子行列と逆行列</a><a href="exercises/kakomon-2024.html#p6" data-xref>過去問 [6] 行列式の等式</a><a href="exercises/kakomon-2025.html#p2" data-xref>過去問 2025年度 [2] 行列式の等式</a></p>
+    <p class="used-in">この回で使う場所:<a href="exercises/ex-01.html#p4" data-xref>演習 第1回 [4] ブロック行列の行列式</a><a href="weeks/week-03.html#s7" data-xref>第3回 7. 行列式の定義</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#s7" data-xref>第5回 7. ラプラス展開</a><a href="weeks/week-05.html#s9" data-xref>第5回 9. ブロック三角行列</a><a href="weeks/week-06.html#w-det5" data-xref>第6回 1.1 第5回の要点</a><a href="weeks/week-06.html#s3" data-xref>第6回 3. 逆行列の公式の証明</a><a href="weeks/week-08.html#w-det8" data-xref>第8回 1.2 積公式と余因子行列</a><a href="weeks/week-08.html#s6" data-xref>第8回 6. 固有多項式は基底によらない</a><a href="exercises/ex-02.html#p3" data-xref>演習 第2回 [3] ヴァンデルモンド・巡回行列式</a><a href="exercises/ex-02.html#p4" data-xref>演習 第2回 [4] 交代行列</a><a href="exercises/ex-03.html#p1" data-xref>演習 第3回 [1] 余因子行列と逆行列</a><a href="exercises/kakomon-2024.html#p6" data-xref>過去問 [6] 行列式の等式</a><a href="exercises/kakomon-2025.html#p2" data-xref>過去問 2025年度 [2] 行列式の等式</a><a href="weeks/week-09.html#w-vander9" data-xref>第9回 1.2 ヴァンデルモンドの行列式と可逆性</a><a href="weeks/week-10.html#w-block10" data-xref>第10回 1.2 ブロック行列の行列式</a></p>
 
     <!-- ===================== m: 行列の積・転置 ===================== -->
     <h2 id="matrix">m. 行列の積・転置・複素共役</h2>
@@ -662,7 +674,7 @@
       <div class="label">直感で理解する</div>
       <p>転置で順番が逆になるのは、靴下と靴に似ています:「靴下をはいてから靴をはく」の逆は「靴を脱いでから靴下を脱ぐ」。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 行列のべき</a><a href="exercises/ex-02.html#p4" data-xref>演習 第2回 [4] 交代行列</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-matrix" data-xref>第2回 1.1 行列の積・転置・複素共役</a><a href="weeks/week-02.html#s3" data-xref>第2回 3. 双線形形式は行列で書ける</a><a href="weeks/week-04.html#s9" data-xref>第4回 9. 転置と行列式</a><a href="weeks/week-05.html#w-matrix" data-xref>第5回 1.2 転置と積</a><a href="weeks/week-08.html#w-matrix8" data-xref>第8回 1.4 行列のべき</a><a href="exercises/ex-02.html#p4" data-xref>演習 第2回 [4] 交代行列</a><a href="weeks/week-10.html#w-block10" data-xref>第10回 1.2 ブロック行列の積</a></p>
 
     <!-- ===================== n: 行基本変形 ===================== -->
     <h2 id="rowred">n. 行基本変形・基本行列・行標準形</h2>
@@ -684,7 +696,7 @@
       <p>正方行列 $A$ について:$A$ が可逆 ⇔ 行標準形が単位行列 ⇔ 基本行列 $E_1,\dots,E_k$ があって $E_k\cdots E_1A=I_n$(このとき $A^{-1}=E_k\cdots E_1$)。逆行列は、$(A\mid I_n)$ に同じ行基本変形を施して $(I_n\mid A^{-1})$ にすれば求まる(掃き出し法)。</p>
     </div>
     <p><b>直感:</b> 行基本変形は「連立方程式の式どうしを足し引きする操作」。解を変えないので、式を一番見やすい形(行標準形)まで整理できる。0 だけの行が出るのは「式が実は重複していた」とき。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-04.html#w-rowred" data-xref>第4回 1.1 行基本変形・基本行列・行標準形</a><a href="weeks/week-04.html#s4" data-xref>第4回 4. 可逆 ⇔ 行列式 ≠ 0</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#w-rowred" data-xref>第5回 1.1 基本行列と逆行列</a><a href="weeks/week-06.html#w-rowred" data-xref>第6回 1.2 連立1次方程式と行基本変形</a><a href="weeks/week-06.html#s6" data-xref>第6回 6. ランクと小行列式</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-04.html#w-rowred" data-xref>第4回 1.1 行基本変形・基本行列・行標準形</a><a href="weeks/week-04.html#s4" data-xref>第4回 4. 可逆 ⇔ 行列式 ≠ 0</a><a href="weeks/week-04.html#s8" data-xref>第4回 8. 積公式</a><a href="weeks/week-05.html#w-rowred" data-xref>第5回 1.1 基本行列と逆行列</a><a href="weeks/week-06.html#w-rowred" data-xref>第6回 1.2 連立1次方程式と行基本変形</a><a href="weeks/week-06.html#s6" data-xref>第6回 6. ランクと小行列式</a><a href="weeks/week-10.html#w-gauss10" data-xref>第10回 1.4 掃き出し法で固有空間を求める</a></p>
 
     <!-- ===================== o: 帰納法 ===================== -->
     <h2 id="induction">o. 数学的帰納法</h2>
@@ -699,7 +711,7 @@
     <div class="box ex"><div class="label">例</div>
       <p>$1+2+\cdots+k=\frac{k(k+1)}2$。(i) $k=1$:$1=\frac{1\cdot2}2$ ✓。(ii) $k$ で正しいとすると、$1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$ で $k+1$ でも正しい。</p></div>
     <p>「手順を1段ずつ進める」構成(シュミットの直交化で $v_1',v_2',\dots$ を順に作る、など)の証明は、帰納法で書くのが自然です。</p>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a><a href="weeks/week-07.html#w-induction" data-xref>第7回 1.1 数学的帰納法</a><a href="exercises/ex-03.html#p2" data-xref>演習 第3回 [2] 三重対角行列(漸化式)</a><a href="exercises/kakomon-2024.html#p6" data-xref>過去問 [6] 帰納法による証明</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-02.html#w-induction" data-xref>第2回 1.4 数学的帰納法</a><a href="weeks/week-02.html#s8" data-xref>第2回 8. シュミットの直交化法</a><a href="weeks/week-05.html#w-induction" data-xref>第5回 1.4 数学的帰納法</a><a href="weeks/week-07.html#w-induction" data-xref>第7回 1.1 数学的帰納法</a><a href="exercises/ex-03.html#p2" data-xref>演習 第3回 [2] 三重対角行列(漸化式)</a><a href="exercises/kakomon-2024.html#p6" data-xref>過去問 [6] 帰納法による証明</a><a href="weeks/week-10.html#s7" data-xref>第10回 7. 上三角化の証明</a></p>
 
     <!-- ===================== p: 面積と行列式 ===================== -->
     <h2 id="area">p. 平行四辺形の面積と 2×2 の行列式</h2>
@@ -763,7 +775,7 @@
       <div class="label">直感で理解する</div>
       <p>同じ部屋の家具の配置を、「東西南北」の目盛りで書くか、「部屋の壁にそった」目盛りで書くかで、座標の数字は変わります。でも家具そのものは動いていません。行列表示も同じで、線形写像そのものは同じなのに、基底(目盛り)の取り方で数字が変わります。うまい目盛りを選ぶと、行列がとても簡単(たとえば対角行列)になることがあり、それを探すのが「対角化」です。</p>
     </div>
-    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-matrep" data-xref>第7回 1.2 行列表示と基底の取り替え</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a><a href="weeks/week-08.html#w-diag7" data-xref>第8回 1.1 第7回の要点</a><a href="exercises/kakomon-2024.html#p4" data-xref>過去問 [4] 直交行列による上三角化</a></p>
+    <p class="used-in">この回で使う場所:<a href="weeks/week-07.html#w-matrep" data-xref>第7回 1.2 行列表示と基底の取り替え</a><a href="weeks/week-07.html#s7" data-xref>第7回 7. 基底の取り替えと相似</a><a href="weeks/week-08.html#w-diag7" data-xref>第8回 1.1 第7回の要点</a><a href="exercises/kakomon-2024.html#p4" data-xref>過去問 [4] 直交行列による上三角化</a><a href="weeks/week-10.html#w-ext10" data-xref>第10回 1.3 基底の延長と行列表示</a></p>
 
     <h2 id="roots">r. 1 の $n$ 乗根</h2>
     <p>$\omega^n=1$ となる複素数 $\omega$ を、<b>1 の $n$ 乗根</b>といいます。実数の範囲では $1$(と、$n$ が偶数なら $-1$)しかありませんが、複素数の範囲では、ちょうど $n$ 個あります。</p>
